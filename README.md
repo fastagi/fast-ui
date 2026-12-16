@@ -33,5 +33,6 @@ its platform's focus, keyboard, pointer, touch, accessibility, and window behavi
 - **Platform:** an independently implemented and verified UI target.
 
 Start with [the architecture](docs/ARCHITECTURE.md) and [the first milestone](docs/ROADMAP.md).
+How styles reach AI coding agents is proposed in [AI-ready design](docs/AI-READY-DESIGN.md).
 Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). Original contributions use the
 [MIT license](LICENSE); third-party code retains its own required notices.
