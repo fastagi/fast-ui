@@ -27,6 +27,7 @@ each style. They are references for mood and structure only:
 ### Clean
 
 Neutral, quiet, content-first. The default candidate for the first Web slice.
+Draft specification: [clean/DESIGN.md](clean/DESIGN.md).
 
 - **Shape:** small radii (about 6–8 px on controls, slightly larger on cards); hairline borders
   instead of shadows.
