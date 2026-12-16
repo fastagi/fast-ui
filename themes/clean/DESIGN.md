@@ -204,6 +204,7 @@ settings and forms. Motion only confirms that something changed.
 
 Clean is the planned style for the first Web slice (see [directions](../DIRECTIONS.md)). It is
 paired with the Neutral theme by default and with Slate as a planned alternative.
+Variants override a few Clean values: [Mono](variants/mono.md) (draft).
 
 ## Color
 
