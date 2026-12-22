@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" data-fu-theme="mist">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FastUI</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M2 13h22' stroke='%23777' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='6' fill='%23f2a50c'/%3E%3C/svg%3E" />
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('fastui-look') ?? '{}')
+        if (saved.theme) document.documentElement.dataset.fuTheme = saved.theme
+        if (saved.dark) document.documentElement.classList.add('dark')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@source '../components';
+@source '.';
+@import '../styles/fastui.css';
+
+body {
+  margin: 0;
+  background: var(--fu-bg);
+  color: var(--fu-ink);
+  font-family: var(--fu-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--fu-ink); outline-offset: 2px; }
+
+/* Code colors stay inside the theme: text tones plus two status hues. */
+:root {
+  --sh-class: var(--fu-running-fg);
+  --sh-identifier: var(--fu-ink);
+  --sh-sign: var(--fu-ink-3);
+  --sh-property: var(--fu-ink-2);
+  --sh-entity: var(--fu-running-fg);
+  --sh-jsxliterals: var(--fu-ink);
+  --sh-string: var(--fu-success-fg);
+  --sh-keyword: var(--fu-warning-fg);
+  --sh-comment: var(--fu-ink-3);
+  --sh-break: var(--fu-ink);
+  --sh-space: var(--fu-ink);
+}

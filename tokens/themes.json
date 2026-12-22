@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "unit": "sRGB hex",
+  "default": "mist",
+  "minTextContrast": 4.5,
+  "tones": {
+    "light": {
+      "neutral": {
+        "bg": "#eceef0",
+        "fg": "#565a61",
+        "dot": "#858a93"
+      },
+      "running": {
+        "bg": "#e6f0fb",
+        "fg": "#0b5bb3",
+        "dot": "#0b68cb"
+      },
+      "success": {
+        "bg": "#e7f4ea",
+        "fg": "#176f30",
+        "dot": "#1f9a44"
+      },
+      "warning": {
+        "bg": "#fdeee6",
+        "fg": "#a8400c",
+        "dot": "#e0621c"
+      },
+      "danger": {
+        "bg": "#fbe9e9",
+        "fg": "#b42323",
+        "dot": "#d93636"
+      },
+      "attention": {
+        "bg": "#fff0c7",
+        "fg": "#7a4d00",
+        "dot": "#f2a50c"
+      }
+    },
+    "dark": {
+      "neutral": {
+        "bg": "#2d3035",
+        "fg": "#bcc0c7",
+        "dot": "#8b9098"
+      },
+      "running": {
+        "bg": "#17304a",
+        "fg": "#9cc8f5",
+        "dot": "#4a9cf0"
+      },
+      "success": {
+        "bg": "#18351f",
+        "fg": "#95d6a5",
+        "dot": "#43b866"
+      },
+      "warning": {
+        "bg": "#42271a",
+        "fg": "#f5b08a",
+        "dot": "#ec7a3d"
+      },
+      "danger": {
+        "bg": "#451f20",
+        "fg": "#f4a5a5",
+        "dot": "#ec6060"
+      },
+      "attention": {
+        "bg": "#423212",
+        "fg": "#f5cf79",
+        "dot": "#f2ae2b"
+      }
+    }
+  },
+  "themes": {
+    "graphite": {
+      "name": "Graphite",
+      "title": "石墨",
+      "description": "中性灰，最不抢内容。适合长时间盯着看。",
+      "light": {
+        "bg": "#ffffff",
+        "side": "#f5f6f7",
+        "surface": "#ffffff",
+        "line": "#e4e5e8",
+        "ink": "#24262a",
+        "ink-2": "#5c6067",
+        "ink-3": "#686c74",
+        "fill": "#f1f2f4",
+        "primary": "#34373d",
+        "on-primary": "#ffffff",
+        "soft": "#e7e9ec",
+        "on-soft": "#3d4148",
+        "meter": "#858a93"
+      },
+      "dark": {
+        "bg": "#17181a",
+        "side": "#1c1e21",
+        "surface": "#202225",
+        "line": "#303338",
+        "ink": "#eceef0",
+        "ink-2": "#abb0b8",
+        "ink-3": "#979da6",
+        "fill": "#2a2d31",
+        "primary": "#e3e5e8",
+        "on-primary": "#1b1d20",
+        "soft": "#33373c",
+        "on-soft": "#dfe2e6",
+        "meter": "#7d838d"
+      }
+    },
+    "mist": {
+      "name": "Mist",
+      "title": "雾蓝",
+      "description": "偏冷的蓝灰，清爽、可信。适合企业后台。",
+      "light": {
+        "bg": "#fbfcfe",
+        "side": "#f0f4f8",
+        "surface": "#ffffff",
+        "line": "#dce4ec",
+        "ink": "#1f2a36",
+        "ink-2": "#526070",
+        "ink-3": "#5b6877",
+        "fill": "#ecf1f6",
+        "primary": "#3a5a7c",
+        "on-primary": "#ffffff",
+        "soft": "#dde8f2",
+        "on-soft": "#2f4b68",
+        "meter": "#7894b0"
+      },
+      "dark": {
+        "bg": "#12181f",
+        "side": "#161e27",
+        "surface": "#1b242e",
+        "line": "#2b3845",
+        "ink": "#e7eef5",
+        "ink-2": "#a5b4c3",
+        "ink-3": "#94a4b4",
+        "fill": "#243040",
+        "primary": "#a9c8e6",
+        "on-primary": "#14273a",
+        "soft": "#2a3b4d",
+        "on-soft": "#cfe1f2",
+        "meter": "#6485a5"
+      }
+    },
+    "pine": {
+      "name": "Pine",
+      "title": "松绿",
+      "description": "低饱和的绿，安静、放松。和成功状态靠图标区分。",
+      "light": {
+        "bg": "#fbfdfb",
+        "side": "#f0f5f2",
+        "surface": "#ffffff",
+        "line": "#dbe5df",
+        "ink": "#1f2b26",
+        "ink-2": "#51625a",
+        "ink-3": "#5a6a62",
+        "fill": "#ebf2ee",
+        "primary": "#2f5f50",
+        "on-primary": "#ffffff",
+        "soft": "#dbe9e2",
+        "on-soft": "#27503f",
+        "meter": "#6f9c8a"
+      },
+      "dark": {
+        "bg": "#121916",
+        "side": "#16201b",
+        "surface": "#1b2621",
+        "line": "#2b3a33",
+        "ink": "#e6efea",
+        "ink-2": "#a4b6ad",
+        "ink-3": "#94a79d",
+        "fill": "#23312a",
+        "primary": "#a3d0bd",
+        "on-primary": "#12291f",
+        "soft": "#294036",
+        "on-soft": "#cbe5d9",
+        "meter": "#5f917d"
+      }
+    },
+    "plum": {
+      "name": "Plum",
+      "title": "藕紫",
+      "description": "灰紫色，有辨识度。和六种状态色都不撞。",
+      "light": {
+        "bg": "#fdfcfe",
+        "side": "#f5f2f8",
+        "surface": "#ffffff",
+        "line": "#e5dfea",
+        "ink": "#2a2530",
+        "ink-2": "#625a6c",
+        "ink-3": "#6a6274",
+        "fill": "#f1edf5",
+        "primary": "#5d4c78",
+        "on-primary": "#ffffff",
+        "soft": "#e7e0f0",
+        "on-soft": "#4c3d64",
+        "meter": "#9484ad"
+      },
+      "dark": {
+        "bg": "#18151c",
+        "side": "#1d1923",
+        "surface": "#231f2a",
+        "line": "#373040",
+        "ink": "#eeeaf3",
+        "ink-2": "#b3a9bf",
+        "ink-3": "#a399b0",
+        "fill": "#2d2736",
+        "primary": "#cbb9e6",
+        "on-primary": "#271c38",
+        "soft": "#3b3249",
+        "on-soft": "#e1d6f0",
+        "meter": "#85749f"
+      }
+    },
+    "sand": {
+      "name": "Sand",
+      "title": "暖砂",
+      "description": "带一点暖的灰，亲切、柔和。琥珀色会弱一点。",
+      "light": {
+        "bg": "#fdfcfa",
+        "side": "#f6f3ee",
+        "surface": "#ffffff",
+        "line": "#e8e3da",
+        "ink": "#2b2722",
+        "ink-2": "#645c52",
+        "ink-3": "#6b6256",
+        "fill": "#f3efe8",
+        "primary": "#5a4a3c",
+        "on-primary": "#ffffff",
+        "soft": "#ebe4d9",
+        "on-soft": "#4d4134",
+        "meter": "#9a8b78"
+      },
+      "dark": {
+        "bg": "#1a1815",
+        "side": "#201d19",
+        "surface": "#25221d",
+        "line": "#38332b",
+        "ink": "#f0ebe3",
+        "ink-2": "#b8ae9f",
+        "ink-3": "#a89d8c",
+        "fill": "#2f2b25",
+        "primary": "#dfcdb4",
+        "on-primary": "#2a2118",
+        "soft": "#3d362c",
+        "on-soft": "#ebdfcd",
+        "meter": "#94836c"
+      }
+    }
+  }
+}

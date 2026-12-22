@@ -1,0 +1,117 @@
+'use client'
+
+import { Check, Copy, LoaderCircle, RotateCcw } from 'lucide-react'
+import { useEffect, useState, type ComponentProps } from 'react'
+import { Button } from '@/components/fastui/button'
+import { toneSurface } from '@/components/fastui/status'
+import { cn } from '@/lib/utils'
+
+/** Expiry is not a status: it follows from expiresAt. */
+export type PairDeviceState = 'loading' | 'waiting' | 'connected' | 'failed'
+
+export interface PairDeviceProps extends Omit<ComponentProps<'div'>, 'children'> {
+  status: PairDeviceState
+  /** Code to type on the new device. A dash is drawn as a gap between groups. */
+  code?: string
+  /** Date, epoch ms or ISO string. Without it no countdown is shown. */
+  expiresAt?: Date | number | string
+  /** Name of the device that connected. */
+  deviceName?: string
+  /** Ask the server for a new code. Set status to loading while it is on its way. */
+  onRefresh: () => void
+}
+
+export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh, className, ...props }: PairDeviceProps) {
+  const [now, setNow] = useState(() => Date.now())
+  const [copied, setCopied] = useState<{ code: string; ok: boolean }>()
+  const deadline = expiresAt === undefined ? undefined : new Date(expiresAt).getTime()
+  const counting = status === 'waiting' && deadline !== undefined
+
+  useEffect(() => {
+    if (!counting) return
+    const tick = () => setNow(Date.now())
+    tick()
+    const timer = setInterval(tick, 1000)
+    return () => clearInterval(timer)
+  }, [counting, deadline])
+
+  useEffect(() => {
+    if (!copied?.ok) return
+    const timer = setTimeout(() => setCopied(undefined), 1600)
+    return () => clearTimeout(timer)
+  }, [copied])
+
+  const left = counting ? Math.max(0, Math.ceil((deadline - now) / 1000)) : undefined
+  const expired = left === 0
+  const usable = status === 'waiting' && !expired
+  const result = copied?.code === code ? copied : undefined
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied({ code, ok: true })
+    } catch {
+      setCopied({ code, ok: false })
+    }
+  }
+
+  const root = cn('w-full max-w-[380px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-[22px] text-center text-[var(--fu-ink)]', className)
+
+  if (status === 'connected') {
+    return (
+      <div className={root} {...props}>
+        <div role="status" className="fu-in flex min-h-[132px] flex-col items-center justify-center">
+          <span className={cn('grid size-11 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.4} className="fu-draw size-5" /></span>
+          <p className="mt-3 max-w-full break-words text-[15px] font-semibold leading-6">{deviceName ?? '新设备'} 已连接</p>
+          <p className="text-[13px] leading-5 text-[var(--fu-ink-2)]">现在可以给它派任务了</p>
+        </div>
+      </div>
+    )
+  }
+
+  const message =
+    status === 'loading' ? '正在生成配对码'
+    : status === 'failed' ? '没拿到配对码，请再试一次'
+    : expired ? '这组码过期了，换一组再试'
+    : result && !result.ok ? '没复制成，请照着上面手动输入'
+    : '等待设备连接'
+
+  return (
+    <div className={root} {...props}>
+      {status === 'failed' ? null : status === 'loading' ? (
+        <div aria-hidden className="fu-shimmer flex justify-center gap-1.5 sm:gap-2">
+          {Array.from({ length: 6 }, (_, i) => <span key={i} className="h-12 w-[38px] min-w-0 rounded-[10px] bg-[var(--fu-fill)]" />)}
+        </div>
+      ) : (
+        <>
+          {!expired && <span className="sr-only">配对码 {Array.from(code).join(' ')}</span>}
+          <div aria-hidden className={cn('flex items-center justify-center gap-1.5 sm:gap-2', expired && 'text-[var(--fu-ink-3)] line-through')}>
+            {Array.from(code).map((char, i) =>
+              char === '-' || char === ' ' ? (
+                <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
+              ) : (
+                <span key={i} className="grid h-12 w-[38px] min-w-0 place-items-center rounded-[10px] bg-[var(--fu-fill)] font-[family-name:var(--fu-mono)] text-[22px] font-medium">{char}</span>
+              ),
+            )}
+          </div>
+        </>
+      )}
+      <p className={cn('flex flex-wrap items-center justify-center gap-x-2 text-[13px] leading-5 text-[var(--fu-ink-2)]', status !== 'failed' && 'mt-4')}>
+        {(usable || status === 'loading') && <LoaderCircle aria-hidden className="fu-spin size-3.5 shrink-0" />}
+        {/* The countdown stays outside the live region so it is not read out every second. */}
+        <span role="status">{message}</span>
+        {usable && left !== undefined && <span suppressHydrationWarning className="tabular-nums">{left > 60 ? `${Math.ceil(left / 60)} 分钟内有效` : `还剩 ${left} 秒`}</span>}
+      </p>
+      {/* One button across states, so keyboard focus survives the code expiring. */}
+      <Button
+        variant={usable ? 'secondary' : 'primary'}
+        className="mt-4"
+        loading={status === 'loading'}
+        icon={usable ? (result?.ok ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />) : <RotateCcw aria-hidden className="size-4" />}
+        onClick={usable ? copy : onRefresh}
+      >
+        {usable ? (result?.ok ? '已复制' : '复制配对码') : status === 'failed' ? '再试一次' : '换一组'}
+      </Button>
+    </div>
+  )
+}

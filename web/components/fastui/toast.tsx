@@ -1,0 +1,163 @@
+'use client'
+
+import { X } from 'lucide-react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { cn } from '@/lib/utils'
+
+export type ToastTone = 'neutral' | 'danger'
+
+export interface ToastAction {
+  /** 撤销 for something done, 重试 for something that failed. */
+  label: ReactNode
+  onClick: () => void
+}
+
+export interface ToastProps extends Omit<ComponentProps<'div'>, 'children'> {
+  message: ReactNode
+  tone?: ToastTone
+  action?: ToastAction
+  /** Shows a close button. */
+  onClose?: () => void
+  closeLabel?: string
+}
+
+/** The bar itself. Most products only need ToastProvider and useToast. */
+export function Toast({ message, tone = 'neutral', action, onClose, closeLabel = '关闭', className, ...props }: ToastProps) {
+  const control =
+    'inline-flex h-9 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[9px] text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current pointer-coarse:h-11'
+  return (
+    <div
+      className={cn(
+        'fu-in flex min-h-12 w-full items-center gap-2 rounded-[14px] py-1.5 pl-[18px] pr-2 text-sm leading-5 shadow-lg',
+        tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-ink)] text-[var(--fu-bg)]',
+        className,
+      )}
+      {...props}
+    >
+      <span className="min-w-0 flex-1 break-words">{message}</span>
+      {action && (
+        <button type="button" onClick={action.onClick} className={cn(control, 'px-3.5', tone === 'danger' ? 'bg-[var(--fu-surface)]' : 'bg-[color-mix(in_srgb,var(--fu-bg)_14%,transparent)]')}>
+          {action.label}
+        </button>
+      )}
+      {onClose && (
+        <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(control, 'w-9 pointer-coarse:w-11')}>
+          <X aria-hidden className="size-4" />
+        </button>
+      )}
+    </div>
+  )
+}
+
+export interface ToastOptions {
+  message: ReactNode
+  /** danger never closes by itself. */
+  tone?: ToastTone
+  action?: ToastAction
+  /** Milliseconds before it closes. Ignored for danger. */
+  duration?: number
+}
+
+interface ToastApi {
+  /** Returns an id for dismiss. */
+  show: (options: ToastOptions) => number
+  dismiss: (id: number) => void
+}
+
+const ToastContext = createContext<ToastApi | null>(null)
+
+export function useToast(): ToastApi {
+  const api = useContext(ToastContext)
+  if (!api) throw new Error('useToast must be used inside <ToastProvider>')
+  return api
+}
+
+function TimedToast({ options, paused, closeLabel, onClose }: { options: ToastOptions; paused: boolean; closeLabel: string; onClose: () => void }) {
+  const { message, tone, action, duration = 6000 } = options
+  const left = useRef(duration)
+  const close = useRef(onClose)
+  useEffect(() => { close.current = onClose })
+  useEffect(() => {
+    if (paused || tone === 'danger') return
+    const started = Date.now()
+    const timer = setTimeout(() => close.current(), left.current)
+    return () => {
+      clearTimeout(timer)
+      left.current -= Date.now() - started
+    }
+  }, [paused, tone])
+  return <Toast message={message} tone={tone} action={action && { ...action, onClick: () => { onClose(); action.onClick() } }} onClose={onClose} closeLabel={closeLabel} className="pointer-events-auto" />
+}
+
+export interface ToastProviderProps {
+  children: ReactNode
+  /** Names the notification area for screen readers. */
+  label?: string
+  closeLabel?: string
+}
+
+export function ToastProvider({ children, label = '通知，按 F8 跳到这里', closeLabel = '关闭' }: ToastProviderProps) {
+  const [toasts, setToasts] = useState<(ToastOptions & { id: number })[]>([])
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const lastId = useRef(0)
+  const region = useRef<HTMLDivElement>(null)
+  const cameFrom = useRef<HTMLElement | null>(null)
+
+  const dismiss = useCallback((id: number) => setToasts((all) => all.filter((toast) => toast.id !== id)), [])
+  const show = useCallback((options: ToastOptions) => {
+    const id = ++lastId.current
+    setToasts((all) => [...all, { ...options, id }])
+    return id
+  }, [])
+  const api = useMemo(() => ({ show, dismiss }), [show, dismiss])
+
+  const close = (id: number) => {
+    // The bar under the pointer or focus is about to go, and browsers do not report that as leaving.
+    setHovered(false)
+    const active = document.activeElement
+    if (active instanceof HTMLElement && region.current?.contains(active)) {
+      active.blur()
+      if (cameFrom.current?.isConnected) cameFrom.current.focus()
+    }
+    dismiss(id)
+  }
+
+  const any = toasts.length > 0
+  useEffect(() => {
+    if (!any) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'F8') return
+      event.preventDefault()
+      region.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [any])
+
+  return (
+    <ToastContext.Provider value={api}>
+      {children}
+      {/* Mounted before the first toast, otherwise screen readers miss it. */}
+      <div
+        ref={region}
+        role="region"
+        aria-label={label}
+        aria-live="polite"
+        tabIndex={-1}
+        onPointerMove={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(event) => {
+          setFocused(true)
+          if (event.relatedTarget instanceof HTMLElement && !event.currentTarget.contains(event.relatedTarget)) cameFrom.current = event.relatedTarget
+        }}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+        className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-[420px] flex-col gap-2 rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-ink)]"
+      >
+        {toasts.map(({ id, ...options }) => (
+          <TimedToast key={id} options={options} paused={hovered || focused} closeLabel={closeLabel} onClose={() => close(id)} />
+        ))}
+      </div>
+    </ToastContext.Provider>
+  )
+}

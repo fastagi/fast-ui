@@ -3,8 +3,9 @@
 A cross-platform UI exploration library for AI-assisted development: design foundations,
 themes, components, and interaction patterns with inspectable source.
 
-**Status: architecture scaffold only.** There are no installable packages or implemented
-components yet. Web is the first implementation target; mobile and desktop are planned.
+**Status: early Web implementation.** [web](web/README.md) holds React components for agent
+products, four composed pages, five color themes, and a local gallery. Nothing is published to
+npm and there is no public registry yet. Mobile and desktop are planned.
 No performance or cross-platform compatibility claims have been verified.
 
 ## Repository map

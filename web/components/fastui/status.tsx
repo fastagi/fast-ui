@@ -1,0 +1,67 @@
+import type { ComponentProps, ReactNode } from 'react'
+import { cn } from '@/lib/utils'
+
+export type Tone = 'neutral' | 'running' | 'success' | 'warning' | 'danger' | 'attention'
+
+const dots: Record<Tone, string> = {
+  neutral: 'bg-[var(--fu-neutral-dot)] text-[var(--fu-neutral-dot)]',
+  running: 'bg-[var(--fu-running-dot)] text-[var(--fu-running-dot)]',
+  success: 'bg-[var(--fu-success-dot)] text-[var(--fu-success-dot)]',
+  warning: 'bg-[var(--fu-warning-dot)] text-[var(--fu-warning-dot)]',
+  danger: 'bg-[var(--fu-danger-dot)] text-[var(--fu-danger-dot)]',
+  attention: 'bg-[var(--fu-attention-dot)] text-[var(--fu-attention-dot)]',
+}
+
+/** Background and text for a tone. Use it for any tinted surface so tones never drift. */
+export const toneSurface: Record<Tone, string> = {
+  neutral: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]',
+  running: 'bg-[var(--fu-running-bg)] text-[var(--fu-running-fg)]',
+  success: 'bg-[var(--fu-success-bg)] text-[var(--fu-success-fg)]',
+  warning: 'bg-[var(--fu-warning-bg)] text-[var(--fu-warning-fg)]',
+  danger: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]',
+  attention: 'bg-[var(--fu-attention-bg)] text-[var(--fu-attention-fg)]',
+}
+
+export interface StatusDotProps extends ComponentProps<'span'> {
+  tone?: Tone
+  /** Diameter in px. */
+  size?: number
+  /** Expanding ring. On by default for running. */
+  pulse?: boolean
+  /** Read by screen readers. Leave out when text next to the dot says the same. */
+  label?: string
+}
+
+export function StatusDot({ tone = 'neutral', size = 8, pulse = tone === 'running', label, className, style, ...props }: StatusDotProps) {
+  return (
+    <span
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cn('inline-block shrink-0 rounded-full', dots[tone], pulse && 'fu-pulse', className)}
+      style={{ width: size, height: size, ...style }}
+      {...props}
+    />
+  )
+}
+
+export interface StatusBadgeProps extends ComponentProps<'span'> {
+  tone?: Tone
+  /** Shown before the label. Pass false to hide it, or your own icon. */
+  icon?: ReactNode | false
+  /** Number after the label, capped at 99+. */
+  count?: number
+}
+
+export function StatusBadge({ tone = 'neutral', icon, count, className, children, ...props }: StatusBadgeProps) {
+  return (
+    <span
+      className={cn('inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13px] font-medium', toneSurface[tone], className)}
+      {...props}
+    >
+      {icon === false ? null : (icon ?? <StatusDot tone={tone} size={6} />)}
+      {children}
+      {count !== undefined && <span className="tabular-nums">{count > 99 ? '99+' : count}</span>}
+    </span>
+  )
+}

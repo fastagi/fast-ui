@@ -1,0 +1,34 @@
+/* Shared type and motion. Appended to fastui.css by scripts/build-tokens.mjs. */
+:root {
+  --fu-sans: 'Geist Variable', Geist, 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --fu-mono: 'Geist Mono Variable', 'Geist Mono', 'Noto Sans SC Variable', 'PingFang SC', ui-monospace, monospace;
+  --fu-ease: cubic-bezier(0.2, 0, 0, 1);
+  --fu-ease-out: cubic-bezier(0, 0, 0, 1);
+}
+
+/* One class per motion. fu-in: appears. fu-pop: needs you. fu-draw: finished. fu-pulse: running. */
+.fu-in { animation: fu-rise 240ms var(--fu-ease-out); }
+.fu-pop { animation: fu-pop 280ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+.fu-draw path { stroke-dasharray: 24; animation: fu-draw 280ms ease-out; }
+.fu-pulse { animation: fu-pulse 1.8s ease-out infinite; }
+.fu-spin { animation: fu-spin 1s linear infinite; }
+.fu-shimmer { animation: fu-shimmer 1.6s ease-in-out infinite; }
+.fu-caret { animation: fu-caret 1s steps(1) infinite; }
+
+/* Height changes without measuring: data-open toggles the single grid row. */
+.fu-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms var(--fu-ease), opacity 240ms var(--fu-ease); }
+.fu-fold[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+.fu-fold > * { min-height: 0; overflow: hidden; }
+
+@keyframes fu-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fu-pop { from { opacity: 0; transform: scale(0.8); } }
+@keyframes fu-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes fu-pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes fu-spin { to { transform: rotate(360deg); } }
+@keyframes fu-shimmer { 50% { opacity: 0.45; } }
+@keyframes fu-caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fu-in, .fu-pop, .fu-draw path, .fu-pulse, .fu-spin, .fu-shimmer, .fu-caret { animation: none; }
+  .fu-fold { transition: none; }
+}

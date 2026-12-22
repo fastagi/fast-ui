@@ -1,0 +1,20 @@
+import { useSyncExternalStore } from 'react'
+import tokens from '../../tokens/themes.json'
+
+export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, color: theme.light.meter }))
+
+const listeners = new Set<() => void>()
+const root = document.documentElement
+const read = () => `${root.dataset.fuTheme}|${root.classList.contains('dark')}`
+
+export function setLook(next: { theme?: string; dark?: boolean }) {
+  if (next.theme) root.dataset.fuTheme = next.theme
+  if (next.dark !== undefined) root.classList.toggle('dark', next.dark)
+  localStorage.setItem('fastui-look', JSON.stringify({ theme: root.dataset.fuTheme, dark: root.classList.contains('dark') }))
+  listeners.forEach((listener) => listener())
+}
+
+export function useLook() {
+  const [theme, dark] = useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), read).split('|')
+  return { theme, dark: dark === 'true' }
+}
