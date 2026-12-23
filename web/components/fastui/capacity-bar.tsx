@@ -38,7 +38,7 @@ export function CapacityBar({ used, capacity, label, className, ...props }: Capa
   const over = Math.max(0, used - capacity)
   const state = over ? `超出 ${over} 个` : capacity === 0 ? '不接任务' : used === capacity ? '已满' : `还能接 ${capacity - used} 个`
   return (
-    <div className={cn('flex w-full min-w-0 items-center gap-3 text-sm leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <div className={cn('flex w-full min-w-0 items-center gap-3 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       {label && <span className="w-24 shrink-0 truncate" title={typeof label === 'string' ? label : undefined}>{label}</span>}
       <CapacitySlots used={used} capacity={capacity} className="min-w-0 flex-1" />
       <span className="shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-2)]">

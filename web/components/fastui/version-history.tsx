@@ -61,7 +61,7 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
   }
 
   return (
-    <Card padded={false} className={cn('w-full overflow-hidden text-sm leading-5', className)} {...props}>
+    <Card padded={false} className={cn('w-full overflow-hidden text-[13px] leading-5', className)} {...props}>
       <p role="status" className="sr-only">{rollback && target && rollbackText(rollback, target.name)}</p>
       {versions.length === 0 && <p className="m-0 px-4 py-8 text-center text-[var(--fu-ink-2)]">{emptyText}</p>}
       <ul className="m-0 list-none p-0">
@@ -81,10 +81,10 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
               }}
               className="border-t border-[var(--fu-line)] px-4 py-2 outline-none first:border-t-0"
             >
-              <div className="flex min-h-9 items-center gap-3">
+              <div className="flex min-h-8 items-center gap-3">
                 <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <div className="font-medium">
-                    {version.href ? <a href={version.href} className="rounded text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]">{version.name}</a> : version.name}
+                    {version.href ? <a href={version.href} className="rounded text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{version.name}</a> : version.name}
                     {current && ' 当前版本'}
                   </div>
                   <div className="text-[13px] text-[var(--fu-ink-2)]">{version.summary}</div>

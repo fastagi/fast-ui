@@ -64,9 +64,9 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
   const blocked = planning ? '' : !steps.length ? '还没有步骤，先改一下计划。' : !chosen.length ? '至少留一个步骤才能开始。' : ''
 
   return (
-    <Card role="group" aria-labelledby={`${id}-title`} aria-busy={status !== 'ready' || undefined} className={cn('w-full min-w-0 px-[22px] py-5', className)} {...props}>
+    <Card role="group" aria-labelledby={`${id}-title`} aria-busy={status !== 'ready' || undefined} className={cn('w-full min-w-0 px-5 py-5', className)} {...props}>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[17px] font-semibold leading-6 [overflow-wrap:anywhere]">{title}</h3>
+        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[15px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
         <span aria-live="polite" className="text-[13px] leading-5 tabular-nums text-[var(--fu-ink-3)]">
           {planning ? '正在拆步骤' : estimate(steps, chosen, currency)}
         </span>
@@ -75,13 +75,13 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
       <ul className="mb-[18px] mt-3.5">
         {steps.map((step) => (
           <li key={step.id} className="border-t border-[var(--fu-line)]">
-            <label className={cn('flex min-h-12 items-center gap-3 py-1.5 text-sm leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
+            <label className={cn('flex min-h-10 items-center gap-3 py-1.5 text-[13px] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
               <input
                 type="checkbox"
                 checked={isOn(step)}
                 disabled={status === 'starting'}
                 onChange={(event) => setChanged({ ...changed, [step.id]: event.target.checked })}
-                className="m-0 size-[18px] shrink-0 cursor-[inherit] accent-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+                className="fu-check cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
               />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 <span className={cn('block font-medium transition-colors motion-reduce:transition-none', !isOn(step) && 'text-[var(--fu-ink-2)]')}>{step.title}</span>
@@ -91,7 +91,7 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
           </li>
         ))}
         {planning && Array.from({ length: steps.length ? 1 : 3 }, (_, i) => (
-          <li key={i} aria-hidden className="flex min-h-12 items-center gap-3 border-t border-[var(--fu-line)]">
+          <li key={i} aria-hidden className="flex min-h-10 items-center gap-3 border-t border-[var(--fu-line)]">
             <span className="fu-shimmer size-[18px] rounded-[5px] bg-[var(--fu-fill)]" />
             <span className="fu-shimmer h-4 w-1/2 rounded-md bg-[var(--fu-fill)]" />
           </li>

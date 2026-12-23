@@ -5,6 +5,7 @@ import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
 import { modules, docs } from '../catalog'
 import { setLook, themes, useLook } from '../look'
+import { originals } from '../originals-index'
 import { Link, usePath } from '../router'
 import { screens } from '../screens'
 import { SearchDialog } from './search'
@@ -26,7 +27,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   )
   return (
     <nav aria-label="组件" className="flex flex-col gap-5 pb-10">
-      <div className="flex flex-col gap-0.5">{row('/', '全部组件')}</div>
+      <div className="flex flex-col gap-0.5">{row('/', '全部组件')}{row('/originals', 'affectUI 原版')}</div>
       {screens.length > 0 && (
         <div className="flex flex-col gap-0.5">
           <div className="px-3 pb-1 text-[13px] font-semibold">业务页面</div>
@@ -41,6 +42,10 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
           )}
         </div>
       ))}
+      <div className="flex flex-col gap-0.5">
+        <div className="px-3 pb-1 text-[13px] font-semibold">affectUI 原版</div>
+        {originals.map((item) => row(`/originals/${item.slug}`, item.title))}
+      </div>
     </nav>
   )
 }

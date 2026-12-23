@@ -6,14 +6,14 @@ import { attrs, defineDoc } from '../doc'
 
 function PairDemo({ icon, title, description, actionLabel }: { icon: boolean; title: string; description: string; actionLabel: string }) {
   const [paired, setPaired] = useState(false)
-  if (paired) return <div className="flex items-center gap-3 text-sm"><Laptop aria-hidden className="size-4" />王磊的 Mac<Button variant="secondary" size="sm" onClick={() => setPaired(false)}>移除</Button></div>
+  if (paired) return <div className="flex items-center gap-3 text-[13px]"><Laptop aria-hidden className="size-4" />王磊的 Mac<Button variant="secondary" size="sm" onClick={() => setPaired(false)}>移除</Button></div>
   return <EmptyState icon={icon && <Laptop />} title={title} description={description} action={actionLabel && <Button variant="outline" onClick={() => setPaired(true)}>{actionLabel}</Button>} />
 }
 function SearchDemo() {
   const [query, setQuery] = useState('登录页改版')
   return query
     ? <EmptyState icon={<SearchX />} title={`没找到“${query}”`} description="换个短一点的词，或者清掉搜索看全部任务。" action={<Button variant="secondary" onClick={() => setQuery('')}>清掉搜索</Button>} />
-    : <p className="m-0 text-sm">共 12 个任务</p>
+    : <p className="m-0 text-[13px]">共 12 个任务</p>
 }
 
 /** Plain JSX text, or a string expression when it holds characters JSX would read as code. */

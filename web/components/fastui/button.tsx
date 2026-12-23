@@ -7,15 +7,15 @@ import { cn } from '@/lib/utils'
 
 const variants = {
   primary: 'bg-[var(--fu-primary)] text-[var(--fu-on-primary)] hover:opacity-90',
-  outline: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-[inset_0_0_0_1px_var(--fu-line)] hover:bg-[var(--fu-fill)]',
-  secondary: 'bg-[var(--fu-fill)] text-[var(--fu-ink)] hover:bg-[var(--fu-soft)]',
-  ghost: 'bg-transparent text-[var(--fu-ink-2)] hover:bg-[var(--fu-fill)] hover:text-[var(--fu-ink)]',
+  outline: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
+  secondary: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
+  ghost: 'bg-transparent text-[var(--fu-ink-2)] hover:bg-[color-mix(in_srgb,var(--fu-ink)_4%,transparent)] hover:text-[var(--fu-ink)]',
   danger: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)] hover:brightness-95',
 }
 const sizes = {
-  md: 'h-9 px-[15px] pointer-coarse:min-h-11',
-  sm: 'h-8 px-[13px] pointer-coarse:min-h-11',
-  icon: 'size-9 pointer-coarse:size-11',
+  md: 'h-7 px-2.5 pointer-coarse:min-h-11',
+  sm: 'h-6 px-2 text-xs pointer-coarse:min-h-11',
+  icon: 'size-7 pointer-coarse:size-11',
 }
 
 export interface ButtonProps extends ComponentProps<'button'> {
@@ -33,13 +33,13 @@ export function Button({ variant = 'primary', size = 'md', icon, loading = false
   // aria-disabled keeps the button focusable so a Tooltip can explain why it is off.
   const explained = props['aria-disabled'] === true
   const classes = cn(
-    'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] text-sm font-medium leading-none',
-    'transition-[transform,background-color,opacity] duration-[120ms] active:scale-[0.96] motion-reduce:transition-none',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]',
+    'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] text-[13px] font-medium leading-none',
+    'transition-[transform,color,background-color,box-shadow,opacity] duration-[140ms] active:scale-[0.97] motion-reduce:transition-none',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
     'disabled:cursor-not-allowed disabled:active:scale-100',
     variants[variant],
     sizes[size],
-    ((disabled && !loading) || explained) && 'cursor-not-allowed bg-[var(--fu-fill)] text-[var(--fu-ink-3)] shadow-none hover:bg-[var(--fu-fill)] hover:text-[var(--fu-ink-3)] hover:opacity-100 hover:brightness-100 active:scale-100',
+    ((disabled && !loading) || explained) && 'cursor-not-allowed bg-[var(--fu-fill)] text-[var(--fu-ink-3)] [box-shadow:none] hover:bg-[var(--fu-fill)] hover:text-[var(--fu-ink-3)] hover:opacity-100 hover:brightness-100 active:scale-100',
     className,
   )
   if (asChild) return <Slot className={classes} {...props}>{children}</Slot>

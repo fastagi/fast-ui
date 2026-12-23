@@ -44,9 +44,9 @@ export function BudgetGate({ used, limit, estimate, remaining = '剩下的工作
       ) : undefined}
       {...props}
     >
-      <div className="fu-in px-5 py-[18px]">
+      <div className="fu-in px-4 py-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 tabular-nums">
-          <span className="text-2xl font-semibold leading-8"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
+          <span className="text-2xl font-medium leading-8"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
           <span className="text-[13px] leading-5 text-[var(--fu-ink-3)]">上限 {formatAmount(limit)}</span>
         </div>
         <div role="meter" aria-label="预算用量" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} aria-valuetext={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} className="my-3 h-2 overflow-hidden rounded-full bg-[var(--fu-fill)]">

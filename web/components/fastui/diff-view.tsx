@@ -204,7 +204,7 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
             }
             if (event.key === 'Escape') { event.stopPropagation(); onCancel() }
           }}
-          className="h-9 min-w-0 flex-1 basis-40 rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 text-sm text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:h-11 pointer-coarse:text-base"
+          className="h-8 min-w-0 flex-1 basis-40 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
         />
         <Button type="submit" loading={state === 'sending'} disabled={!value.trim()}>{submitLabel}</Button>
         <Button variant="ghost" onClick={onCancel}>取消</Button>
@@ -284,7 +284,7 @@ export function DiffView({
 
   if (!files.length) {
     return (
-      <div className={cn('w-full rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-5 py-6 text-sm text-[var(--fu-ink-2)]', className)} {...props}>
+      <div className={cn('w-full rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-6 text-[13px] text-[var(--fu-ink-2)]', className)} {...props}>
         {patch.trim() ? '这份改动读不出来，格式不是 unified diff' : '没有改动'}
       </div>
     )
@@ -298,7 +298,7 @@ export function DiffView({
         const digits = file.lines.reduce((most, line) => Math.max(most, String(Math.max(line.oldLine ?? 0, line.newLine ?? 0)).length), 3)
         const columns = { gridTemplateColumns: `${onComment ? '22px ' : ''}${digits + 1}ch ${digits + 1}ch 20px` }
         return (
-          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)]">
+          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]">
             <div className="flex items-center gap-2 px-4 py-3.5 text-[13px]">
               <FileText aria-hidden className="size-4 shrink-0" />
               <span title={file.path} className="min-w-0 truncate font-[family-name:var(--fu-mono)]">{file.oldPath ? `${file.oldPath} → ${file.path}` : file.path}</span>
@@ -310,14 +310,14 @@ export function DiffView({
             </div>
 
             {lines.length === 0 ? (
-              <p className="m-0 border-t border-[var(--fu-line)] px-4 py-4 text-sm text-[var(--fu-ink-2)]">{file.binary ? '二进制文件，没法逐行对比' : '内容没有变化'}</p>
+              <p className="m-0 border-t border-[var(--fu-line)] px-4 py-4 text-[13px] text-[var(--fu-ink-2)]">{file.binary ? '二进制文件，没法逐行对比' : '内容没有变化'}</p>
             ) : (
               <div
                 // A read-only diff has nothing focusable inside, so the scroller itself takes the keyboard.
                 {...(!onComment && !wrap && { tabIndex: 0, role: 'region', 'aria-label': `${file.path} 的代码` })}
-                className="overflow-x-auto border-t border-[var(--fu-line)] [container-type:inline-size] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+                className="overflow-x-auto border-t border-[var(--fu-line)] [container-type:inline-size] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
               >
-                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[13px] leading-[26px]">
+                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[13px] leading-5">
                   <caption className="sr-only">{file.path} 的改动{onComment && '，用上下方向键换行，按回车提意见'}</caption>
                   <tbody>
                     {lines.map((line, i) => {
@@ -352,7 +352,7 @@ export function DiffView({
                                   onKeyDown={(event) => move(event, key)}
                                   onClick={() => setEditing(editing === key ? undefined : key)}
                                   style={columns}
-                                  className="grid cursor-pointer pointer-coarse:min-h-9 pointer-coarse:items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+                                  className="grid cursor-pointer pointer-coarse:min-h-9 pointer-coarse:items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
                                 >
                                   <Plus aria-hidden className="ml-1.5 size-4 self-center rounded-[5px] bg-[var(--fu-soft)] p-0.5 text-[var(--fu-on-soft)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100" />
                                   {gutter}
@@ -407,7 +407,7 @@ export function DiffView({
         )
       })}
       {outdated.length > 0 && (
-        <section aria-label="对应的行已经变了" className="rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] py-2">
+        <section aria-label="对应的行已经变了" className="rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] py-2">
           <p className="m-0 px-4 py-1 text-[13px] text-[var(--fu-ink-2)]">这些意见对应的行已经不在这份改动里</p>
           {outdated.map((note) => <Note key={note.id} note={note} where={`${note.file}:${note.line}`} />)}
         </section>
@@ -418,7 +418,7 @@ export function DiffView({
 
 function Note({ note, where }: { note: DiffComment; where?: string }) {
   return (
-    <div className="px-4 py-2.5 text-sm leading-[22px]">
+    <div className="px-4 py-2.5 text-[13px] leading-5">
       <span className="font-medium">{note.author}</span>
       {where && <span className="ml-2 break-all font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-2)]">{where}</span>}
       <p className="m-0 whitespace-pre-wrap break-words text-[var(--fu-ink-2)]">{note.body}</p>

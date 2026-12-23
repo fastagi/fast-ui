@@ -3,6 +3,9 @@
 @source '.';
 @import '../styles/fastui.css';
 
+/* Same font the affectUI site renders with, plus our Chinese fallback. */
+:root { --aui-font: var(--fu-sans); --aui-font-mono: var(--fu-mono); }
+
 body {
   margin: 0;
   background: var(--fu-bg);

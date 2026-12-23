@@ -32,9 +32,9 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
     <Radix.Root value={value} defaultValue={defaultValue} onValueChange={onValueChange} required={required} name={name} form={form} disabled={disabled}>
       <Radix.Trigger
         className={cn(
-          'flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 text-left text-sm text-[var(--fu-ink)] transition-colors motion-reduce:transition-none',
-          'hover:border-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] data-[placeholder]:text-[var(--fu-ink-3)] data-[state=open]:border-[var(--fu-ink-2)]',
-          'aria-[invalid=true]:border-[var(--fu-danger-fg)] disabled:cursor-not-allowed disabled:border-[var(--fu-line)] disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)] pointer-coarse:h-11',
+          'flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-left text-[13px] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
+          'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] data-[placeholder]:text-[var(--fu-ink-3)] data-[state=open]:[box-shadow:var(--fu-shadow-on)]',
+          'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)] pointer-coarse:h-11',
           className,
         )}
         {...props}
@@ -47,17 +47,17 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
           position="popper"
           sideOffset={6}
           collisionPadding={8}
-          className="fu-in z-50 max-h-[min(360px,var(--radix-select-content-available-height))] w-[max(var(--radix-select-trigger-width),180px)] max-w-[calc(100vw-16px)] overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-lg"
+          className="fu-in z-50 max-h-[min(360px,var(--radix-select-content-available-height))] w-[max(var(--radix-select-trigger-width),180px)] max-w-[calc(100vw-16px)] overflow-hidden rounded-[12px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] text-[var(--fu-ink)]"
         >
           <Radix.ScrollUpButton className={scroll}><ChevronUp aria-hidden className="size-4" /></Radix.ScrollUpButton>
-          <Radix.Viewport className="p-1.5">
-            {options.length === 0 && <div className="px-3 py-2 text-sm text-[var(--fu-ink-2)]">{emptyText}</div>}
+          <Radix.Viewport className="p-1">
+            {options.length === 0 && <div className="px-2.5 py-2 text-[13px] text-[var(--fu-ink-2)]">{emptyText}</div>}
             {options.map((option) => (
               <Radix.Item
                 key={option.value}
                 value={option.value}
                 disabled={option.disabled}
-                className="flex min-h-9 cursor-pointer select-none items-center gap-3 rounded-[9px] px-3 py-1.5 text-sm leading-5 outline-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-[var(--fu-fill)] data-[disabled]:text-[var(--fu-ink-3)] pointer-coarse:min-h-11"
+                className="flex min-h-8 cursor-pointer select-none items-center gap-3 rounded-[8px] px-2.5 py-1.5 text-[13px] leading-5 outline-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-[var(--fu-fill)] data-[disabled]:text-[var(--fu-ink-3)] pointer-coarse:min-h-11"
               >
                 <span className="min-w-0 flex-1 break-words">
                   <Radix.ItemText>{option.label}</Radix.ItemText>

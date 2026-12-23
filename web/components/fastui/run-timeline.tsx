@@ -65,7 +65,7 @@ function Step({ step, last }: { step: RunStep; last: boolean }) {
       {!last && <span aria-hidden className={cn('absolute bottom-0 left-[11px] top-[26px] w-0.5 transition-colors duration-[400ms] motion-reduce:transition-none', over ? 'bg-[var(--fu-meter)] opacity-50' : 'bg-[var(--fu-line)]')} />}
       <span className={cn('relative grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-[240ms] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-2.5 text-[15px] leading-6">
+        <div className="flex items-baseline gap-2.5 text-[13px] leading-5">
           <span className={cn('min-w-0 break-words font-medium', status === 'pending' && 'text-[var(--fu-ink-3)]')}>{step.title}</span>
           <span className={cn('ml-auto shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-3)]', status === 'waiting' && 'text-[var(--fu-attention-fg)]', status === 'failed' && 'text-[var(--fu-danger-fg)]')}>
             <span className={quiet ? 'sr-only' : undefined}>{words[status]}</span>
@@ -113,7 +113,7 @@ export function RunTimeline({ steps, title, status, meta, playback, emptyText = 
     <Card className={cn('w-full p-[22px]', className)} {...props}>
       {(title || status || meta) && (
         <div className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          {title && <span className="min-w-0 break-words text-base font-semibold">{title}</span>}
+          {title && <span className="min-w-0 break-words text-[14px] font-medium">{title}</span>}
           {status && <span role="status"><RunStatusBadge status={status} /></span>}
           {meta && <span className="ml-auto text-[13px] text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
@@ -121,7 +121,7 @@ export function RunTimeline({ steps, title, status, meta, playback, emptyText = 
       {steps.length ? (
         <ol className="m-0 list-none p-0">{steps.map((step, i) => <Step key={step.id} step={step} last={i === steps.length - 1} />)}</ol>
       ) : (
-        <p className="text-sm leading-6 text-[var(--fu-ink-2)]">{emptyText}</p>
+        <p className="text-[13px] leading-5 text-[var(--fu-ink-2)]">{emptyText}</p>
       )}
       {playback && steps.length > 0 && <PlaybackBar steps={steps} playback={playback} />}
     </Card>

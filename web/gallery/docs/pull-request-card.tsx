@@ -37,7 +37,7 @@ function Demo({ stops, ...props }: { title: string; status: PullRequestStatus; n
   return (
     <div className="w-full max-w-[680px]">
       <PullRequestCard {...props} stops={stops} onOpenStop={setStop} />
-      <p role="status" className="m-0 mt-3 px-1 text-sm leading-6 text-[var(--fu-ink-2)]">{stop ? <span key={stop} className="fu-in block">{opened[stop]}</span> : '点任意一站，看它对应的内容。'}</p>
+      <p role="status" className="m-0 mt-3 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{stop ? <span key={stop} className="fu-in block">{opened[stop]}</span> : '点任意一站，看它对应的内容。'}</p>
     </div>
   )
 }

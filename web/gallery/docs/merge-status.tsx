@@ -101,7 +101,7 @@ export function Example() {
       title: '多个改动排成一列',
       note: '放进同一张卡片时，去掉每行自己的边框。',
       render: () => (
-        <div className="w-full overflow-hidden rounded-[14px] border border-[var(--fu-line)]">
+        <div className="w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)]">
           <MergeStatus className="rounded-none border-0" status="mergeable" label="完成状态还在" meta="可以合并" />
           <MergeStatus className="rounded-none border-0 border-t" status="checking" label="新增交接事项" meta="检查中，还剩 2 项" />
           <MergeStatus className="rounded-none border-0 border-t" status="merged" label="标记完成" meta="已合并，10:48" />
@@ -111,7 +111,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="w-full overflow-hidden rounded-[14px] border border-[var(--fu-line)]">
+    <div className="w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)]">
       <MergeStatus className="rounded-none border-0" status="mergeable" label="完成状态还在" meta="可以合并" />
       <MergeStatus className="rounded-none border-0 border-t" status="checking" label="新增交接事项" meta="检查中，还剩 2 项" />
       <MergeStatus className="rounded-none border-0 border-t" status="merged" label="标记完成" meta="已合并，10:48" />

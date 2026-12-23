@@ -107,7 +107,7 @@ const INLINE = /(`+)([^`]+)\1(?!`)|\*\*(?=\S)([\s\S]+?)\*\*|\[([^\]\n]+)\]\(([^(
 function Anchor({ href, children }: { href: string; children: ReactNode }) {
   const external = /^(https?:)?\/\//i.test(href)
   return (
-    <a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="rounded-sm underline decoration-[var(--fu-ink-3)] underline-offset-[3px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]">
+    <a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="rounded-sm underline decoration-[var(--fu-ink-3)] underline-offset-[3px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
       {children}
     </a>
   )
@@ -122,7 +122,7 @@ function inline(text: string, linked = false): ReactNode[] {
     let node: ReactNode = whole
     let end = key + whole.length
     if (code !== undefined) node = <code key={key} className="rounded-[5px] bg-[var(--fu-fill)] px-[5px] py-0.5 font-[family-name:var(--fu-mono)] text-[13px]">{code.trim() || code}</code>
-    else if (bold !== undefined) node = <strong key={key} className="font-semibold">{inline(bold, linked)}</strong>
+    else if (bold !== undefined) node = <strong key={key} className="font-medium">{inline(bold, linked)}</strong>
     else if (label !== undefined) {
       const href = safeHref(target)
       if (href !== undefined && !linked) node = <Anchor key={key} href={href}>{inline(label, true)}</Anchor>
@@ -155,8 +155,8 @@ function CodeBlock({ lang, text, caret }: { lang: string; text: string; caret: R
   }
   const message = result === 'copied' ? '已复制' : result === 'failed' ? '没复制成功，请手动选中' : ''
   return (
-    <div className="flex items-start rounded-[10px] bg-[var(--fu-fill)]">
-      <pre tabIndex={0} aria-label={lang ? `${lang} 代码` : '代码'} className="m-0 min-w-0 flex-1 overflow-x-auto rounded-[10px] px-3 py-2.5 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)]"><code>{text}</code>{caret}</pre>
+    <div className="flex items-start rounded-[7px] bg-[var(--fu-fill)]">
+      <pre tabIndex={0} aria-label={lang ? `${lang} 代码` : '代码'} className="m-0 min-w-0 flex-1 overflow-x-auto rounded-[7px] px-3 py-2.5 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]"><code>{text}</code>{caret}</pre>
       {result === 'failed' && <span aria-hidden className="shrink-0 self-center px-1 text-[13px] text-[var(--fu-danger-fg)]">没复制成功</span>}
       <Button variant="ghost" size="icon" aria-label="复制代码" onClick={copy} className="m-0.5 hover:bg-[var(--fu-soft)]">
         {result === 'copied' ? <Check aria-hidden className="fu-draw size-4" /> : <Copy aria-hidden className="size-4" />}
@@ -210,7 +210,7 @@ export function MarkdownBlock({ text, streaming = false, className, ...props }: 
   const caret = streaming ? <span aria-hidden data-caret className="fu-caret ml-[3px] inline-block h-4 w-2 rounded-[2px] bg-[var(--fu-ink)] align-[-3px]" /> : null
 
   return (
-    <div className={cn('min-w-0 break-words text-sm leading-[23px] text-[var(--fu-ink)] [&>*+*]:mt-2.5 [&>[data-heading]+*]:mt-1', className)} {...props}>
+    <div className={cn('min-w-0 break-words text-[14px] leading-[23px] text-[var(--fu-ink)] [&>*+*]:mt-2.5 [&>[data-heading]+*]:mt-1', className)} {...props}>
       {blocks.map((block, i) => {
         const tail = i === blocks.length - 1 ? caret : null
         if (block.type === 'code') return <CodeBlock key={i} lang={block.lang} text={block.text} caret={tail} />
@@ -218,7 +218,7 @@ export function MarkdownBlock({ text, streaming = false, className, ...props }: 
         if (block.type === 'paragraph') return <p key={i} className="m-0 whitespace-pre-line">{inline(block.text)}{tail}</p>
         // A message sits below the page's own headings, so levels start at h3.
         const Tag = `h${Math.min(6, block.level + 2)}` as 'h3'
-        return <Tag key={i} data-heading className={cn('m-0 font-semibold', block.level <= 2 && 'text-base')}>{inline(block.text)}{tail}</Tag>
+        return <Tag key={i} data-heading className={cn('m-0 font-medium', block.level <= 2 && 'text-[14px]')}>{inline(block.text)}{tail}</Tag>
       })}
       {!blocks.length && caret && <p className="m-0">{caret}</p>}
     </div>

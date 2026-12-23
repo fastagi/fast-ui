@@ -35,7 +35,7 @@ export interface RepoPickerProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 const accessText = { none: '没有写入权限', requesting: '没有写入权限', requested: '已申请，等管理员开通' }
-const rowClass = 'flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[var(--fu-line)] px-4 py-2'
+const rowClass = 'flex min-h-11 items-center gap-3 rounded-[10px] [box-shadow:var(--fu-shadow)] px-4 py-2'
 // Short lists are quicker to scan than to search.
 const searchFrom = 8
 
@@ -49,7 +49,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
   const locked = shown.filter((repo) => repo.access !== 'write')
 
   return (
-    <div aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-sm leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <div aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       <span id={`${id}-label`} className="font-medium">{label}</span>
       {searchable && !loading && (
         <input
@@ -58,7 +58,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           placeholder="搜索仓库"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-9 w-full rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 text-sm placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:h-11"
+          className="h-8 w-full rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11"
         />
       )}
       {error && (
@@ -67,7 +67,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>重试</Button>}
         </div>
       )}
-      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[14px] bg-[var(--fu-fill)]" />)}
+      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[10px] bg-[var(--fu-fill)]" />)}
       {!loading && !repos.length && !error && <p className="py-3 text-[var(--fu-ink-2)]">{emptyText}</p>}
       <p role="status" className={term && !shown.length ? 'py-3 text-[var(--fu-ink-2)]' : 'sr-only'}>{loading ? '正在读取仓库' : term && !shown.length ? '没有找到这个仓库' : ''}</p>
 
@@ -77,7 +77,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           {writable.length > 0 && (
             <div role="radiogroup" aria-labelledby={`${id}-label`} className="flex flex-col gap-2">
               {writable.map((repo) => (
-                <label key={repo.id} className={cn(rowClass, 'bg-[var(--fu-surface)] transition-colors has-[:checked]:border-[var(--fu-ink-2)] motion-reduce:transition-none', disabled ? 'cursor-not-allowed text-[var(--fu-ink-2)]' : 'cursor-pointer hover:border-[var(--fu-ink-3)]')}>
+                <label key={repo.id} className={cn(rowClass, 'bg-[var(--fu-surface)] transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none', disabled ? 'cursor-not-allowed text-[var(--fu-ink-2)]' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]')}>
                   <BookMarked aria-hidden className="size-4 shrink-0" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>
@@ -90,7 +90,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
                     checked={value === repo.id}
                     disabled={disabled}
                     onChange={() => onValueChange(repo.id)}
-                    className="m-0 size-[18px] shrink-0 cursor-[inherit] accent-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+                    className="fu-radio cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
                   />
                 </label>
               ))}

@@ -1,9 +1,28 @@
 /* Shared type and motion. Appended to fastui.css by scripts/build-tokens.mjs. */
 :root {
-  --fu-sans: 'Geist Variable', Geist, 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --fu-sans: 'Inter Variable', Inter, 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
   --fu-mono: 'Geist Mono Variable', 'Geist Mono', 'Noto Sans SC Variable', 'PingFang SC', ui-monospace, monospace;
-  --fu-ease: cubic-bezier(0.2, 0, 0, 1);
-  --fu-ease-out: cubic-bezier(0, 0, 0, 1);
+  --fu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fu-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Hairline shadows instead of borders: a control or card, the same on hover, the chosen one, and anything that floats. */
+  --fu-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --fu-shadow-hover: 0 0 0 0.5px rgb(0 0 0 / 0.13), 0 1px 1px -1px rgb(0 0 0 / 0.12), 0 1px 3px 0 rgb(0 0 0 / 0.07);
+  --fu-shadow-on: 0 0 0 1px rgb(0 0 0 / 0.28), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --fu-shadow-pop: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.16);
+  --fu-focus: rgb(0 96 226 / 0.7);
+}
+.dark {
+  --fu-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --fu-shadow-hover: 0 0 0 0.5px rgb(255 255 255 / 0.2), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --fu-shadow-on: 0 0 0 1px rgb(255 255 255 / 0.36), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --fu-shadow-pop: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --fu-focus: rgb(77 141 255 / 0.8);
+}
+
+/* affectUI originals keep their own colors under the clean theme and take the main color of any other theme. */
+[data-fu-theme]:not([data-fu-theme='clean']) {
+  --aui-primary: var(--fu-primary);
+  --aui-on-primary: var(--fu-on-primary);
 }
 
 /* One class per motion. fu-in: appears. fu-pop: needs you. fu-draw: finished. fu-pulse: running. */
@@ -11,12 +30,26 @@
 .fu-pop { animation: fu-pop 280ms cubic-bezier(0.2, 1.4, 0.4, 1); }
 .fu-draw path { stroke-dasharray: 24; animation: fu-draw 280ms ease-out; }
 .fu-pulse { animation: fu-pulse 1.8s ease-out infinite; }
-.fu-spin { animation: fu-spin 1s linear infinite; }
+.fu-spin { animation: fu-spin 800ms linear infinite; }
 .fu-shimmer { animation: fu-shimmer 1.6s ease-in-out infinite; }
 .fu-caret { animation: fu-caret 1s steps(1) infinite; }
 
+/* Checkbox and radio, drawn on the native input so keyboard and forms keep working. */
+.fu-check, .fu-radio {
+  appearance: none; box-sizing: border-box; flex: none; width: 16px; height: 16px; margin: 0; border-radius: 4.5px;
+  background: var(--fu-surface) center / 16px no-repeat; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 45%, transparent);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms var(--fu-ease);
+}
+.fu-radio { border-radius: 50%; }
+.fu-check:active:not(:disabled), .fu-radio:active:not(:disabled) { transform: scale(0.9); }
+.fu-check:checked { background-color: var(--fu-primary); box-shadow: none; position: relative; }
+.fu-check:checked::after { content: ''; position: absolute; left: 5px; top: 2.5px; width: 6px; height: 9px; box-sizing: border-box; border: solid var(--fu-on-primary); border-width: 0 1.8px 1.8px 0; border-radius: 1px; transform: rotate(45deg); }
+.fu-radio:checked { background: var(--fu-surface); box-shadow: inset 0 0 0 5px var(--fu-primary); }
+.fu-check:disabled, .fu-radio:disabled { opacity: 0.5; }
+@media (forced-colors: active) { .fu-check, .fu-radio { appearance: auto; } }
+
 /* Height changes without measuring: data-open toggles the single grid row. */
-.fu-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms var(--fu-ease), opacity 240ms var(--fu-ease); }
+.fu-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 380ms var(--fu-ease), opacity 240ms ease; }
 .fu-fold[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
 .fu-fold > * { min-height: 0; overflow: hidden; }
 

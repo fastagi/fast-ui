@@ -16,7 +16,7 @@ function Demo({ status: initial, kind, name, description }: { kind: ArtifactKind
   return (
     <div className="w-full max-w-[460px]">
       <ArtifactCard kind={kind} name={name} description={description} status={status} progress={progress} onAction={() => setPressed(true)} onRetry={() => { setProgress(0); setStatus('preparing') }} />
-      <p role="status" className="m-0 mt-3 min-h-6 px-1 text-sm leading-6 text-[var(--fu-ink-2)]">{pressed && (kind === 'web' ? '这里会在新标签页打开产物。' : '这里会开始下载。')}</p>
+      <p role="status" className="m-0 mt-3 min-h-6 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{pressed && (kind === 'web' ? '这里会在新标签页打开产物。' : '这里会开始下载。')}</p>
     </div>
   )
 }

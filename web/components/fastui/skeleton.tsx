@@ -33,7 +33,7 @@ export function Skeleton({ avatar = false, lines = 2, delay = 300, label = 'хКаш
       <div aria-hidden className={cn('transition-opacity duration-200 motion-reduce:transition-none', shown ? 'opacity-100' : 'opacity-0')}>
         {children ?? (
           <div className="flex items-center gap-3">
-            {avatar && <SkeletonBlock className="size-9 shrink-0 rounded-xl" />}
+            {avatar && <SkeletonBlock className="size-7 shrink-0 rounded-xl" />}
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               {Array.from({ length: lines }, (_, i) => <SkeletonBlock key={i} className={widths[i % widths.length]} />)}
             </div>

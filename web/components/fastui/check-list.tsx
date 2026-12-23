@@ -113,13 +113,13 @@ export function CheckList({
     <section
       ref={root}
       aria-labelledby={`${uid}-title`}
-      className={cn('w-full overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)}
+      className={cn('w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)}
       {...props}
     >
-      <div className="px-5 pb-3.5 pt-[18px]">
+      <div className="px-4 pb-3.5 pt-[18px]">
         <div className="flex items-baseline gap-2.5">
-          <h3 id={`${uid}-title`} className="m-0 min-w-0 truncate text-base font-semibold">{title}</h3>
-          <span className="ml-auto shrink-0 text-sm tabular-nums">
+          <h3 id={`${uid}-title`} className="m-0 min-w-0 truncate text-[14px] font-medium">{title}</h3>
+          <span className="ml-auto shrink-0 text-[13px] tabular-nums">
             <span className="sr-only">已完成 </span>
             {settled}/{items.length}
           </span>
@@ -133,7 +133,7 @@ export function CheckList({
         )}
       </div>
 
-      {items.length === 0 && <p className="m-0 border-t border-[var(--fu-line)] px-5 py-6 text-sm text-[var(--fu-ink-2)]">还没有验收项。先写清楚怎样算做完。</p>}
+      {items.length === 0 && <p className="m-0 border-t border-[var(--fu-line)] px-4 py-6 text-[13px] text-[var(--fu-ink-2)]">还没有验收项。先写清楚怎样算做完。</p>}
 
       <ul className="m-0 list-none p-0">
         {items.map((item) => {
@@ -147,8 +147,8 @@ export function CheckList({
             </>
           )
           return (
-            <li key={item.id} className="border-t border-[var(--fu-line)] text-sm leading-5">
-              <div className="flex min-h-[52px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-1.5">
+            <li key={item.id} className="border-t border-[var(--fu-line)] text-[13px] leading-5">
+              <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-1.5">
                 <span key={view} role="img" aria-label={label} className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', toneSurface[tone], view === 'manual' && 'fu-pop')}>
                   <Icon aria-hidden className={cn('size-[13px]', view === 'passed' && 'fu-draw')} strokeWidth={2.6} />
                 </span>
@@ -158,7 +158,7 @@ export function CheckList({
                     aria-expanded={expanded}
                     aria-controls={`${uid}-${item.id}`}
                     onClick={() => setOpen(expanded ? null : item.id)}
-                    className="flex min-h-9 min-w-0 flex-1 basis-40 cursor-pointer items-center gap-2 rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:min-h-11"
+                    className="flex min-h-8 min-w-0 flex-1 basis-40 cursor-pointer items-center gap-2 rounded-[7px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
                   >
                     <span className="min-w-0 flex-1">{text}</span>
                     <ChevronDown aria-hidden className={cn('size-4 shrink-0 text-[var(--fu-ink-3)] transition-transform motion-reduce:transition-none', expanded && 'rotate-180')} />
@@ -175,7 +175,7 @@ export function CheckList({
               </div>
               {item.detail && (
                 <div id={`${uid}-${item.id}`} className="fu-fold" data-open={expanded} inert={!expanded}>
-                  <div><div className="px-5 pb-4 pt-1">{item.detail}</div></div>
+                  <div><div className="px-4 pb-4 pt-1">{item.detail}</div></div>
                 </div>
               )}
             </li>
@@ -184,9 +184,9 @@ export function CheckList({
       </ul>
 
       {onMerge && (
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--fu-line)] px-5 py-4">
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--fu-line)] px-4 py-4">
           {mergeState === 'merged' ? (
-            <span className={cn('fu-in inline-flex h-9 items-center gap-1.5 rounded-[10px] px-[15px] text-sm font-medium', toneSurface.success)}>
+            <span className={cn('fu-in inline-flex h-7 items-center gap-1.5 rounded-[7px] px-[15px] text-[13px] font-medium', toneSurface.success)}>
               <Check aria-hidden className="fu-draw size-4" />
               {mergedLabel}
             </span>

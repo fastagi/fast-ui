@@ -35,7 +35,7 @@ export interface TaskCardProps extends Omit<ComponentProps<'article'>, 'title'> 
 }
 
 // The stretched ::after makes the whole card the target while the title stays the only tab stop.
-const openClass = 'cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-ink)]'
+const openClass = 'cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[10px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)]'
 
 export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'card', href, onOpen, className, ...props }: TaskCardProps) {
   const { tone, label } = statuses[status]
@@ -43,15 +43,15 @@ export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'ca
   return (
     <article
       className={cn(
-        'relative w-full min-w-0 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
-        (href || onOpen) && 'transition-colors hover:border-[var(--fu-ink-3)] motion-reduce:transition-none',
-        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3' : 'px-[18px] py-4',
+        'relative w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
+        (href || onOpen) && 'transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] motion-reduce:transition-none',
+        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3' : 'px-4 py-4',
         className,
       )}
       {...props}
     >
       <div className={cn('min-w-0', row && 'flex-[1_1_200px]')}>
-        <h3 className="text-[15px] font-semibold leading-[22px] [overflow-wrap:anywhere]">
+        <h3 className="text-[13px] font-medium leading-5 [overflow-wrap:anywhere]">
           {href ? <a href={href} onClick={onOpen} className={openClass}>{title}</a>
             : onOpen ? <button type="button" onClick={onOpen} className={openClass}>{title}</button>
             : title}

@@ -44,7 +44,7 @@ function Output({ text, label }: { text: string; label: string }) {
         tabIndex={0}
         role="region"
         aria-label={label}
-        className="m-0 max-h-72 overflow-auto rounded-[10px] bg-[var(--fu-side)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-[22px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+        className="m-0 max-h-72 overflow-auto rounded-[7px] bg-[var(--fu-side)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-5 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
       >
         {(cut ? lines.slice(-TAIL) : lines).join('\n')}
       </pre>
@@ -55,7 +55,7 @@ function Output({ text, label }: { text: string; label: string }) {
 function Screenshot({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState<string>()
   if (!src || failed === src) return <p role="alert" className="m-0 text-[13px] text-[var(--fu-danger-fg)]">截图打不开，可能已经过期</p>
-  return <img src={src} alt={alt} onError={() => setFailed(src)} className="block h-auto max-w-full rounded-[10px] bg-[var(--fu-side)]" />
+  return <img src={src} alt={alt} onError={() => setFailed(src)} className="block h-auto max-w-full rounded-[7px] bg-[var(--fu-side)]" />
 }
 
 function Body({ item }: { item: Evidence }) {
@@ -91,8 +91,8 @@ export function EvidenceViewer({ items, defaultOpenId, flush = false, className,
   const uid = useId()
   const [open, setOpen] = useState<string | null>(defaultOpenId ?? null)
   return (
-    <div className={cn('w-full overflow-hidden text-[var(--fu-ink)]', !flush && 'rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)]', className)} {...props}>
-      {items.length === 0 && <p className={cn('m-0 text-sm text-[var(--fu-ink-2)]', !flush && 'px-4 py-5')}>还没有证据，先别当它做完了</p>}
+    <div className={cn('w-full overflow-hidden text-[var(--fu-ink)]', !flush && 'rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]', className)} {...props}>
+      {items.length === 0 && <p className={cn('m-0 text-[13px] text-[var(--fu-ink-2)]', !flush && 'px-4 py-5')}>还没有证据，先别当它做完了</p>}
       {items.map((item, i) => {
         const Icon = icons[item.kind]
         const expanded = open === item.id
@@ -103,7 +103,7 @@ export function EvidenceViewer({ items, defaultOpenId, flush = false, className,
               aria-expanded={expanded}
               aria-controls={`${uid}-${item.id}`}
               onClick={() => setOpen(expanded ? null : item.id)}
-              className={cn('flex min-h-12 w-full cursor-pointer items-center gap-2.5 py-2 text-left text-sm leading-5 hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)]', flush ? 'rounded-[10px] px-2' : 'px-4')}
+              className={cn('flex min-h-10 w-full cursor-pointer items-center gap-2.5 py-2 text-left text-[13px] leading-5 hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', flush ? 'rounded-[7px] px-2' : 'px-4')}
             >
               <Icon aria-hidden className="size-4 shrink-0" />
               <span className="min-w-0 flex-1">

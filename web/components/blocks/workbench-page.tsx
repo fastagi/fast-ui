@@ -31,7 +31,7 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--fu-line)] px-4 py-3 md:px-6">
         <div className="min-w-0">
-          <h1 className="m-0 text-lg font-semibold leading-7">{title}</h1>
+          <h1 className="m-0 text-[15px] font-medium leading-7">{title}</h1>
           {subtitle && <p className="m-0 text-[13px] leading-5 text-[var(--fu-ink-2)]">{subtitle}</p>}
         </div>
         {run && <RunControls {...run} className={cn('ml-auto border-0 bg-transparent p-0', run.className)} />}

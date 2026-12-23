@@ -52,4 +52,14 @@ for (const [name, folder] of folderOf) {
     files: [{ path, type: 'registry:component', target: path, content }],
   })
 }
-console.log(`registry: ${folderOf.size} items written`)
+// Free affectUI components (MIT), shipped unchanged. The license travels with every file.
+const originals = readdirSync(at('../components/affectui/')).filter((f) => f.endsWith('.tsx'))
+const license = { path: 'components/affectui/LICENSE', type: 'registry:file', target: 'components/affectui/LICENSE', content: readFileSync(at('../components/affectui/LICENSE'), 'utf8') }
+for (const file of originals) {
+  const path = `components/affectui/${file}`
+  item(file.slice(0, -4), {
+    type: 'registry:component',
+    files: [{ path, type: 'registry:component', target: path, content: readFileSync(at(`../${path}`), 'utf8') }, license],
+  })
+}
+console.log(`registry: ${folderOf.size + originals.length} items written`)

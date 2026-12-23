@@ -14,10 +14,10 @@ function LoadDemo(v: { avatar: boolean; lines: number; delay: number }) {
   useEffect(() => { load(3000); return () => clearTimeout(timer.current) }, [])
   return (
     <div className="w-full max-w-[360px]">
-      <div className="min-h-24 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-5">
+      <div className="min-h-24 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] p-5">
         {loading ? <Skeleton {...v} /> : (
-          <div className="flex items-center gap-3 text-sm">
-            {v.avatar && <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--fu-soft)] font-semibold text-[var(--fu-on-soft)]">前</span>}
+          <div className="flex items-center gap-3 text-[13px]">
+            {v.avatar && <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-xl bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)]">前</span>}
             <div><div className="font-medium">前端员工</div><div className="text-[13px] leading-5 text-[var(--fu-ink-2)]">正在改交班便签的刷新按钮</div></div>
           </div>
         )}
@@ -47,21 +47,21 @@ interface Agent {
 export function AgentRow({ agent }: { agent?: Agent }) {
   if (!agent) return <Skeleton${attrs(v, { avatar: false, lines: 2, delay: 300 })} />
   return (
-    <div className="text-sm">
+    <div className="text-[13px]">
       <div className="font-medium">{agent.name}</div>
       <div>{agent.task}</div>
     </div>
   )
 }`,
-  thumb: () => <div className="w-full max-w-[260px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-5"><Skeleton avatar delay={0} /></div>,
+  thumb: () => <div className="w-full max-w-[260px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] p-5"><Skeleton avatar delay={0} /></div>,
   examples: [{
     title: '照着真实内容画',
     note: '形状越像，内容出来时越不会跳。',
     render: () => (
       <Skeleton delay={0} className="max-w-[320px]">
-        <SkeletonBlock className="h-32 w-full rounded-[14px]" />
+        <SkeletonBlock className="h-32 w-full rounded-[10px]" />
         <SkeletonBlock className="mt-3 w-[70%]" />
-        <div className="mt-4 flex gap-2"><SkeletonBlock className="h-9 w-24 rounded-[10px]" /><SkeletonBlock className="h-9 w-20 rounded-[10px]" /></div>
+        <div className="mt-4 flex gap-2"><SkeletonBlock className="h-7 w-24 rounded-[7px]" /><SkeletonBlock className="h-7 w-20 rounded-[7px]" /></div>
       </Skeleton>
     ),
     code: `import { Skeleton, SkeletonBlock } from '@/components/fastui/skeleton'
@@ -69,11 +69,11 @@ export function AgentRow({ agent }: { agent?: Agent }) {
 export function PreviewSkeleton() {
   return (
     <Skeleton className="max-w-[320px]" label="正在加载预览">
-      <SkeletonBlock className="h-32 w-full rounded-[14px]" />
+      <SkeletonBlock className="h-32 w-full rounded-[10px]" />
       <SkeletonBlock className="mt-3 w-[70%]" />
       <div className="mt-4 flex gap-2">
-        <SkeletonBlock className="h-9 w-24 rounded-[10px]" />
-        <SkeletonBlock className="h-9 w-20 rounded-[10px]" />
+        <SkeletonBlock className="h-7 w-24 rounded-[7px]" />
+        <SkeletonBlock className="h-7 w-20 rounded-[7px]" />
       </div>
     </Skeleton>
   )

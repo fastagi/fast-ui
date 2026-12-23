@@ -23,10 +23,10 @@ export function Card({ title, description, action, footer, selected = false, onS
     <div
       data-selected={selected || undefined}
       className={cn(
-        'rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-colors motion-reduce:transition-none',
-        onSelect && 'relative hover:border-[var(--fu-ink-3)]',
-        selected && 'border-[var(--fu-ink-2)] shadow-[inset_0_0_0_1px_var(--fu-ink-2)] hover:border-[var(--fu-ink-2)]',
-        padded && 'px-5 py-[18px]',
+        'rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
+        onSelect && 'relative hover:[box-shadow:var(--fu-shadow-hover)]',
+        selected && 'bg-[color-mix(in_srgb,var(--fu-ink)_3.5%,var(--fu-surface))] [box-shadow:var(--fu-shadow-on)] hover:[box-shadow:var(--fu-shadow-on)]',
+        padded && 'p-4',
         className,
       )}
       {...props}
@@ -35,10 +35,10 @@ export function Card({ title, description, action, footer, selected = false, onS
         <div className={cn('flex items-start gap-3', children && padded && 'mb-3')}>
           <div className="min-w-0 flex-1 break-words">
             {title && (
-              <div className="text-[15px] font-semibold leading-6">
+              <div className="text-[13px] font-medium leading-5">
                 {onSelect ? (
                   // The ::after layer stretches the hit area over the card without nesting buttons.
-                  <button type="button" aria-pressed={selected} onClick={onSelect} className="max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[14px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-ink)] focus-visible:after:[outline-style:solid]">
+                  <button type="button" aria-pressed={selected} onClick={onSelect} className="max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[10px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)] focus-visible:after:[outline-style:solid]">
                     {title}
                   </button>
                 ) : title}

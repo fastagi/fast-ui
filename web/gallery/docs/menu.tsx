@@ -8,7 +8,7 @@ function TaskDemo({ shortcuts, danger, align }: { shortcuts: boolean; danger: bo
   const [last, setLast] = useState('还没选')
   const [paused, setPaused] = useState(false)
   return (
-    <div className="flex items-center gap-3 text-sm">
+    <div className="flex items-center gap-3 text-[13px]">
       <Menu
         align={align}
         trigger={<Button variant="outline">任务操作</Button>}
@@ -57,11 +57,11 @@ export function TaskMenu({ onRename, onReassign, onPause${danger ? ', onStop' : 
   )
 }`,
   thumb: () => (
-    <div className="w-[210px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-1.5 text-sm shadow-lg [&_svg]:size-4">
-      <div className="flex h-9 items-center gap-2.5 rounded-[9px] bg-[var(--fu-fill)] px-3"><Pencil aria-hidden />重命名<span className="ml-auto font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-3)]">F2</span></div>
-      <div className="flex h-9 items-center gap-2.5 px-3"><UserRound aria-hidden />换个员工</div>
+    <div className="w-[210px] rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] [&_svg]:size-4">
+      <div className="flex h-7 items-center gap-2.5 rounded-[8px] bg-[var(--fu-fill)] px-3"><Pencil aria-hidden />重命名<span className="ml-auto font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-3)]">F2</span></div>
+      <div className="flex h-7 items-center gap-2.5 px-3"><UserRound aria-hidden />换个员工</div>
       <div className="my-1.5 h-px bg-[var(--fu-line)]" />
-      <div className="flex h-9 items-center gap-2.5 px-3 text-[var(--fu-danger-fg)]"><X aria-hidden />终止</div>
+      <div className="flex h-7 items-center gap-2.5 px-3 text-[var(--fu-danger-fg)]"><X aria-hidden />终止</div>
     </div>
   ),
   examples: [{

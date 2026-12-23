@@ -40,9 +40,9 @@ export function AwaySummary({ duration, items, limit = 5, onOpen, className, ...
   const headline = [done && `完成 ${done} 件`, failed && `${failed} 件没成功`, waiting && `${waiting} 件在等你`].filter(Boolean).join('，') || '这段时间没有新进展'
 
   return (
-    <section className={cn('w-full min-w-0 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-5 py-[18px] text-[var(--fu-ink)]', className)} {...props}>
+    <section className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-4 text-[var(--fu-ink)]', className)} {...props}>
       <div className="text-[13px] leading-5 text-[var(--fu-ink-2)]">你离开了 {duration}</div>
-      <h3 className="m-0 mt-1.5 text-lg font-semibold leading-[27px]">{headline}</h3>
+      <h3 className="m-0 mt-1.5 text-[15px] font-medium leading-5">{headline}</h3>
       {shown.length > 0 && (
         <ul className="m-0 mt-2.5 flex list-none flex-col p-0">
           {shown.map((item) => {
@@ -56,12 +56,12 @@ export function AwaySummary({ duration, items, limit = 5, onOpen, className, ...
             return (
               <li key={item.id}>
                 {onOpen ? (
-                  <button type="button" onClick={() => onOpen(item)} className="-mx-2 flex min-h-9 w-[calc(100%+16px)] cursor-pointer items-center gap-2.5 rounded-[10px] px-2 text-left text-sm leading-[22px] hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:min-h-11">
+                  <button type="button" onClick={() => onOpen(item)} className="-mx-2 flex min-h-8 w-[calc(100%+16px)] cursor-pointer items-center gap-2.5 rounded-[7px] px-2 text-left text-[13px] leading-5 hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11">
                     {content}
                     <ChevronRight aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
                   </button>
                 ) : (
-                  <div className="flex min-h-8 items-center gap-2.5 text-sm leading-[22px]">{content}</div>
+                  <div className="flex min-h-8 items-center gap-2.5 text-[13px] leading-5">{content}</div>
                 )}
               </li>
             )

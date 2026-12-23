@@ -56,7 +56,7 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
   return (
     <Card className={cn('w-full p-5 sm:p-6', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <h3 className="m-0 min-w-0 text-xl font-semibold leading-7 [overflow-wrap:anywhere]">{title}</h3>
+        <h3 className="m-0 min-w-0 text-[15px] font-medium leading-[22px] [overflow-wrap:anywhere]">{title}</h3>
         <StatusBadge tone={tone} icon={<StatusDot tone={tone} size={6} pulse={false} />}>{statusLabel ?? label}</StatusBadge>
         <span className="ml-auto whitespace-nowrap text-[13px] tabular-nums text-[var(--fu-ink-3)]">#{number}{changes && `，${changes}`}</span>
       </div>
@@ -72,14 +72,14 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
             <>
               <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', state.surface)}>{state.mark}</span>
               <span className="block min-w-0 sm:mt-2.5">
-                <span className="block text-sm font-semibold group-hover:underline group-hover:underline-offset-4">{stopLabels?.[id] ?? names[id]}</span>
+                <span className="block text-[13px] font-medium group-hover:underline group-hover:underline-offset-4">{stopLabels?.[id] ?? names[id]}</span>
                 {stop.detail && <span className="block text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{stop.detail}</span>}
                 <span className="sr-only">，{state.label}</span>
               </span>
             </>
           )
           const layout = 'relative flex min-h-11 w-full gap-3 rounded-lg text-left text-[var(--fu-ink)] sm:block sm:pr-2.5'
-          const open = cn(layout, 'group cursor-pointer no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-ink)]')
+          const open = cn(layout, 'group cursor-pointer no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]')
           return (
             <li key={id} className="relative pb-4 last:pb-0 sm:pb-0">
               {next && <span aria-hidden className={cn('absolute bottom-0 left-2.5 top-[22px] w-0.5 sm:bottom-auto sm:left-[22px] sm:right-0 sm:top-2.5 sm:h-0.5 sm:w-auto', reached ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-line)]')} />}

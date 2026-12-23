@@ -45,8 +45,8 @@ export function AskRule() {
   thumb: () => (
     <div className="w-full max-w-[240px]">
       <Select aria-label="什么时候问我" options={rules} defaultValue="ask" />
-      <div className="mt-1.5 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-1.5 text-sm leading-5 shadow-lg">
-        {rules.slice(0, 2).map((r, i) => <div key={r.value} className={`rounded-[9px] px-3 py-1.5 ${i ? '' : 'bg-[var(--fu-fill)]'}`}>{r.label}<span className="block text-[13px] text-[var(--fu-ink-2)]">{r.description}</span></div>)}
+      <div className="mt-1.5 rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] leading-5">
+        {rules.slice(0, 2).map((r, i) => <div key={r.value} className={`rounded-[8px] px-2.5 py-1.5 ${i ? '' : 'bg-[var(--fu-fill)]'}`}>{r.label}<span className="block text-[13px] text-[var(--fu-ink-2)]">{r.description}</span></div>)}
       </div>
     </div>
   ),

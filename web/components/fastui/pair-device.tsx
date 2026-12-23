@@ -55,14 +55,14 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
     }
   }
 
-  const root = cn('w-full max-w-[380px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-[22px] text-center text-[var(--fu-ink)]', className)
+  const root = cn('w-full max-w-[380px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-5 text-center text-[var(--fu-ink)]', className)
 
   if (status === 'connected') {
     return (
       <div className={root} {...props}>
         <div role="status" className="fu-in flex min-h-[132px] flex-col items-center justify-center">
           <span className={cn('grid size-11 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.4} className="fu-draw size-5" /></span>
-          <p className="mt-3 max-w-full break-words text-[15px] font-semibold leading-6">{deviceName ?? '新设备'} 已连接</p>
+          <p className="mt-3 max-w-full break-words text-[13px] font-medium leading-5">{deviceName ?? '新设备'} 已连接</p>
           <p className="text-[13px] leading-5 text-[var(--fu-ink-2)]">现在可以给它派任务了</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
     <div className={root} {...props}>
       {status === 'failed' ? null : status === 'loading' ? (
         <div aria-hidden className="fu-shimmer flex justify-center gap-1.5 sm:gap-2">
-          {Array.from({ length: 6 }, (_, i) => <span key={i} className="h-12 w-[38px] min-w-0 rounded-[10px] bg-[var(--fu-fill)]" />)}
+          {Array.from({ length: 6 }, (_, i) => <span key={i} className="h-10 w-8 min-w-0 rounded-[7px] bg-[var(--fu-fill)]" />)}
         </div>
       ) : (
         <>
@@ -90,7 +90,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
               char === '-' || char === ' ' ? (
                 <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
               ) : (
-                <span key={i} className="grid h-12 w-[38px] min-w-0 place-items-center rounded-[10px] bg-[var(--fu-fill)] font-[family-name:var(--fu-mono)] text-[22px] font-medium">{char}</span>
+                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[7px] bg-[var(--fu-fill)] font-[family-name:var(--fu-mono)] text-[18px] font-medium">{char}</span>
               ),
             )}
           </div>

@@ -21,7 +21,7 @@ export interface ThinkingIndicatorProps extends Omit<ComponentProps<'div'>, 'chi
 }
 
 const icons: Record<ThinkingState, ReactNode> = {
-  working: <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0" />,
+  working: <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0 text-[var(--fu-running-dot)]" />,
   slow: <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0 text-[var(--fu-warning-fg)]" />,
   waiting: <StatusDot tone="attention" className="fu-pop mx-1" />,
   done: <Check aria-hidden className="fu-draw size-4 shrink-0 text-[var(--fu-success-fg)]" />,
@@ -32,11 +32,11 @@ export function ThinkingIndicator({ state = 'working', label, startedAt, duratio
   const over = state === 'done' || state === 'failed'
   const time = over ? durationMs !== undefined && formatDuration(durationMs) : startedAt !== undefined && <Elapsed since={startedAt} />
   return (
-    <div data-state={state} className={cn('inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-[20px] border border-[var(--fu-line)] bg-[var(--fu-surface)] py-1.5 pl-[13px] pr-4 text-sm leading-5 text-[var(--fu-ink)]', action && 'pr-1.5', className)} {...props}>
+    <div data-state={state} className={cn('inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-[8px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] py-1 pl-2 pr-2.5 text-[13px] font-medium leading-5 text-[var(--fu-ink-2)]', action && 'pr-1', className)} {...props}>
       {icons[state]}
       {/* The timer stays outside so it is not read out every second. */}
       <span role="status" className="min-w-0 break-words"><span key={label} className="fu-in inline-block">{label}</span></span>
-      {time && <span className="shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
+      {time && <span className="shrink-0 text-xs font-normal tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
       {action}
     </div>
   )

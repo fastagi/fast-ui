@@ -9,7 +9,7 @@ const team = [
 ] as const
 
 const Team = () => (
-  <ul className="m-0 flex w-full max-w-[280px] list-none flex-col gap-3 p-0 text-sm">
+  <ul className="m-0 flex w-full max-w-[280px] list-none flex-col gap-3 p-0 text-[13px]">
     {team.map((m) => <li key={m.name} className="flex items-center gap-2.5"><StatusDot tone={m.tone} />{m.name}<span className="ml-auto text-[13px] text-[var(--fu-ink-2)]">{m.text}</span></li>)}
   </ul>
 )
@@ -27,12 +27,12 @@ export default defineDoc({
     pulse: { type: 'boolean', label: '扩散', default: true },
     text: { type: 'text', label: '旁边的文字', default: '前端员工正在干活' },
   },
-  render: ({ text, ...v }) => <span className="inline-flex items-center gap-2 text-sm"><StatusDot {...v} />{text}</span>,
+  render: ({ text, ...v }) => <span className="inline-flex items-center gap-2 text-[13px]"><StatusDot {...v} />{text}</span>,
   code: ({ tone, size, pulse, text }) => `import { StatusDot } from '@/components/fastui/status'
 
 export function Example() {
   return (
-    <span className="inline-flex items-center gap-2 text-sm">
+    <span className="inline-flex items-center gap-2 text-[13px]">
       <StatusDot${attrs({ tone, size }, { tone: 'neutral', size: 8 }, 6)}${pulse === (tone === 'running') ? '' : ` pulse={${pulse}}`} />
       ${jsxText(text)}
     </span>
@@ -50,7 +50,7 @@ const team: { name: string; tone: Tone; text: string }[] = [
 
 export function Team() {
   return (
-    <ul className="flex w-full max-w-[280px] flex-col gap-3 text-sm">
+    <ul className="flex w-full max-w-[280px] flex-col gap-3 text-[13px]">
       {team.map((member) => (
         <li key={member.name} className="flex items-center gap-2.5">
           <StatusDot tone={member.tone} />

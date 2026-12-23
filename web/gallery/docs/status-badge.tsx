@@ -38,7 +38,7 @@ export function Example() {
       note: '产品里的状态再多，也只归到这六档。',
       render: () => (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
-          {tones.map((t) => <li key={t.tone} className="flex items-center gap-3 text-sm"><span className="w-24 shrink-0"><StatusBadge tone={t.tone}>{t.label}</StatusBadge></span>{t.note}</li>)}
+          {tones.map((t) => <li key={t.tone} className="flex items-center gap-3 text-[13px]"><span className="w-24 shrink-0"><StatusBadge tone={t.tone}>{t.label}</StatusBadge></span>{t.note}</li>)}
         </ul>
       ),
       code: `import { StatusBadge, type Tone } from '@/components/fastui/status'

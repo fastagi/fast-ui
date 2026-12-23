@@ -73,7 +73,7 @@ function findTrigger(text: string, caret: number) {
 const noPeople: readonly MentionPerson[] = []
 const noCommands: readonly SlashCommand[] = []
 const noAttachments: readonly ComposerAttachment[] = []
-const typeface = 'text-[15px] leading-6 pointer-coarse:text-base pointer-coarse:leading-6'
+const typeface = 'text-[13px] leading-5 pointer-coarse:text-base pointer-coarse:leading-6'
 
 export function Composer({
   value, defaultValue = '', onValueChange, onSend, busy = false, onStop, queueWhileBusy = false, check,
@@ -182,11 +182,11 @@ export function Composer({
   return (
     <div className={cn('relative w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
       {open && (trigger.kind === 'mention' ? <MentionMenu {...menuProps} people={foundPeople} /> : <SlashMenu {...menuProps} commands={foundCommands} />)}
-      <div className="rounded-[20px] border border-[var(--fu-line)] bg-[var(--fu-surface)] pb-3 pl-[18px] pr-3.5 pt-3.5 transition-colors focus-within:border-[var(--fu-ink-2)] motion-reduce:transition-none">
+      <div className="rounded-[12px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] pb-3 pl-[18px] pr-3.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
         {attachments.length > 0 && (
           <ul aria-label="附件" className="m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
             {attachments.map((file) => (
-              <li key={file.id} className="flex h-9 min-w-0 max-w-full items-center gap-2 rounded-[10px] bg-[var(--fu-fill)] pl-3 pr-1 text-[13px] pointer-coarse:h-11">
+              <li key={file.id} className="flex h-7 min-w-0 max-w-full items-center gap-2 rounded-[7px] bg-[var(--fu-fill)] pl-3 pr-1 text-[13px] pointer-coarse:h-11">
                 <Paperclip aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-2)]" />
                 <span title={file.name} className="max-w-[200px] truncate">{file.name}</span>
                 {file.note && <span className="shrink-0 text-[var(--fu-ink-2)]">{file.note}</span>}
@@ -196,7 +196,7 @@ export function Composer({
                     aria-label={`移除 ${file.name}`}
                     disabled={disabled || phase === 'sending'}
                     onClick={() => { onRemoveAttachment(file.id); input.current?.focus() }}
-                    className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--fu-ink-2)] hover:bg-[var(--fu-soft)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)] disabled:cursor-not-allowed pointer-coarse:size-11"
+                    className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--fu-ink-2)] hover:bg-[var(--fu-soft)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:size-11"
                   >
                     <X aria-hidden className="size-3.5" />
                   </button>

@@ -19,7 +19,7 @@ export default defineDoc({
   summary: '一屏只有一个主操作，其余按钮都让开。',
   controls: {
     variant: { type: 'select', label: '样式', default: 'primary', options: [{ value: 'primary', label: '主操作' }, { value: 'outline', label: '白底' }, { value: 'secondary', label: '次要' }, { value: 'ghost', label: '文字' }, { value: 'danger', label: '危险' }] },
-    size: { type: 'select', label: '大小', default: 'md', options: [{ value: 'md', label: '标准 36' }, { value: 'sm', label: '紧凑 32' }] },
+    size: { type: 'select', label: '大小', default: 'md', options: [{ value: 'md', label: '标准 28' }, { value: 'sm', label: '紧凑 24' }] },
     label: { type: 'text', label: '文字', default: '保存设置' },
     loading: { type: 'boolean', label: '加载中', default: false },
     disabled: { type: 'boolean', label: '不可用', default: false },
@@ -41,7 +41,7 @@ export function Example() {
   ],
   api: [{ component: 'Button', props: [
     { name: 'variant', type: "'primary' | 'outline' | 'secondary' | 'ghost' | 'danger'", default: "'primary'", description: '视觉分量。primary 只留给这一屏最重要的决定。' },
-    { name: 'size', type: "'md' | 'sm' | 'icon'", default: "'md'", description: '高 36 或 32。触屏上点击高度不低于 44。' },
+    { name: 'size', type: "'md' | 'sm' | 'icon'", default: "'md'", description: '高 28 或 24。触屏上点击高度不低于 44。' },
     { name: 'icon', type: 'ReactNode', description: '放在文字前面。只有图标时要写 aria-label。' },
     { name: 'loading', type: 'boolean', default: 'false', description: '显示转圈，宽度不变，同时防止连点。' },
     { name: 'asChild', type: 'boolean', default: 'false', description: '把样式交给子元素，比如链接。' },

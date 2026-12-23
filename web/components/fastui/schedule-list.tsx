@@ -82,7 +82,7 @@ function ScheduleRow({ item, now, onRunNow, onPause, onResume }: { item: Schedul
   }
 
   return (
-    <li className="flex min-h-12 flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-2">
+    <li className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-2">
       <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', toneSurface[mark.tone])}>
         <Icon aria-hidden strokeWidth={2.4} className={cn('size-[13px]', !paused && lastResult === 'running' && 'fu-spin')} />
       </span>
@@ -132,7 +132,7 @@ export function ScheduleList({ items, onRunNow, onPause, onResume, loading = fal
   }, [timed])
 
   return (
-    <ul aria-busy={loading || undefined} className={cn('m-0 w-full min-w-0 list-none divide-y divide-[var(--fu-line)] overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-0 text-sm leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <ul aria-busy={loading || undefined} className={cn('m-0 w-full min-w-0 list-none divide-y divide-[var(--fu-line)] overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] p-0 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       {loading ? (
         [0, 1, 2].map((i) => (
           <li key={i} className="flex min-h-14 items-center gap-2.5 px-4">

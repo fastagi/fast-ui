@@ -52,7 +52,7 @@ export function InboxPage({ decisions, handled = [], defaultSelected, onDecide, 
         <PageSection title="今天处理过" count={handled.length} className="mt-8">
           <Card padded={false} className="divide-y divide-[var(--fu-line)]">
             {handled.map((item) => (
-              <div key={item.id} className="flex items-center gap-3 px-4 py-3 text-sm leading-5">
+              <div key={item.id} className="flex items-center gap-3 px-4 py-3 text-[13px] leading-5">
                 <Check aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
                 <span className="min-w-0 flex-1">{item.title}<span className="block text-[13px] text-[var(--fu-ink-2)]">{item.result}</span></span>
                 <span className="shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-2)]">{item.time}</span>

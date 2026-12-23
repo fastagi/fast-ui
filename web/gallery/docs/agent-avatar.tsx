@@ -36,14 +36,14 @@ export function Example() {
     {
       title: '一队员工',
       note: '图案由名字算出来，刷新、换设备都不变。名字改了，图案也会跟着变。',
-      render: () => <ul className="m-0 flex list-none flex-col gap-3 p-0 text-sm">{team.map((name) => <li key={name} className="flex items-center gap-2.5"><AgentAvatar aria-hidden name={name} />{name}</li>)}</ul>,
+      render: () => <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[13px]">{team.map((name) => <li key={name} className="flex items-center gap-2.5"><AgentAvatar aria-hidden name={name} />{name}</li>)}</ul>,
       code: `import { AgentAvatar } from '@/components/fastui/agent-avatar'
 
 const team = ['前端员工', '后端员工', '测试员工', '产品员工']
 
 export function Team() {
   return (
-    <ul className="flex flex-col gap-3 text-sm">
+    <ul className="flex flex-col gap-3 text-[13px]">
       {team.map((name) => (
         <li key={name} className="flex items-center gap-2.5">
           {/* 旁边已经写了名字，就不用再读一遍头像。 */}

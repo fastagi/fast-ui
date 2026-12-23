@@ -45,7 +45,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
   return (
     <Card className={cn('w-full', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="text-2xl font-semibold leading-8 tabular-nums">{percent}%</span>
+        <span className="text-2xl font-medium leading-8 tabular-nums">{percent}%</span>
         {full ? <StatusBadge tone="danger">已满</StatusBadge> : near && <StatusBadge tone="warning">快满了</StatusBadge>}
         <span className="ml-auto text-[13px] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
       </div>

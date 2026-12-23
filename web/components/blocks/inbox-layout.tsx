@@ -55,18 +55,18 @@ export function InboxLayout<Row extends InboxRow>({ label, rows, renderDetail, d
       <ul ref={list} aria-label={label} className={cn('m-0 flex min-w-0 list-none flex-col gap-1 p-0', opened && 'max-lg:hidden')}>
         {rows.map((row, i) => (
           <li key={row.id}>
-            {row.group && row.group !== rows[i - 1]?.group && <p className={cn('m-0 truncate px-3 pb-1.5 text-[13px] font-semibold leading-5 text-[var(--fu-ink-2)]', i > 0 && 'pt-4')}>{row.group}</p>}
+            {row.group && row.group !== rows[i - 1]?.group && <p className={cn('m-0 truncate px-3 pb-1.5 text-[13px] font-medium leading-5 text-[var(--fu-ink-2)]', i > 0 && 'pt-4')}>{row.group}</p>}
             <button
               type="button"
               aria-current={row.id === shown || undefined}
               onClick={() => { moveFocus.current = 'detail'; setPicked(row.id); onSelect?.(row) }}
-              className={cn('flex w-full cursor-pointer gap-3 rounded-xl p-3 text-left hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)]', row.id === shown && 'lg:bg-[var(--fu-soft)] lg:text-[var(--fu-on-soft)]')}
+              className={cn('flex w-full cursor-pointer gap-3 rounded-xl p-3 text-left hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]', row.id === shown && 'lg:bg-[var(--fu-soft)] lg:text-[var(--fu-on-soft)]')}
             >
               {row.icon && <span className="mt-0.5 shrink-0">{row.icon}</span>}
               <span className="min-w-0 flex-1">
                 <span className="flex gap-3">
-                  <span className="line-clamp-2 min-w-0 flex-1 break-words text-[15px] font-medium leading-[22px]">{row.title}</span>
-                  {row.time && <span className="shrink-0 text-[13px] leading-[22px] text-[var(--fu-ink-2)]">{row.time}</span>}
+                  <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] font-medium leading-5">{row.title}</span>
+                  {row.time && <span className="shrink-0 text-[13px] leading-5 text-[var(--fu-ink-2)]">{row.time}</span>}
                 </span>
                 {row.meta && <span className="mt-0.5 line-clamp-2 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{row.meta}</span>}
               </span>

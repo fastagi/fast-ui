@@ -28,12 +28,12 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
   return (
     <Card {...props}>
       {recorded ? <StatusBadge tone="warning">带缺陷接受</StatusBadge> : <StatusBadge tone="attention">还没写去处</StatusBadge>}
-      <div className="mb-1 mt-3 break-words text-base font-semibold leading-6">{title}</div>
-      <div className="break-words text-[13px] leading-[21px] text-[var(--fu-ink-2)]">
+      <div className="mb-1 mt-3 break-words text-[14px] font-medium leading-5">{title}</div>
+      <div className="break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">
         {impact && <p className="m-0">{impact}</p>}
         {recorded && (
           <p className="m-0">
-            {href ? <a href={href} className="text-[var(--fu-ink)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]">{recorded}</a> : recorded}
+            {href ? <a href={href} className="text-[var(--fu-ink)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{recorded}</a> : recorded}
           </p>
         )}
         {recorded && acceptedBy && <p className="m-0">由{acceptedBy}接受</p>}
@@ -67,7 +67,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
                 // Enter that picks a Chinese candidate must not save.
                 if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault()
               }}
-              className="h-9 min-w-0 flex-1 basis-48 rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 text-sm text-[var(--fu-ink)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:h-11 pointer-coarse:text-base"
+              className="h-8 min-w-0 flex-1 basis-48 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
             />
             <Button type="submit" loading={state === 'saving'} disabled={!draft.trim()}>记下来</Button>
           </div>

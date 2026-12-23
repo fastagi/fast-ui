@@ -7,7 +7,7 @@ import { attrs, defineDoc } from '../doc'
 function RerunDemo({ label, shortcut, side }: { label: string; shortcut: string; side: 'top' | 'right' | 'bottom' | 'left' }) {
   const [runs, setRuns] = useState(0)
   return (
-    <div className="flex flex-col items-center gap-3 text-sm">
+    <div className="flex flex-col items-center gap-3 text-[13px]">
       <Tooltip label={label} shortcut={shortcut || undefined} side={side}>
         <Button size="icon" variant="secondary" aria-label={label} icon={<RotateCcw aria-hidden className="size-[18px]" />} onClick={() => setRuns(runs + 1)} />
       </Tooltip>
@@ -39,7 +39,7 @@ export function RerunButton({ onRerun }: { onRerun: () => void }) {
 }`,
   thumb: () => (
     <div className="flex flex-col items-center gap-2">
-      <span className="rounded-[9px] bg-[var(--fu-ink)] px-3 py-[7px] text-[13px] leading-[18px] text-[var(--fu-bg)]">重新运行 <span className="opacity-80">R</span></span>
+      <span className="rounded-[8px] bg-[var(--fu-ink)] px-3 py-[7px] text-[13px] leading-[18px] text-[var(--fu-bg)]">重新运行 <span className="opacity-80">R</span></span>
       <Button size="icon" variant="secondary" aria-label="重新运行" icon={<RotateCcw aria-hidden className="size-[18px]" />} />
     </div>
   ),

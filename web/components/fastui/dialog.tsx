@@ -56,7 +56,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
     <Radix.Root open={open ?? ownOpen} onOpenChange={(next) => { if (!pending) setOpen(next) }}>
       {trigger && <Radix.Trigger asChild>{trigger}</Radix.Trigger>}
       <Radix.Portal>
-        <Radix.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/40 p-4">
+        <Radix.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[0.16] p-4">
           <Radix.Content
             role="alertdialog"
             aria-busy={pending || undefined}
@@ -73,17 +73,17 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
               event.preventDefault()
               opener.current?.focus()
             }}
-            className={cn('fu-in w-full min-w-0 max-w-[440px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-[22px] py-5 text-[var(--fu-ink)] shadow-2xl outline-none', className)}
+            className={cn('fu-in w-full min-w-0 max-w-[440px] rounded-[14px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-5 py-5 text-[var(--fu-ink)] outline-none', className)}
           >
-            <Radix.Title className="m-0 break-words text-[17px] font-semibold leading-[25px]">{title}</Radix.Title>
-            <Radix.Description className="m-0 mt-2 break-words text-sm leading-[22px] text-[var(--fu-ink-2)]">{description}</Radix.Description>
+            <Radix.Title className="m-0 break-words text-[15px] font-medium leading-5">{title}</Radix.Title>
+            <Radix.Description className="m-0 mt-2 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>
             {children && <div className="mt-4">{children}</div>}
             <div role="alert">
-              {failed && <p className="m-0 mt-3 break-words text-sm leading-[22px] text-[var(--fu-danger-fg)]">{errorText}</p>}
+              {failed && <p className="m-0 mt-3 break-words text-[13px] leading-5 text-[var(--fu-danger-fg)]">{errorText}</p>}
             </div>
             <div className="mt-[18px] flex flex-wrap justify-end gap-2">
               <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => setOpen(false)}>{cancelLabel}</Button>
-              <Button variant="danger" loading={pending} onClick={confirm} className="bg-[var(--fu-danger-fg)] text-[var(--fu-surface)] hover:opacity-90 hover:brightness-100">{confirmLabel}</Button>
+              <Button variant="danger" loading={pending} onClick={confirm}>{confirmLabel}</Button>
             </div>
           </Radix.Content>
         </Radix.Overlay>

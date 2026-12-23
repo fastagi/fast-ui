@@ -20,7 +20,7 @@ save(KEY, items)
 
 参考 [本地存储说明](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage)。`
 
-const surface = 'w-full max-w-[520px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-5 py-[18px]'
+const surface = 'w-full max-w-[520px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-4'
 
 function StreamDemo() {
   const [length, setLength] = useState(0)
@@ -55,7 +55,7 @@ const text = ${JSON.stringify(text.split('\n'), null, 2)}.join('\\n')
 export function Example() {
   return <MarkdownBlock text={text}${attrs({ streaming }, { streaming: false })} />
 }`,
-  thumb: () => <div className="w-full rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-3"><MarkdownBlock text={'## 原因\n状态只放在 `ref` 里，没有保存。\n- 启动时读取\n- 每次修改后保存'} /></div>,
+  thumb: () => <div className="w-full rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-3"><MarkdownBlock text={'## 原因\n状态只放在 `ref` 里，没有保存。\n- 启动时读取\n- 每次修改后保存'} /></div>,
   examples: [
     {
       title: '一边写一边显示',

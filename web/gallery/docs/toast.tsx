@@ -12,7 +12,7 @@ function ArchiveDemo({ message, tone, actionLabel, duration }: DemoProps) {
     setStatus(tone === 'danger' ? '还没保存' : '3 个任务已归档')
     toast.show({ message, tone, duration, action: actionLabel ? { label: actionLabel, onClick: () => setStatus(tone === 'danger' ? '这次保存好了' : '3 个任务回到列表里') } : undefined })
   }
-  return <div className="flex flex-col items-center gap-3 text-sm"><Button variant="outline" onClick={run}>{tone === 'danger' ? '保存设置' : '归档 3 个任务'}</Button><span>{status}</span></div>
+  return <div className="flex flex-col items-center gap-3 text-[13px]"><Button variant="outline" onClick={run}>{tone === 'danger' ? '保存设置' : '归档 3 个任务'}</Button><span>{status}</span></div>
 }
 function RetryButton() {
   const toast = useToast()

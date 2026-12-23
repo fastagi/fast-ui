@@ -61,7 +61,7 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
   if (author === 'person') {
     return (
       <article {...root} className={cn('fu-in flex flex-col items-end gap-1.5 text-[var(--fu-ink)]', className)}>
-        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[18px] bg-[var(--fu-fill)] px-4 py-2.5 text-[15px] leading-6">{text}</div>}
+        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[18px] bg-[var(--fu-fill)] px-4 py-2.5 text-[14px] leading-6">{text}</div>}
         {children && <div className="min-w-0 max-w-[80%]">{children}</div>}
         {time && <span className="text-[13px] leading-5 tabular-nums text-[var(--fu-ink-2)]">{time}</span>}
         {note}
@@ -73,10 +73,10 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
       {avatar ?? <AgentAvatar aria-hidden name={name} />}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2 text-[13px] leading-5">
-          <span className="min-w-0 truncate font-semibold">{name}</span>
+          <span className="min-w-0 truncate font-medium">{name}</span>
           {time && <span className="shrink-0 tabular-nums text-[var(--fu-ink-2)]">{time}</span>}
         </div>
-        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[15px] leading-[26px]" />}
+        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[14px] leading-[26px]" />}
         {streaming && !text && <span className="sr-only">正在回复</span>}
         {children && <div className="mt-2.5">{children}</div>}
         {note}
@@ -127,7 +127,7 @@ export function MessageList({ label = '对话', jumpKey, jumpLabel = '回到最�
 
   return (
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)} {...props}>
-      <div ref={box} role="log" aria-label={label} tabIndex={0} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[10px] focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)]">
+      <div ref={box} role="log" aria-label={label} tabIndex={0} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[7px] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]">
         <div ref={content} className="flex flex-col gap-[22px]">{children}</div>
       </div>
       {away && (

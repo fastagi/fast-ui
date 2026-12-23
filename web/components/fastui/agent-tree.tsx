@@ -95,8 +95,8 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
     e.preventDefault()
   }
 
-  const frame = 'w-full rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-sm text-[var(--fu-ink)]'
-  if (!nodes.length) return <p className={cn(frame, 'px-4 py-3.5 leading-6 text-[var(--fu-ink-2)]', className)}>{emptyText}</p>
+  const frame = 'w-full rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[13px] text-[var(--fu-ink)]'
+  if (!nodes.length) return <p className={cn(frame, 'px-4 py-3.5 leading-5 text-[var(--fu-ink-2)]', className)}>{emptyText}</p>
 
   return (
     <ul ref={listRef} role="tree" aria-label={label} className={cn(frame, 'm-0 list-none overflow-hidden p-0', className)} {...props}>
@@ -121,7 +121,7 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
             onClick={() => activate(node)}
             style={{ paddingLeft: 12 + Math.min(level - 1, 6) * 24 }}
             className={cn(
-              'flex min-h-12 select-none items-center gap-2.5 py-2 pr-4 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)] motion-reduce:transition-none',
+              'flex min-h-10 select-none items-center gap-2.5 py-2 pr-4 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none',
               i > 0 && 'border-t border-[var(--fu-line)]',
               level > 1 && 'fu-in',
               (onSelect || branch) && 'cursor-pointer hover:bg-[var(--fu-side)]',

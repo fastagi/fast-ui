@@ -33,8 +33,9 @@ token systems. Roughly thirty status strings already collapse into five colors b
 
 ## Anti-goals
 
-- Copying third-party component source. The style reference is observed, not imported:
-  affectUI's license forbids its Pro source in component libraries, open source or not.
+- Copying third-party source without a license that allows it. affectUI's free items are MIT and
+  live unchanged, with their license, in `web/components/affectui`. Its Pro items may not appear in
+  any component library, so they are neither copied nor rebuilt.
 - A component that needs a product's status strings to render. Mapping stays in the product.
 
 ## Layers

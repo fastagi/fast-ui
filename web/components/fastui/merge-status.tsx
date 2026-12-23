@@ -36,7 +36,7 @@ export function MergeStatus({ status, label, reason, meta, resolver, action, cla
 
   return (
     <div
-      className={cn('flex min-h-12 w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-2 text-sm leading-5 text-[var(--fu-ink)]', className)}
+      className={cn('flex min-h-10 w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)}
       {...props}
     >
       <div role="status" className="flex min-w-0 flex-1 basis-52 items-center gap-2.5">

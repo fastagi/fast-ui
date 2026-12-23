@@ -23,7 +23,7 @@ function FormDemo() {
     <form className="flex w-full max-w-[360px] flex-col gap-4" onSubmit={(e) => { e.preventDefault(); setSaved(String(new FormData(e.currentTarget).get('name'))) }}>
       <Field label="项目名称" required><Input name="name" defaultValue="交班便签" /></Field>
       <Field label="合并前" hint="之后可以在设置里改。"><Select name="merge" defaultValue="ask" options={[{ value: 'ask', label: '每次都问我', description: '最稳妥' }, { value: 'risky', label: '只问高风险的', description: '安装依赖、合并' }]} /></Field>
-      <div className="flex items-center gap-3"><Button type="submit">创建项目</Button><span role="status" className="text-sm">{saved && `已创建“${saved}”`}</span></div>
+      <div className="flex items-center gap-3"><Button type="submit">创建项目</Button><span role="status" className="text-[13px]">{saved && `已创建“${saved}”`}</span></div>
     </form>
   )
 }

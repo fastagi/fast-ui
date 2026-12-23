@@ -90,7 +90,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
     else if (row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + row.offsetHeight - box.clientHeight
   }, [active, rows.length])
 
-  const surface = cn('fu-in relative max-h-60 w-full overflow-y-auto rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] p-1.5 text-sm text-[var(--fu-ink)] shadow-lg', className)
+  const surface = cn('fu-in relative max-h-60 w-full overflow-y-auto rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] text-[var(--fu-ink)]', className)
   if (!rows.length) return <div {...props} id={id} role="status" className={surface}><p className="px-3 py-2.5 text-[var(--fu-ink-2)]">{emptyText}</p></div>
   return (
     <div {...props} ref={list} id={id} role="listbox" aria-label={label} className={surface}>
@@ -104,7 +104,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
           onMouseDown={(event) => event.preventDefault()}
           onMouseMove={() => index !== active && onActiveChange?.(index)}
           onClick={() => onPick(index)}
-          className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 py-1.5', index === active && 'bg-[var(--fu-fill)]')}
+          className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-[7px] px-3 py-1.5', index === active && 'bg-[var(--fu-fill)]')}
         >
           {row.content}
         </div>

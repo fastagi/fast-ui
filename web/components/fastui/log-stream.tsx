@@ -69,7 +69,7 @@ export function LogStream({ lines, live = false, height = 260, label = '运行�
   }, [lines, height, following])
 
   return (
-    <div className={cn('relative w-full overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+    <div className={cn('relative w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
       <div
         ref={boxRef}
         role="log"
@@ -87,7 +87,7 @@ export function LogStream({ lines, live = false, height = 260, label = '运行�
           if (!atEnd && following) leaveTail()
         }}
         style={{ maxHeight: height }}
-        className={cn('overflow-y-auto overscroll-contain px-[18px] py-4 font-[family-name:var(--fu-mono)] text-[13px] leading-[22px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)]', following && '[overflow-anchor:none]')}
+        className={cn('overflow-y-auto overscroll-contain px-4 py-4 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', following && '[overflow-anchor:none]')}
       >
         {lines.map((line) => {
           const level = levels[line.level ?? 'info']
@@ -101,7 +101,7 @@ export function LogStream({ lines, live = false, height = 260, label = '运行�
             </div>
           )
         })}
-        {!lines.length && <div className="font-[family-name:var(--fu-sans)] text-sm text-[var(--fu-ink-2)]">{emptyText ?? (live ? '等第一行日志。' : '这次运行没有日志。')}</div>}
+        {!lines.length && <div className="font-[family-name:var(--fu-sans)] text-[13px] text-[var(--fu-ink-2)]">{emptyText ?? (live ? '等第一行日志。' : '这次运行没有日志。')}</div>}
         {live && <span aria-hidden className="fu-caret ml-[2ch] inline-block h-4 w-[7px] translate-y-[3px] bg-[var(--fu-ink-3)]" />}
       </div>
       <span role="status" className="sr-only">{live && lastError ? `日志出错：${lastError.text}` : ''}</span>

@@ -9,7 +9,7 @@ function SettingsDemo({ footer, ...v }: { title: string; description: string; se
   const toggle = <Button variant="secondary" onClick={() => setPaused(!paused)}>{paused ? '继续' : '暂停'}</Button>
   return (
     <Card {...v} className="w-full max-w-[420px]" action={<StatusBadge tone={paused ? 'neutral' : 'running'}>{paused ? '已暂停' : '运行中'}</StatusBadge>} footer={footer ? toggle : undefined}>
-      <p className="m-0 text-sm leading-[22px]">3 个任务进行中，1 个在等你。</p>
+      <p className="m-0 text-[13px] leading-5">3 个任务进行中，1 个在等你。</p>
     </Card>
   )
 }
@@ -44,11 +44,11 @@ export function ProjectCard() {
       action={${footer ? "<StatusBadge tone={paused ? 'neutral' : 'running'}>{paused ? '已暂停' : '运行中'}</StatusBadge>" : "<Button variant=\"secondary\" size=\"sm\" onClick={togglePause}>{paused ? '继续' : '暂停'}</Button>"}}${footer ? `
       footer={<Button variant="secondary" onClick={togglePause}>{paused ? '继续' : '暂停'}</Button>}` : ''}
     >
-      <p className="text-sm">3 个任务进行中，1 个在等你。</p>
+      <p className="text-[13px]">3 个任务进行中，1 个在等你。</p>
     </Card>
   )
 }`,
-  thumb: () => <Card className="w-full max-w-[260px]" title="交班便签" description="2 位员工" action={<StatusBadge tone="running">运行中</StatusBadge>}><p className="m-0 text-sm leading-[22px]">3 个任务进行中，1 个在等你。</p></Card>,
+  thumb: () => <Card className="w-full max-w-[260px]" title="交班便签" description="2 位员工" action={<StatusBadge tone="running">运行中</StatusBadge>}><p className="m-0 text-[13px] leading-5">3 个任务进行中，1 个在等你。</p></Card>,
   examples: [{
     title: '点卡片来选',
     note: '悬停和选中只加深边框，不浮起来。整张卡都能点，键盘也能选。',

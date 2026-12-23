@@ -96,9 +96,9 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
   }
 
   return (
-    <Card className={cn('w-full px-[22px] py-5', className)} {...props}>
-      <div className="flex min-h-9 flex-wrap items-center gap-2">
-        <h3 className="m-0 min-w-0 text-lg font-semibold leading-7 [overflow-wrap:anywhere]">{version}</h3>
+    <Card className={cn('w-full px-5 py-5', className)} {...props}>
+      <div className="flex min-h-8 flex-wrap items-center gap-2">
+        <h3 className="m-0 min-w-0 text-[15px] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
         <StatusBadge tone={status === 'published' ? 'success' : 'neutral'} icon={status === 'published' ? undefined : false}>{status === 'published' ? '已发布' : '草稿'}</StatusBadge>
         {meta && <span className="text-[13px] text-[var(--fu-ink-3)]">{meta}</span>}
         {status === 'draft' && !editing && (
@@ -119,10 +119,10 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
             readOnly={busy === 'save'}
             onChange={(event) => { setEdit({ ...edit, text: event.target.value }); setLeaving(false) }}
             rows={Math.min(12, Math.max(4, edit.text.split('\n').length + 1))}
-            className="block w-full resize-y rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 py-2.5 text-[15px] leading-[27px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-ink)] pointer-coarse:text-base"
+            className="block w-full resize-y rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[14px] leading-[27px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
           />
           {saved !== edit.base && <p role="status" className="m-0 mt-2 text-[13px] leading-5 text-[var(--fu-warning-fg)]">你修改的时候，草稿被更新过。现在保存会盖掉那次更新。</p>}
-          <div className="mt-3 flex min-h-9 flex-wrap items-center justify-end gap-2">
+          <div className="mt-3 flex min-h-8 flex-wrap items-center justify-end gap-2">
             <span role="status" className="mr-auto text-[13px] text-[var(--fu-ink-2)]">{leaving ? '修改还没保存，要放弃吗？' : dirty ? '有修改没保存' : ''}</span>
             {leaving ? (
               <>
@@ -138,11 +138,11 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
           </div>
         </div>
       ) : items.length ? (
-        <ul className="m-0 mt-3.5 list-disc pl-5 text-[15px] leading-[27px] marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
+        <ul className="m-0 mt-3.5 list-disc pl-5 text-[14px] leading-[27px] marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
           {items.map((item, i) => <li key={i}>{item}</li>)}
         </ul>
       ) : (
-        <p className="m-0 mt-3.5 text-[15px] leading-[27px] text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
+        <p className="m-0 mt-3.5 text-[14px] leading-[27px] text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
       )}
       {error && <p role="alert" className="m-0 mt-3 text-[13px] leading-5 text-[var(--fu-danger-fg)]">{error}</p>}
     </Card>

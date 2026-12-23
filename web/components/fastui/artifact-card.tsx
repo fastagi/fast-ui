@@ -37,8 +37,8 @@ export function ArtifactCard({ kind, name, description, status = 'ready', progre
   const line = status === 'ready' ? description : (statusText ?? (status === 'failed' ? '没有生成成功' : '正在准备'))
 
   return (
-    <Card padded={false} aria-busy={status === 'preparing' || undefined} className={cn('flex w-full items-center gap-3 px-4 py-3.5 text-sm leading-5', className)} {...props}>
-      <span className={cn('grid size-10 shrink-0 place-items-center rounded-[10px] bg-[var(--fu-fill)]', status === 'preparing' && 'fu-shimmer')}>
+    <Card padded={false} aria-busy={status === 'preparing' || undefined} className={cn('flex w-full items-center gap-3 px-4 py-3.5 text-[13px] leading-5', className)} {...props}>
+      <span className={cn('grid size-10 shrink-0 place-items-center rounded-[7px] bg-[var(--fu-fill)]', status === 'preparing' && 'fu-shimmer')}>
         <Icon aria-hidden className="size-5 stroke-[1.8]" />
       </span>
       <div className="min-w-0 flex-1">

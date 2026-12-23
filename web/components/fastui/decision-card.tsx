@@ -177,7 +177,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
         <div
           role="group"
           aria-label="再次确认"
-          className="fu-in flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[10px] bg-[var(--fu-danger-bg)] px-4 py-3 text-sm leading-[22px] text-[var(--fu-danger-fg)]"
+          className="fu-in flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[7px] bg-[var(--fu-danger-bg)] px-4 py-3 text-[13px] leading-5 text-[var(--fu-danger-fg)]"
           onKeyDown={(event) => {
             if (event.key !== 'Escape') return
             event.stopPropagation()
@@ -206,7 +206,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
               data-action={action.id}
               size={size}
               variant={quiet ? (index ? 'ghost' : 'secondary') : index ? 'secondary' : 'primary'}
-              className={cn('h-auto max-w-full whitespace-normal py-1.5 leading-5', quiet ? 'min-h-8' : 'min-h-9', !quiet && !index && 'min-w-[104px]')}
+              className={cn('h-auto max-w-full whitespace-normal py-1.5 leading-5', quiet ? 'min-h-8' : 'min-h-8', !quiet && !index && 'min-w-[104px]')}
               loading={sendingId === action.id}
               disabled={sendingId !== undefined}
               onClick={() => {
@@ -237,7 +237,7 @@ export interface DecisionOutcomeProps {
 export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutcomeProps) {
   const tone = state === 'sending' ? 'running' : state === 'approved' ? 'success' : 'neutral'
   return (
-    <div className="fu-in flex min-h-9 items-center gap-3 text-sm leading-[22px] pointer-coarse:min-h-11">
+    <div className="fu-in flex min-h-8 items-center gap-3 text-[13px] leading-5 pointer-coarse:min-h-11">
       <span key={state} aria-hidden className={cn('fu-pop grid size-6 shrink-0 place-items-center rounded-full', toneSurface[tone])}>
         {state === 'sending' && <LoaderCircle className="fu-spin size-3.5" />}
         {state === 'approved' && <Check strokeWidth={2.6} className="fu-draw size-3.5" />}
@@ -257,7 +257,7 @@ export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutco
 
 export function DecisionError({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="m-0 rounded-[10px] bg-[var(--fu-danger-bg)] px-3.5 py-2.5 text-[13px] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">
+    <p role="alert" className="m-0 rounded-[7px] bg-[var(--fu-danger-bg)] px-3.5 py-2.5 text-[13px] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">
       没提交成功：{children}
     </p>
   )
@@ -274,10 +274,10 @@ export interface DecisionFrameProps extends ComponentProps<'article'> {
 export function DecisionFrame({ label, outcome, className, children, ...props }: DecisionFrameProps) {
   const held = useHeldFocus<HTMLDivElement>()
   return (
-    <article className={cn('w-full min-w-0 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[13px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]">
+    <article className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+      <div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[8px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
         <div hidden={!!outcome}>{children}</div>
-        <div role="status" className={outcome ? 'px-[22px] py-2.5' : undefined}>{outcome}</div>
+        <div role="status" className={outcome ? 'px-5 py-2.5' : undefined}>{outcome}</div>
       </div>
     </article>
   )
@@ -329,8 +329,8 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
           <span className="min-w-0 truncate">{kind}</span>
           {meta && <span className="ml-auto shrink-0 text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
-        <h3 className="m-0 text-xl font-semibold leading-[30px] [overflow-wrap:anywhere]">{title}</h3>
-        {context && <div className="text-sm leading-[23px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
+        <h3 className="m-0 text-[15px] font-medium leading-[22px] [overflow-wrap:anywhere]">{title}</h3>
+        {context && <div className="text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
         {children}
         {evidence && (
           <div>
@@ -338,7 +338,7 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
               type="button"
               aria-expanded={showEvidence}
               onClick={() => setShowEvidence(!showEvidence)}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg text-[13px] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:min-h-11"
+              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg text-[13px] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
             >
               <ChevronRight aria-hidden className={cn('size-3.5 transition-transform duration-150 motion-reduce:transition-none', showEvidence && 'rotate-90')} />
               {evidenceLabel}
@@ -346,7 +346,7 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
             <div className="fu-fold" data-open={showEvidence}>
               {/* visibility keeps folded links out of the tab order */}
               <div className={cn('transition-[visibility] duration-[240ms] motion-reduce:transition-none', !showEvidence && 'invisible')}>
-                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[10px] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-[21px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
+                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[7px] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
               </div>
             </div>
           </div>

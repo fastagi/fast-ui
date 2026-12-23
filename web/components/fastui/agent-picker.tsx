@@ -33,12 +33,12 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
   const sorted = [...agents].sort((a, b) => Number(!!a.unavailable) - Number(!!b.unavailable) || b.fit - a.fit)
 
   return (
-    <div role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-sm leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <div role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <span id={`${id}-label`} className="font-medium">{label}</span>
         <span id={`${id}-hint`} className="text-[13px] text-[var(--fu-ink-2)]">{loading ? '正在找合适的员工' : sorted.length > 1 && '最适合的排在前面'}</span>
       </div>
-      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[14px] bg-[var(--fu-fill)]" />)}
+      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[10px] bg-[var(--fu-fill)]" />)}
       {!loading && !sorted.length && <p className="py-3 text-[var(--fu-ink-2)]">{emptyText}</p>}
       {!loading && sorted.map((agent) => {
         const off = disabled || !!agent.unavailable
@@ -46,8 +46,8 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
           <label
             key={agent.id}
             className={cn(
-              'flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-2 transition-colors has-[:checked]:border-[var(--fu-ink-2)] motion-reduce:transition-none',
-              off ? 'cursor-not-allowed' : 'cursor-pointer hover:border-[var(--fu-ink-3)]',
+              'flex min-h-11 items-center gap-3 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-2 transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none',
+              off ? 'cursor-not-allowed' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]',
             )}
           >
             <AgentAvatar name={agent.name} initial={agent.initial} src={agent.src} size={32} aria-hidden className={cn(off && 'opacity-60')} />
@@ -62,7 +62,7 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
               checked={value === agent.id}
               disabled={off}
               onChange={() => onValueChange(agent.id)}
-              className="m-0 size-[18px] shrink-0 cursor-[inherit] accent-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]"
+              className="fu-radio cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
             />
           </label>
         )

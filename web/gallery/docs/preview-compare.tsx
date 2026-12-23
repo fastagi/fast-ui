@@ -7,7 +7,7 @@ const tasks = ['检查 3 号机', '回复客户邮件', '补一份耗材']
 
 function NotesScreen({ saved }: { saved: boolean }) {
   return (
-    <div className="h-full bg-[var(--fu-surface)] p-[18px] text-sm">
+    <div className="h-full bg-[var(--fu-surface)] p-[18px] text-[13px]">
       {tasks.map((task, i) => {
         const done = saved && i < 2
         return (
@@ -43,7 +43,7 @@ const tasks = ['检查 3 号机', '回复客户邮件', '补一份耗材']
 // 换成你的截图或真实界面，两边尺寸要一样
 function NotesScreen({ saved }: { saved: boolean }) {
   return (
-    <div className="h-full bg-[var(--fu-surface)] p-[18px] text-sm">
+    <div className="h-full bg-[var(--fu-surface)] p-[18px] text-[13px]">
       {tasks.map((task, index) => (
         <div key={task} className="flex h-[38px] items-center justify-between">
           <span>{task}</span>

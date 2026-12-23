@@ -49,7 +49,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
         onPointerUp={stop}
         onPointerCancel={stop}
         onLostPointerCapture={stop}
-        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)]"
+        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]"
       >
         <div role="group" aria-label={beforeLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>{before}</div>
         <div role="group" aria-label={afterLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>{after}</div>
@@ -77,7 +77,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
           }}
           // The grip stays fully inside the frame at both ends; the line shows the exact split.
           style={{ left: `clamp(22px, ${position}%, calc(100% - 22px))` }}
-          className="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)] pointer-coarse:size-11"
+          className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:size-11"
         >
           <ChevronsLeftRight aria-hidden className="size-4" />
         </div>

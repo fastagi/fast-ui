@@ -33,8 +33,8 @@ export interface QuestionBlockProps extends Omit<ComponentProps<'article'>, 'chi
   undoSeconds?: number
 }
 
-const row = 'flex min-h-[52px] items-center gap-3 rounded-[10px] border border-[var(--fu-line)] px-4 py-2 text-sm leading-5 transition-colors hover:border-[var(--fu-ink-3)] has-[:checked]:border-[var(--fu-ink-2)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-ink)] motion-reduce:transition-none'
-const radio = 'm-0 size-[18px] shrink-0 cursor-[inherit] accent-[var(--fu-primary)] outline-none'
+const row = 'flex min-h-11 items-center gap-3 rounded-[7px] [box-shadow:var(--fu-shadow)] px-4 py-2 text-[13px] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] motion-reduce:transition-none'
+const radio = 'fu-radio cursor-[inherit] outline-none'
 
 export function QuestionBlock({ question, context, options, defaultValue, allowCustom = true, customPlaceholder = '都不合适，自己写', submitLabel = '就这样定', onCommit, undoSeconds, ...props }: QuestionBlockProps) {
   const id = useId()
@@ -63,7 +63,7 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
         }}
       >
         <fieldset disabled={sending} aria-describedby={context ? `${id}-context` : undefined} className="m-0 min-w-0 border-0 p-0">
-          <legend className="p-0 text-[15px] font-semibold leading-6 [overflow-wrap:anywhere]">{question}</legend>
+          <legend className="p-0 text-[13px] font-medium leading-5 [overflow-wrap:anywhere]">{question}</legend>
           {context && <div id={`${id}-context`} className="mt-1 text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
           <div className="mt-3 flex flex-col gap-2">
             {options.map((item) => (
@@ -94,7 +94,7 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
                   placeholder={customPlaceholder}
                   onFocus={() => setWriting(true)}
                   onChange={(event) => setDraft(event.target.value)}
-                  className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-sm leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
+                  className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[13px] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
                 />
                 <input type="radio" name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className={radio} />
               </div>

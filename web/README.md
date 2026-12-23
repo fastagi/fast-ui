@@ -21,8 +21,8 @@ pnpm dlx shadcn@latest add http://localhost:5180/r/decision-card.json
 ```
 
 1. Import `styles/fastui.css` once in the root layout.
-2. Choose a theme with `data-fu-theme` on `<html>`: `graphite`, `mist`, `pine`, `plum` or `sand`.
-   Add the class `dark` for dark mode.
+2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the default), `graphite`, `mist`,
+   `pine`, `plum` or `sand`. Add the class `dark` for dark mode.
 3. On Tailwind 3.4, add the variant that gives touch screens larger targets:
 
 ```js
@@ -38,11 +38,22 @@ and installing a component leaves them alone. React 19 is required.
 | Path | Holds |
 | --- | --- |
 | `components/fastui` | Primitives and agent components. They take data and callbacks, never fetch |
+| `components/affectui` | 51 free affectUI components in its clean style, unchanged, with their MIT license |
 | `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, their frame, and a list-and-detail layout that takes a product's own cards |
 | `gallery` | The local documentation site. Its data is invented |
 | `scripts` | Build `styles/fastui.css` from [tokens](../tokens/README.md), and install files from source |
 
 `styles/fastui.css` and `gallery/public/r` are generated. Do not edit them.
+
+## affectUI originals
+
+The files in `components/affectui` come from <https://github.com/flohoeller/affectui> at commit
+`d44654c`, MIT, copyright Florian Höller (adfects). Do not edit them, so they can be compared and
+updated. Every install carries the `LICENSE` file along; keep it.
+
+affectUI Pro items are not here. Their license forbids shipping them in a component library, so do
+not add or rebuild them. FastUI's own components share the same scale (13px text, 28px buttons,
+32px fields, 10px cards, half-pixel shadows) and are written from scratch.
 
 ## Checks
 

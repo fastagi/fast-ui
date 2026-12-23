@@ -69,7 +69,7 @@ export function RunControls({ status, statusLabel, onPause, onResume, onStop, pe
 
   return (
     <div
-      className={cn('rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-4 py-3.5 text-[var(--fu-ink)]', className)}
+      className={cn('rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-3.5 text-[var(--fu-ink)]', className)}
       onKeyDown={(e) => {
         onKeyDown?.(e)
         if (confirming && e.key === 'Escape') {
@@ -81,14 +81,14 @@ export function RunControls({ status, statusLabel, onPause, onResume, onStop, pe
     >
       {confirming ? (
         <div role="group" aria-labelledby={noteId} className="fu-in">
-          <p id={noteId} className="mb-3 text-sm leading-[22px]">{stopNote}</p>
+          <p id={noteId} className="mb-3 text-[13px] leading-5">{stopNote}</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="danger" disabled={Boolean(pending)} onClick={() => { close(); onStop?.() }}>终止运行</Button>
             <Button ref={keepRef} variant="secondary" aria-describedby={noteId} onClick={close}>先不终止</Button>
           </div>
         </div>
       ) : (
-        <div className="flex min-h-9 flex-wrap items-center gap-2">
+        <div className="flex min-h-8 flex-wrap items-center gap-2">
           <span role="status" className="mr-auto"><RunStatusBadge status={status}>{statusLabel}</RunStatusBadge></span>
           {toggle && (
             <Button

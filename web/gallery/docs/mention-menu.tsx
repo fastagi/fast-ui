@@ -28,7 +28,7 @@ function PickDemo({ query: initial, label, emptyText }: { query: string; label: 
         onChange={(event) => { setText(event.target.value); setOpen(true) }}
         onClick={() => setOpen(true)}
         onKeyDown={(event) => { if (open) menu.onKeyDown(event); else if (event.key === 'ArrowDown') setOpen(true) }}
-        className="h-9 rounded-[10px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-3 text-sm text-[var(--fu-ink)] outline-none placeholder:text-[var(--fu-ink-3)] focus-visible:border-[var(--fu-ink-2)] pointer-coarse:h-11 pointer-coarse:text-base"
+        className="h-8 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] outline-none placeholder:text-[var(--fu-ink-3)] focus-visible:border-[var(--fu-ink-2)] pointer-coarse:h-11 pointer-coarse:text-base"
       />
       {open && <MentionMenu id="people-menu" people={found} active={menu.active} onActiveChange={menu.setActive} onSelect={(person) => pick(person.name)} label={label} emptyText={emptyText} />}
       <p role="status" className="m-0 min-h-5 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{picked ? `选中了 ${picked}` : ''}</p>

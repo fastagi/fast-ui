@@ -20,7 +20,7 @@ function SelectDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       <AgentTree nodes={tree('waiting')} selectedId={selected?.id} onSelect={setSelected} />
-      <p role="status" className="text-sm text-[var(--fu-ink-2)]">{selected ? `正在看：${selected.title}` : '点一个任务看详情'}</p>
+      <p role="status" className="text-[13px] text-[var(--fu-ink-2)]">{selected ? `正在看：${selected.title}` : '点一个任务看详情'}</p>
     </div>
   )
 }

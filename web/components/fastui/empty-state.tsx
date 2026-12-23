@@ -12,10 +12,10 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
 
 export function EmptyState({ icon, title, description, action, className, ...props }: EmptyStateProps) {
   return (
-    <div className={cn('flex w-full flex-col items-center px-5 py-6 text-center text-[var(--fu-ink)]', className)} {...props}>
-      {icon && <span aria-hidden className="mb-2 text-[var(--fu-ink-2)] [&>svg]:size-6">{icon}</span>}
-      <p className="m-0 max-w-full break-words text-[15px] font-semibold leading-[22px]">{title}</p>
-      {description && <p className="m-0 mt-0.5 max-w-[36em] break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</p>}
+    <div className={cn('flex w-full flex-col items-center px-6 py-10 text-center text-[var(--fu-ink)]', className)} {...props}>
+      {icon && <span aria-hidden className="mb-4 grid size-[42px] place-items-center rounded-[11px] bg-[var(--fu-fill)] text-[var(--fu-ink-2)] [&>svg]:size-[18px]">{icon}</span>}
+      <p className="m-0 max-w-full break-words text-[13px] font-medium leading-5">{title}</p>
+      {description && <p className="m-0 mt-1 max-w-[430px] break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</p>}
       {action && <div className="mt-3.5">{action}</div>}
     </div>
   )

@@ -9,7 +9,7 @@ const wait = () => new Promise<void>((done) => setTimeout(done, 900))
 
 function DeleteDemo(v: { title: string; description: string; confirmLabel: string; cancelLabel: string }) {
   const [deleted, setDeleted] = useState(false)
-  if (deleted) return <div role="status" className="flex items-center gap-3 text-sm">项目已删除<Button variant="secondary" size="sm" onClick={() => setDeleted(false)}>重来一遍</Button></div>
+  if (deleted) return <div role="status" className="flex items-center gap-3 text-[13px]">项目已删除<Button variant="secondary" size="sm" onClick={() => setDeleted(false)}>重来一遍</Button></div>
   return <Dialog {...v} trigger={<Button variant="danger">{v.confirmLabel}</Button>} onConfirm={async () => { await wait(); setDeleted(true) }} />
 }
 function FromMenu() {
@@ -50,8 +50,8 @@ export function DeleteProject({ deleteProject }: { deleteProject: () => Promise<
   )
 }`,
   thumb: () => (
-    <div className="w-full max-w-[260px] rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] px-5 py-4 shadow-xl">
-      <div className="text-[15px] font-semibold leading-6">删除“交班便签”？</div>
+    <div className="w-full max-w-[260px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-4 shadow-xl">
+      <div className="text-[13px] font-medium leading-5">删除“交班便签”？</div>
       <p className="m-0 mb-3 mt-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">3 次运行记录会一起删除，不能恢复。</p>
       <div className="flex justify-end gap-2"><Button size="sm" variant="secondary">取消</Button><Button size="sm" variant="danger" className="bg-[var(--fu-danger-fg)] text-[var(--fu-surface)]">删除项目</Button></div>
     </div>

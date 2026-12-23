@@ -98,7 +98,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
 
       <div id="stage" role="tabpanel" aria-labelledby={`tab-${tab}`} className={cn('mt-3 grid grid-cols-[minmax(0,1fr)] gap-3', tab !== 'source' && hasControls && 'lg:grid-cols-[minmax(0,1fr)_280px]')}>
         {/* Kept mounted so switching tabs does not lose the preview's state. */}
-        <div hidden={tab !== 'preview'} className="min-h-[420px] rounded-[20px] bg-[var(--fu-side)] p-4 sm:p-8">
+        <div hidden={tab !== 'preview'} className="min-h-[420px] rounded-[18px] bg-[var(--fu-bg)] shadow-[inset_0_0_0_1px_var(--fu-line)] p-4 sm:p-8">
           <div className="flex min-h-full items-center justify-center">
             <Boundary key={`${run}-${JSON.stringify(values)}`}><div className="flex w-full justify-center">{doc.render(values)}</div></Boundary>
           </div>
@@ -130,7 +130,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
                 <h3 className="text-[15px] font-semibold">{example.title}</h3>
                 {example.note && <p className="mt-1 text-sm leading-6 text-[var(--fu-ink-2)]">{example.note}</p>}
                 <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
-                  <div className="flex min-h-[200px] items-center justify-center rounded-[20px] bg-[var(--fu-side)] p-4 sm:p-6"><Boundary><div className="flex w-full justify-center">{example.render()}</div></Boundary></div>
+                  <div className="flex min-h-[200px] items-center justify-center rounded-[18px] bg-[var(--fu-bg)] shadow-[inset_0_0_0_1px_var(--fu-line)] p-4 sm:p-6"><Boundary><div className="flex w-full justify-center">{example.render()}</div></Boundary></div>
                   <Code code={example.code} file="example.tsx" className="max-h-[420px]" />
                 </div>
               </div>

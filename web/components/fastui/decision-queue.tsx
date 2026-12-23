@@ -36,7 +36,7 @@ export interface DecisionQueueProps<Item extends DecisionQueueItem = DecisionQue
 }
 
 type Step = ReturnType<typeof useDecision>['step']
-const focusRing = 'outline-none focus-visible:outline-2 focus-visible:outline-[var(--fu-ink)]'
+const focusRing = 'outline-none focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]'
 
 interface RowProps<Item> {
   item: Item
@@ -67,15 +67,15 @@ function Row<Item extends DecisionQueueItem>({ item, undoSeconds, onCommit, onOp
           role="group"
           aria-label={item.title}
           tabIndex={-1}
-          className={cn('border-t border-[var(--fu-line)] px-5 focus-visible:-outline-offset-2', focusRing)}
+          className={cn('border-t border-[var(--fu-line)] px-4 focus-visible:-outline-offset-2', focusRing)}
         >
           <div hidden={!!collapsed}>
             <div className="fu-in flex flex-wrap items-center gap-x-3.5 gap-y-2 py-3">
               <div className="min-w-0 flex-[1_1_240px]">
                 {onOpen ? (
-                  <button type="button" onClick={() => onOpen(item)} className={cn('max-w-full cursor-pointer rounded text-left text-sm font-medium leading-[22px] [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
+                  <button type="button" onClick={() => onOpen(item)} className={cn('max-w-full cursor-pointer rounded text-left text-[13px] font-medium leading-5 [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
                 ) : (
-                  <div className="text-sm font-medium leading-[22px] [overflow-wrap:anywhere]">{item.title}</div>
+                  <div className="text-[13px] font-medium leading-5 [overflow-wrap:anywhere]">{item.title}</div>
                 )}
                 {item.meta && <div className="text-[13px] leading-5 text-[var(--fu-ink-3)]">{item.meta}</div>}
               </div>
@@ -125,9 +125,9 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
   }
 
   return (
-    <section aria-busy={loading || undefined} className={cn('w-full min-w-0 overflow-hidden rounded-[14px] border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div className="flex items-center gap-2.5 px-5 py-4">
-        <h3 ref={heading} tabIndex={-1} className={cn('m-0 rounded text-[15px] font-semibold leading-6', focusRing)}>{title}</h3>
+    <section aria-busy={loading || undefined} className={cn('w-full min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+      <div className="flex items-center gap-2.5 px-4 py-4">
+        <h3 ref={heading} tabIndex={-1} className={cn('m-0 rounded text-[13px] font-medium leading-5', focusRing)}>{title}</h3>
         {ready && <StatusBadge aria-hidden tone={count ? 'attention' : 'neutral'} icon={false} className="min-w-6 justify-center px-[7px] tabular-nums">{count > 99 ? '99+' : count}</StatusBadge>}
         <span role="status" className="sr-only">{ready ? (count ? `还有 ${count} 件等你处理` : emptyTitle) : loading ? '正在加载' : ''}</span>
       </div>
@@ -135,16 +135,16 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
       {loading && (
         <div aria-hidden className="flex flex-col">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-4 border-t border-[var(--fu-line)] px-5 py-4">
+            <div key={i} className="flex items-center gap-4 border-t border-[var(--fu-line)] px-4 py-4">
               <div className="fu-shimmer flex flex-1 flex-col gap-2"><span className="h-3 w-3/5 rounded-md bg-[var(--fu-fill)]" /><span className="h-3 w-2/5 rounded-md bg-[var(--fu-fill)]" /></div>
-              <span className="fu-shimmer h-8 w-16 rounded-[10px] bg-[var(--fu-fill)]" />
+              <span className="fu-shimmer h-8 w-16 rounded-[7px] bg-[var(--fu-fill)]" />
             </div>
           ))}
         </div>
       )}
 
       {!loading && error && (
-        <div role="alert" className="flex flex-wrap items-center gap-3 border-t border-[var(--fu-line)] px-5 py-4 text-sm leading-[22px] text-[var(--fu-danger-fg)]">
+        <div role="alert" className="flex flex-wrap items-center gap-3 border-t border-[var(--fu-line)] px-4 py-4 text-[13px] leading-5 text-[var(--fu-danger-fg)]">
           <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{error}</span>
           {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>重试</Button>}
         </div>
@@ -167,9 +167,9 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
           ))}
         </ul>
         {empty && (
-          <div className="fu-in flex flex-col items-center border-t border-[var(--fu-line)] px-5 pb-8 pt-7 text-center">
+          <div className="fu-in flex flex-col items-center border-t border-[var(--fu-line)] px-4 pb-8 pt-7 text-center">
             <CircleCheck aria-hidden className="mb-2 size-6 text-[var(--fu-success-dot)]" />
-            <div className="text-[15px] font-semibold leading-6">{emptyTitle}</div>
+            <div className="text-[13px] font-medium leading-5">{emptyTitle}</div>
             <div className="mt-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{emptyText}</div>
           </div>
         )}

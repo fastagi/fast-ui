@@ -26,14 +26,14 @@ export function Home() {
       </div>
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 p-0">
         {shown.map((entry) => (
-          <li key={entry.slug} className="group relative flex flex-col overflow-hidden rounded-[18px] border border-[var(--fu-line)] bg-[var(--fu-surface)] transition-colors hover:border-[var(--fu-ink-3)]">
-            <div inert className="flex h-[216px] items-center justify-center overflow-hidden bg-[var(--fu-side)] p-5">
+          <li key={entry.slug} className="group relative flex flex-col overflow-hidden rounded-xl bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)] transition-shadow hover:[box-shadow:var(--fu-shadow-hover)]">
+            <div inert className="flex h-[216px] items-center justify-center overflow-hidden bg-[var(--fu-bg)] p-5">
               <Boundary><div className="flex w-full justify-center">{entry.doc!.thumb()}</div></Boundary>
             </div>
             <div className="px-5 py-4">
-              <Link href={`/components/${entry.slug}`} className="text-[15px] font-semibold after:absolute after:inset-0">{entry.title}</Link>
+              <Link href={`/components/${entry.slug}`} className="text-[13px] font-medium after:absolute after:inset-0">{entry.title}</Link>
               <span className="ml-2 font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-3)]">{entry.name}</span>
-              <p className="mt-1 text-sm leading-[22px] text-[var(--fu-ink-2)]">{entry.doc!.summary}</p>
+              <p className="mt-0.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{entry.doc!.summary}</p>
             </div>
           </li>
         ))}

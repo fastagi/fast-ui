@@ -75,8 +75,8 @@ function QuestionDemo() {
       <Message author="agent" name="产品员工">
         <Card className="px-4 py-3.5">
           <div className="flex items-center gap-2 text-[13px] text-[var(--fu-ink-2)]"><StatusDot tone={answer ? 'success' : 'attention'} />{answer ? '已回答' : '需求澄清'}</div>
-          <p className="mb-3 mt-2 text-[15px] font-semibold">完成的事项，隐藏还是置灰？</p>
-          {answer ? <p className="m-0 text-sm text-[var(--fu-ink-2)]">你选了：{answer}</p> : <div className="flex flex-wrap gap-2"><Button onClick={() => setAnswer('置灰保留')}>置灰保留</Button><Button variant="secondary" onClick={() => setAnswer('隐藏')}>隐藏</Button></div>}
+          <p className="mb-3 mt-2 text-[14px] font-medium">完成的事项，隐藏还是置灰？</p>
+          {answer ? <p className="m-0 text-[14px] text-[var(--fu-ink-2)]">你选了：{answer}</p> : <div className="flex flex-wrap gap-2"><Button onClick={() => setAnswer('置灰保留')}>置灰保留</Button><Button variant="secondary" onClick={() => setAnswer('隐藏')}>隐藏</Button></div>}
         </Card>
       </Message>
     </div>

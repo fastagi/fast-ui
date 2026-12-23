@@ -49,12 +49,12 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
 
   return (
     <Radix.Root value={active} onValueChange={(next) => { setOwn(next); onValueChange?.(next) }} className={cn('w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
-      <Radix.List ref={list} aria-label={label} className={cn('relative flex max-w-full overflow-x-auto rounded-[13px] bg-[var(--fu-soft)] p-1 [scrollbar-width:none]', fill ? 'w-full' : 'w-fit')}>
+      <Radix.List ref={list} aria-label={label} className={cn('relative flex max-w-full overflow-x-auto rounded-[8px] bg-[var(--fu-soft)] p-0.5 [scrollbar-width:none]', fill ? 'w-full' : 'w-fit')}>
         {box && (
           <span
             aria-hidden
             data-indicator=""
-            className="absolute bottom-1 left-0 top-1 rounded-[10px] bg-[var(--fu-surface)] transition-[transform,width] duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none"
+            className="absolute bottom-0.5 left-0 top-0.5 rounded-[6px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)] transition-[transform,width] duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none"
             style={{ width: box.width, transform: `translateX(${box.left}px)` }}
           />
         )}
@@ -64,9 +64,9 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
             value={item.value}
             disabled={item.disabled}
             className={cn(
-              'relative inline-flex h-9 shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-sm font-medium text-[var(--fu-ink-2)] transition-colors hover:text-[var(--fu-ink)] motion-reduce:transition-none pointer-coarse:h-11',
+              'relative inline-flex h-7 shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-2.5 text-[13px] font-medium text-[var(--fu-ink-2)] transition-colors hover:text-[var(--fu-ink)] motion-reduce:transition-none pointer-coarse:h-11',
               // Inset, because the scrolling row would clip an outer ring.
-              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-ink)] data-[state=active]:text-[var(--fu-ink)] disabled:cursor-not-allowed disabled:text-[var(--fu-ink-3)]',
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] data-[state=active]:text-[var(--fu-ink)] disabled:cursor-not-allowed disabled:text-[var(--fu-ink-3)]',
               fill && 'flex-1',
             )}
           >
@@ -76,7 +76,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
         ))}
       </Radix.List>
       {items.map((item) => (
-        <Radix.Content key={item.value} value={item.value} className="mt-3.5 rounded-[10px] text-sm leading-[22px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-ink)]">
+        <Radix.Content key={item.value} value={item.value} className="mt-3.5 rounded-[7px] text-[13px] leading-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
           {item.content}
         </Radix.Content>
       ))}
