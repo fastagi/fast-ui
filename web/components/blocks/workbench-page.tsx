@@ -31,14 +31,14 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--fu-line)] px-4 py-3 md:px-6">
         <div className="min-w-0">
-          <h1 className="m-0 text-[15px] font-medium leading-7">{title}</h1>
-          {subtitle && <p className="m-0 text-[13px] leading-5 text-[var(--fu-ink-2)]">{subtitle}</p>}
+          <h1 className="m-0 text-[14px] font-medium leading-6">{title}</h1>
+          {subtitle && <p className="m-0 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{subtitle}</p>}
         </div>
         {run && <RunControls {...run} className={cn('ml-auto border-0 bg-transparent p-0', run.className)} />}
         {!!panels?.length && (
-          <div role="group" aria-label="查看" className="flex w-full gap-1 rounded-xl bg-[var(--fu-fill)] p-1 xl:hidden">
+          <div role="group" aria-label="查看" className="flex w-full gap-1 rounded-[8px] bg-[var(--fu-soft)] p-0.5 xl:hidden">
             {[false, true].map((value) => (
-              <Button key={String(value)} variant="ghost" size="sm" aria-pressed={side === value} onClick={() => setSide(value)} className={cn('flex-1', side === value && 'bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-sm hover:bg-[var(--fu-surface)]')}>{value ? '进度和验收' : '对话'}</Button>
+              <Button key={String(value)} variant="ghost" size="sm" aria-pressed={side === value} onClick={() => setSide(value)} className={cn('flex-1', side === value && 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:bg-[var(--fu-surface)]')}>{value ? '进度和验收' : '对话'}</Button>
             ))}
           </div>
         )}

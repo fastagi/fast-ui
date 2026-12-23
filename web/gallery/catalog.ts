@@ -19,10 +19,11 @@ export const modules: { id: ModuleId; title: string; question: string; items: { 
 ]
 
 const found = import.meta.glob<{ default: ComponentDoc }>('./docs/*.tsx', { eager: true })
-const sources = import.meta.glob<string>('../components/fastui/*.tsx', { eager: true, query: '?raw', import: 'default' })
+const sources = import.meta.glob<string>('../components/fastui/*.tsx', { query: '?raw', import: 'default' })
 
 export const docs = new Map(Object.values(found).map(({ default: doc }) => [doc.slug, doc]))
-export const sourceOf = (doc: ComponentDoc) => sources[`../components/fastui/${doc.source}.tsx`] ?? ''
+/** Fetched when someone asks for it. All sources together would triple the size of every page. */
+export const sourceOf = (doc: ComponentDoc) => sources[`../components/fastui/${doc.source}.tsx`]()
 
 export const entries = modules.flatMap((module) =>
   module.items.map((item) => ({ ...item, module, doc: docs.get(item.slug) })),

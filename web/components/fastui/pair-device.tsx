@@ -56,13 +56,13 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
     }
   }
 
-  const root = cn('w-full max-w-[380px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-5 text-center text-[var(--fu-ink)]', className)
+  const root = cn('w-full max-w-[380px] rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-5 text-center text-[var(--fu-ink)]', className)
 
   if (status === 'connected') {
     return (
       <div className={root} {...props}>
         <div role="status" className="fu-in flex min-h-[132px] flex-col items-center justify-center">
-          <span className={cn('grid size-11 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.4} className="fu-draw size-5" /></span>
+          <span className={cn('grid size-10 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.4} className="fu-draw size-5" /></span>
           <p className="mt-3 max-w-full break-words text-[13px] font-medium leading-5">{deviceName ?? '新设备'} 已连接</p>
           <p className="text-[13px] leading-5 text-[var(--fu-ink-2)]">现在可以给它派任务了</p>
         </div>
@@ -91,13 +91,13 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
               char === '-' || char === ' ' ? (
                 <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
               ) : (
-                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[7px] bg-[var(--fu-fill)] font-[family-name:var(--fu-mono)] text-[18px] font-medium">{char}</span>
+                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[8px] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[18px] font-medium">{char}</span>
               ),
             )}
           </div>
         </>
       )}
-      <p className={cn('flex flex-wrap items-center justify-center gap-x-2 text-[13px] leading-5 text-[var(--fu-ink-2)]', status !== 'failed' && 'mt-4')}>
+      <p className={cn('flex flex-wrap items-center justify-center gap-x-2 text-[12px] leading-5 text-[var(--fu-ink-2)]', status !== 'failed' && 'mt-4')}>
         {(usable || status === 'loading') && <LoaderCircle aria-hidden className="fu-spin size-3.5 shrink-0" />}
         {/* The countdown stays outside the live region so it is not read out every second. */}
         <span role="status">{message}</span>

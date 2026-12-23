@@ -30,7 +30,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
 
   return (
     <div className={cn('w-full text-[var(--fu-ink)]', className)} {...props}>
-      <div className="mb-2 flex justify-between gap-4 text-[13px] leading-5 text-[var(--fu-ink-2)]">
+      <div className="mb-2 flex justify-between gap-4 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">
         <span className="min-w-0 truncate">{beforeLabel}</span>
         <span className="min-w-0 truncate text-right">{afterLabel}</span>
       </div>
@@ -49,11 +49,11 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
         onPointerUp={stop}
         onPointerCancel={stop}
         onLostPointerCapture={stop}
-        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]"
+        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]"
       >
         <div role="group" aria-label={beforeLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>{before}</div>
         <div role="group" aria-label={afterLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>{after}</div>
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[var(--fu-ink)]" style={{ left: `${position}%` }} />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-[var(--fu-ink)] opacity-60" style={{ left: `${position}%` }} />
         <div
           ref={handle}
           role="slider"
@@ -77,7 +77,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
           }}
           // The grip stays fully inside the frame at both ends; the line shows the exact split.
           style={{ left: `clamp(22px, ${position}%, calc(100% - 22px))` }}
-          className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:size-11"
+          className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:size-11"
         >
           <ChevronsLeftRight aria-hidden className="size-4" />
         </div>

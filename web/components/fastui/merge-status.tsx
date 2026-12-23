@@ -36,18 +36,18 @@ export function MergeStatus({ status, label, reason, meta, resolver, action, cla
 
   return (
     <div
-      className={cn('flex min-h-10 w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)}
+      className={cn('flex min-h-10 w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-2.5 text-[13px] leading-5 text-[var(--fu-ink)]', className)}
       {...props}
     >
       <div role="status" className="flex min-w-0 flex-1 basis-52 items-center gap-2.5">
-        <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', toneSurface[stuck && person ? 'attention' : state.tone])}>{state.mark}</span>
+        <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[stuck && person ? 'attention' : state.tone])}>{state.mark}</span>
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
           <span className="min-w-0 [overflow-wrap:anywhere]">
-            <span className="block">{label ?? state.label}</span>
-            {reason && <span className="block text-[13px] text-[var(--fu-ink-2)]">{reason}</span>}
+            <span className="block font-medium">{label ?? state.label}</span>
+            {reason && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{reason}</span>}
           </span>
           {(owner || meta) && (
-            <span className="ml-auto text-right text-[13px] tabular-nums text-[var(--fu-ink-3)]">
+            <span className="ml-auto text-right text-[12px] tabular-nums text-[var(--fu-ink-3)]">
               {owner}
               {owner && meta && '，'}
               {meta}

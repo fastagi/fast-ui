@@ -182,7 +182,7 @@ export function Composer({
   return (
     <div className={cn('relative w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
       {open && (trigger.kind === 'mention' ? <MentionMenu {...menuProps} people={foundPeople} /> : <SlashMenu {...menuProps} commands={foundCommands} />)}
-      <div className="rounded-[12px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] pb-3 pl-[18px] pr-3.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
+      <div className="rounded-[14px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] pb-2.5 pl-4 pr-2.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
         {attachments.length > 0 && (
           <ul aria-label="附件" className="m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
             {attachments.map((file) => (
@@ -236,7 +236,7 @@ export function Composer({
         </div>
         <div className="mt-1.5 flex items-center gap-2.5">
           {tools}
-          <span id={`${id}-hint`} className={cn('min-w-0 flex-1 text-[13px] leading-5 text-[var(--fu-ink-2)]', failed ? 'text-[var(--fu-danger-fg)]' : !busy && warning && 'text-[var(--fu-warning-fg)]')}>{hint}</span>
+          <span id={`${id}-hint`} className={cn('min-w-0 flex-1 text-[12px] leading-5 text-[var(--fu-ink-2)]', failed ? 'text-[var(--fu-danger-fg)]' : !busy && warning && 'text-[var(--fu-warning-fg)]')}>{hint}</span>
           <span role="status" className="sr-only">{announced}</span>
           <Button
             size="icon"

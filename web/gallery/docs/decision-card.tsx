@@ -244,7 +244,7 @@ export function Example() {
     ] },
   ],
   whenToUse: ['agent 必须等人点头才能继续，比如装依赖、合并、追加预算', '选择不超过三个，而且一眼能看懂'],
-  whenNot: ['只是告诉你一件事，不需要决定，用通知', '选项很多或需要打字回答，用 QuestionBlock', '一次要处理很多件，用 DecisionQueue'],
+  whenNot: ['只是告诉你一件事，不需要决定，用 Toast', '选项很多或需要打字回答，用 QuestionBlock', '一次要处理很多件，用 DecisionQueue'],
   keyboard: [{ keys: 'Tab', action: '在依据和按钮之间移动' }, { keys: 'Enter / 空格', action: '选择，或展开依据' }, { keys: 'Esc', action: '退出再确认' }],
   forAgents: [
     '产品状态映射：needs_you → open，accepted → approved，denied → rejected，timeout → expired',

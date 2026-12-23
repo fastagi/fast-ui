@@ -37,11 +37,11 @@ export function PermissionScope({ legend = '允许到什么范围', options = de
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-2 text-[13px] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] has-[:disabled]:cursor-not-allowed motion-reduce:transition-none"
+            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[7px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-2 text-[13px] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] has-[:disabled]:cursor-not-allowed motion-reduce:transition-none"
           >
             <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <span className="block font-medium">{option.label}</span>
-              {option.description && <span id={`${id}-${option.value}`} className="block text-[13px] text-[var(--fu-ink-2)]">{option.description}</span>}
+              {option.description && <span id={`${id}-${option.value}`} className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{option.description}</span>}
             </span>
             <input
               type="radio"

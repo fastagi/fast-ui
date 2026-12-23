@@ -34,7 +34,7 @@ token systems. Roughly thirty status strings already collapse into five colors b
 ## Anti-goals
 
 - Copying third-party source without a license that allows it. affectUI's free items are MIT and
-  live unchanged, with their license, in `web/components/affectui`. Its Pro items may not appear in
+  live unchanged, with their license, in `web/components/kit`. Its Pro items may not appear in
   any component library, so they are neither copied nor rebuilt.
 - A component that needs a product's status strings to render. Mapping stays in the product.
 

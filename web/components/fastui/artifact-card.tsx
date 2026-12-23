@@ -37,15 +37,15 @@ export function ArtifactCard({ kind, name, description, status = 'ready', progre
   const line = status === 'ready' ? description : (statusText ?? (status === 'failed' ? '没有生成成功' : '正在准备'))
 
   return (
-    <Card padded={false} aria-busy={status === 'preparing' || undefined} className={cn('flex w-full items-center gap-3 px-4 py-3.5 text-[13px] leading-5', className)} {...props}>
-      <span className={cn('grid size-10 shrink-0 place-items-center rounded-[7px] bg-[var(--fu-fill)]', status === 'preparing' && 'fu-shimmer')}>
-        <Icon aria-hidden className="size-5 stroke-[1.8]" />
+    <Card padded={false} aria-busy={status === 'preparing' || undefined} className={cn('flex w-full items-center gap-3 py-3 pl-3 pr-4 text-[13px] leading-5', className)} {...props}>
+      <span className={cn('grid size-9 shrink-0 place-items-center rounded-[8px] bg-[var(--fu-side)] text-[var(--fu-ink-2)] shadow-[inset_0_0_0_0.5px_var(--fu-line)]', status === 'preparing' && 'fu-shimmer')}>
+        <Icon aria-hidden className="size-[18px] stroke-[1.8]" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="truncate font-medium" title={name}>{name}</div>
-        <div role="status" className={cn('text-[13px] [overflow-wrap:anywhere]', status === 'failed' ? 'text-[var(--fu-danger-fg)]' : 'text-[var(--fu-ink-2)]')}>{line}</div>
+        <div role="status" className={cn('text-[12px] leading-[18px] [overflow-wrap:anywhere]', status === 'failed' ? 'text-[var(--fu-danger-fg)]' : 'text-[var(--fu-ink-2)]')}>{line}</div>
         {status === 'preparing' && percent !== undefined && (
-          <div role="progressbar" aria-label={`${name}准备进度`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--fu-fill)]">
+          <div role="progressbar" aria-label={`${name}准备进度`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="mt-1.5 h-1 overflow-hidden rounded-full bg-[var(--fu-fill)]">
             <div className="h-full rounded-full bg-[var(--fu-meter)] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${percent}%` }} />
           </div>
         )}

@@ -36,7 +36,7 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
     <div role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <span id={`${id}-label`} className="font-medium">{label}</span>
-        <span id={`${id}-hint`} className="text-[13px] text-[var(--fu-ink-2)]">{loading ? '正在找合适的员工' : sorted.length > 1 && '最适合的排在前面'}</span>
+        <span id={`${id}-hint`} className="text-[12px] text-[var(--fu-ink-2)]">{loading ? '正在找合适的员工' : sorted.length > 1 && '最适合的排在前面'}</span>
       </div>
       {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[10px] bg-[var(--fu-fill)]" />)}
       {!loading && !sorted.length && <p className="py-3 text-[var(--fu-ink-2)]">{emptyText}</p>}
@@ -46,14 +46,14 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
           <label
             key={agent.id}
             className={cn(
-              'flex min-h-11 items-center gap-3 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-2 transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none',
+              'flex min-h-11 items-center gap-3 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] py-2.5 pl-3 pr-3.5 transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none',
               off ? 'cursor-not-allowed' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]',
             )}
           >
             <AgentAvatar name={agent.name} initial={agent.initial} src={agent.src} size={32} aria-hidden className={cn(off && 'opacity-60')} />
             <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <span className={cn('block font-medium', off && 'text-[var(--fu-ink-2)]')}>{agent.name}</span>
-              <span className="block text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{agent.unavailable || agent.reason}</span>
+              <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{agent.unavailable || agent.reason}</span>
             </span>
             <input
               type="radio"

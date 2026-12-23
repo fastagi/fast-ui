@@ -23,7 +23,7 @@ export function Card({ title, description, action, footer, selected = false, onS
     <div
       data-selected={selected || undefined}
       className={cn(
-        'rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
+        'rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
         onSelect && 'relative hover:[box-shadow:var(--fu-shadow-hover)]',
         selected && 'bg-[color-mix(in_srgb,var(--fu-ink)_3.5%,var(--fu-surface))] [box-shadow:var(--fu-shadow-on)] hover:[box-shadow:var(--fu-shadow-on)]',
         padded && 'p-4',

@@ -9,11 +9,11 @@ export function useCopy() {
     const timer = setTimeout(() => setState('idle'), 1600)
     return () => clearTimeout(timer)
   }, [state])
-  const copy = (text: string) => { copyText(text).then(() => setState('done'), () => setState('failed')) }
+  const copy = (text: string | Promise<string>) => { Promise.resolve(text).then(copyText).then(() => setState('done'), () => setState('failed')) }
   return [state, copy] as const
 }
 
-export function CopyButton({ text, label = '复制', done = '已复制', ...props }: Omit<ButtonProps, 'onClick' | 'children'> & { text: string; label?: string; done?: string }) {
+export function CopyButton({ text, label = '复制', done = '已复制', ...props }: Omit<ButtonProps, 'onClick' | 'children'> & { text: string | (() => string | Promise<string>); label?: string; done?: string }) {
   const [state, copy] = useCopy()
   const name = state === 'done' ? done : state === 'failed' ? '复制失败' : label
   return (
@@ -22,7 +22,7 @@ export function CopyButton({ text, label = '复制', done = '已复制', ...prop
       size="sm"
       aria-label={props.size === 'icon' ? name : undefined}
       icon={<CopyMark done={state === 'done'} className="size-3.5" />}
-      onClick={() => copy(text)}
+      onClick={() => copy(typeof text === 'string' ? text : text())}
       {...props}
     >
       {props.size === 'icon' ? null : <span aria-live="polite"><Roll>{name}</Roll></span>}

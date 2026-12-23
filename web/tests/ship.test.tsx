@@ -74,7 +74,7 @@ test('rollback progress blocks others, then reports done or offers retry', async
 
   rerender(view('done', 'v4'))
   expect(screen.getByRole('status').textContent).toBe('已退回到 v4')
-  expect(screen.getByText(/当前版本/).textContent).toBe('v4 当前版本')
+  expect(screen.getByText('当前版本').closest('li')?.textContent).toContain('v4')
 })
 
 test('folding never hides the live version', async () => {

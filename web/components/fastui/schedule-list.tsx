@@ -82,19 +82,19 @@ function ScheduleRow({ item, now, onRunNow, onPause, onResume }: { item: Schedul
   }
 
   return (
-    <li className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-2">
-      <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', toneSurface[mark.tone])}>
-        <Icon aria-hidden strokeWidth={2.4} className={cn('size-[13px]', !paused && lastResult === 'running' && 'fu-spin')} />
+    <li className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-2.5">
+      <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[mark.tone])}>
+        <Icon aria-hidden strokeWidth={2.4} className={cn('size-3', !paused && lastResult === 'running' && 'fu-spin')} />
       </span>
       <div className="min-w-0 flex-1 basis-44">
         <div className="truncate font-medium" title={title}>{title}</div>
-        <div aria-live="polite" className="break-words text-[13px] leading-[18px] text-[var(--fu-ink-2)]">
+        <div aria-live="polite" className="break-words text-[12px] leading-[18px] text-[var(--fu-ink-2)]">
           {paused ? (item.pausedBy ? `${item.pausedBy}暂停了它` : '已暂停') : `${item.schedule}，${item.lastDetail ?? marks[lastResult].detail}`}
           {failed && <span className="text-[var(--fu-danger-fg)]">，刚才没成功，再试一次</span>}
         </div>
       </div>
       <div className="ml-auto flex items-center gap-1.5">
-        {!paused && item.nextRunAt !== undefined && <span suppressHydrationWarning className="whitespace-nowrap text-[13px] tabular-nums text-[var(--fu-ink-3)]">下次：{when(item.nextRunAt, now)}</span>}
+        {!paused && item.nextRunAt !== undefined && <span suppressHydrationWarning className="whitespace-nowrap text-[12px] tabular-nums text-[var(--fu-ink-3)]">下次：{when(item.nextRunAt, now)}</span>}
         {canRun && onRunNow && (
           <Button variant="secondary" aria-label={`${lastResult === 'missed' ? '现在补跑' : '再跑一次'}：${title}`} loading={busy === 'run'} disabled={!!busy} onClick={() => call('run', onRunNow)}>
             {lastResult === 'missed' ? '现在补跑' : '再跑一次'}
@@ -132,12 +132,12 @@ export function ScheduleList({ items, onRunNow, onPause, onResume, loading = fal
   }, [timed])
 
   return (
-    <ul aria-busy={loading || undefined} className={cn('m-0 w-full min-w-0 list-none divide-y divide-[var(--fu-line)] overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] p-0 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <ul aria-busy={loading || undefined} className={cn('m-0 w-full min-w-0 list-none divide-y divide-[var(--fu-line)] overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] p-0 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       {loading ? (
         [0, 1, 2].map((i) => (
           <li key={i} className="flex min-h-14 items-center gap-2.5 px-4">
             {i === 0 && <span className="sr-only">正在加载</span>}
-            <span aria-hidden className="fu-shimmer size-[22px] shrink-0 rounded-full bg-[var(--fu-fill)]" />
+            <span aria-hidden className="fu-shimmer size-5 shrink-0 rounded-full bg-[var(--fu-fill)]" />
             <span aria-hidden className="fu-shimmer h-3.5 w-2/5 rounded bg-[var(--fu-fill)]" />
           </li>
         ))

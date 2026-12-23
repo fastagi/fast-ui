@@ -30,18 +30,18 @@ export function HandoffNote({ from, to, title = `${from.name}交给${to.name}`, 
   return (
     <Card
       title={
-        <span className="flex items-center gap-2.5 text-[13px] font-medium">
-          <AgentAvatar aria-hidden {...from} size={26} />
-          <ArrowRight aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
-          <AgentAvatar aria-hidden {...to} size={26} />
+        <span className="flex items-center gap-2 text-[13px] font-medium">
+          <AgentAvatar aria-hidden {...from} size={22} />
+          <ArrowRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)]" />
+          <AgentAvatar aria-hidden {...to} size={22} />
           <span className="min-w-0 break-words">{title}</span>
         </span>
       }
       {...props}
     >
-      <dl className="m-0 mt-1 flex flex-col gap-2.5 text-[13px] leading-5">
+      <dl className="m-0 mt-1 flex flex-col gap-2 border-t border-[var(--fu-line)] pt-3 text-[13px] leading-5">
         {rows.filter(([, items]) => items.length).map(([label, items]) => (
-          <div key={label} className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-2.5">
+          <div key={label} className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-2.5">
             <dt className="text-[var(--fu-ink-2)]">{label}</dt>
             {items.map((item, i) => <dd key={i} className="col-start-2 m-0 break-words">{item}</dd>)}
           </div>

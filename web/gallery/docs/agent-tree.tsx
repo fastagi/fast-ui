@@ -99,7 +99,7 @@ export function TreeWithDetail({ nodes }: { nodes: AgentTreeNode[] }) {
     ] },
   ],
   whenToUse: ['一个任务拆给了几个员工，要看全局', '找出是哪一支卡住了'],
-  whenNot: ['只有一个员工按顺序做，用时间线', '任务之间是依赖关系，不是派发关系'],
+  whenNot: ['只有一个员工按顺序做，用 RunTimeline', '任务之间是依赖关系，不是派发关系'],
   keyboard: [{ keys: '↑ / ↓', action: '上下移动' }, { keys: '→', action: '展开，已展开就进到第一个子任务' }, { keys: '←', action: '收起，已收起就回到上一级' }, { keys: 'Home / End', action: '到第一个或最后一个' }, { keys: 'Enter / 空格', action: '选中。没有 onSelect 时展开或收起' }],
   forAgents: [
     'children 表示谁派给谁，不表示先后顺序',

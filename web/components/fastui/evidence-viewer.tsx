@@ -44,7 +44,7 @@ function Output({ text, label }: { text: string; label: string }) {
         tabIndex={0}
         role="region"
         aria-label={label}
-        className="m-0 max-h-72 overflow-auto rounded-[7px] bg-[var(--fu-side)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-5 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
+        className="m-0 max-h-72 overflow-auto rounded-[7px] bg-[var(--fu-side)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[12px] leading-5 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
       >
         {(cut ? lines.slice(-TAIL) : lines).join('\n')}
       </pre>
@@ -64,7 +64,7 @@ function Body({ item }: { item: Evidence }) {
   return (
     <div className="flex flex-col gap-3">
       {item.cases && item.cases.length > 0 && (
-        <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px] leading-5">
+        <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[12px] leading-[18px]">
           {item.cases.map((test, i) => (
             <li key={i} className="flex items-baseline gap-3">
               <span className="min-w-0 flex-1 break-words">{test.name}</span>
@@ -91,7 +91,7 @@ export function EvidenceViewer({ items, defaultOpenId, flush = false, className,
   const uid = useId()
   const [open, setOpen] = useState<string | null>(defaultOpenId ?? null)
   return (
-    <div className={cn('w-full overflow-hidden text-[var(--fu-ink)]', !flush && 'rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]', className)} {...props}>
+    <div className={cn('w-full overflow-hidden text-[var(--fu-ink)]', !flush && 'rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]', className)} {...props}>
       {items.length === 0 && <p className={cn('m-0 text-[13px] text-[var(--fu-ink-2)]', !flush && 'px-4 py-5')}>还没有证据，先别当它做完了</p>}
       {items.map((item, i) => {
         const Icon = icons[item.kind]
@@ -103,22 +103,22 @@ export function EvidenceViewer({ items, defaultOpenId, flush = false, className,
               aria-expanded={expanded}
               aria-controls={`${uid}-${item.id}`}
               onClick={() => setOpen(expanded ? null : item.id)}
-              className={cn('flex min-h-10 w-full cursor-pointer items-center gap-2.5 py-2 text-left text-[13px] leading-5 hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', flush ? 'rounded-[7px] px-2' : 'px-4')}
+              className={cn('flex min-h-10 w-full cursor-pointer items-center gap-2.5 py-2 text-left text-[13px] leading-5 transition-colors hover:bg-[var(--fu-side)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', flush ? 'rounded-[7px] px-2' : 'px-4')}
             >
-              <Icon aria-hidden className="size-4 shrink-0" />
+              <Icon aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{item.title}</span>
-                {item.meta && <span className="block truncate text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{item.meta}</span>}
+                {item.meta && <span className="block truncate text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{item.meta}</span>}
               </span>
               {item.kind === 'test' ? (
-                <span className={cn('inline-flex shrink-0 items-center gap-1 text-[13px]', item.status === 'passed' ? 'text-[var(--fu-success-fg)]' : 'text-[var(--fu-danger-fg)]')}>
+                <span className={cn('inline-flex shrink-0 items-center gap-1 text-[12px]', item.status === 'passed' ? 'text-[var(--fu-success-fg)]' : 'text-[var(--fu-danger-fg)]')}>
                   {item.status === 'passed' ? <Check aria-hidden className="size-3.5" /> : <X aria-hidden className="size-3.5" />}
                   {item.status === 'passed' ? '通过' : '没过'}
                 </span>
               ) : (
-                <span className="shrink-0 text-[13px] text-[var(--fu-ink-3)]">{expanded ? '收起' : '查看'}</span>
+                <span className="shrink-0 text-[12px] text-[var(--fu-ink-3)]">{expanded ? '收起' : '查看'}</span>
               )}
-              <ChevronDown aria-hidden className={cn('size-4 shrink-0 text-[var(--fu-ink-3)] transition-transform motion-reduce:transition-none', expanded && 'rotate-180')} />
+              <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform motion-reduce:transition-none', expanded && 'rotate-180')} />
             </button>
             <div id={`${uid}-${item.id}`} className="fu-fold" data-open={expanded} inert={!expanded}>
               <div><div className={cn('pb-4 pt-1', flush ? 'px-2' : 'px-4')}>{expanded && <Body item={item} />}</div></div>

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -19,9 +20,49 @@ const registry: Plugin = {
   },
 }
 
+/** The names and summaries from gallery/kit, without the components themselves. */
+const kitList: Plugin = {
+  name: 'fastui-kit-list',
+  resolveId: (id) => (id === 'virtual:kit' ? '\0virtual:kit' : undefined),
+  load(id) {
+    if (id !== '\0virtual:kit') return
+    const folder = fileURLToPath(new URL('./gallery/kit/', import.meta.url))
+    const list = readdirSync(folder).sort().map((file) => {
+      // Sample data above the definition can hold the same field names.
+      const text = readFileSync(folder + file, 'utf8').split('defineKit({').at(-1)!
+      const doc = Object.fromEntries(['slug', 'name', 'title', 'summary'].map((field) => [field, text.match(new RegExp(`^  ${field}: '(.*)',$`, 'm'))?.[1]]))
+      if (Object.values(doc).includes(undefined) || `${doc.slug}.tsx` !== file) throw new Error(`gallery/kit/${file} needs slug, name, title and summary, each on its own line`)
+      this.addWatchFile(folder + file)
+      return doc
+    })
+    return `export default ${JSON.stringify(list)}`
+  },
+}
+
+/** Serves llms.txt and the Markdown pages in development. The build writes them as files. */
+const textPages: Plugin = {
+  name: 'fastui-text-pages',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use(async (request, response, next) => {
+      const path = (request.url ?? '').split('?')[0]
+      if (!/^\/(llms(-full)?|robots)\.txt$|^\/[\w/-]+\.md$/.test(path)) return next()
+      try {
+        const { textFiles } = await server.ssrLoadModule('/entry-server.tsx')
+        const text = textFiles(false)[path]
+        if (!text) return next()
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        response.end(await text())
+      } catch (error) {
+        next(error)
+      }
+    })
+  },
+}
+
 export default defineConfig({
   root: fileURLToPath(new URL('./gallery', import.meta.url)),
-  plugins: [react(), tailwindcss(), registry],
+  plugins: [react(), tailwindcss(), registry, kitList, textPages],
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '') } },
   server: { port: 5180, strictPort: true, fs: { allow: ['..'] } },
   build: { outDir: '../dist', emptyOutDir: true },

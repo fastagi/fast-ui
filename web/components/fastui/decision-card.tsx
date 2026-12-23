@@ -276,7 +276,7 @@ export function DecisionFrame({ label, outcome, className, children, ...props }:
   const held = useHeldFocus<HTMLDivElement>()
   const box = useSmoothHeight<HTMLDivElement>(!!outcome)
   return (
-    <article className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+    <article className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
       <div ref={box}><div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[8px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
         <div hidden={!!outcome}>{children}</div>
         <div role="status" className={outcome ? 'px-5 py-2.5' : undefined}>{outcome}</div>
@@ -325,13 +325,13 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
 
   return (
     <DecisionFrame label={title} data-state={state !== 'open' ? state : sending ? 'sending' : (value?.outcome ?? 'open')} outcome={outcome} {...props}>
-      <div className="fu-in flex flex-col gap-3.5 p-[22px]">
+      <div className="fu-in flex flex-col gap-3.5 p-5">
         <div className="flex items-center gap-2.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">
-          <span aria-hidden className={cn('grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-4', toneSurface.attention)}>{icon}</span>
+          <span aria-hidden className={cn('grid size-6 shrink-0 place-items-center rounded-[7px] [&_svg]:size-3.5', toneSurface.attention)}>{icon}</span>
           <span className="min-w-0 truncate">{kind}</span>
-          {meta && <span className="ml-auto shrink-0 text-[var(--fu-ink-3)]">{meta}</span>}
+          {meta && <span className="ml-auto shrink-0 text-[12px] text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
-        <h3 className="m-0 text-[15px] font-medium leading-[22px] [overflow-wrap:anywhere]">{title}</h3>
+        <h3 className="m-0 text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
         {context && <div className="text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
         {children}
         {evidence && (
@@ -348,7 +348,7 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
             <div className="fu-fold" data-open={showEvidence}>
               {/* visibility keeps folded links out of the tab order */}
               <div className={cn('transition-[visibility] duration-[240ms] motion-reduce:transition-none', !showEvidence && 'invisible')}>
-                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[7px] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
+                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[7px] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[12px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
               </div>
             </div>
           </div>

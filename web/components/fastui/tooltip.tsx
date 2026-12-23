@@ -42,7 +42,7 @@ export function Tooltip({ label, shortcut, side = 'top', children, className }: 
             className={cn('fu-float z-50 max-w-[min(240px,calc(100vw-16px))] break-words rounded-[6px] bg-[var(--fu-ink)] px-2 py-1 text-xs font-medium leading-4 text-[var(--fu-bg)]', className)}
           >
             {label}
-            {shortcut && <> <kbd className="ml-1 font-[family-name:var(--fu-mono)] text-[13px] opacity-80">{shortcut}</kbd></>}
+            {shortcut && <> <kbd className="ml-1 font-[family-name:var(--fu-mono)] text-[11px] opacity-80">{shortcut}</kbd></>}
           </Radix.Content>
         </Radix.Portal>
       </Radix.Root>

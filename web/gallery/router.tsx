@@ -2,6 +2,10 @@ import { useSyncExternalStore, type ComponentProps } from 'react'
 
 const changed = 'fastui:navigate'
 
+let serverPath = '/'
+/** Only for building pages. */
+export const setServerPath = (path: string) => { serverPath = path }
+
 export function navigate(to: string) {
   history.pushState(null, '', to)
   window.dispatchEvent(new Event(changed))
@@ -19,6 +23,7 @@ export function usePath() {
       }
     },
     () => location.pathname,
+    () => serverPath,
   )
 }
 

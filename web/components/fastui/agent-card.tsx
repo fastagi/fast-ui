@@ -42,10 +42,10 @@ export function AgentCard({ name, role, status, statusLabel, task, used, capacit
   return (
     <Card className={cn('w-full min-w-0', className)} {...props}>
       <div className="flex items-center gap-3 text-[13px] leading-5">
-        <AgentAvatar aria-hidden name={name} src={avatarSrc} size={40} />
+        <AgentAvatar aria-hidden name={name} src={avatarSrc} size={36} />
         <div className="min-w-0 flex-1">
           <div className="truncate font-medium" title={name}>{name}</div>
-          {role && <div className="truncate text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{role}</div>}
+          {role && <div className="truncate text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{role}</div>}
         </div>
         <StatusBadge aria-live="polite" tone={state.tone}>{statusLabel ?? state.label}</StatusBadge>
       </div>
@@ -53,12 +53,12 @@ export function AgentCard({ name, role, status, statusLabel, task, used, capacit
         {onOpenTask ? (
           <button type="button" onClick={onOpenTask} className="-my-1 inline-flex min-w-0 cursor-pointer items-center gap-0.5 rounded-md py-1 text-left hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11">
             <span className="truncate">{line}</span>
-            <ChevronRight aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
+            <ChevronRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)]" />
           </button>
         ) : (
           <span className="min-w-0 truncate">{line}</span>
         )}
-        <span className={cn('ml-auto shrink-0 tabular-nums text-[var(--fu-ink-3)]', used > capacity && 'text-[var(--fu-warning-fg)]')}>
+        <span className={cn('ml-auto shrink-0 text-[12px] tabular-nums text-[var(--fu-ink-3)]', used > capacity && 'text-[var(--fu-warning-fg)]')}>
           {capacity === 0 && used === 0 ? '不接任务' : `${used}/${capacity} 个任务`}
           {used > capacity && `，超出 ${used - capacity} 个`}
         </span>

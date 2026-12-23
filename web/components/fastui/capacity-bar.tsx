@@ -19,9 +19,9 @@ export function CapacitySlots({ used, capacity, className, ...props }: CapacityS
   const filled = used >= capacity ? cells : Math.min(cells - 1, Math.ceil(used / perCell))
   const over = Math.min(maxCells, Math.ceil(Math.max(0, used - capacity) / perCell))
   return (
-    <span aria-hidden className={cn('grid grid-cols-[repeat(auto-fit,minmax(10px,1fr))] gap-1', className)} {...props}>
+    <span aria-hidden className={cn('grid grid-cols-[repeat(auto-fit,minmax(10px,1fr))] gap-[3px]', className)} {...props}>
       {Array.from({ length: cells + over }, (_, i) => (
-        <span key={i} className={cn('h-2.5 rounded transition-colors duration-[300ms] motion-reduce:transition-none', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
+        <span key={i} className={cn('h-1.5 rounded-full transition-colors duration-[300ms] motion-reduce:transition-none', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
       ))}
     </span>
   )
@@ -41,7 +41,7 @@ export function CapacityBar({ used, capacity, label, className, ...props }: Capa
     <div className={cn('flex w-full min-w-0 items-center gap-3 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       {label && <span className="w-24 shrink-0 truncate" title={typeof label === 'string' ? label : undefined}>{label}</span>}
       <CapacitySlots used={used} capacity={capacity} className="min-w-0 flex-1" />
-      <span className="shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-2)]">
+      <span className="shrink-0 text-[12px] tabular-nums text-[var(--fu-ink-2)]">
         {capacity === 0 && !over ? state : `${used}/${capacity}`}
         {over > 0 ? <span className="ml-1.5 text-[var(--fu-warning-fg)]">{state}</span> : capacity > 0 && <span className="sr-only">，{state}</span>}
       </span>

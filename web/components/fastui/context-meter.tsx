@@ -46,9 +46,9 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
   return (
     <Card className={cn('w-full', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="text-2xl font-medium leading-8 tabular-nums"><Roll>{`${percent}%`}</Roll></span>
+        <span className="text-[26px] font-medium leading-8 tracking-[-0.02em] tabular-nums"><Roll>{`${percent}%`}</Roll></span>
         {full ? <StatusBadge tone="danger">已满</StatusBadge> : near && <StatusBadge tone="warning">快满了</StatusBadge>}
-        <span className="ml-auto text-[13px] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
+        <span className="ml-auto text-[12px] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
       </div>
       <div
         role="meter"
@@ -57,23 +57,23 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
         aria-valuemax={100}
         aria-valuenow={Math.min(100, percent)}
         aria-valuetext={`已用 ${percent}%，${amount}`}
-        className="relative mb-3.5 mt-3 flex h-2 gap-0.5"
+        className="relative mb-3.5 mt-3 flex h-1.5 gap-0.5"
       >
         {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
         {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)] transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
-        {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-0.5 rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
+        {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-px rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
       </div>
       {segments.length > 0 && (
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[13px] leading-5">
+        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[12px] leading-[18px]">
           {segments.map((s, i) => (
             <li key={s.label} className="inline-flex items-center gap-1.5">
-              <span aria-hidden className={cn('size-2 rounded-full', fillAt(i))} />
-              {s.label} <span className="tabular-nums">{formatTokens(Math.max(0, s.tokens))}</span>
+              <span aria-hidden className={cn('size-1.5 rounded-full', fillAt(i))} />
+              {s.label} <span className="tabular-nums text-[var(--fu-ink-2)]">{formatTokens(Math.max(0, s.tokens))}</span>
             </li>
           ))}
         </ul>
       )}
-      {sentence && <p className="mt-3 text-[13px] leading-5 text-[var(--fu-ink-2)]">{sentence}</p>}
+      {sentence && <p className="mt-2.5 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{sentence}</p>}
     </Card>
   )
 }

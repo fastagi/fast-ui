@@ -9,7 +9,7 @@
     "tokens": "node scripts/build-tokens.mjs",
     "registry": "node scripts/build-registry.mjs",
     "dev": "pnpm tokens && pnpm registry && vite",
-    "build": "pnpm tokens && pnpm registry && pnpm typecheck && vite build",
+    "build": "pnpm tokens && pnpm registry && pnpm typecheck && vite build && node scripts/build-pages.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

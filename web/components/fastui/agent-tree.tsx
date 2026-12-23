@@ -95,11 +95,11 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
     e.preventDefault()
   }
 
-  const frame = 'w-full rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[13px] text-[var(--fu-ink)]'
+  const frame = 'w-full rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[13px] text-[var(--fu-ink)]'
   if (!nodes.length) return <p className={cn(frame, 'px-4 py-3.5 leading-5 text-[var(--fu-ink-2)]', className)}>{emptyText}</p>
 
   return (
-    <ul ref={listRef} role="tree" aria-label={label} className={cn(frame, 'm-0 list-none overflow-hidden p-0', className)} {...props}>
+    <ul ref={listRef} role="tree" aria-label={label} className={cn(frame, 'm-0 list-none overflow-hidden p-1.5', className)} {...props}>
       {rows.map(({ node, level, index, size }, i) => {
         const branch = Boolean(node.children?.length)
         const open = branch && !collapsed.has(node.id)
@@ -119,15 +119,16 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
             onFocus={() => setActiveId(node.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
             onClick={() => activate(node)}
-            style={{ paddingLeft: 12 + Math.min(level - 1, 6) * 24 }}
+            style={{ paddingLeft: 8 + Math.min(level - 1, 6) * 22 }}
             className={cn(
-              'flex min-h-10 select-none items-center gap-2.5 py-2 pr-4 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none',
-              i > 0 && 'border-t border-[var(--fu-line)]',
-              level > 1 && 'fu-in',
+              'flex min-h-9 select-none rounded-[7px] items-center gap-2.5 relative py-1.5 pr-2.5 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none',
+                            level > 1 && 'fu-in',
               (onSelect || branch) && 'cursor-pointer hover:bg-[var(--fu-side)]',
               onSelect && node.id === selectedId && 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]',
             )}
           >
+            {/* One faint line per level shows which branch a row belongs to. */}
+            {Array.from({ length: Math.min(level - 1, 6) }, (_, depth) => <span key={depth} aria-hidden className="absolute inset-y-0 w-px bg-[var(--fu-line)]" style={{ left: 16 + depth * 22 }} />)}
             <span
               aria-hidden
               className="-mx-1 grid size-6 shrink-0 place-items-center text-[var(--fu-ink-3)] pointer-coarse:-mx-3.5 pointer-coarse:size-11"
@@ -136,10 +137,10 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
               {branch && <ChevronRight className={cn('size-3.5 transition-transform duration-[160ms] motion-reduce:transition-none', open && 'rotate-90')} />}
             </span>
             <Mark status={node.status} />
-            <span title={node.title} className="min-w-0 flex-1 truncate">{node.title}</span>
+            <span title={node.title} className={cn('min-w-0 flex-1 truncate', level === 1 && 'font-medium')}>{node.title}</span>
             {waiting > 0 && <StatusBadge tone="attention">{waiting} 个等你</StatusBadge>}
             {failed > 0 && <StatusBadge tone="danger">{failed} 个失败</StatusBadge>}
-            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[13px] text-[var(--fu-ink-3)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
+            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[12px] text-[var(--fu-ink-3)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
           </li>
         )
       })}

@@ -2,16 +2,32 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 
 const at = (p) => new URL(p, import.meta.url)
-const base = (process.env.REGISTRY_URL ?? 'http://localhost:5180/r').replace(/\/$/, '')
+const site = (process.env.SITE_URL ?? 'http://localhost:5180').replace(/\/$/, '')
+const base = `${site}/r`
 const pkg = JSON.parse(readFileSync(at('../package.json'), 'utf8'))
 const out = at('../gallery/public/r/')
 // Primitives and agent components, then whole pages built from them.
 const dirs = ['fastui', 'blocks']
-const item = (name, rest) =>
+// The summaries people read on the site, by install name.
+const summaries = new Map()
+for (const [folder, suffix, key] of [['docs', '', 'source'], ['kit', '-clean', 'slug']]) {
+  for (const file of readdirSync(at(`../gallery/${folder}/`))) {
+    const text = readFileSync(at(`../gallery/${folder}/${file}`), 'utf8').split('defineKit({').at(-1)
+    const read = (field) => text.match(new RegExp(`^  ${field}: '(.*)',$`, 'm'))?.[1]
+    const name = read(key) + suffix
+    if (!read('summary') || !read(key)) throw new Error(`gallery/${folder}/${file} needs a one-line ${key} and summary`)
+    summaries.set(name, summaries.has(name) ? `${summaries.get(name)} ${read('summary')}` : read('summary'))
+  }
+}
+const index = []
+const item = (name, given) => {
+  const rest = { description: summaries.get(name), ...given }
+  index.push({ name, ...rest, files: rest.files.map(({ content: _, ...file }) => file) })
   writeFileSync(
     new URL(`${name}.json`, out),
     JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', name, ...rest }, null, 2),
   )
+}
 
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
@@ -52,14 +68,16 @@ for (const [name, folder] of folderOf) {
     files: [{ path, type: 'registry:component', target: path, content }],
   })
 }
-// Free affectUI components (MIT), shipped unchanged. The license travels with every file.
-const originals = readdirSync(at('../components/affectui/')).filter((f) => f.endsWith('.tsx'))
-const license = { path: 'components/affectui/LICENSE', type: 'registry:file', target: 'components/affectui/LICENSE', content: readFileSync(at('../components/affectui/LICENSE'), 'utf8') }
-for (const file of originals) {
-  const path = `components/affectui/${file}`
+// MIT components from another project, shipped unchanged. The license travels with every file.
+const kit = readdirSync(at('../components/kit/')).filter((f) => f.endsWith('.tsx'))
+const license = { path: 'components/kit/LICENSE', type: 'registry:file', target: 'components/kit/LICENSE', content: readFileSync(at('../components/kit/LICENSE'), 'utf8') }
+for (const file of kit) {
+  const path = `components/kit/${file}`
   item(file.slice(0, -4), {
     type: 'registry:component',
     files: [{ path, type: 'registry:component', target: path, content: readFileSync(at(`../${path}`), 'utf8') }, license],
   })
 }
-console.log(`registry: ${folderOf.size + originals.length} items written`)
+// The catalog that shadcn's own search and MCP server read.
+writeFileSync(new URL('registry.json', out), JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'fastui', homepage: site, items: index }, null, 2))
+console.log(`registry: ${folderOf.size + kit.length} items written`)

@@ -88,7 +88,7 @@ export function WaitingForLogs() {
     ] },
   ],
   whenToUse: ['看一条命令的实时输出', '排查失败时翻原始日志'],
-  whenNot: ['给不看代码的人看进展，用时间线', '分开看每次工具调用，用工具活动'],
+  whenNot: ['给不看代码的人看进展，用 RunTimeline', '分开看每次工具调用，用 ToolActivity'],
   keyboard: [{ keys: '↑ / ↓', action: '焦点在日志里时滚动，往上翻会停止跟随' }, { keys: 'End', action: '回到最新一行，恢复跟随' }],
   forAgents: [
     'text 里不要再写 $、✓、✗，用 level 表示',

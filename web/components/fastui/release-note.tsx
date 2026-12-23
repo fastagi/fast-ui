@@ -98,9 +98,9 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
   return (
     <Card className={cn('w-full px-5 py-5', className)} {...props}>
       <div className="flex min-h-8 flex-wrap items-center gap-2">
-        <h3 className="m-0 min-w-0 text-[15px] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
+        <h3 className="m-0 min-w-0 text-[14px] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
         <StatusBadge tone={status === 'published' ? 'success' : 'neutral'} icon={status === 'published' ? undefined : false}>{status === 'published' ? '已发布' : '草稿'}</StatusBadge>
-        {meta && <span className="text-[13px] text-[var(--fu-ink-3)]">{meta}</span>}
+        {meta && <span className="text-[12px] text-[var(--fu-ink-3)]">{meta}</span>}
         {status === 'draft' && !editing && (
           <div className="ml-auto flex gap-2">
             {onSave && <Button ref={editButton} variant="secondary" disabled={busy !== null} onClick={() => { setError(''); setEdit({ text: saved, base: saved }) }}>修改</Button>}
@@ -119,7 +119,7 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
             readOnly={busy === 'save'}
             onChange={(event) => { setEdit({ ...edit, text: event.target.value }); setLeaving(false) }}
             rows={Math.min(12, Math.max(4, edit.text.split('\n').length + 1))}
-            className="block w-full resize-y rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[14px] leading-[27px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
+            className="block w-full resize-y rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[13px] leading-6 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
           />
           {saved !== edit.base && <p role="status" className="m-0 mt-2 text-[13px] leading-5 text-[var(--fu-warning-fg)]">你修改的时候，草稿被更新过。现在保存会盖掉那次更新。</p>}
           <div className="mt-3 flex min-h-8 flex-wrap items-center justify-end gap-2">
@@ -138,11 +138,11 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
           </div>
         </div>
       ) : items.length ? (
-        <ul className="m-0 mt-3.5 list-disc pl-5 text-[14px] leading-[27px] marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
+        <ul className="m-0 mt-3.5 list-disc pl-5 text-[13px] leading-6 marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
           {items.map((item, i) => <li key={i}>{item}</li>)}
         </ul>
       ) : (
-        <p className="m-0 mt-3.5 text-[14px] leading-[27px] text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
+        <p className="m-0 mt-3.5 text-[13px] leading-6 text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
       )}
       {error && <p role="alert" className="m-0 mt-3 text-[13px] leading-5 text-[var(--fu-danger-fg)]">{error}</p>}
     </Card>

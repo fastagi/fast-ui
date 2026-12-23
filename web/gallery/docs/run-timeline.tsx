@@ -155,7 +155,7 @@ export function FailedRun() {
     ] },
   ],
   whenToUse: ['看一次运行走到哪一步', '复盘一次跑完的任务，逐步回放', '展示需求或任务的历史经过'],
-  whenNot: ['只想说它现在在干什么，用思考状态', '要看每一次工具调用，用工具活动', '步骤之间没有先后，用清单'],
+  whenNot: ['只想说它现在在干什么，用 ThinkingIndicator', '要看每一次工具调用，用 ToolActivity', '步骤之间没有先后，用清单'],
   keyboard: [{ keys: '← / →', action: '焦点在拖动条上时，前后移动一步' }, { keys: 'Home / End', action: '跳到开头或结尾' }, { keys: '空格', action: '焦点在播放按钮上时，播放或暂停' }],
   forAgents: [
     '后端状态先映射到这六个：pending、active、waiting、done、skipped、failed',

@@ -44,9 +44,9 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
     <div className={cn('flex h-full min-h-0 flex-col bg-[var(--fu-bg)] text-[var(--fu-ink)] md:flex-row', className)} {...props}>
       <div className="hidden w-[208px] shrink-0 flex-col gap-1 overflow-y-auto bg-[var(--fu-side)] px-2.5 py-4 md:flex">
         <div className="px-3 pb-3.5 text-[13px] font-medium leading-5">{brand}</div>
-        <nav aria-label="主导航" className="flex flex-col gap-1">
+        <nav aria-label="主导航" className="flex flex-col gap-px">
           {nav.map((item) => (
-            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('flex min-h-10 items-center gap-2.5 rounded-[7px] px-3 text-[13px] hover:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4', item.id === current && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
+            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('flex min-h-8 items-center gap-2.5 rounded-[7px] px-3 text-[13px] transition-colors motion-reduce:transition-none hover:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4', item.id === current && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
               {item.icon}
               {item.label}
               {!!item.count && <Count n={item.count} className="ml-auto" />}
@@ -55,10 +55,10 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
         </nav>
         {!!team?.length && (
           <section aria-label="团队" className="pt-4">
-            <h2 className="m-0 px-3 pb-1 text-[13px] font-normal leading-5 text-[var(--fu-ink-2)]">团队</h2>
+            <h2 className="m-0 px-3 pb-1 text-[12px] font-normal leading-5 text-[var(--fu-ink-2)]">团队</h2>
             {team.map((member) => (
               <div key={member.name} className="flex min-h-8 items-center gap-2 px-3 text-[13px]">
-                <AgentAvatar name={member.name} size={24} />
+                <AgentAvatar name={member.name} size={20} />
                 <span className="min-w-0 truncate">{member.name}</span>
                 <StatusDot tone={member.tone} label={member.status} className="ml-auto" />
               </div>
@@ -89,7 +89,7 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
 }
 
 function Count({ n, className }: { n: number; className?: string }) {
-  return <span className={cn('grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1.5 text-[13px] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : n}</span>
+  return <span className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1 text-[11px] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : n}</span>
 }
 
 /** What every page needs besides its data. */
@@ -113,7 +113,7 @@ export function Page({ title, action, loading, error, onRetry, className, childr
   return (
     <div className={cn('mx-auto max-w-[920px] px-4 pb-12 pt-6 md:px-8 md:pt-7', className)}>
       <div className="mb-5 flex min-h-8 items-center gap-3">
-        <h1 className="m-0 text-[18px] font-medium leading-7">{title}</h1>
+        <h1 className="m-0 text-[17px] font-medium leading-7 tracking-[-0.01em]">{title}</h1>
         {!loading && !error && action && <div className="ml-auto">{action}</div>}
       </div>
       {loading ? (
@@ -132,8 +132,8 @@ export function Page({ title, action, loading, error, onRetry, className, childr
 
 export function PageSection({ title, count, tone, children, className }: { title: string; count?: number; tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('mt-8 first:mt-0', className)}>
-      <h2 className="m-0 mb-3 flex items-center gap-2 text-[13px] font-medium leading-5">
+    <section className={cn('mt-7 first:mt-0', className)}>
+      <h2 className="m-0 mb-2.5 flex items-center gap-2 text-[13px] font-medium leading-5">
         {tone && <StatusDot tone={tone} pulse={false} />}
         {title}
         {count !== undefined && <span className="font-normal tabular-nums text-[var(--fu-ink-3)]">{count}</span>}

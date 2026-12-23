@@ -61,9 +61,9 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
   if (author === 'person') {
     return (
       <article {...root} className={cn('fu-in flex flex-col items-end gap-1.5 text-[var(--fu-ink)]', className)}>
-        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[18px] bg-[var(--fu-fill)] px-4 py-2.5 text-[14px] leading-6">{text}</div>}
+        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[16px] rounded-br-[5px] bg-[var(--fu-soft)] px-3.5 py-2 text-[13px] leading-[22px] text-[var(--fu-on-soft)]">{text}</div>}
         {children && <div className="min-w-0 max-w-[80%]">{children}</div>}
-        {time && <span className="text-[13px] leading-5 tabular-nums text-[var(--fu-ink-2)]">{time}</span>}
+        {time && <span className="text-[12px] leading-[18px] tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
         {note}
       </article>
     )
@@ -74,9 +74,9 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2 text-[13px] leading-5">
           <span className="min-w-0 truncate font-medium">{name}</span>
-          {time && <span className="shrink-0 tabular-nums text-[var(--fu-ink-2)]">{time}</span>}
+          {time && <span className="shrink-0 text-[12px] tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
         </div>
-        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[14px] leading-[26px]" />}
+        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[13px] leading-[23px]" />}
         {streaming && !text && <span className="sr-only">正在回复</span>}
         {children && <div className="mt-2.5">{children}</div>}
         {note}

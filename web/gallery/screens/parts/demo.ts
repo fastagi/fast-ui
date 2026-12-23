@@ -44,7 +44,7 @@ export function setDemo(next: Partial<Demo>) {
   listeners.forEach((fn) => fn())
 }
 export const resetDemo = (mode: DemoState = 'ready') => setDemo({ ...fresh(demo.version + 1, mode), opened: undefined })
-export const useDemo = () => useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn) }, () => demo)
+export const useDemo = () => useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn) }, () => demo, () => demo)
 
 const clock = () => new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false })
 

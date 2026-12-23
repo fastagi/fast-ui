@@ -24,11 +24,11 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'children'> {
 /** The bar itself. Most products only need ToastProvider and useToast. */
 export function Toast({ message, tone = 'neutral', action, onClose, closeLabel = '关闭', className, ...props }: ToastProps) {
   const control =
-    'inline-flex h-7 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current pointer-coarse:h-11'
+    'inline-flex h-7 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[7px] text-[12px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current pointer-coarse:h-11'
   return (
     <div
       className={cn(
-        'fu-in flex min-h-10 w-full items-center gap-2 rounded-[10px] py-1.5 pl-[18px] pr-2 text-[13px] leading-5 [box-shadow:var(--fu-shadow-pop)]',
+        'fu-in flex min-h-10 w-full items-center gap-2 rounded-[10px] py-1.5 pl-4 pr-1.5 text-[13px] leading-5 [box-shadow:var(--fu-shadow-pop)]',
         tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-ink)] text-[var(--fu-bg)]',
         className,
       )}
@@ -36,13 +36,13 @@ export function Toast({ message, tone = 'neutral', action, onClose, closeLabel =
     >
       <span className="min-w-0 flex-1 break-words">{message}</span>
       {action && (
-        <button type="button" onClick={action.onClick} className={cn(control, 'px-3.5', tone === 'danger' ? 'bg-[var(--fu-surface)]' : 'bg-[color-mix(in_srgb,var(--fu-bg)_14%,transparent)]')}>
+        <button type="button" onClick={action.onClick} className={cn(control, 'px-2.5', tone === 'danger' ? 'bg-[var(--fu-surface)]' : 'bg-[color-mix(in_srgb,var(--fu-bg)_14%,transparent)]')}>
           {action.label}
         </button>
       )}
       {onClose && (
-        <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(control, 'w-9 pointer-coarse:w-11')}>
-          <X aria-hidden className="size-4" />
+        <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(control, 'w-7 opacity-70 transition-opacity hover:opacity-100 motion-reduce:transition-none pointer-coarse:w-11')}>
+          <X aria-hidden className="size-3.5" />
         </button>
       )}
     </div>

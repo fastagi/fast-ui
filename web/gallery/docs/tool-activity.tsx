@@ -125,7 +125,7 @@ export function Connecting() {
     ] },
   ],
   whenToUse: ['显示智能体读了什么、改了什么、跑了什么', '排查失败，要看到当时的输入和输出'],
-  whenNot: ['只想看大步骤，用时间线', '一条命令的连续输出，用实时日志', '几千条调用一次全放，先分页'],
+  whenNot: ['只想看大步骤，用 RunTimeline', '一条命令的连续输出，用 LogStream', '几千条调用一次全放，先分页'],
   keyboard: [{ keys: 'Tab', action: '在每次调用之间移动' }, { keys: 'Enter / 空格', action: '展开或收起这次调用' }],
   forAgents: [
     '工具名映射到 kind：读文件 read，写文件 edit，跑命令 execute，查找 search，其余 other 并写 label',

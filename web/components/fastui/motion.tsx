@@ -4,12 +4,14 @@ import { Check, Copy } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Text that rolls to its new value. Nothing moves until it changes for the first time. */
+/** Text that rolls to its new value. Nothing moves until it changes for the first time, and quick changes, such as dragging, don't restart it. */
 export function Roll({ children, className }: { children: string | number; className?: string }) {
-  const [first] = useState(children)
-  const [moved, setMoved] = useState(false)
-  if (!moved && children !== first) setMoved(true)
-  return <span key={children} className={cn('inline-block', moved && 'fu-roll', className)}>{children}</span>
+  const [last, setLast] = useState({ text: children, at: 0, turn: 0 })
+  if (children !== last.text) {
+    const at = performance.now()
+    setLast({ text: children, at, turn: last.turn + (at - last.at > 300 ? 1 : 0) })
+  }
+  return <span key={last.turn} className={cn('inline-block', last.turn > 0 && 'fu-roll', className)}>{children}</span>
 }
 
 /** Copies text, also where the page may not use the clipboard API, such as embedded views and plain http. */

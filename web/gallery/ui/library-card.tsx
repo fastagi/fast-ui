@@ -39,7 +39,7 @@ export interface LibraryCardProps {
   name: string
   summary: string
   /** What the round button copies. */
-  code: () => string
+  code: () => string | Promise<string>
   /** Width the preview is laid out at before it is scaled down. */
   width?: number
   /** For the first rows: there from the start, without the fade. */
@@ -50,23 +50,22 @@ export interface LibraryCardProps {
 export function LibraryCard({ href, title, name, summary, code, width, eager = false, children }: LibraryCardProps) {
   const root = useRef<HTMLLIElement>(null)
   const [near, setNear] = useState(eager)
-  const [visible, setVisible] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const [state, copy] = useCopy()
 
   useEffect(() => {
     // Mounted a little early, played only on screen, so a long page stays light.
     const mount = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); mount.disconnect() } }, { rootMargin: '300px' })
-    const play = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
+    const play = new IntersectionObserver(([entry]) => setPlaying(entry.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches), { threshold: 0.35 })
     mount.observe(root.current!)
     play.observe(root.current!)
     return () => { mount.disconnect(); play.disconnect() }
   }, [])
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   return (
     <li ref={root} className="group relative flex flex-col rounded-[14px] bg-[var(--fu-surface)] p-1.5 [box-shadow:var(--fu-shadow)] transition-[box-shadow] duration-200 hover:[box-shadow:var(--fu-shadow-hover)]">
-      <div inert className="h-[208px] rounded-[9px] bg-[var(--fu-bg)] shadow-[inset_0_0_0_0.5px_var(--fu-line)]">
-        {near && <Playing value={visible && !still}><Boundary><div className={cn('h-full', !eager && 'fu-in')}><Fit width={width}>{children}</Fit></div></Boundary></Playing>}
+      <div inert className="h-[208px] rounded-[9px] bg-[var(--fu-side)] shadow-[inset_0_0_0_0.5px_var(--fu-line)]">
+        {near && <Playing value={playing}><Boundary><div className={cn('h-full', !eager && 'fu-in')}><Fit width={width}>{children}</Fit></div></Boundary></Playing>}
       </div>
       <div className="flex items-center gap-3 py-2.5 pl-2.5 pr-1.5">
         <div className="min-w-0 flex-1">

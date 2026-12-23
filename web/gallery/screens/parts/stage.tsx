@@ -3,12 +3,14 @@ import { useState, type ReactNode } from 'react'
 import { AppFrame, type FrameNavItem } from '@/components/blocks/app-frame'
 import { Button } from '@/components/fastui/button'
 import { navigate } from '../../router'
-import { Code } from '../../ui/code'
+import { LazyCode } from '../../ui/code'
+import { installCommand } from '../../site'
 import { CopyButton } from '../../ui/copy'
+import { useManager } from '../../ui/install'
 import { Logo } from '../../ui/shell'
 import { resetDemo, setDemo, useDemo, type DemoState } from './demo'
 
-const sources = import.meta.glob<string>('../../../components/blocks/*.tsx', { eager: true, query: '?raw', import: 'default' })
+const sources = import.meta.glob<string>('../../../components/blocks/*.tsx', { query: '?raw', import: 'default' })
 const modes: [DemoState, string][] = [['ready', '正常'], ['loading', '加载中'], ['empty', '空'], ['offline', '断网'], ['error', '出错']]
 
 /** The demo bar, then the page inside a real app frame. Only the frame and the page ship to products. */
@@ -34,10 +36,10 @@ export function Stage({ slug, block, children }: { slug: string; block: string; 
         <Button variant="ghost" size="sm" icon={<RotateCcw aria-hidden className="size-4" />} onClick={() => resetDemo(mode)}>重来</Button>
         <div className="ml-auto flex shrink-0 gap-2">
           <Button variant="ghost" size="sm" aria-pressed={code} onClick={() => setCode(!code)}>{code ? '看页面' : '看源码'}</Button>
-          <CopyButton variant="outline" text={`pnpm dlx shadcn@latest add ${location.origin}/r/${block}.json`} label="复制安装命令" />
+          <CopyButton variant="outline" text={installCommand(block, useManager())} label="复制安装命令" />
         </div>
       </div>
-      {code && <div className="min-h-0 flex-1 p-4"><Code code={sources[`../../../components/blocks/${block}.tsx`] ?? ''} file={`components/blocks/${block}.tsx`} className="h-full" /></div>}
+      {code && <div className="min-h-0 flex-1 p-4"><LazyCode load={sources[`../../../components/blocks/${block}.tsx`]} file={`components/blocks/${block}.tsx`} className="h-full" /></div>}
       <div className="min-h-0 flex-1" hidden={code}>
         <AppFrame
           key={version}

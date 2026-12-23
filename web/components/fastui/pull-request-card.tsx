@@ -54,15 +54,15 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
   const changes = [additions !== undefined && `+${additions.toLocaleString('en-US')}`, deletions !== undefined && `−${deletions.toLocaleString('en-US')}`].filter(Boolean).join(' ')
 
   return (
-    <Card className={cn('w-full p-5 sm:p-6', className)} {...props}>
+    <Card className={cn('w-full p-5', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <h3 className="m-0 min-w-0 text-[15px] font-medium leading-[22px] [overflow-wrap:anywhere]">{title}</h3>
+        <h3 className="m-0 min-w-0 text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
         <StatusBadge tone={tone} icon={<StatusDot tone={tone} size={6} pulse={false} />}>{statusLabel ?? label}</StatusBadge>
-        <span className="ml-auto whitespace-nowrap text-[13px] tabular-nums text-[var(--fu-ink-3)]">#{number}{changes && `，${changes}`}</span>
+        <span className="ml-auto whitespace-nowrap text-[12px] tabular-nums text-[var(--fu-ink-3)]">#{number}{changes && `，${changes}`}</span>
       </div>
 
       {/* Runs down the card on phones and across it from the sm breakpoint. */}
-      <ol className="m-0 mt-6 list-none p-0 sm:grid sm:grid-cols-4">
+      <ol className="m-0 mt-5 list-none p-0 sm:grid sm:grid-cols-4">
         {order.map((id, i) => {
           const stop = stops[id]
           const state = states[stop.state]
@@ -70,10 +70,10 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
           const reached = next && next.state !== 'pending' && next.state !== 'skipped'
           const content = (
             <>
-              <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', state.surface)}>{state.mark}</span>
+              <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', state.surface)}>{state.mark}</span>
               <span className="block min-w-0 sm:mt-2.5">
                 <span className="block text-[13px] font-medium group-hover:underline group-hover:underline-offset-4">{stopLabels?.[id] ?? names[id]}</span>
-                {stop.detail && <span className="block text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{stop.detail}</span>}
+                {stop.detail && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{stop.detail}</span>}
                 <span className="sr-only">，{state.label}</span>
               </span>
             </>
@@ -82,7 +82,7 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
           const open = cn(layout, 'group cursor-pointer no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]')
           return (
             <li key={id} className="relative pb-4 last:pb-0 sm:pb-0">
-              {next && <span aria-hidden className={cn('absolute bottom-0 left-2.5 top-[22px] w-0.5 sm:bottom-auto sm:left-[22px] sm:right-0 sm:top-2.5 sm:h-0.5 sm:w-auto', reached ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-line)]')} />}
+              {next && <span aria-hidden className={cn('absolute bottom-0 left-2.5 top-6 w-px sm:bottom-auto sm:left-[26px] sm:right-1.5 sm:top-2.5 sm:h-px sm:w-auto', reached ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-line)]')} />}
               {stop.href ? (
                 <a href={stop.href} onClick={(event) => onOpenStop?.(id, event)} className={open}>{content}</a>
               ) : onOpenStop ? (

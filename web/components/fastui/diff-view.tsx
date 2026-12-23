@@ -149,12 +149,15 @@ const changes = { added: '新文件', deleted: '已删除', renamed: '改名', m
 const signs = { add: '+', del: '−', context: ' ' }
 const spoken = { add: '新增', del: '删除', context: '没改' }
 const rowTone: Record<DiffLineKind, string> = {
-  add: 'bg-[var(--fu-success-bg)]',
-  del: 'bg-[var(--fu-danger-bg)]',
+  add: 'bg-[color-mix(in_srgb,var(--fu-success-bg)_70%,var(--fu-surface))]',
+  del: 'bg-[color-mix(in_srgb,var(--fu-danger-bg)_70%,var(--fu-surface))]',
   context: 'bg-[var(--fu-surface)]',
   hunk: 'bg-[var(--fu-side)] text-[var(--fu-ink-2)]',
   meta: 'bg-[var(--fu-surface)] text-[var(--fu-ink-2)]',
 }
+/** A colored edge and sign, so the line itself can stay pale and readable. */
+const rowEdge = { add: 'shadow-[inset_2px_0_0_var(--fu-success-dot)]', del: 'shadow-[inset_2px_0_0_var(--fu-danger-dot)]', context: '' }
+const signTone = { add: 'text-[var(--fu-success-fg)]', del: 'text-[var(--fu-danger-fg)]', context: '' }
 
 function anchorOf(file: DiffFile, line: DiffLine): DiffAnchor | undefined {
   const side = line.kind === 'del' ? 'old' : 'new'
@@ -284,7 +287,7 @@ export function DiffView({
 
   if (!files.length) {
     return (
-      <div className={cn('w-full rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-6 text-[13px] text-[var(--fu-ink-2)]', className)} {...props}>
+      <div className={cn('w-full rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-6 text-[13px] text-[var(--fu-ink-2)]', className)} {...props}>
         {patch.trim() ? '这份改动读不出来，格式不是 unified diff' : '没有改动'}
       </div>
     )
@@ -298,13 +301,13 @@ export function DiffView({
         const digits = file.lines.reduce((most, line) => Math.max(most, String(Math.max(line.oldLine ?? 0, line.newLine ?? 0)).length), 3)
         const columns = { gridTemplateColumns: `${onComment ? '22px ' : ''}${digits + 1}ch ${digits + 1}ch 20px` }
         return (
-          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)]">
-            <div className="flex items-center gap-2 px-4 py-3.5 text-[13px]">
-              <FileText aria-hidden className="size-4 shrink-0" />
-              <span title={file.path} className="min-w-0 truncate font-[family-name:var(--fu-mono)]">{file.oldPath ? `${file.oldPath} → ${file.path}` : file.path}</span>
+          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]">
+            <div className="flex items-center gap-2 px-4 py-2.5 text-[13px]">
+              <FileText aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
+              <span title={file.path} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-[12px] leading-5">{file.oldPath ? `${file.oldPath} → ${file.path}` : file.path}</span>
               {changes[file.change] && <span className="shrink-0 text-[var(--fu-ink-2)]">{changes[file.change]}</span>}
               <span className="ml-auto shrink-0 tabular-nums text-[var(--fu-ink-3)]">
-                <span aria-hidden>+{file.additions} −{file.deletions}</span>
+                <span aria-hidden className="text-[12px]">{file.additions > 0 && <span className="text-[var(--fu-success-fg)]">+{file.additions}</span>} {file.deletions > 0 && <span className="text-[var(--fu-danger-fg)]">−{file.deletions}</span>}</span>
                 <span className="sr-only">新增 {file.additions} 行，删除 {file.deletions} 行</span>
               </span>
             </div>
@@ -317,7 +320,7 @@ export function DiffView({
                 {...(!onComment && !wrap && { tabIndex: 0, role: 'region', 'aria-label': `${file.path} 的代码` })}
                 className="overflow-x-auto border-t border-[var(--fu-line)] [container-type:inline-size] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
               >
-                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[13px] leading-5">
+                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[12px] leading-5">
                   <caption className="sr-only">{file.path} 的改动{onComment && '，用上下方向键换行，按回车提意见'}</caption>
                   <tbody>
                     {lines.map((line, i) => {
@@ -340,7 +343,7 @@ export function DiffView({
                       return (
                         <Fragment key={i}>
                           <tr className={cn('group', rowTone[kind])}>
-                            <th scope="row" className={cn('sticky left-0 z-[1] select-none p-0 align-top font-normal', rowTone[kind])}>
+                            <th scope="row" className={cn('sticky left-0 z-[1] select-none p-0 align-top font-normal', rowTone[kind], rowEdge[kind])}>
                               {onComment ? (
                                 <button
                                   type="button"
@@ -356,12 +359,12 @@ export function DiffView({
                                 >
                                   <Plus aria-hidden className="ml-1.5 size-4 self-center rounded-[5px] bg-[var(--fu-soft)] p-0.5 text-[var(--fu-on-soft)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100" />
                                   {gutter}
-                                  <span className="text-center">{signs[kind]}</span>
+                                  <span className={cn('text-center', signTone[kind])}>{signs[kind]}</span>
                                 </button>
                               ) : (
                                 <span style={columns} className="grid">
                                   {gutter}
-                                  <span className="text-center"><span aria-hidden>{signs[kind]}</span><span className="sr-only">{spoken[kind]}</span></span>
+                                  <span className={cn('text-center', signTone[kind])}><span aria-hidden>{signs[kind]}</span><span className="sr-only">{spoken[kind]}</span></span>
                                 </span>
                               )}
                             </th>
@@ -369,9 +372,9 @@ export function DiffView({
                           </tr>
                           {(notes.length > 0 || editing === key) && (
                             <tr>
-                              <td colSpan={2} className="border-y border-[var(--fu-line)] bg-[var(--fu-surface)] p-0 font-[family-name:var(--fu-sans)]">
+                              <td colSpan={2} className="bg-[var(--fu-side)] p-0 font-[family-name:var(--fu-sans)]">
                                 {/* Stays in view while the code scrolls sideways. */}
-                                <div className="fu-in sticky left-0 w-[100cqw]">
+                                <div className="fu-in sticky left-0 w-[100cqw] p-2"><div className="divide-y divide-[var(--fu-line)] rounded-[8px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)]">
                                   {notes.map((note) => <Note key={note.id} note={note} />)}
                                   {onComment && editing === key && (
                                     <CommentForm
@@ -387,7 +390,7 @@ export function DiffView({
                                       }}
                                     />
                                   )}
-                                </div>
+                                </div></div>
                               </td>
                             </tr>
                           )}
@@ -407,7 +410,7 @@ export function DiffView({
         )
       })}
       {outdated.length > 0 && (
-        <section aria-label="对应的行已经变了" className="rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] py-2">
+        <section aria-label="对应的行已经变了" className="rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] py-2">
           <p className="m-0 px-4 py-1 text-[13px] text-[var(--fu-ink-2)]">这些意见对应的行已经不在这份改动里</p>
           {outdated.map((note) => <Note key={note.id} note={note} where={`${note.file}:${note.line}`} />)}
         </section>
@@ -418,9 +421,9 @@ export function DiffView({
 
 function Note({ note, where }: { note: DiffComment; where?: string }) {
   return (
-    <div className="px-4 py-2.5 text-[13px] leading-5">
+    <div className="px-3 py-2 text-[13px] leading-5">
       <span className="font-medium">{note.author}</span>
-      {where && <span className="ml-2 break-all font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-2)]">{where}</span>}
+      {where && <span className="ml-2 break-all font-[family-name:var(--fu-mono)] text-[12px] text-[var(--fu-ink-2)]">{where}</span>}
       <p className="m-0 whitespace-pre-wrap break-words text-[var(--fu-ink-2)]">{note.body}</p>
     </div>
   )

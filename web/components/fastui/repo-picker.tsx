@@ -35,7 +35,7 @@ export interface RepoPickerProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 const accessText = { none: '没有写入权限', requesting: '没有写入权限', requested: '已申请，等管理员开通' }
-const rowClass = 'flex min-h-11 items-center gap-3 rounded-[10px] [box-shadow:var(--fu-shadow)] px-4 py-2'
+const rowClass = 'flex min-h-11 items-center gap-3 rounded-[10px] py-2.5 pl-3.5 pr-3.5'
 // Short lists are quicker to scan than to search.
 const searchFrom = 8
 
@@ -77,11 +77,11 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           {writable.length > 0 && (
             <div role="radiogroup" aria-labelledby={`${id}-label`} className="flex flex-col gap-2">
               {writable.map((repo) => (
-                <label key={repo.id} className={cn(rowClass, 'bg-[var(--fu-surface)] transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none', disabled ? 'cursor-not-allowed text-[var(--fu-ink-2)]' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]')}>
-                  <BookMarked aria-hidden className="size-4 shrink-0" />
+                <label key={repo.id} className={cn(rowClass, 'bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-card)] transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none', disabled ? 'cursor-not-allowed text-[var(--fu-ink-2)]' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]')}>
+                  <BookMarked aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>
-                    <span className="block text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{[repo.branch, repo.synced].filter(Boolean).join('，')}</span>
+                    <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{[repo.branch, repo.synced].filter(Boolean).join('，')}</span>
                   </span>
                   <input
                     type="radio"
@@ -99,14 +99,14 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           {locked.length > 0 && (
             <ul aria-label="没有写入权限的仓库" className="flex flex-col gap-2">
               {locked.map((repo) => (
-                <li key={repo.id} className={cn(rowClass, 'border-dashed border-[var(--fu-ink-3)]')}>
-                  <KeyRound aria-hidden className="size-4 shrink-0" />
+                <li key={repo.id} className={cn(rowClass, 'bg-[var(--fu-fill)]')}>
+                  <KeyRound aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>
-                    <span aria-live="polite" className="block text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{accessText[repo.access as keyof typeof accessText]}</span>
+                    <span aria-live="polite" className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{accessText[repo.access as keyof typeof accessText]}</span>
                   </span>
                   {onRequestAccess && repo.access !== 'requested' && (
-                    <Button variant="ghost" size="sm" className="-mr-2" disabled={disabled} loading={repo.access === 'requesting'} aria-label={`申请权限：${repo.name}`} onClick={() => onRequestAccess(repo.id)}>申请权限</Button>
+                    <Button variant="ghost" size="sm" className="-mr-1.5" disabled={disabled} loading={repo.access === 'requesting'} aria-label={`申请权限：${repo.name}`} onClick={() => onRequestAccess(repo.id)}>申请权限</Button>
                   )}
                 </li>
               ))}

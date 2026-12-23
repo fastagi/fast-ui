@@ -69,7 +69,7 @@ export function RunControls({ status, statusLabel, onPause, onResume, onStop, pe
 
   return (
     <div
-      className={cn('rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-3.5 text-[var(--fu-ink)]', className)}
+      className={cn('rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-3.5 text-[var(--fu-ink)]', className)}
       onKeyDown={(e) => {
         onKeyDown?.(e)
         if (confirming && e.key === 'Escape') {

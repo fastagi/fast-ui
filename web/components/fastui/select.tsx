@@ -34,13 +34,13 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
         className={cn(
           'flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-left text-[13px] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
           'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] data-[placeholder]:text-[var(--fu-ink-3)] data-[state=open]:[box-shadow:var(--fu-shadow-on)]',
-          'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)] pointer-coarse:h-11',
+          'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot),0_0_0_4px_color-mix(in_srgb,var(--fu-danger-dot)_12%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)] pointer-coarse:h-11',
           className,
         )}
         {...props}
       >
         <span className="min-w-0 flex-1 truncate"><Radix.Value placeholder={placeholder} /></span>
-        <Radix.Icon asChild><ChevronDown aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none [[data-state=open]>&]:rotate-180" /></Radix.Icon>
+        <Radix.Icon asChild><ChevronDown aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none [[data-state=open]>&]:rotate-180" /></Radix.Icon>
       </Radix.Trigger>
       <Radix.Portal>
         <Radix.Content
@@ -61,9 +61,9 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
               >
                 <span className="min-w-0 flex-1 break-words">
                   <Radix.ItemText>{option.label}</Radix.ItemText>
-                  {option.description && <span className="block text-[13px] leading-5 text-[var(--fu-ink-2)]">{option.description}</span>}
+                  {option.description && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{option.description}</span>}
                 </span>
-                <Radix.ItemIndicator><Check aria-hidden className="size-4 shrink-0" /></Radix.ItemIndicator>
+                <Radix.ItemIndicator><Check aria-hidden className="size-3.5 shrink-0" /></Radix.ItemIndicator>
               </Radix.Item>
             ))}
           </Radix.Viewport>

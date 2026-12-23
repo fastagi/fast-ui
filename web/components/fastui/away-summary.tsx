@@ -40,16 +40,16 @@ export function AwaySummary({ duration, items, limit = 5, onOpen, className, ...
   const headline = [done && `完成 ${done} 件`, failed && `${failed} 件没成功`, waiting && `${waiting} 件在等你`].filter(Boolean).join('，') || '这段时间没有新进展'
 
   return (
-    <section className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-4 py-4 text-[var(--fu-ink)]', className)} {...props}>
-      <div className="text-[13px] leading-5 text-[var(--fu-ink-2)]">你离开了 {duration}</div>
-      <h3 className="m-0 mt-1.5 text-[15px] font-medium leading-5">{headline}</h3>
+    <section className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-4 text-[var(--fu-ink)]', className)} {...props}>
+      <div className="text-[12px] leading-[18px] text-[var(--fu-ink-2)]">你离开了 {duration}</div>
+      <h3 className="m-0 mt-0.5 text-[14px] font-medium leading-5">{headline}</h3>
       {shown.length > 0 && (
         <ul className="m-0 mt-2.5 flex list-none flex-col p-0">
           {shown.map((item) => {
             const { tone, label, icon } = look[item.status]
             const content = (
               <>
-                <span aria-hidden className={cn('grid size-[22px] shrink-0 place-items-center rounded-full [&_svg]:size-[13px] [&_svg]:stroke-[2.4]', toneSurface[tone])}>{item.icon ?? icon}</span>
+                <span aria-hidden className={cn('grid size-5 shrink-0 place-items-center rounded-full [&_svg]:size-3 [&_svg]:stroke-[2.4]', toneSurface[tone])}>{item.icon ?? icon}</span>
                 <span className="min-w-0 flex-1 truncate" title={item.title}><span className="sr-only">{label}：</span>{item.title}</span>
               </>
             )
@@ -58,7 +58,7 @@ export function AwaySummary({ duration, items, limit = 5, onOpen, className, ...
                 {onOpen ? (
                   <button type="button" onClick={() => onOpen(item)} className="-mx-2 flex min-h-8 w-[calc(100%+16px)] cursor-pointer items-center gap-2.5 rounded-[7px] px-2 text-left text-[13px] leading-5 hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11">
                     {content}
-                    <ChevronRight aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
+                    <ChevronRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)]" />
                   </button>
                 ) : (
                   <div className="flex min-h-8 items-center gap-2.5 text-[13px] leading-5">{content}</div>

@@ -113,13 +113,13 @@ export function CheckList({
     <section
       ref={root}
       aria-labelledby={`${uid}-title`}
-      className={cn('w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)}
+      className={cn('w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)}
       {...props}
     >
-      <div className="px-4 pb-3.5 pt-[18px]">
+      <div className="px-4 pb-3 pt-4">
         <div className="flex items-baseline gap-2.5">
           <h3 id={`${uid}-title`} className="m-0 min-w-0 truncate text-[14px] font-medium">{title}</h3>
-          <span className="ml-auto shrink-0 text-[13px] tabular-nums">
+          <span className="ml-auto shrink-0 text-[12px] tabular-nums text-[var(--fu-ink-2)]">
             <span className="sr-only">已完成 </span>
             {settled}/{items.length}
           </span>
@@ -127,7 +127,7 @@ export function CheckList({
         {items.length > 0 && (
           <div aria-hidden className={cn('mt-3 flex', items.length <= 30 && 'gap-[3px]')}>
             {items.map((item) => (
-              <span key={item.id} className={cn('h-2 min-w-0 flex-1 rounded-full transition-colors duration-[240ms] motion-reduce:transition-none', views[viewOf(item)].bar)} />
+              <span key={item.id} className={cn('h-1 min-w-0 flex-1 rounded-full transition-colors duration-[240ms] motion-reduce:transition-none', views[viewOf(item)].bar)} />
             ))}
           </div>
         )}
@@ -143,14 +143,14 @@ export function CheckList({
           const text = (
             <>
               <span className="block break-words font-medium">{item.title}</span>
-              <span className="block break-words text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{subline(item, view)}</span>
+              <span className="block break-words text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{subline(item, view)}</span>
             </>
           )
           return (
             <li key={item.id} className="border-t border-[var(--fu-line)] text-[13px] leading-5">
-              <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-1.5">
-                <span key={view} role="img" aria-label={label} className={cn('grid size-[22px] shrink-0 place-items-center rounded-full', toneSurface[tone], view === 'manual' && 'fu-pop')}>
-                  <Icon aria-hidden className={cn('size-[13px]', view === 'passed' && 'fu-draw')} strokeWidth={2.6} />
+              <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2">
+                <span key={view} role="img" aria-label={label} className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[tone], view === 'manual' && 'fu-pop')}>
+                  <Icon aria-hidden className={cn('size-3', view === 'passed' && 'fu-draw')} strokeWidth={2.6} />
                 </span>
                 {item.detail ? (
                   <button
@@ -184,7 +184,7 @@ export function CheckList({
       </ul>
 
       {onMerge && (
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--fu-line)] px-4 py-4">
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--fu-line)] px-4 py-3.5">
           {mergeState === 'merged' ? (
             <span className={cn('fu-in inline-flex h-7 items-center gap-1.5 rounded-[7px] px-[15px] text-[13px] font-medium', toneSurface.success)}>
               <Check aria-hidden className="fu-draw size-4" />
@@ -203,7 +203,7 @@ export function CheckList({
               {mergeLabel}
             </Button>
           )}
-          <span id={`${uid}-reason`} role="status" className={cn('min-w-0 text-[13px] leading-5 text-[var(--fu-ink-2)]', mergeError && mergeState === 'idle' && !blocked && 'text-[var(--fu-danger-fg)]')}>
+          <span id={`${uid}-reason`} role="status" className={cn('min-w-0 text-[12px] leading-5 text-[var(--fu-ink-2)]', mergeError && mergeState === 'idle' && !blocked && 'text-[var(--fu-danger-fg)]')}>
             {mergeState === 'merged' ? '记录已保存' : mergeState === 'merging' ? '正在合并' : (blocked ?? mergeError ?? '可以合并了')}
           </span>
         </div>

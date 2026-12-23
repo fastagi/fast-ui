@@ -4,7 +4,8 @@ import tokens from '../../tokens/themes.json'
 export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, color: theme.light.meter }))
 
 const listeners = new Set<() => void>()
-const root = document.documentElement
+// Pages are also built outside the browser, where the look is always the default.
+const root = typeof document === 'undefined' ? (undefined as never) : document.documentElement
 const read = () => `${root.dataset.fuTheme}|${root.classList.contains('dark')}`
 
 export function setLook(next: { theme?: string; dark?: boolean }) {
@@ -15,6 +16,6 @@ export function setLook(next: { theme?: string; dark?: boolean }) {
 }
 
 export function useLook() {
-  const [theme, dark] = useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), read).split('|')
+  const [theme, dark] = useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), read, () => 'clean|false').split('|')
   return { theme, dark: dark === 'true' }
 }

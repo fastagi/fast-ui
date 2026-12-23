@@ -43,9 +43,9 @@ export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'ca
   return (
     <article
       className={cn(
-        'relative w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
+        'relative w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
         (href || onOpen) && 'transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] motion-reduce:transition-none',
-        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3' : 'px-4 py-4',
+        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3' : 'px-4 py-3.5',
         className,
       )}
       {...props}
@@ -56,12 +56,12 @@ export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'ca
             : onOpen ? <button type="button" onClick={onOpen} className={openClass}>{title}</button>
             : title}
         </h3>
-        {meta && <p className="truncate text-[13px] leading-5 text-[var(--fu-ink-2)]">{meta}</p>}
+        {meta && <p className="mt-0.5 truncate text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{meta}</p>}
       </div>
-      <div className={cn('flex min-w-0 items-center gap-2 text-[13px] leading-5', row ? 'max-w-full flex-[0_1_auto]' : 'mt-3.5')}>
+      <div className={cn('flex min-w-0 items-center gap-2 text-[12px] leading-5', row ? 'max-w-full flex-[0_1_auto]' : 'mt-3')}>
         {agent ? (
           <>
-            <AgentAvatar {...agent} size={24} aria-hidden />
+            <AgentAvatar {...agent} size={20} aria-hidden />
             <span className="min-w-0 truncate">{agent.name}</span>
           </>
         ) : (

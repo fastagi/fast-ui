@@ -4,6 +4,7 @@ import { Check, LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { Card, type CardProps } from '@/components/fastui/card'
+import { StatusBadge } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
 export interface Version {
@@ -79,17 +80,17 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
                 event.stopPropagation()
                 close(event.currentTarget)
               }}
-              className="border-t border-[var(--fu-line)] px-4 py-2 outline-none first:border-t-0"
+              className="border-t border-[var(--fu-line)] px-4 py-2.5 outline-none first:border-t-0"
             >
               <div className="flex min-h-8 items-center gap-3">
                 <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                  <div className="font-medium">
+                  <div className="font-medium tabular-nums">
                     {version.href ? <a href={version.href} className="rounded text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{version.name}</a> : version.name}
-                    {current && ' 当前版本'}
+                    {current && <> <StatusBadge tone="success" icon={false} className="ml-1">当前版本</StatusBadge></>}
                   </div>
-                  <div className="text-[13px] text-[var(--fu-ink-2)]">{version.summary}</div>
+                  <div className="text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{version.summary}</div>
                 </div>
-                {version.time && <span className="shrink-0 whitespace-nowrap text-[13px] tabular-nums text-[var(--fu-ink-3)]">{version.time}</span>}
+                {version.time && <span className="shrink-0 whitespace-nowrap text-[12px] tabular-nums text-[var(--fu-ink-3)]">{version.time}</span>}
                 {onRollback && !current && progress?.status !== 'running' && (
                   <Button
                     data-rollback

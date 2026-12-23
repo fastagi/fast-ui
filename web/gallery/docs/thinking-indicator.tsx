@@ -107,7 +107,7 @@ export function WaitingForYou() {
     { name: 'action', type: 'ReactNode', description: '末尾的小按钮或链接，比如去处理等你的事。' },
   ] }],
   whenToUse: ['对话底部，说明它还在忙', '列表或标题旁，一句话交代进展'],
-  whenNot: ['页面在加载数据，用骨架屏', '要看完整过程，用时间线'],
+  whenNot: ['页面在加载数据，用 Skeleton', '要看完整过程，用 RunTimeline'],
   forAgents: [
     'label 写真实动作，例如“运行 4 条测试”。不要写“思考中”，也不要循环播放编出来的词',
     '超过平时用时就传 state="slow"，并在 label 里说慢在哪',

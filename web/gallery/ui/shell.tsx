@@ -5,7 +5,7 @@ import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
 import { modules, docs } from '../catalog'
 import { setLook, themes, useLook } from '../look'
-import { originals } from '../originals-index'
+import { kit } from '../kit-index'
 import { Link, usePath } from '../router'
 import { screens } from '../screens'
 import { SearchDialog } from './search'
@@ -27,7 +27,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   )
   return (
     <nav aria-label="组件" className="flex flex-col gap-5 pb-10">
-      <div className="flex flex-col gap-px">{row('/', '全部组件')}{row('/originals', 'affectUI 原版')}</div>
+      <div className="flex flex-col gap-px">{row('/', '全部组件')}{row('/start', '开始使用')}{row('/kit', '通用组件')}</div>
       {screens.length > 0 && (
         <div className="flex flex-col gap-px">
           <div className="px-2.5 pb-1 text-[12px] text-[var(--fu-ink-3)]">业务页面</div>
@@ -43,8 +43,8 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
         </div>
       ))}
       <div className="flex flex-col gap-px">
-        <div className="px-2.5 pb-1 text-[12px] text-[var(--fu-ink-3)]">affectUI 原版</div>
-        {originals.map((item) => row(`/originals/${item.slug}`, item.title))}
+        <div className="px-2.5 pb-1 text-[12px] text-[var(--fu-ink-3)]">通用组件</div>
+        {kit.map((item) => row(`/kit/${item.slug}`, item.title))}
       </div>
     </nav>
   )

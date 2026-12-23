@@ -77,7 +77,7 @@ function Row<Item extends DecisionQueueItem>({ item, undoSeconds, onCommit, onOp
                 ) : (
                   <div className="text-[13px] font-medium leading-5 [overflow-wrap:anywhere]">{item.title}</div>
                 )}
-                {item.meta && <div className="text-[13px] leading-5 text-[var(--fu-ink-3)]">{item.meta}</div>}
+                {item.meta && <div className="mt-0.5 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{item.meta}</div>}
               </div>
               <DecisionButtons
                 quiet
@@ -125,8 +125,8 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
   }
 
   return (
-    <section aria-busy={loading || undefined} className={cn('w-full min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div className="flex items-center gap-2.5 px-4 py-4">
+    <section aria-busy={loading || undefined} className={cn('w-full min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+      <div className="flex items-center gap-2.5 px-4 py-3">
         <h3 ref={heading} tabIndex={-1} className={cn('m-0 rounded text-[13px] font-medium leading-5', focusRing)}>{title}</h3>
         {ready && <StatusBadge aria-hidden tone={count ? 'attention' : 'neutral'} icon={false} className="min-w-6 justify-center px-[7px] tabular-nums">{count > 99 ? '99+' : count}</StatusBadge>}
         <span role="status" className="sr-only">{ready ? (count ? `还有 ${count} 件等你处理` : emptyTitle) : loading ? '正在加载' : ''}</span>

@@ -16,8 +16,8 @@ test('every component has exactly one library preview', () => {
   expect([...docs.values()].filter((doc) => !doc.thumb === !live[doc.slug]).map((doc) => doc.slug)).toEqual([])
 })
 
-test.each([...docs.values()].map((doc) => [doc.slug, doc] as const))('%s renders and copies what it shows', (_, doc) => {
-  expect(sourceOf(doc)).not.toBe('')
+test.each([...docs.values()].map((doc) => [doc.slug, doc] as const))('%s renders and copies what it shows', async (_, doc) => {
+  expect(await sourceOf(doc)).not.toBe('')
   render(<>{doc.render(defaults(doc.controls))}{doc.thumb?.()}{createElement(live[doc.slug] ?? (() => null))}{doc.examples?.map((e) => <div key={e.title}>{e.render()}</div>)}</>)
   const base = doc.code(defaults(doc.controls))
   expect(base).toContain(`@/components/fastui/${doc.source}'`)

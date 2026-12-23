@@ -52,23 +52,23 @@ export function InboxLayout<Row extends InboxRow>({ label, rows, renderDetail, d
 
   return (
     <div className={cn('grid grid-cols-[minmax(0,1fr)] items-start gap-5 text-[var(--fu-ink)] lg:grid-cols-[minmax(240px,320px)_minmax(0,1fr)]', className)} {...props}>
-      <ul ref={list} aria-label={label} className={cn('m-0 flex min-w-0 list-none flex-col gap-1 p-0', opened && 'max-lg:hidden')}>
+      <ul ref={list} aria-label={label} className={cn('m-0 flex min-w-0 list-none flex-col gap-0.5 p-0', opened && 'max-lg:hidden')}>
         {rows.map((row, i) => (
           <li key={row.id}>
-            {row.group && row.group !== rows[i - 1]?.group && <p className={cn('m-0 truncate px-3 pb-1.5 text-[13px] font-medium leading-5 text-[var(--fu-ink-2)]', i > 0 && 'pt-4')}>{row.group}</p>}
+            {row.group && row.group !== rows[i - 1]?.group && <p className={cn('m-0 truncate px-2.5 pb-1.5 text-[12px] font-medium leading-5 text-[var(--fu-ink-2)]', i > 0 && 'pt-4')}>{row.group}</p>}
             <button
               type="button"
               aria-current={row.id === shown || undefined}
               onClick={() => { moveFocus.current = 'detail'; setPicked(row.id); onSelect?.(row) }}
-              className={cn('flex w-full cursor-pointer gap-3 rounded-xl p-3 text-left hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]', row.id === shown && 'lg:bg-[var(--fu-soft)] lg:text-[var(--fu-on-soft)]')}
+              className={cn('flex w-full cursor-pointer gap-2.5 rounded-[9px] px-2.5 py-2 text-left transition-colors motion-reduce:transition-none hover:bg-[var(--fu-fill)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]', row.id === shown && 'lg:bg-[var(--fu-soft)] lg:text-[var(--fu-on-soft)] lg:hover:bg-[var(--fu-soft)]')}
             >
               {row.icon && <span className="mt-0.5 shrink-0">{row.icon}</span>}
               <span className="min-w-0 flex-1">
                 <span className="flex gap-3">
                   <span className="line-clamp-2 min-w-0 flex-1 break-words text-[13px] font-medium leading-5">{row.title}</span>
-                  {row.time && <span className="shrink-0 text-[13px] leading-5 text-[var(--fu-ink-2)]">{row.time}</span>}
+                  {row.time && <span className="shrink-0 text-[12px] leading-5 text-[var(--fu-ink-2)]">{row.time}</span>}
                 </span>
-                {row.meta && <span className="mt-0.5 line-clamp-2 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{row.meta}</span>}
+                {row.meta && <span className="line-clamp-2 break-words text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{row.meta}</span>}
               </span>
             </button>
           </li>

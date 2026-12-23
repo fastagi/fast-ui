@@ -45,12 +45,12 @@ export interface RunTimelineProps extends Omit<ComponentProps<'div'>, 'title' | 
 }
 
 const marker: Record<StepStatus, { className: string; icon: ReactNode }> = {
-  pending: { className: 'border-[var(--fu-line)] bg-[var(--fu-surface)]', icon: null },
-  active: { className: 'border-[var(--fu-running-dot)] bg-[var(--fu-surface)]', icon: <StatusDot tone="running" /> },
-  waiting: { className: 'border-[var(--fu-attention-dot)] bg-[var(--fu-attention-bg)]', icon: <StatusDot tone="attention" className="fu-pop" /> },
-  done: { className: 'border-[var(--fu-soft)] bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', icon: <Check aria-hidden strokeWidth={3} className="fu-draw size-3" /> },
-  skipped: { className: 'border-[var(--fu-neutral-bg)] bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Minus aria-hidden strokeWidth={3} className="size-3" /> },
-  failed: { className: 'border-[var(--fu-danger-bg)] bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]', icon: <X aria-hidden strokeWidth={3} className="fu-pop size-3" /> },
+  pending: { className: 'shadow-[inset_0_0_0_1px_var(--fu-line)]', icon: <span className="size-1 rounded-full bg-[var(--fu-ink-3)] opacity-40" /> },
+  active: { className: 'bg-[var(--fu-running-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-running-dot)_45%,transparent)]', icon: <StatusDot tone="running" size={6} /> },
+  waiting: { className: 'bg-[var(--fu-attention-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-attention-dot)_60%,transparent)]', icon: <StatusDot tone="attention" size={6} className="fu-pop" /> },
+  done: { className: 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', icon: <Check aria-hidden strokeWidth={2.6} className="fu-draw size-3" /> },
+  skipped: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Minus aria-hidden strokeWidth={2.6} className="size-3" /> },
+  failed: { className: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]', icon: <X aria-hidden strokeWidth={2.6} className="fu-pop size-3" /> },
 }
 const words: Record<StepStatus, string> = { pending: '未开始', active: '进行中', waiting: '等你', done: '已完成', skipped: '已跳过', failed: '失败' }
 
@@ -61,19 +61,19 @@ function Step({ step, last }: { step: RunStep; last: boolean }) {
   // A plain finished or untouched step is already told by its icon, so the word is only read out.
   const quiet = status === 'done' || status === 'pending'
   return (
-    <li aria-current={current ? 'step' : undefined} className={cn('relative flex gap-3.5', !last && 'pb-[18px]')}>
-      {!last && <span aria-hidden className={cn('absolute bottom-0 left-[11px] top-[26px] w-0.5 bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:opacity-50 after:transition-transform after:duration-[500ms] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
-      <span className={cn('relative grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-[240ms] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
+    <li aria-current={current ? 'step' : undefined} className={cn('relative flex gap-3', !last && 'pb-4')}>
+      {!last && <span aria-hidden className={cn('absolute bottom-[3px] left-[9.5px] top-[23px] w-px bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:transition-transform after:duration-[500ms] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
+      <span className={cn('relative grid size-5 shrink-0 place-items-center rounded-full transition-[color,background-color,box-shadow] duration-[240ms] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2.5 text-[13px] leading-5">
-          <span className={cn('min-w-0 break-words font-medium', status === 'pending' && 'text-[var(--fu-ink-3)]')}>{step.title}</span>
-          <span className={cn('ml-auto shrink-0 text-[13px] tabular-nums text-[var(--fu-ink-3)]', status === 'waiting' && 'text-[var(--fu-attention-fg)]', status === 'failed' && 'text-[var(--fu-danger-fg)]')}>
+          <span className={cn('min-w-0 break-words font-medium', status === 'pending' && 'font-normal text-[var(--fu-ink-3)]')}>{step.title}</span>
+          <span className={cn('ml-auto shrink-0 text-[12px] tabular-nums text-[var(--fu-ink-3)]', status === 'waiting' && 'text-[var(--fu-attention-fg)]', status === 'failed' && 'text-[var(--fu-danger-fg)]')}>
             <span className={quiet ? 'sr-only' : undefined}>{words[status]}</span>
             {current && step.startedAt !== undefined && <> <Elapsed since={step.startedAt} /></>}
             {over && durationMs !== undefined && <> {formatDuration(durationMs)}</>}
           </span>
         </div>
-        {step.note && <div className="break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{step.note}</div>}
+        {step.note && <div className="break-words text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{step.note}</div>}
         {step.content && <div className="mt-2.5">{step.content}</div>}
       </div>
     </li>
@@ -86,12 +86,12 @@ function PlaybackBar({ steps, playback }: { steps: RunStep[]; playback: RunPlayb
   const label = playing ? '暂停' : ended ? '重播' : '播放'
   const Icon = playing ? Pause : ended ? RotateCcw : Play
   return (
-    <div className="mt-5 flex items-center gap-3.5 border-t border-[var(--fu-line)] pt-4">
+    <div className="mt-4 flex items-center gap-3.5 border-t border-[var(--fu-line)] pt-4">
       {/* A waiting step needs its own answer. Play must not skip it. */}
       <Button size="icon" className="rounded-full" aria-label={label} title={label} disabled={steps[position]?.status === 'waiting'} onClick={() => onPlayingChange(!playing)}>
         <Icon aria-hidden className="size-4" />
       </Button>
-      <label className="flex min-w-0 flex-1 flex-col gap-1 text-[13px] text-[var(--fu-ink-2)]">
+      <label className="flex min-w-0 flex-1 flex-col gap-0.5 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">
         拖动回看任意一步
         <input
           type="range"
@@ -111,12 +111,12 @@ function PlaybackBar({ steps, playback }: { steps: RunStep[]; playback: RunPlayb
 
 export function RunTimeline({ steps, title, status, meta, playback, emptyText = '还没有开始，步骤会出现在这里。', className, ...props }: RunTimelineProps) {
   return (
-    <Card className={cn('w-full p-[22px]', className)} {...props}>
+    <Card className={cn('w-full p-5', className)} {...props}>
       {(title || status || meta) && (
-        <div className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <div className="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           {title && <span className="min-w-0 break-words text-[14px] font-medium">{title}</span>}
           {status && <span role="status"><RunStatusBadge status={status} /></span>}
-          {meta && <span className="ml-auto text-[13px] text-[var(--fu-ink-3)]">{meta}</span>}
+          {meta && <span className="ml-auto text-[12px] text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
       )}
       {steps.length ? (

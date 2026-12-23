@@ -67,8 +67,8 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
   return (
     <Card role="group" aria-labelledby={`${id}-title`} aria-busy={status !== 'ready' || undefined} className={cn('w-full min-w-0 px-5 py-5', className)} {...props}>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[15px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
-        <span aria-live="polite" className="text-[13px] leading-5 tabular-nums text-[var(--fu-ink-3)]">
+        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
+        <span aria-live="polite" className="text-[12px] leading-5 tabular-nums text-[var(--fu-ink-2)]">
           <Roll>{planning ? '正在拆步骤' : estimate(steps, chosen, currency)}</Roll>
         </span>
       </div>
@@ -76,25 +76,25 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
       <ul className="mb-[18px] mt-3.5">
         {steps.map((step) => (
           <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
-            <label className={cn('flex min-h-10 items-center gap-3 py-1.5 text-[13px] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
+            <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[13px] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
               <input
                 type="checkbox"
                 checked={isOn(step)}
                 disabled={status === 'starting'}
                 onChange={(event) => setChanged({ ...changed, [step.id]: event.target.checked })}
-                className="fu-check cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
+                className="fu-check mt-0.5 cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
               />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 <span className={cn('block font-medium transition-colors motion-reduce:transition-none', !isOn(step) && 'text-[var(--fu-ink-2)]')}>{step.title}</span>
-                {step.detail && <span className="block text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{step.detail}</span>}
+                {step.detail && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{step.detail}</span>}
               </span>
             </label>
           </li>
         ))}
         {planning && Array.from({ length: steps.length ? 1 : 3 }, (_, i) => (
           <li key={i} aria-hidden className="flex min-h-10 items-center gap-3 border-t border-[var(--fu-line)]">
-            <span className="fu-shimmer size-[18px] rounded-[5px] bg-[var(--fu-fill)]" />
-            <span className="fu-shimmer h-4 w-1/2 rounded-md bg-[var(--fu-fill)]" />
+            <span className="fu-shimmer size-4 rounded-[4.5px] bg-[var(--fu-fill)]" />
+            <span className="fu-shimmer h-3 w-1/2 rounded-md bg-[var(--fu-fill)]" />
           </li>
         ))}
       </ul>

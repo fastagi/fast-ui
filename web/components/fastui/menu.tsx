@@ -35,14 +35,14 @@ export function Menu({ trigger, items, align = 'start', className }: MenuProps) 
       disabled={item.disabled}
       onSelect={() => { chosen.current = item.onSelect }}
       className={cn(
-        'flex min-h-8 cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-[13px] leading-5 outline-none data-[highlighted]:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0',
+        'flex min-h-8 cursor-pointer select-none items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-[13px] leading-5 outline-none data-[highlighted]:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-[15px] [&_svg]:shrink-0',
         item.danger && 'text-[var(--fu-danger-fg)] data-[highlighted]:bg-[var(--fu-danger-bg)]',
         item.disabled && 'cursor-not-allowed text-[var(--fu-ink-3)]',
       )}
     >
       {item.icon && <span aria-hidden className="inline-flex">{item.icon}</span>}
       <span className="min-w-0 flex-1 break-words">{item.label}</span>
-      {item.shortcut && <> <kbd className="ml-4 shrink-0 font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-3)]">{item.shortcut}</kbd></>}
+      {item.shortcut && <> <kbd className="ml-4 shrink-0 font-[family-name:var(--fu-mono)] text-[12px] text-[var(--fu-ink-3)]">{item.shortcut}</kbd></>}
     </Radix.Item>
   )
 
