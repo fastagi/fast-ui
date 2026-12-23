@@ -8,9 +8,9 @@ type Kind = 'permission' | 'merge' | 'question' | 'budget'
 interface Sample { icon: ReactNode; iconName: string; kind: string; title: string; context: string; evidence: string; actions: DecisionActions; confirmText: string }
 
 const samples: Record<Kind, Sample> = {
-  permission: { icon: <KeyRound />, iconName: 'KeyRound', kind: '权限申请，前端员工', title: '允许安装 zustand？', context: '保存状态需要一个本地存储库，会改 package.json 和锁文件。', evidence: '+ "zustand": "^5.0.0"\n锁文件新增 1 个包\n许可证 MIT', confirmText: '安装后会马上执行包里的脚本，不能撤销。', actions: [{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许安装' }, { id: 'deny', label: '拒绝', outcome: 'rejected' }] },
+  permission: { icon: <KeyRound />, iconName: 'KeyRound', kind: '前端员工，权限申请', title: '允许安装 zustand？', context: '保存状态需要一个本地存储库，会改 package.json 和锁文件。', evidence: '+ "zustand": "^5.0.0"\n锁文件新增 1 个包\n许可证 MIT', confirmText: '安装后会马上执行包里的脚本，不能撤销。', actions: [{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许安装' }, { id: 'deny', label: '拒绝', outcome: 'rejected' }] },
   merge: { icon: <GitMerge />, iconName: 'GitMerge', kind: '合并确认，PR #12', title: '验收 4/4，合并到 main？', context: '四条验收都有证据，和 main 没有冲突。', evidence: '4 条验收通过\n2 个文件，+24 −6\n冲突：无', confirmText: '合并后会自动发布，不能撤销。', actions: [{ id: 'merge', label: '合并', outcome: 'approved', result: '已同意合并' }, { id: 'return', label: '打回修改', outcome: 'rejected' }] },
-  question: { icon: <MessageCircleQuestion />, iconName: 'MessageCircleQuestion', kind: '需求澄清，产品员工', title: '完成的事项，隐藏还是置灰？', context: '需求里没写。置灰能看到历史，隐藏更清爽。', evidence: '需求原文：接班人可以标记完成。\n没有说明完成后的样子。', confirmText: '员工会马上照这个答案改，不能撤销。', actions: [{ id: 'dim', label: '置灰保留', outcome: 'approved', result: '已选择置灰保留' }, { id: 'hide', label: '隐藏', outcome: 'approved', result: '已选择隐藏' }] },
+  question: { icon: <MessageCircleQuestion />, iconName: 'MessageCircleQuestion', kind: '产品员工，需求澄清', title: '完成的事项，隐藏还是置灰？', context: '需求里没写。置灰能看到历史，隐藏更清爽。', evidence: '需求原文：接班人可以标记完成。\n没有说明完成后的样子。', confirmText: '员工会马上照这个答案改，不能撤销。', actions: [{ id: 'dim', label: '置灰保留', outcome: 'approved', result: '已选择置灰保留' }, { id: 'hide', label: '隐藏', outcome: 'approved', result: '已选择隐藏' }] },
   budget: { icon: <Coins />, iconName: 'Coins', kind: '预算确认，计费迁移', title: '本周预算用了 92%，追加 200 元？', context: '剩下 3 个任务大约还要 140 到 180 元。不追加会暂停。', evidence: '已用 920 / 1000 元\n剩余任务 3 个', confirmText: '追加的预算会马上生效，不能撤销。', actions: [{ id: 'topup', label: '追加 200 元', outcome: 'approved', result: '已追加 200 元' }, { id: 'pause', label: '先暂停', outcome: 'rejected' }] },
 }
 
@@ -71,7 +71,7 @@ function ScopeDemo() {
     <DecisionCard
       className="max-w-[480px]"
       icon={<KeyRound />}
-      kind="权限申请，测试员工"
+      kind="测试员工，权限申请"
       title="允许运行浏览器测试？"
       actions={[{ id: 'allow', label: '允许', outcome: 'approved', result: scope === 'once' ? '已允许这一次' : scope === 'task' ? '已允许，到任务结束' : '已允许，这个仓库一直有效' }, { id: 'deny', label: '拒绝', outcome: 'rejected' }]}
       onCommit={() => wait(600)}
@@ -174,7 +174,7 @@ export function Example() {
   return (
     <DecisionCard
       icon={<KeyRound />}
-      kind="权限申请，测试员工"
+      kind="测试员工，权限申请"
       title="允许运行浏览器测试？"
       actions={[
         { id: 'allow', label: '允许', outcome: 'approved', result: '已允许' },
@@ -190,7 +190,7 @@ export function Example() {
     {
       title: '已过期',
       note: '说清没人回应之后，员工是怎么做的。',
-      render: () => <DecisionCard className="max-w-[480px]" icon={<Type />} kind="需求澄清，前端员工" title="标题用哪种字体？" actions={samples.question.actions} state="expired" stateText="没人回应，先用了系统字体" onCommit={() => {}} />,
+      render: () => <DecisionCard className="max-w-[480px]" icon={<Type />} kind="前端员工，需求澄清" title="标题用哪种字体？" actions={samples.question.actions} state="expired" stateText="没人回应，先用了系统字体" onCommit={() => {}} />,
       code: `import { Type } from 'lucide-react'
 import { DecisionCard } from '@/components/fastui/decision-card'
 
@@ -202,7 +202,7 @@ export function Example() {
   return (
     <DecisionCard
       icon={<Type />}
-      kind="需求澄清，前端员工"
+      kind="前端员工，需求澄清"
       title="标题用哪种字体？"
       actions={[{ id: 'system', label: '系统字体', outcome: 'approved' }]}
       state="expired"
@@ -224,6 +224,7 @@ export function Example() {
       { name: 'context', type: 'ReactNode', description: '为什么要问，一两句话。' },
       { name: 'evidence', type: 'ReactNode', description: '依据，默认收起。纯文字会保留换行。' },
       { name: 'evidenceLabel', type: 'string', default: "'看依据'", description: '展开按钮上的字。' },
+      { name: 'defaultEvidenceOpen', type: 'boolean', default: 'false', description: '一开始就展开依据。详情页这种地方够大时用。' },
       { name: 'undoSeconds', type: 'number', default: '5', description: '能撤销多久。0 表示点了就提交。' },
       { name: 'state', type: "'open' | 'approved' | 'rejected' | 'expired'", default: "'open'", description: '服务器上的状态。不是 open 时以它为准，还没提交的选择会作废。' },
       { name: 'stateText', type: 'ReactNode', description: '服务器状态的一句说明，比如过期后员工怎么做的。' },

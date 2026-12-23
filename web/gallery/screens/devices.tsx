@@ -19,7 +19,7 @@ const agents: PageAgent[] = [
   { id: 'fe', name: '前端员工', role: '改界面', status: 'waiting', task: '空内容不能提交', used: 2, capacity: 4 },
   { id: 'be', name: '后端员工', role: '写接口', status: 'waiting', task: '计费接口迁移', used: 1, capacity: 4 },
   { id: 'qa', name: '测试员工', role: '写测试、跑验收', status: 'working', task: '补刷新后的测试', used: 2, capacity: 4 },
-  { id: 'pm', name: '产品员工', role: '理需求', status: 'idle', used: 0, capacity: 4 },
+  { id: 'pm', name: '产品员工', role: '理需求', status: 'waiting', task: '完成后的样子', used: 1, capacity: 4 },
 ]
 const startSchedules = (): ScheduleItem[] => [
   { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: tomorrow(6) },
@@ -34,7 +34,7 @@ function Pairing() {
 }
 
 function Content() {
-  const { mode } = useDemo()
+  const { mode, decisions } = useDemo()
   const [devices, setDevices] = useState(startDevices)
   const [schedules, setSchedules] = useState(startSchedules)
   const change = (id: string, next: Partial<ScheduleItem>) => setSchedules((list) => list.map((item) => (item.id === id ? { ...item, ...next } : item)))
@@ -43,7 +43,7 @@ function Content() {
   return (
     <DevicesPage
       devices={mode === 'empty' ? [] : devices}
-      agents={mode === 'empty' ? [] : agents}
+      agents={mode === 'empty' ? [] : agents.map((agent) => (agent.status !== 'waiting' || decisions.some((item) => item.agent === agent.name) ? agent : { ...agent, status: 'idle', task: undefined, used: 0 }))}
       schedules={mode === 'empty' ? [] : schedules}
       scheduleActions={{
         onRunNow: async (id) => { await wait(1200); change(id, { lastResult: 'succeeded', lastDetail: '刚刚补跑完' }) },

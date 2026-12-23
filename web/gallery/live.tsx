@@ -161,7 +161,7 @@ function LiveContext() {
 const allow: DecisionActions = [{ id: 'yes', label: '允许', outcome: 'approved' }, { id: 'no', label: '拒绝', outcome: 'rejected' }]
 const askThenDone = [2600, 1900]
 function LiveDecision() {
-  return <DecisionCard className="w-[280px] text-left" icon={<KeyRound />} kind="权限申请，前端员工" title="允许安装 zustand？" actions={allow} state={useFrames(askThenDone) ? 'approved' : 'open'} stateText="已允许安装" onCommit={nothing} />
+  return <DecisionCard className="w-[280px] text-left" icon={<KeyRound />} kind="前端员工，权限申请" title="允许安装 zustand？" actions={allow} state={useFrames(askThenDone) ? 'approved' : 'open'} stateText="已允许安装" onCommit={nothing} />
 }
 
 function LiveQueue() {

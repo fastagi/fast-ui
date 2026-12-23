@@ -1,7 +1,8 @@
-import { useSyncExternalStore } from 'react'
+import { createElement, useSyncExternalStore } from 'react'
 import type { HandledDecision } from '@/components/blocks/inbox-page'
 import type { PageTask, PendingDecision } from '@/components/blocks/tasks-page'
 import type { DecisionAction } from '@/components/fastui/decision-card'
+import { MergeProof } from './merge-proof'
 
 // Invented sample data, shared so a decision made on one page is gone from the others.
 export type DemoState = 'ready' | 'loading' | 'empty' | 'offline' | 'error'
@@ -9,7 +10,7 @@ export type DemoState = 'ready' | 'loading' | 'empty' | 'offline' | 'error'
 const decisions: PendingDecision[] = [
   {
     id: 'merge', title: '验收 5/5，合并到 main？', agent: '前端员工', task: '空内容不能提交', waited: '等了 18 分钟',
-    context: '改了 2 个文件，和 main 没有冲突。', evidence: '端到端测试 5 条全过，用时 3.4 秒\n改动：notes-form.tsx、notes-form.spec.ts\n预览地址 10:24 更新',
+    context: '改了 2 个文件，和 main 没有冲突。', evidence: '端到端测试 5 条全过，用时 3.4 秒\n改动：notes-form.tsx、notes-form.spec.ts\n预览地址 10:24 更新', detail: createElement(MergeProof),
     actions: [{ id: 'merge', label: '合并', outcome: 'approved', result: '已同意合并' }, { id: 'back', label: '打回', outcome: 'rejected', result: '已打回，员工继续改' }],
   },
   {

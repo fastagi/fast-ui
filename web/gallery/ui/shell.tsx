@@ -58,7 +58,7 @@ export function LookSwitch() {
         {themes.map((theme) => (
           <label key={theme.id} title={theme.title} className="grid size-6 cursor-pointer pointer-coarse:size-8 place-items-center rounded-full has-focus-visible:outline-2 has-focus-visible:outline-[var(--fu-ink)]">
             <input type="radio" name="theme" className="sr-only" aria-label={theme.title} checked={look.theme === theme.id} onChange={() => setLook({ theme: theme.id })} />
-            <span aria-hidden className={cn('size-3 rounded-full ring-offset-2 ring-offset-[var(--fu-bg)] transition-[scale,box-shadow] duration-200 ease-[var(--fu-ease)] hover:scale-110', look.theme === theme.id && 'ring-1 ring-[var(--fu-ink-2)]')} style={{ background: theme.color }} />
+            <span aria-hidden className={cn('size-3 rounded-full ring-offset-2 ring-offset-[var(--fu-bg)] transition-[scale,box-shadow] duration-200 ease-[var(--fu-ease)] hover:scale-110', look.theme === theme.id && 'ring-1 ring-[var(--fu-ink-2)]')} style={{ background: look.dark ? theme.darkColor : theme.color }} />
           </label>
         ))}
       </div>
@@ -115,7 +115,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
       <SearchDialog open={search} onOpenChange={setSearch} />
       <Dialog.Root open={menu} onOpenChange={setMenu}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fu-veil fixed inset-0 z-40 bg-black/[0.16]" />
+          <Dialog.Overlay className="fu-veil fixed inset-0 z-40 bg-[var(--fu-veil)]" />
           <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 w-[280px] overflow-y-auto bg-[var(--fu-side)] p-3 text-[var(--fu-ink)]">
             <div className="mb-4 flex items-center justify-between pl-3">
               <Dialog.Title className="text-[17px] font-semibold">目录</Dialog.Title>

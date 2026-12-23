@@ -73,7 +73,7 @@ export function LibraryCard({ href, title, name, summary, code, width, eager = f
             <Link href={href} className="font-medium after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[var(--fu-focus)]">{title}</Link>
             <span className="ml-1.5 text-[var(--fu-ink-3)]">{name}</span>
           </div>
-          <p title={summary} className="truncate text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{summary}</p>
+          <p title={summary} className="line-clamp-2 min-h-9 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{summary}</p>
         </div>
         <button
           type="button"

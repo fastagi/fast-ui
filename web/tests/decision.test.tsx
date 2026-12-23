@@ -140,6 +140,14 @@ test('evidence is folded until asked for', async () => {
   expect(toggle.getAttribute('aria-expanded')).toBe('true')
 })
 
+test('evidence can start open and still fold', async () => {
+  render(card({ evidence: '许可证 MIT', defaultEvidenceOpen: true }))
+  const toggle = button('看依据')
+  expect(toggle.getAttribute('aria-expanded')).toBe('true')
+  await setup().click(toggle)
+  expect(toggle.getAttribute('aria-expanded')).toBe('false')
+})
+
 const queue: DecisionQueueItem[] = [
   { id: 'a', title: '第一件', actions },
   { id: 'b', title: '第二件', actions: risky },

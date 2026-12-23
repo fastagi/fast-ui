@@ -56,7 +56,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
     <Radix.Root open={open ?? ownOpen} onOpenChange={(next) => { if (!pending) setOpen(next) }}>
       {trigger && <Radix.Trigger asChild>{trigger}</Radix.Trigger>}
       <Radix.Portal>
-        <Radix.Overlay className="fu-veil fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[0.16] p-4">
+        <Radix.Overlay className="fu-veil fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[var(--fu-veil)] p-4">
           <Radix.Content
             role="alertdialog"
             aria-busy={pending || undefined}

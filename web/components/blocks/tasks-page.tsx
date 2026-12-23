@@ -20,6 +20,8 @@ export interface PendingDecision {
   waited?: string
   context?: ReactNode
   evidence?: ReactNode
+  /** Full proof, such as test results and the diff. The inbox shows it under the card in place of evidence. */
+  detail?: ReactNode
   actions: DecisionActions
 }
 export interface PageTask {

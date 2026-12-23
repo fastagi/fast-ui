@@ -67,7 +67,7 @@ function Content() {
     { id: 'm3', author: 'agent', name: '前端员工', time: '10:28', text: '要装一个小依赖来做保存，需要你点头。', children: (
       <DecisionCard
         icon={<KeyRound />}
-        kind="权限申请，前端员工"
+        kind="前端员工，权限申请"
         title="允许安装 zustand？"
         context="只加到 shift-notes 这个项目。"
         evidence={'zustand 5，MIT 许可'}
@@ -103,7 +103,7 @@ function Content() {
         stopNote: '已经改好的文件会留在分支上。',
       }}
       panels={mode === 'empty' ? undefined : [
-        { value: 'run', label: '进度', content: panel(<><RunTimeline title="执行过程" status={status} steps={steps} /><ToolActivity calls={calls} connection={phase === 'testing' && !held ? 'live' : undefined} /></>) },
+        { value: 'run', label: '进度', content: panel(<><RunTimeline title="执行过程" steps={steps} /><ToolActivity calls={calls} connection={phase === 'testing' && !held ? 'live' : undefined} /></>) },
         { value: 'diff', label: '改动', count: 1, content: panel(<DiffView patch={patch} onComment={async (anchor, body) => { setExtra((list) => [...list, { id: crypto.randomUUID(), author: 'person', name: '你', text: `${anchor.file} 第 ${anchor.line} 行：${body}` }]) }} />) },
         { value: 'check', label: '验收', content: panel(
           <CheckList

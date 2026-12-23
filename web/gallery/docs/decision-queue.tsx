@@ -4,9 +4,9 @@ import { DecisionQueue, type DecisionQueueItem } from '@/components/fastui/decis
 import { attrs, defineDoc } from '../doc'
 
 const items: DecisionQueueItem[] = [
-  { id: 'd-1', title: '允许安装 zustand？', meta: '权限申请，交班便签', actions: [{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许' }, { id: 'deny', label: '拒绝', outcome: 'rejected', result: '已拒绝' }] },
+  { id: 'd-1', title: '允许安装 zustand？', meta: '交班便签，权限申请', actions: [{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许' }, { id: 'deny', label: '拒绝', outcome: 'rejected', result: '已拒绝' }] },
   { id: 'd-2', title: '验收 4/4，合并到 main？', meta: '合并确认，PR #12', actions: [{ id: 'merge', label: '合并', outcome: 'approved', result: '已合并', highRisk: true, confirmText: '合并后会自动发布，不能撤销。' }] },
-  { id: 'd-3', title: '完成的事项，隐藏还是置灰？', meta: '需求澄清，产品员工', actions: [{ id: 'dim', label: '置灰保留', outcome: 'approved' }, { id: 'hide', label: '隐藏', outcome: 'approved' }] },
+  { id: 'd-3', title: '完成的事项，隐藏还是置灰？', meta: '产品员工，需求澄清', actions: [{ id: 'dim', label: '置灰保留', outcome: 'approved' }, { id: 'hide', label: '隐藏', outcome: 'approved' }] },
   { id: 'd-4', title: '本周预算用了 92%，追加 200 元？', meta: '预算确认，计费迁移', actions: [{ id: 'topup', label: '追加', outcome: 'approved', result: '已追加' }] },
 ]
 const literal = (value: unknown) => JSON.stringify(value, null, 2).replace(/"(\w+)":/g, '$1:')

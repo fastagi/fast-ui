@@ -3,6 +3,7 @@
 import { Laptop } from 'lucide-react'
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
+import { CapacitySlots } from '@/components/fastui/capacity-bar'
 import { StatusBadge, type Tone } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
@@ -11,7 +12,7 @@ export type DeviceState = 'online' | 'busy' | 'stale' | 'offline' | 'revoked'
 const states: Record<DeviceState, { tone: Tone; label: string; action?: string }> = {
   online: { tone: 'success', label: '在线' },
   busy: { tone: 'running', label: '繁忙' },
-  stale: { tone: 'warning', label: '心跳过期', action: '换设备' },
+  stale: { tone: 'warning', label: '失去连接', action: '换设备' },
   offline: { tone: 'neutral', label: '离线', action: '怎么唤醒' },
   revoked: { tone: 'danger', label: '已撤销', action: '重新配对' },
 }
@@ -25,6 +26,10 @@ export interface DeviceStatusProps extends Omit<ComponentProps<'div'>, 'children
   task?: ReactNode
   /** Tasks it can still take, shown when online. */
   freeSlots?: number
+  /** Tasks running now. With capacity, adds a small load bar when online or busy. */
+  used?: number
+  /** Tasks it can run at once. */
+  capacity?: number
   /** Tasks stuck because of this device, shown when stale, offline or revoked. */
   affectedTasks?: number
   /** Replaces the built-in second line. */
@@ -64,7 +69,7 @@ function clock(date: Date, now: number) {
   return `${date.getFullYear() === new Date(now).getFullYear() ? '' : `${date.getFullYear()}年`}${date.getMonth() + 1}月${date.getDate()}日 ${time}`
 }
 
-export function DeviceStatus({ name, status, lastSeen, task, freeSlots, affectedTasks = 0, detail, statusLabel, onAction, actionLabel, className, ...props }: DeviceStatusProps) {
+export function DeviceStatus({ name, status, lastSeen, task, used, capacity, freeSlots = used !== undefined && capacity !== undefined ? capacity - used : undefined, affectedTasks = 0, detail, statusLabel, onAction, actionLabel, className, ...props }: DeviceStatusProps) {
   const state = states[status]
   const lost = status === 'stale' || status === 'offline'
   const now = useNow(15_000, lost && lastSeen !== undefined)
@@ -90,6 +95,13 @@ export function DeviceStatus({ name, status, lastSeen, task, freeSlots, affected
         {/* Relative time depends on when it renders, so server and client text may differ. */}
         <div suppressHydrationWarning className="break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{detail ?? line()}</div>
       </div>
+      {!!capacity && used !== undefined && (status === 'online' || status === 'busy') && (
+        <span className="mr-2 flex shrink-0 items-center gap-2.5 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-2)]">
+          <CapacitySlots used={used} capacity={capacity} className="w-24 max-sm:hidden" />
+          <span aria-hidden>{used}/{capacity}</span>
+          <span className="sr-only">在跑 {used} 个任务，最多 {capacity} 个</span>
+        </span>
+      )}
       <div className="ml-auto flex items-center gap-1">
         {state.action && onAction && (
           <Button variant="ghost" size="sm" aria-label={`${actionLabel ?? state.action}：${name}`} onClick={onAction} className="px-2 text-[var(--fu-ink)] underline decoration-[var(--fu-ink-3)] underline-offset-4">

@@ -107,7 +107,7 @@ export function StatusWords() {
   ],
   whenToUse: ['运行详情顶部，需要暂停、继续或终止', '终止会丢掉进度，要先让人知道后果'],
   whenNot: ['批量停掉很多运行，用 Dialog 一次确认', '只显示状态，单独用 RunStatusBadge'],
-  keyboard: [{ keys: 'Enter / 空格', action: '触发按钮' }, { keys: 'Esc', action: '确认终止时，返回不终止' }],
+  keyboard: [{ keys: 'Enter / 空格', action: '触发按钮' }, { keys: 'Esc', action: '关掉终止确认，不终止' }],
   forAgents: [
     'onStop 已经包含确认，外面不要再弹一次窗',
     'stopNote 写真实后果，例如没提交的改动会留在哪',

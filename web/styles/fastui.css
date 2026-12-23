@@ -430,6 +430,18 @@
   --fu-shadow-main: none;
 }
 
+/* The row behind tabs, the chosen tab on it, and the shade behind a dialog. In the dark the chosen tab is the lighter one. */
+:root, [data-fu-theme] {
+  --fu-track: var(--fu-soft);
+  --fu-thumb: var(--fu-surface);
+  --fu-veil: rgb(0 0 0 / 0.16);
+}
+.dark, .dark [data-fu-theme] {
+  --fu-track: var(--fu-fill);
+  --fu-thumb: color-mix(in srgb, var(--fu-ink) 16%, var(--fu-fill));
+  --fu-veil: rgb(0 0 0 / 0.55);
+}
+
 /* Kit components take the readable gray and status text colors, which are darker than their own. */
 :root, [data-fu-theme], .dark {
   --aui-muted: var(--fu-ink-2);

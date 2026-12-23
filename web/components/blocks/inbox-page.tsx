@@ -35,16 +35,20 @@ export function InboxPage({ decisions, handled = [], defaultSelected, onDecide, 
           defaultSelected={defaultSelected}
           rows={decisions.map((item) => ({ id: item.id, title: item.title, meta: [item.agent, item.waited].filter(Boolean).join('，'), icon: <AgentAvatar name={item.agent} size={28} />, source: item }))}
           renderDetail={({ source: item }) => (
-            <DecisionCard
-              icon={<AgentAvatar name={item.agent} size={24} />}
-              kind={`${item.agent}，${item.task}`}
-              title={item.title}
-              meta={item.waited}
-              context={item.context}
-              evidence={item.evidence}
-              actions={item.actions}
-              onCommit={(action) => onDecide(item, action)}
-            />
+            <div className="flex min-w-0 flex-col gap-3">
+              <DecisionCard
+                icon={<AgentAvatar name={item.agent} size={24} />}
+                kind={`${item.agent}，${item.task}`}
+                title={item.title}
+                meta={item.waited}
+                context={item.context}
+                evidence={item.detail ? undefined : item.evidence}
+                defaultEvidenceOpen
+                actions={item.actions}
+                onCommit={(action) => onDecide(item, action)}
+              />
+              {item.detail}
+            </div>
           )}
         />
       )}

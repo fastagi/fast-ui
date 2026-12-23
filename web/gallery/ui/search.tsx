@@ -22,7 +22,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   return (
     <Dialog.Root open={open} onOpenChange={close}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fu-veil fixed inset-0 z-40 bg-black/[0.16]" />
+        <Dialog.Overlay className="fu-veil fixed inset-0 z-40 bg-[var(--fu-veil)]" />
         <Dialog.Content aria-describedby={undefined} className="fu-float fixed inset-x-4 top-[14vh] z-50 mx-auto max-w-[560px] overflow-hidden rounded-[14px] bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow-pop)]">
           <Dialog.Title className="sr-only">搜索组件</Dialog.Title>
           <div className="flex items-center gap-3 border-b border-[var(--fu-line)] px-4">

@@ -289,7 +289,7 @@ const settledText = { approved: '已同意', rejected: '已拒绝', expired: '�
 
 export interface DecisionCardProps extends Omit<ComponentProps<'article'>, 'title'> {
   icon: ReactNode
-  /** What kind of decision and who asks, for example “权限申请，前端员工”. */
+  /** Who asks and what for, for example “前端员工，权限申请”. */
   kind: string
   /** The decision as a question. */
   title: string
@@ -297,9 +297,11 @@ export interface DecisionCardProps extends Omit<ComponentProps<'article'>, 'titl
   meta?: ReactNode
   /** Why the agent needs this. One or two sentences. */
   context?: ReactNode
-  /** Facts to check before choosing. Folded at first. Plain text keeps its line breaks. */
+  /** Facts to check before choosing. Folded unless defaultEvidenceOpen. Plain text keeps its line breaks. */
   evidence?: ReactNode
   evidenceLabel?: string
+  /** Starts unfolded. Use it where the card has room and is the only thing to read. */
+  defaultEvidenceOpen?: boolean
   actions: DecisionActions
   /** Runs once, after the undo window closes. Reject with a readable reason to reopen the card. */
   onCommit: (action: DecisionAction) => void | Promise<unknown>
@@ -312,9 +314,9 @@ export interface DecisionCardProps extends Omit<ComponentProps<'article'>, 'titl
   children?: ReactNode
 }
 
-export function DecisionCard({ icon, kind, title, meta, context, evidence, evidenceLabel = '看依据', actions, onCommit, undoSeconds, state = 'open', stateText, children, ...props }: DecisionCardProps) {
+export function DecisionCard({ icon, kind, title, meta, context, evidence, evidenceLabel = '看依据', defaultEvidenceOpen = false, actions, onCommit, undoSeconds, state = 'open', stateText, children, ...props }: DecisionCardProps) {
   const { step, value, left, direct, error, decide, undo } = useDecision<DecisionAction>({ onCommit, undoSeconds, closed: state !== 'open' })
-  const [showEvidence, setShowEvidence] = useState(false)
+  const [showEvidence, setShowEvidence] = useState(defaultEvidenceOpen)
   const sending = step === 'sending'
 
   const outcome =

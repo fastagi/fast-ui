@@ -49,12 +49,12 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
 
   return (
     <Radix.Root value={active} onValueChange={(next) => { setOwn(next); onValueChange?.(next) }} className={cn('w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
-      <Radix.List ref={list} aria-label={label} className={cn('relative flex max-w-full overflow-x-auto rounded-[var(--fu-r-control)] bg-[var(--fu-soft)] p-0.5 [scrollbar-width:none]', fill ? 'w-full' : 'w-fit')}>
+      <Radix.List ref={list} aria-label={label} className={cn('relative flex max-w-full overflow-x-auto rounded-[var(--fu-r-control)] bg-[var(--fu-track)] p-0.5 [scrollbar-width:none]', fill ? 'w-full' : 'w-fit')}>
         {box && (
           <span
             aria-hidden
             data-indicator=""
-            className="absolute bottom-0.5 left-0 top-0.5 rounded-[calc(var(--fu-r-control)-2px)] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)] transition-[transform,width] duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none"
+            className="absolute bottom-0.5 left-0 top-0.5 rounded-[calc(var(--fu-r-control)-2px)] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-[transform,width] duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none"
             style={{ width: box.width, transform: `translateX(${box.left}px)` }}
           />
         )}

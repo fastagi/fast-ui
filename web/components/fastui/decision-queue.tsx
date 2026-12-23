@@ -11,7 +11,7 @@ export interface DecisionQueueItem {
   /** Stable and unique. */
   id: string
   title: string
-  /** Kind and source, for example “权限申请，交班便签”. */
+  /** Who asks and what for, for example “前端员工，权限申请”. */
   meta?: ReactNode
   actions: DecisionActions
   /** Set to anything but `open` when it was settled elsewhere. The row folds away. */

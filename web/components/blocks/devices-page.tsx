@@ -3,7 +3,6 @@ import { useState, type ComponentProps, type ReactNode } from 'react'
 import { Page, PageSection, type PageStateProps } from '@/components/blocks/app-frame'
 import { AgentCard, type AgentState } from '@/components/fastui/agent-card'
 import { Button } from '@/components/fastui/button'
-import { CapacityBar } from '@/components/fastui/capacity-bar'
 import { Card } from '@/components/fastui/card'
 import { DeviceStatus, type DeviceState } from '@/components/fastui/device-status'
 import { EmptyState } from '@/components/fastui/empty-state'
@@ -46,7 +45,6 @@ export interface DevicesPageProps extends PageStateProps {
 export function DevicesPage({ devices, agents, schedules, scheduleActions, onFixDevice, onOpenAgent, renderPairing, ...state }: DevicesPageProps) {
   const [pairing, setPairing] = useState(false)
   const add = <Button variant="outline" icon={pairing ? <X aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />} aria-expanded={pairing} onClick={() => setPairing(!pairing)}>{pairing ? '收起' : '接入设备'}</Button>
-  const working = devices.filter((device) => device.status === 'online' || device.status === 'busy')
 
   return (
     <Page title="设备" action={devices.length > 0 && add} {...state}>
@@ -57,14 +55,9 @@ export function DevicesPage({ devices, agents, schedules, scheduleActions, onFix
         <PageSection title="执行设备" count={devices.length}>
           <Card padded={false} className="divide-y divide-[var(--fu-line)]">
             {devices.map((device) => (
-              <DeviceStatus key={device.id} name={device.name} status={device.status} lastSeen={device.lastSeen} task={device.task} detail={device.detail} freeSlots={device.capacity - device.used} affectedTasks={device.affectedTasks} onAction={onFixDevice && (() => onFixDevice(device))} />
+              <DeviceStatus key={device.id} name={device.name} status={device.status} lastSeen={device.lastSeen} task={device.task} detail={device.detail} used={device.used} capacity={device.capacity} affectedTasks={device.affectedTasks} onAction={onFixDevice && (() => onFixDevice(device))} />
             ))}
           </Card>
-          {working.length > 0 && (
-            <Card className="mt-3 flex flex-col gap-3">
-              {working.map((device) => <CapacityBar key={device.id} label={device.name} used={device.used} capacity={device.capacity} />)}
-            </Card>
-          )}
         </PageSection>
       )}
       {agents.length > 0 && (

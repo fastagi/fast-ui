@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import tokens from '../../tokens/themes.json'
 
-export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, name: theme.name, description: theme.description, color: theme.light.primary }))
+export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, name: theme.name, description: theme.description, color: theme.light.primary, darkColor: theme.dark.primary }))
 export const accents = Object.entries(tokens.accents).map(([id, accent]) => ({ id, title: accent.title }))
 
 const listeners = new Set<() => void>()

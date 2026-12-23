@@ -36,9 +36,9 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
         </div>
         {run && <RunControls {...run} className={cn('ml-auto rounded-none bg-transparent p-0 [box-shadow:none]', run.className)} />}
         {!!panels?.length && (
-          <div role="group" aria-label="查看" className="flex w-full gap-1 rounded-[var(--fu-r-control)] bg-[var(--fu-soft)] p-0.5 xl:hidden">
+          <div role="group" aria-label="查看" className="flex w-full gap-1 rounded-[var(--fu-r-control)] bg-[var(--fu-track)] p-0.5 xl:hidden">
             {[false, true].map((value) => (
-              <Button key={String(value)} variant="ghost" size="sm" aria-pressed={side === value} onClick={() => setSide(value)} className={cn('flex-1', side === value && 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:bg-[var(--fu-surface)]')}>{value ? '进度和验收' : '对话'}</Button>
+              <Button key={String(value)} variant="ghost" size="sm" aria-pressed={side === value} onClick={() => setSide(value)} className={cn('flex-1', side === value && 'bg-[var(--fu-thumb)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:bg-[var(--fu-thumb)]')}>{value ? '进度和验收' : '对话'}</Button>
             ))}
           </div>
         )}

@@ -39,7 +39,7 @@ export default defineDoc({
   source: 'device-status',
   summary: '这台机器能不能干活。出问题时先说影响，再给一个解决办法。',
   controls: {
-    status: { type: 'select', label: '状态', default: 'stale', options: [{ value: 'online', label: '在线' }, { value: 'busy', label: '繁忙' }, { value: 'stale', label: '心跳过期' }, { value: 'offline', label: '离线' }, { value: 'revoked', label: '已撤销' }] },
+    status: { type: 'select', label: '状态', default: 'stale', options: [{ value: 'online', label: '在线' }, { value: 'busy', label: '繁忙' }, { value: 'stale', label: '失去连接' }, { value: 'offline', label: '离线' }, { value: 'revoked', label: '已撤销' }] },
     name: { type: 'text', label: '设备名', default: 'build-mac-02' },
     minutes: { type: 'number', label: '几分钟没响应', default: 6, min: 0, max: 3000 },
     affectedTasks: { type: 'number', label: '受影响的任务', default: 1, min: 0, max: 20 },
@@ -52,7 +52,7 @@ import { DeviceStatus } from '@/components/fastui/device-status'
 const lastSeen = new Date(Date.now() - ${minutes} * 60_000)
 
 function fixDevice() {
-  // 心跳过期：换设备。离线：说明怎么唤醒。已撤销：重新配对。
+  // 失去连接：换设备。离线：说明怎么唤醒。已撤销：重新配对。
 }
 
 export function Example() {
@@ -108,7 +108,9 @@ export function Devices() {
   api: [{ component: 'DeviceStatus', props: [
     { name: 'name', type: 'string', description: '设备名。' },
     { name: 'status', type: "'online' | 'busy' | 'stale' | 'offline' | 'revoked'", description: '设备状态，由你的服务端判断。' },
-    { name: 'lastSeen', type: 'Date | number | string', description: '最后一次心跳。心跳过期和离线时显示，会自己更新。' },
+    { name: 'used', type: 'number', description: '正在跑几个任务。和 capacity 一起传，在线和繁忙时多显示一条占用。' },
+    { name: 'capacity', type: 'number', description: '最多同时跑几个任务。' },
+    { name: 'lastSeen', type: 'Date | number | string', description: '最后一次心跳。失去连接和离线时显示，会自己更新。' },
     { name: 'task', type: 'ReactNode', description: '繁忙时显示正在做什么。' },
     { name: 'freeSlots', type: 'number', description: '在线时显示还能接几个任务。' },
     { name: 'affectedTasks', type: 'number', default: '0', description: '被它卡住的任务数，不正常时显示。' },

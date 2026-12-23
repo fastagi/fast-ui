@@ -47,6 +47,14 @@ test('healthy devices offer no repair button', () => {
   expect(screen.queryByRole('button')).toBeNull()
 })
 
+test('load is shown only while the device can work', () => {
+  const { rerender } = render(<DeviceStatus name="mac" status="online" used={1} capacity={4} />)
+  expect(screen.getByText('在跑 1 个任务，最多 4 个')).toBeDefined()
+  expect(screen.getByText('空闲，可接 3 个任务')).toBeDefined()
+  rerender(<DeviceStatus name="mac" status="stale" used={1} capacity={4} />)
+  expect(screen.queryByText(/最多 4 个/)).toBeNull()
+})
+
 test('time without a heartbeat keeps counting and stops when unmounted', () => {
   vi.useFakeTimers({ now: new Date(2026, 5, 10, 12, 0) })
   const { unmount } = render(<DeviceStatus name="mac" status="stale" lastSeen={Date.now() - 6 * 60_000} />)

@@ -52,8 +52,8 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
       <Install item={doc.source} />
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label="查看方式" className="relative flex rounded-[8px] bg-[var(--fu-soft)] p-0.5">
-          <span aria-hidden className="absolute inset-y-0.5 left-0.5 w-20 rounded-[6px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)] transition-transform duration-[260ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ transform: `translateX(${tabs.findIndex(([id]) => id === tab) * 100}%)` }} />
+        <div role="tablist" aria-label="查看方式" className="relative flex rounded-[8px] bg-[var(--fu-track)] p-0.5">
+          <span aria-hidden className="absolute inset-y-0.5 left-0.5 w-20 rounded-[6px] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-transform duration-[260ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ transform: `translateX(${tabs.findIndex(([id]) => id === tab) * 100}%)` }} />
           {tabs.map(([id, label], i) => (
             <button
               key={id}

@@ -20,7 +20,7 @@ function Scene() {
       <Tabs label="示例" fill items={[{ value: 'chat', label: '对话' }, { value: 'diff', label: '改动', count: 3 }, { value: 'check', label: '验收' }].map((item) => ({ ...item, content: null }))} className="[&>[role=tabpanel]]:hidden" />
       <Message author="person" text="刷新后完成状态丢了，修一下" />
       <Message author="agent" name="前端员工" time="10:25" text="找到了，要装一个小依赖来保存状态。" />
-      <DecisionCard icon={<KeyRound aria-hidden />} kind="权限申请，前端员工" title="允许安装 zustand？" context="只加到 shift-notes 这个项目。" actions={[{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许安装' }, { id: 'deny', label: '拒绝', outcome: 'rejected', result: '已拒绝' }]} onCommit={() => {}} />
+      <DecisionCard icon={<KeyRound aria-hidden />} kind="前端员工，权限申请" title="允许安装 zustand？" context="只加到 shift-notes 这个项目。" actions={[{ id: 'allow', label: '允许', outcome: 'approved', result: '已允许安装' }, { id: 'deny', label: '拒绝', outcome: 'rejected', result: '已拒绝' }]} onCommit={() => {}} />
       <RunTimeline title="执行过程" status="running" steps={[{ id: 'read', title: '读取代码', status: 'done', durationMs: 48_000 }, { id: 'edit', title: '修改 notes.ts', status: 'active' }, { id: 'test', title: '运行测试', status: 'pending' }]} />
       <AgentCard name="测试员工" role="写测试、跑验收" status="working" task="补刷新后的测试" used={2} capacity={4} />
       <Field label="分支" hint="用英文和斜杠。"><Input defaultValue="feat/reload" /></Field>

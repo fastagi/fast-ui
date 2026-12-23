@@ -28,7 +28,7 @@ export function Stage({ slug, block, children }: { slug: string; block: string; 
     <div className="flex h-[calc(100dvh-48px)] lg:h-[calc(100dvh-64px)] lg:overflow-hidden lg:rounded-b-[14px] flex-col">
       <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--fu-line)] px-4 py-2 lg:px-8">
         <label className="flex shrink-0 items-center gap-2 text-[13px]">
-          页面状态
+          <span className="max-sm:sr-only">页面状态</span>
           <select value={mode} onChange={(event) => resetDemo(event.target.value as DemoState)} className="h-7 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2 text-[13px]">
             {modes.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
@@ -50,6 +50,7 @@ export function Stage({ slug, block, children }: { slug: string; block: string; 
           team={[
             { name: '前端员工', tone: waiting('前端员工') ? 'attention' : 'running', status: waiting('前端员工') ? '等你处理' : '工作中' },
             { name: '后端员工', tone: waiting('后端员工') ? 'attention' : 'neutral', status: waiting('后端员工') ? '等你处理' : '空闲' },
+            { name: '产品员工', tone: waiting('产品员工') ? 'attention' : 'neutral', status: waiting('产品员工') ? '等你处理' : '空闲' },
             { name: '测试员工', tone: 'running', status: '工作中' },
           ]}
           offline={mode === 'offline' && <span>网络断了，看到的可能不是最新的。<button type="button" className="cursor-pointer font-medium underline underline-offset-2" onClick={() => setDemo({ mode: 'ready' })}>重新连接</button></span>}

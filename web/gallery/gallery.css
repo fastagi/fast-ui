@@ -13,7 +13,8 @@ body {
   font-family: var(--fu-sans);
   -webkit-font-smoothing: antialiased;
 }
-:focus-visible { outline: 2px solid var(--fu-ink); outline-offset: 2px; }
+/* In a layer, so a component's own focus ring wins. */
+@layer base { :focus-visible { outline: 2px solid var(--fu-ink); outline-offset: 2px; } }
 
 /* Code colors stay inside the theme: text tones plus two status hues. */
 :root {
