@@ -73,7 +73,7 @@ function findTrigger(text: string, caret: number) {
 const noPeople: readonly MentionPerson[] = []
 const noCommands: readonly SlashCommand[] = []
 const noAttachments: readonly ComposerAttachment[] = []
-const typeface = 'text-[13px] leading-5 pointer-coarse:text-base pointer-coarse:leading-6'
+const typeface = 'text-[length:var(--fu-text)] leading-5 pointer-coarse:text-base pointer-coarse:leading-6'
 
 export function Composer({
   value, defaultValue = '', onValueChange, onSend, busy = false, onStop, queueWhileBusy = false, check,
@@ -182,11 +182,11 @@ export function Composer({
   return (
     <div className={cn('relative w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
       {open && (trigger.kind === 'mention' ? <MentionMenu {...menuProps} people={foundPeople} /> : <SlashMenu {...menuProps} commands={foundCommands} />)}
-      <div className="rounded-[14px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] pb-2.5 pl-4 pr-2.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
+      <div className="rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] pb-2.5 pl-4 pr-2.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
         {attachments.length > 0 && (
           <ul aria-label="附件" className="m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
             {attachments.map((file) => (
-              <li key={file.id} className="flex h-7 min-w-0 max-w-full items-center gap-2 rounded-[7px] bg-[var(--fu-fill)] pl-3 pr-1 text-[13px] pointer-coarse:h-11">
+              <li key={file.id} className="flex h-7 min-w-0 max-w-full items-center gap-2 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)] pl-3 pr-1 text-[length:var(--fu-text)] pointer-coarse:h-11">
                 <Paperclip aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-2)]" />
                 <span title={file.name} className="max-w-[200px] truncate">{file.name}</span>
                 {file.note && <span className="shrink-0 text-[var(--fu-ink-2)]">{file.note}</span>}
@@ -236,7 +236,7 @@ export function Composer({
         </div>
         <div className="mt-1.5 flex items-center gap-2.5">
           {tools}
-          <span id={`${id}-hint`} className={cn('min-w-0 flex-1 text-[12px] leading-5 text-[var(--fu-ink-2)]', failed ? 'text-[var(--fu-danger-fg)]' : !busy && warning && 'text-[var(--fu-warning-fg)]')}>{hint}</span>
+          <span id={`${id}-hint`} className={cn('min-w-0 flex-1 text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]', failed ? 'text-[var(--fu-danger-fg)]' : !busy && warning && 'text-[var(--fu-warning-fg)]')}>{hint}</span>
           <span role="status" className="sr-only">{announced}</span>
           <Button
             size="icon"

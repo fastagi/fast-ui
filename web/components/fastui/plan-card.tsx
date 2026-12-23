@@ -65,10 +65,10 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
   const blocked = planning ? '' : !steps.length ? '还没有步骤，先改一下计划。' : !chosen.length ? '至少留一个步骤才能开始。' : ''
 
   return (
-    <Card role="group" aria-labelledby={`${id}-title`} aria-busy={status !== 'ready' || undefined} className={cn('w-full min-w-0 px-5 py-5', className)} {...props}>
+    <Card role="group" aria-labelledby={`${id}-title`} aria-busy={status !== 'ready' || undefined} className={cn('w-full min-w-0 px-[var(--fu-pad)] py-[var(--fu-pad)]', className)} {...props}>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
-        <span aria-live="polite" className="text-[12px] leading-5 tabular-nums text-[var(--fu-ink-2)]">
+        <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[length:var(--fu-text-title)] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
+        <span aria-live="polite" className="text-[length:var(--fu-text-2)] leading-5 tabular-nums text-[var(--fu-ink-2)]">
           <Roll>{planning ? '正在拆步骤' : estimate(steps, chosen, currency)}</Roll>
         </span>
       </div>
@@ -76,7 +76,7 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
       <ul className="mb-[18px] mt-3.5">
         {steps.map((step) => (
           <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
-            <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[13px] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
+            <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[length:var(--fu-text)] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
               <input
                 type="checkbox"
                 checked={isOn(step)}
@@ -86,7 +86,7 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
               />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 <span className={cn('block font-medium transition-colors motion-reduce:transition-none', !isOn(step) && 'text-[var(--fu-ink-2)]')}>{step.title}</span>
-                {step.detail && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{step.detail}</span>}
+                {step.detail && <span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{step.detail}</span>}
               </span>
             </label>
           </li>
@@ -99,11 +99,11 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
         ))}
       </ul>
 
-      {error && <p role="alert" className="mb-3 text-[13px] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">{error}</p>}
+      {error && <p role="alert" className="mb-3 text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">{error}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <Button loading={status === 'starting'} disabled={planning || !!blocked} aria-describedby={`${id}-blocked`} onClick={() => onStart(chosen.map((step) => step.id))}>{startLabel}</Button>
         {onEdit && <Button variant="secondary" disabled={status === 'starting'} onClick={onEdit}>改计划</Button>}
-        <span id={`${id}-blocked`} aria-live="polite" className="text-[13px] leading-5 text-[var(--fu-ink-2)]">{blocked}</span>
+        <span id={`${id}-blocked`} aria-live="polite" className="text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{blocked}</span>
       </div>
     </Card>
   )

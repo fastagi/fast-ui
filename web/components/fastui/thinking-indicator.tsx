@@ -32,7 +32,7 @@ export function ThinkingIndicator({ state = 'working', label, startedAt, duratio
   const over = state === 'done' || state === 'failed'
   const time = over ? durationMs !== undefined && formatDuration(durationMs) : startedAt !== undefined && <Elapsed since={startedAt} />
   return (
-    <div data-state={state} className={cn('inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-[8px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] py-1 pl-2 pr-2.5 text-[13px] font-medium leading-5 text-[var(--fu-ink-2)]', action && 'pr-1', className)} {...props}>
+    <div data-state={state} className={cn('inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] py-1 pl-2 pr-2.5 text-[length:var(--fu-text)] font-medium leading-5 text-[var(--fu-ink-2)]', action && 'pr-1', className)} {...props}>
       {icons[state]}
       {/* The timer stays outside so it is not read out every second. */}
       <span role="status" className="min-w-0 break-words"><span key={label} className="fu-in inline-block"><span className={state === 'working' ? 'fu-glint' : undefined}>{label}</span></span></span>

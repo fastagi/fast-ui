@@ -48,7 +48,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <span className="text-[26px] font-medium leading-8 tracking-[-0.02em] tabular-nums"><Roll>{`${percent}%`}</Roll></span>
         {full ? <StatusBadge tone="danger">已满</StatusBadge> : near && <StatusBadge tone="warning">快满了</StatusBadge>}
-        <span className="ml-auto text-[12px] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
+        <span className="ml-auto text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
       </div>
       <div
         role="meter"
@@ -64,7 +64,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
         {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-px rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
       </div>
       {segments.length > 0 && (
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[12px] leading-[18px]">
+        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[length:var(--fu-text-2)] leading-[18px]">
           {segments.map((s, i) => (
             <li key={s.label} className="inline-flex items-center gap-1.5">
               <span aria-hidden className={cn('size-1.5 rounded-full', fillAt(i))} />
@@ -73,7 +73,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
           ))}
         </ul>
       )}
-      {sentence && <p className="mt-2.5 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{sentence}</p>}
+      {sentence && <p className="mt-2.5 text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{sentence}</p>}
     </Card>
   )
 }

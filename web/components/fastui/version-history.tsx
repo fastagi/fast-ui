@@ -62,9 +62,9 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
   }
 
   return (
-    <Card padded={false} className={cn('w-full overflow-hidden text-[13px] leading-5', className)} {...props}>
+    <Card padded={false} className={cn('w-full overflow-hidden text-[length:var(--fu-text)] leading-5', className)} {...props}>
       <p role="status" className="sr-only">{rollback && target && rollbackText(rollback, target.name)}</p>
-      {versions.length === 0 && <p className="m-0 px-4 py-8 text-center text-[var(--fu-ink-2)]">{emptyText}</p>}
+      {versions.length === 0 && <p className="m-0 px-[var(--fu-pad)] py-8 text-center text-[var(--fu-ink-2)]">{emptyText}</p>}
       <ul className="m-0 list-none p-0">
         {versions.slice(0, limit).map((version) => {
           const current = version.id === currentId
@@ -80,7 +80,7 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
                 event.stopPropagation()
                 close(event.currentTarget)
               }}
-              className="border-t border-[var(--fu-line)] px-4 py-2.5 outline-none first:border-t-0"
+              className="border-t border-[var(--fu-line)] px-[var(--fu-pad)] py-[var(--fu-row)] outline-none first:border-t-0"
             >
               <div className="flex min-h-8 items-center gap-3">
                 <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
@@ -88,9 +88,9 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
                     {version.href ? <a href={version.href} className="rounded text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{version.name}</a> : version.name}
                     {current && <> <StatusBadge tone="success" icon={false} className="ml-1">当前版本</StatusBadge></>}
                   </div>
-                  <div className="text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{version.summary}</div>
+                  <div className="text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{version.summary}</div>
                 </div>
-                {version.time && <span className="shrink-0 whitespace-nowrap text-[12px] tabular-nums text-[var(--fu-ink-3)]">{version.time}</span>}
+                {version.time && <span className="shrink-0 whitespace-nowrap text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">{version.time}</span>}
                 {onRollback && !current && progress?.status !== 'running' && (
                   <Button
                     data-rollback
@@ -112,7 +112,7 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
                 <div id={`${id}-confirm`} role="group" aria-labelledby={`${id}-question`} aria-describedby={`${id}-note`} className="fu-in flex flex-wrap items-center gap-x-4 gap-y-3 pb-2 pt-2">
                   <div className="min-w-0 flex-1 basis-52">
                     <p id={`${id}-question`} className="m-0 font-medium">退回到 {version.name}？</p>
-                    <p id={`${id}-note`} className="m-0 text-[13px] text-[var(--fu-ink-2)]">{confirmNote ?? `线上会换成这个版本。${currentName ? `${currentName} 还在记录里，随时能换回来。` : ''}`}</p>
+                    <p id={`${id}-note`} className="m-0 text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">{confirmNote ?? `线上会换成这个版本。${currentName ? `${currentName} 还在记录里，随时能换回来。` : ''}`}</p>
                   </div>
                   <div className="ml-auto flex gap-2">
                     <Button autoFocus variant="secondary" onClick={(event) => close(event.currentTarget.closest('li'))}>取消</Button>
@@ -131,7 +131,7 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
               )}
 
               {progress && !asking && (
-                <div className={cn('fu-in flex items-center gap-2 py-1 text-[13px]', { running: 'text-[var(--fu-running-fg)]', done: 'text-[var(--fu-success-fg)]', failed: 'text-[var(--fu-danger-fg)]' }[progress.status])}>
+                <div className={cn('fu-in flex items-center gap-2 py-1 text-[length:var(--fu-text)]', { running: 'text-[var(--fu-running-fg)]', done: 'text-[var(--fu-success-fg)]', failed: 'text-[var(--fu-danger-fg)]' }[progress.status])}>
                   {progress.status === 'running' && <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0" />}
                   {progress.status === 'done' && <Check aria-hidden className="fu-draw size-4 shrink-0" />}
                   {progress.status === 'failed' && <TriangleAlert aria-hidden className="size-4 shrink-0" />}

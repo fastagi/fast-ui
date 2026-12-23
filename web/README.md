@@ -21,8 +21,10 @@ pnpm dlx shadcn@latest add http://localhost:5180/r/decision-card.json
 ```
 
 1. Import `styles/fastui.css` once in the root layout.
-2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the default), `graphite`, `mist`,
-   `pine`, `plum` or `sand`. Add the class `dark` for dark mode.
+2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the default), `mist` for dense
+   admin pages, or `sand` for roomy chat pages. `data-fu-accent="pine"` or `"plum"` next to it swaps
+   only the main color. Add the class `dark` for dark mode. Menus and dialogs open at the end of
+   `<body>`, so they follow the theme on `<html>`, not one set on a smaller block.
 3. On Tailwind 3.4, add the variant that gives touch screens larger targets:
 
 ```js

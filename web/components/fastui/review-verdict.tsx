@@ -27,13 +27,13 @@ export function ReviewVerdict({ verdict, next, label, action, ...props }: Review
   const { label: fallback, tone, icon: Icon } = verdicts[verdict]
   return (
     <Card {...props}>
-      <div className="flex items-center gap-2.5 text-[14px] font-medium">
+      <div className="flex items-center gap-2.5 text-[length:var(--fu-text-title)] font-medium">
         <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[tone])}>
           <Icon aria-hidden className={cn('size-3', verdict === 'passed' && 'fu-draw')} strokeWidth={2.4} />
         </span>
         <span className="min-w-0 break-words">{label ?? fallback}</span>
       </div>
-      <div className="mt-1.5 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{next}</div>
+      <div className="mt-1.5 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{next}</div>
       {action && <div className="mt-3">{action}</div>}
     </Card>
   )

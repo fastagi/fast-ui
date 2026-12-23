@@ -35,7 +35,7 @@ export interface RepoPickerProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 const accessText = { none: '没有写入权限', requesting: '没有写入权限', requested: '已申请，等管理员开通' }
-const rowClass = 'flex min-h-11 items-center gap-3 rounded-[10px] py-2.5 pl-3.5 pr-3.5'
+const rowClass = 'flex min-h-11 items-center gap-3 rounded-[var(--fu-r-card)] py-2.5 pl-3.5 pr-3.5'
 // Short lists are quicker to scan than to search.
 const searchFrom = 8
 
@@ -49,7 +49,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
   const locked = shown.filter((repo) => repo.access !== 'write')
 
   return (
-    <div aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[13px] leading-5 text-[var(--fu-ink)]', className)} {...props}>
+    <div aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       <span id={`${id}-label`} className="font-medium">{label}</span>
       {searchable && !loading && (
         <input
@@ -58,16 +58,16 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           placeholder="搜索仓库"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-8 w-full rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11"
+          className="h-[calc(var(--fu-h)+4px)] w-full rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11"
         />
       )}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--fu-danger-fg)]">
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-[length:var(--fu-text)] text-[var(--fu-danger-fg)]">
           <span className="min-w-0 [overflow-wrap:anywhere]">{error}</span>
           {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>重试</Button>}
         </div>
       )}
-      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[10px] bg-[var(--fu-fill)]" />)}
+      {loading && [0, 1, 2].map((i) => <div key={i} aria-hidden className="fu-shimmer h-[56px] rounded-[var(--fu-r-card)] bg-[var(--fu-fill)]" />)}
       {!loading && !repos.length && !error && <p className="py-3 text-[var(--fu-ink-2)]">{emptyText}</p>}
       <p role="status" className={term && !shown.length ? 'py-3 text-[var(--fu-ink-2)]' : 'sr-only'}>{loading ? '正在读取仓库' : term && !shown.length ? '没有找到这个仓库' : ''}</p>
 
@@ -81,7 +81,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
                   <BookMarked aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>
-                    <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{[repo.branch, repo.synced].filter(Boolean).join('，')}</span>
+                    <span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{[repo.branch, repo.synced].filter(Boolean).join('，')}</span>
                   </span>
                   <input
                     type="radio"
@@ -103,7 +103,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
                   <KeyRound aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>
-                    <span aria-live="polite" className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{accessText[repo.access as keyof typeof accessText]}</span>
+                    <span aria-live="polite" className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{accessText[repo.access as keyof typeof accessText]}</span>
                   </span>
                   {onRequestAccess && repo.access !== 'requested' && (
                     <Button variant="ghost" size="sm" className="-mr-1.5" disabled={disabled} loading={repo.access === 'requesting'} aria-label={`申请权限：${repo.name}`} onClick={() => onRequestAccess(repo.id)}>申请权限</Button>

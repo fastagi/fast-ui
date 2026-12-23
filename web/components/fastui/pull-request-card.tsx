@@ -54,11 +54,11 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
   const changes = [additions !== undefined && `+${additions.toLocaleString('en-US')}`, deletions !== undefined && `−${deletions.toLocaleString('en-US')}`].filter(Boolean).join(' ')
 
   return (
-    <Card className={cn('w-full p-5', className)} {...props}>
+    <Card className={cn('w-full p-[var(--fu-pad)]', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <h3 className="m-0 min-w-0 text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
+        <h3 className="m-0 min-w-0 text-[length:var(--fu-text-title)] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
         <StatusBadge tone={tone} icon={<StatusDot tone={tone} size={6} pulse={false} />}>{statusLabel ?? label}</StatusBadge>
-        <span className="ml-auto whitespace-nowrap text-[12px] tabular-nums text-[var(--fu-ink-3)]">#{number}{changes && `，${changes}`}</span>
+        <span className="ml-auto whitespace-nowrap text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">#{number}{changes && `，${changes}`}</span>
       </div>
 
       {/* Runs down the card on phones and across it from the sm breakpoint. */}
@@ -72,8 +72,8 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
             <>
               <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', state.surface)}>{state.mark}</span>
               <span className="block min-w-0 sm:mt-2.5">
-                <span className="block text-[13px] font-medium group-hover:underline group-hover:underline-offset-4">{stopLabels?.[id] ?? names[id]}</span>
-                {stop.detail && <span className="block text-[12px] leading-[18px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{stop.detail}</span>}
+                <span className="block text-[length:var(--fu-text)] font-medium group-hover:underline group-hover:underline-offset-4">{stopLabels?.[id] ?? names[id]}</span>
+                {stop.detail && <span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{stop.detail}</span>}
                 <span className="sr-only">，{state.label}</span>
               </span>
             </>

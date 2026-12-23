@@ -13,9 +13,9 @@ const variants = {
   danger: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)] hover:brightness-95',
 }
 const sizes = {
-  md: 'h-7 px-2.5 pointer-coarse:min-h-11',
-  sm: 'h-6 px-2 text-xs pointer-coarse:min-h-11',
-  icon: 'size-7 pointer-coarse:size-11',
+  md: 'h-[var(--fu-h)] px-[var(--fu-px)] pointer-coarse:min-h-11',
+  sm: 'h-[calc(var(--fu-h)-4px)] px-[calc(var(--fu-px)-2px)] text-xs pointer-coarse:min-h-11',
+  icon: 'size-[var(--fu-h)] pointer-coarse:size-11',
 }
 
 export interface ButtonProps extends ComponentProps<'button'> {
@@ -33,7 +33,7 @@ export function Button({ variant = 'primary', size = 'md', icon, loading = false
   // aria-disabled keeps the button focusable so a Tooltip can explain why it is off.
   const explained = props['aria-disabled'] === true
   const classes = cn(
-    'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] text-[13px] font-medium leading-none',
+    'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text)] font-medium leading-none',
     'transition-[transform,color,background-color,box-shadow,opacity] duration-[140ms] active:scale-[0.97] motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
     'disabled:cursor-not-allowed disabled:active:scale-100',

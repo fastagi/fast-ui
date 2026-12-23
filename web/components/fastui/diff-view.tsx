@@ -178,7 +178,7 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
   const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
   return (
     <form
-      className="px-4 py-3"
+      className="px-[var(--fu-pad)] py-3"
       onSubmit={async (event) => {
         event.preventDefault()
         if (!value.trim() || state === 'sending') return
@@ -190,7 +190,7 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
         }
       }}
     >
-      <label htmlFor={id} className="text-[13px] leading-[18px] text-[var(--fu-ink-2)]">{label}</label>
+      <label htmlFor={id} className="text-[length:var(--fu-text)] leading-[18px] text-[var(--fu-ink-2)]">{label}</label>
       <div className="mt-1.5 flex flex-wrap gap-2">
         <input
           id={id}
@@ -207,12 +207,12 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
             }
             if (event.key === 'Escape') { event.stopPropagation(); onCancel() }
           }}
-          className="h-8 min-w-0 flex-1 basis-40 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
+          className="h-[calc(var(--fu-h)+4px)] min-w-0 flex-1 basis-40 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
         />
         <Button type="submit" loading={state === 'sending'} disabled={!value.trim()}>{submitLabel}</Button>
         <Button variant="ghost" onClick={onCancel}>取消</Button>
       </div>
-      {state === 'failed' && <p id={`${id}-error`} role="alert" className="m-0 mt-2 text-[13px] text-[var(--fu-danger-fg)]">没发出去，内容还在，可以再试一次</p>}
+      {state === 'failed' && <p id={`${id}-error`} role="alert" className="m-0 mt-2 text-[length:var(--fu-text)] text-[var(--fu-danger-fg)]">没发出去，内容还在，可以再试一次</p>}
     </form>
   )
 }
@@ -287,7 +287,7 @@ export function DiffView({
 
   if (!files.length) {
     return (
-      <div className={cn('w-full rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-4 py-6 text-[13px] text-[var(--fu-ink-2)]', className)} {...props}>
+      <div className={cn('w-full rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-6 text-[length:var(--fu-text)] text-[var(--fu-ink-2)]', className)} {...props}>
         {patch.trim() ? '这份改动读不出来，格式不是 unified diff' : '没有改动'}
       </div>
     )
@@ -301,33 +301,33 @@ export function DiffView({
         const digits = file.lines.reduce((most, line) => Math.max(most, String(Math.max(line.oldLine ?? 0, line.newLine ?? 0)).length), 3)
         const columns = { gridTemplateColumns: `${onComment ? '22px ' : ''}${digits + 1}ch ${digits + 1}ch 20px` }
         return (
-          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]">
-            <div className="flex items-center gap-2 px-4 py-2.5 text-[13px]">
+          <section key={`${file.path}-${fileIndex}`} aria-label={file.path} className="min-w-0 overflow-hidden rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]">
+            <div className="flex items-center gap-2 px-[var(--fu-pad)] py-[var(--fu-row)] text-[length:var(--fu-text)]">
               <FileText aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
-              <span title={file.path} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-[12px] leading-5">{file.oldPath ? `${file.oldPath} → ${file.path}` : file.path}</span>
+              <span title={file.path} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5">{file.oldPath ? `${file.oldPath} → ${file.path}` : file.path}</span>
               {changes[file.change] && <span className="shrink-0 text-[var(--fu-ink-2)]">{changes[file.change]}</span>}
               <span className="ml-auto shrink-0 tabular-nums text-[var(--fu-ink-3)]">
-                <span aria-hidden className="text-[12px]">{file.additions > 0 && <span className="text-[var(--fu-success-fg)]">+{file.additions}</span>} {file.deletions > 0 && <span className="text-[var(--fu-danger-fg)]">−{file.deletions}</span>}</span>
+                <span aria-hidden className="text-[length:var(--fu-text-2)]">{file.additions > 0 && <span className="text-[var(--fu-success-fg)]">+{file.additions}</span>} {file.deletions > 0 && <span className="text-[var(--fu-danger-fg)]">−{file.deletions}</span>}</span>
                 <span className="sr-only">新增 {file.additions} 行，删除 {file.deletions} 行</span>
               </span>
             </div>
 
             {lines.length === 0 ? (
-              <p className="m-0 border-t border-[var(--fu-line)] px-4 py-4 text-[13px] text-[var(--fu-ink-2)]">{file.binary ? '二进制文件，没法逐行对比' : '内容没有变化'}</p>
+              <p className="m-0 border-t border-[var(--fu-line)] px-[var(--fu-pad)] py-4 text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">{file.binary ? '二进制文件，没法逐行对比' : '内容没有变化'}</p>
             ) : (
               <div
                 // A read-only diff has nothing focusable inside, so the scroller itself takes the keyboard.
                 {...(!onComment && !wrap && { tabIndex: 0, role: 'region', 'aria-label': `${file.path} 的代码` })}
                 className="overflow-x-auto border-t border-[var(--fu-line)] [container-type:inline-size] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
               >
-                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[12px] leading-5">
+                <table className="w-full border-collapse text-left font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5">
                   <caption className="sr-only">{file.path} 的改动{onComment && '，用上下方向键换行，按回车提意见'}</caption>
                   <tbody>
                     {lines.map((line, i) => {
                       if (line.kind === 'hunk' || line.kind === 'meta')
                         return (
                           <tr key={i} className={rowTone[line.kind]}>
-                            <td colSpan={2} className="whitespace-pre px-4">{line.text}</td>
+                            <td colSpan={2} className="whitespace-pre px-[var(--fu-pad)]">{line.text}</td>
                           </tr>
                         )
                       const anchor = anchorOf(file, line)!
@@ -374,7 +374,7 @@ export function DiffView({
                             <tr>
                               <td colSpan={2} className="bg-[var(--fu-side)] p-0 font-[family-name:var(--fu-sans)]">
                                 {/* Stays in view while the code scrolls sideways. */}
-                                <div className="fu-in sticky left-0 w-[100cqw] p-2"><div className="divide-y divide-[var(--fu-line)] rounded-[8px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)]">
+                                <div className="fu-in sticky left-0 w-[100cqw] p-2"><div className="divide-y divide-[var(--fu-line)] rounded-[var(--fu-r-control)] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)]">
                                   {notes.map((note) => <Note key={note.id} note={note} />)}
                                   {onComment && editing === key && (
                                     <CommentForm
@@ -410,8 +410,8 @@ export function DiffView({
         )
       })}
       {outdated.length > 0 && (
-        <section aria-label="对应的行已经变了" className="rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] py-2">
-          <p className="m-0 px-4 py-1 text-[13px] text-[var(--fu-ink-2)]">这些意见对应的行已经不在这份改动里</p>
+        <section aria-label="对应的行已经变了" className="rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] py-2">
+          <p className="m-0 px-[var(--fu-pad)] py-1 text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">这些意见对应的行已经不在这份改动里</p>
           {outdated.map((note) => <Note key={note.id} note={note} where={`${note.file}:${note.line}`} />)}
         </section>
       )}
@@ -421,9 +421,9 @@ export function DiffView({
 
 function Note({ note, where }: { note: DiffComment; where?: string }) {
   return (
-    <div className="px-3 py-2 text-[13px] leading-5">
+    <div className="px-3 py-2 text-[length:var(--fu-text)] leading-5">
       <span className="font-medium">{note.author}</span>
-      {where && <span className="ml-2 break-all font-[family-name:var(--fu-mono)] text-[12px] text-[var(--fu-ink-2)]">{where}</span>}
+      {where && <span className="ml-2 break-all font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]">{where}</span>}
       <p className="m-0 whitespace-pre-wrap break-words text-[var(--fu-ink-2)]">{note.body}</p>
     </div>
   )

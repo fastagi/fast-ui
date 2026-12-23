@@ -8,7 +8,7 @@
     <script>
       try {
         const saved = JSON.parse(localStorage.getItem('fastui-look') ?? '{}')
-        if (saved.theme) document.documentElement.dataset.fuTheme = saved.theme
+        if (['clean', 'mist', 'sand'].includes(saved.theme)) document.documentElement.dataset.fuTheme = saved.theme
         if (saved.dark) document.documentElement.classList.add('dark')
       } catch {}
     </script>

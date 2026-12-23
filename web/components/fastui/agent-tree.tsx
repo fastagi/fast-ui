@@ -95,8 +95,8 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
     e.preventDefault()
   }
 
-  const frame = 'w-full rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[13px] text-[var(--fu-ink)]'
-  if (!nodes.length) return <p className={cn(frame, 'px-4 py-3.5 leading-5 text-[var(--fu-ink-2)]', className)}>{emptyText}</p>
+  const frame = 'w-full rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[length:var(--fu-text)] text-[var(--fu-ink)]'
+  if (!nodes.length) return <p className={cn(frame, 'px-[var(--fu-pad)] py-3.5 leading-5 text-[var(--fu-ink-2)]', className)}>{emptyText}</p>
 
   return (
     <ul ref={listRef} role="tree" aria-label={label} className={cn(frame, 'm-0 list-none overflow-hidden p-1.5', className)} {...props}>
@@ -121,7 +121,7 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
             onClick={() => activate(node)}
             style={{ paddingLeft: 8 + Math.min(level - 1, 6) * 22 }}
             className={cn(
-              'flex min-h-9 select-none rounded-[7px] items-center gap-2.5 relative py-1.5 pr-2.5 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none',
+              'flex min-h-9 select-none rounded-[var(--fu-r-control)] items-center gap-2.5 relative py-1.5 pr-2.5 leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none',
                             level > 1 && 'fu-in',
               (onSelect || branch) && 'cursor-pointer hover:bg-[var(--fu-side)]',
               onSelect && node.id === selectedId && 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]',
@@ -140,7 +140,7 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
             <span title={node.title} className={cn('min-w-0 flex-1 truncate', level === 1 && 'font-medium')}>{node.title}</span>
             {waiting > 0 && <StatusBadge tone="attention">{waiting} 个等你</StatusBadge>}
             {failed > 0 && <StatusBadge tone="danger">{failed} 个失败</StatusBadge>}
-            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[12px] text-[var(--fu-ink-3)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
+            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
           </li>
         )
       })}

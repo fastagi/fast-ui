@@ -90,7 +90,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
     else if (row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + row.offsetHeight - box.clientHeight
   }, [active, rows.length])
 
-  const surface = cn('fu-in relative max-h-60 w-full overflow-y-auto rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1 text-[13px] text-[var(--fu-ink)]', className)
+  const surface = cn('fu-in relative max-h-60 w-full overflow-y-auto rounded-[calc(var(--fu-r-control)+4px)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1 text-[length:var(--fu-text)] text-[var(--fu-ink)]', className)
   if (!rows.length) return <div {...props} id={id} role="status" className={surface}><p className="px-3 py-2.5 text-[var(--fu-ink-2)]">{emptyText}</p></div>
   return (
     <div {...props} ref={list} id={id} role="listbox" aria-label={label} className={surface}>
@@ -104,7 +104,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
           onMouseDown={(event) => event.preventDefault()}
           onMouseMove={() => index !== active && onActiveChange?.(index)}
           onClick={() => onPick(index)}
-          className={cn('flex min-h-9 cursor-pointer items-center gap-2.5 rounded-[6px] px-2 py-1.5 pointer-coarse:min-h-11', index === active && 'bg-[var(--fu-fill)]')}
+          className={cn('flex min-h-9 cursor-pointer items-center gap-2.5 rounded-[var(--fu-r-control)] px-2 py-1.5 pointer-coarse:min-h-11', index === active && 'bg-[var(--fu-fill)]')}
         >
           {row.content}
         </div>
@@ -113,7 +113,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
   )
 }
 
-const quiet = 'ml-auto min-w-0 truncate text-right text-[12px] text-[var(--fu-ink-2)]'
+const quiet = 'ml-auto min-w-0 truncate text-right text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]'
 
 export interface MentionMenuProps extends MenuBaseProps {
   /** Already filtered. Use filterOptions. */

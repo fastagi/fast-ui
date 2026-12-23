@@ -26,7 +26,7 @@ export function Field({ label, hint, error, required = false, requiredLabel = 'å
   const describedBy = [children.props['aria-describedby'], error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ')
   return (
     <div className={cn('w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
-      <label htmlFor={id} className="mb-1.5 block break-words text-[13px] leading-5">
+      <label htmlFor={id} className="mb-1.5 block break-words text-[length:var(--fu-text)] leading-5">
         {label}
         {required && <span className="ml-1.5 text-[var(--fu-ink-3)]">{requiredLabel}</span>}
       </label>
@@ -38,9 +38,9 @@ export function Field({ label, hint, error, required = false, requiredLabel = 'å
       })}
       {/* Always mounted, so an error that appears later is read out. */}
       <div aria-live="polite">
-        {error && <div id={`${id}-error`} className="mt-1.5 break-words text-[12px] leading-[18px] text-[var(--fu-danger-fg)]">{error}</div>}
+        {error && <div id={`${id}-error`} className="mt-1.5 break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-danger-fg)]">{error}</div>}
       </div>
-      {hint && <div id={`${id}-hint`} className="mt-1.5 break-words text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{hint}</div>}
+      {hint && <div id={`${id}-hint`} className="mt-1.5 break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{hint}</div>}
     </div>
   )
 }
@@ -52,7 +52,7 @@ export function Input({ type = 'text', className, ...props }: InputProps) {
     <input
       type={type}
       className={cn(
-        'h-8 w-full min-w-0 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
+        'h-[calc(var(--fu-h)+4px)] w-full min-w-0 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
         'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
         'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot),0_0_0_4px_color-mix(in_srgb,var(--fu-danger-dot)_12%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
         // 16px on touch screens stops iOS from zooming into the field.

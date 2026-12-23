@@ -45,10 +45,10 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
       {/* The slider's value text says the same, so screen readers hear it once. */}
       <div aria-hidden className={cn('flex flex-wrap items-baseline gap-x-1.5 tabular-nums', disabled && 'text-[var(--fu-ink-2)]')}>
         <span className="text-[26px] font-medium leading-8 tracking-[-0.02em]"><Roll>{amount}</Roll></span>
-        <span className="text-[13px]">{currency}</span>
-        <span className="ml-auto text-[12px] text-[var(--fu-ink-2)]"><Roll>{tasks}</Roll></span>
+        <span className="text-[length:var(--fu-text)]">{currency}</span>
+        <span className="ml-auto text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]"><Roll>{tasks}</Roll></span>
       </div>
-      <label className="mb-1.5 mt-2.5 block text-[12px] leading-5 text-[var(--fu-ink-2)]">
+      <label className="mb-1.5 mt-2.5 block text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]">
         {label}
         <input
           type="range"
@@ -61,10 +61,10 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
           aria-describedby={`${id}-limit`}
           onChange={(event) => onValueChange(event.target.valueAsNumber)}
           style={{ '--fu-at': `${((value - min) / (max - min || 1)) * 100}%` } as CSSProperties}
-          className="fu-range m-0 block h-8 w-full cursor-pointer rounded-[7px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:h-11"
+          className="fu-range m-0 block h-8 w-full cursor-pointer rounded-[var(--fu-r-control)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:h-11"
         />
       </label>
-      <p id={`${id}-limit`} className="text-[12px] leading-[18px] text-[var(--fu-ink-2)]">用到 {warnAt}% 提醒，{limitText[atLimit]}</p>
+      <p id={`${id}-limit`} className="text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">用到 {warnAt}% 提醒，{limitText[atLimit]}</p>
     </Card>
   )
 }

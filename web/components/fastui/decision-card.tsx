@@ -178,7 +178,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
         <div
           role="group"
           aria-label="再次确认"
-          className="fu-in flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[7px] bg-[var(--fu-danger-bg)] px-4 py-3 text-[13px] leading-5 text-[var(--fu-danger-fg)]"
+          className="fu-in flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[var(--fu-r-control)] bg-[var(--fu-danger-bg)] px-[var(--fu-pad)] py-3 text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)]"
           onKeyDown={(event) => {
             if (event.key !== 'Escape') return
             event.stopPropagation()
@@ -238,7 +238,7 @@ export interface DecisionOutcomeProps {
 export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutcomeProps) {
   const tone = state === 'sending' ? 'running' : state === 'approved' ? 'success' : 'neutral'
   return (
-    <div className="fu-in flex min-h-8 items-center gap-3 text-[13px] leading-5 pointer-coarse:min-h-11">
+    <div className="fu-in flex min-h-8 items-center gap-3 text-[length:var(--fu-text)] leading-5 pointer-coarse:min-h-11">
       <span key={state} aria-hidden className={cn('fu-pop grid size-6 shrink-0 place-items-center rounded-full', toneSurface[tone])}>
         {state === 'sending' && <LoaderCircle className="fu-spin size-3.5" />}
         {state === 'approved' && <Check strokeWidth={2.6} className="fu-draw size-3.5" />}
@@ -246,7 +246,7 @@ export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutco
         {state === 'expired' && <Pause className="size-3.5" />}
       </span>
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{children}</span>
-      {state === 'sending' && <span className="shrink-0 text-[13px] text-[var(--fu-ink-2)]">提交中</span>}
+      {state === 'sending' && <span className="shrink-0 text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">提交中</span>}
       {onUndo && (
         <Button variant="ghost" size="sm" className="-mr-2 text-[var(--fu-ink)]" onClick={onUndo}>
           撤销{left !== undefined && <span aria-hidden className="tabular-nums">{left}s</span>}
@@ -258,7 +258,7 @@ export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutco
 
 export function DecisionError({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="m-0 rounded-[7px] bg-[var(--fu-danger-bg)] px-3.5 py-2.5 text-[13px] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">
+    <p role="alert" className="m-0 rounded-[var(--fu-r-control)] bg-[var(--fu-danger-bg)] px-3.5 py-2.5 text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)] [overflow-wrap:anywhere]">
       没提交成功：{children}
     </p>
   )
@@ -276,10 +276,10 @@ export function DecisionFrame({ label, outcome, className, children, ...props }:
   const held = useHeldFocus<HTMLDivElement>()
   const box = useSmoothHeight<HTMLDivElement>(!!outcome)
   return (
-    <article className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div ref={box}><div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[8px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
+    <article className={cn('w-full min-w-0 rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+      <div ref={box}><div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[var(--fu-r-control)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
         <div hidden={!!outcome}>{children}</div>
-        <div role="status" className={outcome ? 'px-5 py-2.5' : undefined}>{outcome}</div>
+        <div role="status" className={outcome ? 'px-[var(--fu-pad)] py-[var(--fu-row)]' : undefined}>{outcome}</div>
       </div></div>
     </article>
   )
@@ -325,14 +325,14 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
 
   return (
     <DecisionFrame label={title} data-state={state !== 'open' ? state : sending ? 'sending' : (value?.outcome ?? 'open')} outcome={outcome} {...props}>
-      <div className="fu-in flex flex-col gap-3.5 p-5">
-        <div className="flex items-center gap-2.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">
-          <span aria-hidden className={cn('grid size-6 shrink-0 place-items-center rounded-[7px] [&_svg]:size-3.5', toneSurface.attention)}>{icon}</span>
+      <div className="fu-in flex flex-col gap-3.5 p-[var(--fu-pad)]">
+        <div className="flex items-center gap-2.5 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">
+          <span aria-hidden className={cn('grid size-6 shrink-0 place-items-center rounded-[var(--fu-r-control)] [&_svg]:size-3.5', toneSurface.attention)}>{icon}</span>
           <span className="min-w-0 truncate">{kind}</span>
-          {meta && <span className="ml-auto shrink-0 text-[12px] text-[var(--fu-ink-3)]">{meta}</span>}
+          {meta && <span className="ml-auto shrink-0 text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
-        <h3 className="m-0 text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
-        {context && <div className="text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
+        <h3 className="m-0 text-[length:var(--fu-text-title)] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
+        {context && <div className="text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
         {children}
         {evidence && (
           <div>
@@ -340,7 +340,7 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
               type="button"
               aria-expanded={showEvidence}
               onClick={() => setShowEvidence(!showEvidence)}
-              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg text-[13px] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
+              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg text-[length:var(--fu-text)] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
             >
               <ChevronRight aria-hidden className={cn('size-3.5 transition-transform duration-150 motion-reduce:transition-none', showEvidence && 'rotate-90')} />
               {evidenceLabel}
@@ -348,7 +348,7 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
             <div className="fu-fold" data-open={showEvidence}>
               {/* visibility keeps folded links out of the tab order */}
               <div className={cn('transition-[visibility] duration-[240ms] motion-reduce:transition-none', !showEvidence && 'invisible')}>
-                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[7px] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[12px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
+                <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[var(--fu-r-control)] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
               </div>
             </div>
           </div>

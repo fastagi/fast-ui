@@ -23,10 +23,10 @@ export function Card({ title, description, action, footer, selected = false, onS
     <div
       data-selected={selected || undefined}
       className={cn(
-        'rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
+        'rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] motion-reduce:transition-none',
         onSelect && 'relative hover:[box-shadow:var(--fu-shadow-hover)]',
         selected && 'bg-[color-mix(in_srgb,var(--fu-ink)_3.5%,var(--fu-surface))] [box-shadow:var(--fu-shadow-on)] hover:[box-shadow:var(--fu-shadow-on)]',
-        padded && 'p-4',
+        padded && 'p-[var(--fu-pad)]',
         className,
       )}
       {...props}
@@ -35,16 +35,16 @@ export function Card({ title, description, action, footer, selected = false, onS
         <div className={cn('flex items-start gap-3', children && padded && 'mb-3')}>
           <div className="min-w-0 flex-1 break-words">
             {title && (
-              <div className="text-[13px] font-medium leading-5">
+              <div className="text-[length:var(--fu-text)] font-medium leading-5">
                 {onSelect ? (
                   // The ::after layer stretches the hit area over the card without nesting buttons.
-                  <button type="button" aria-pressed={selected} onClick={onSelect} className="max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[10px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)] focus-visible:after:[outline-style:solid]">
+                  <button type="button" aria-pressed={selected} onClick={onSelect} className="max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[var(--fu-r-card)] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)] focus-visible:after:[outline-style:solid]">
                     {title}
                   </button>
                 ) : title}
               </div>
             )}
-            {description && <div className="text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</div>}
+            {description && <div className="text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{description}</div>}
           </div>
           {action && <div className={cn('shrink-0', onSelect && 'relative z-10')}>{action}</div>}
         </div>

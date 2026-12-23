@@ -96,11 +96,11 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
   }
 
   return (
-    <Card className={cn('w-full px-5 py-5', className)} {...props}>
+    <Card className={cn('w-full px-[var(--fu-pad)] py-[var(--fu-pad)]', className)} {...props}>
       <div className="flex min-h-8 flex-wrap items-center gap-2">
-        <h3 className="m-0 min-w-0 text-[14px] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
+        <h3 className="m-0 min-w-0 text-[length:var(--fu-text-title)] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
         <StatusBadge tone={status === 'published' ? 'success' : 'neutral'} icon={status === 'published' ? undefined : false}>{status === 'published' ? '已发布' : '草稿'}</StatusBadge>
-        {meta && <span className="text-[12px] text-[var(--fu-ink-3)]">{meta}</span>}
+        {meta && <span className="text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]">{meta}</span>}
         {status === 'draft' && !editing && (
           <div className="ml-auto flex gap-2">
             {onSave && <Button ref={editButton} variant="secondary" disabled={busy !== null} onClick={() => { setError(''); setEdit({ text: saved, base: saved }) }}>修改</Button>}
@@ -111,7 +111,7 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
 
       {edit ? (
         <div className="fu-in mt-3.5" onKeyDown={onKeyDown}>
-          <label htmlFor={`${id}-text`} className="mb-2 block text-[13px] text-[var(--fu-ink-2)]">一行写一条变化</label>
+          <label htmlFor={`${id}-text`} className="mb-2 block text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">一行写一条变化</label>
           <textarea
             ref={editor}
             id={`${id}-text`}
@@ -119,11 +119,11 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
             readOnly={busy === 'save'}
             onChange={(event) => { setEdit({ ...edit, text: event.target.value }); setLeaving(false) }}
             rows={Math.min(12, Math.max(4, edit.text.split('\n').length + 1))}
-            className="block w-full resize-y rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[13px] leading-6 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
+            className="block w-full resize-y rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
           />
-          {saved !== edit.base && <p role="status" className="m-0 mt-2 text-[13px] leading-5 text-[var(--fu-warning-fg)]">你修改的时候，草稿被更新过。现在保存会盖掉那次更新。</p>}
+          {saved !== edit.base && <p role="status" className="m-0 mt-2 text-[length:var(--fu-text)] leading-5 text-[var(--fu-warning-fg)]">你修改的时候，草稿被更新过。现在保存会盖掉那次更新。</p>}
           <div className="mt-3 flex min-h-8 flex-wrap items-center justify-end gap-2">
-            <span role="status" className="mr-auto text-[13px] text-[var(--fu-ink-2)]">{leaving ? '修改还没保存，要放弃吗？' : dirty ? '有修改没保存' : ''}</span>
+            <span role="status" className="mr-auto text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">{leaving ? '修改还没保存，要放弃吗？' : dirty ? '有修改没保存' : ''}</span>
             {leaving ? (
               <>
                 <Button variant="danger" onClick={close}>放弃修改</Button>
@@ -138,13 +138,13 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
           </div>
         </div>
       ) : items.length ? (
-        <ul className="m-0 mt-3.5 list-disc pl-5 text-[13px] leading-6 marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
+        <ul className="m-0 mt-3.5 list-disc pl-5 text-[length:var(--fu-text)] leading-6 marker:text-[var(--fu-ink-3)] [overflow-wrap:anywhere]">
           {items.map((item, i) => <li key={i}>{item}</li>)}
         </ul>
       ) : (
-        <p className="m-0 mt-3.5 text-[13px] leading-6 text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
+        <p className="m-0 mt-3.5 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink-2)]">还没有内容，写一条再发布。</p>
       )}
-      {error && <p role="alert" className="m-0 mt-3 text-[13px] leading-5 text-[var(--fu-danger-fg)]">{error}</p>}
+      {error && <p role="alert" className="m-0 mt-3 text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)]">{error}</p>}
     </Card>
   )
 }

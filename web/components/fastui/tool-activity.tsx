@@ -60,7 +60,7 @@ function CopyText({ text, name }: { text: string; name: string }) {
     <Button
       variant="ghost"
       size="sm"
-      className="-mr-1.5 text-[12px] text-inherit hover:text-inherit"
+      className="-mr-1.5 text-[length:var(--fu-text-2)] text-inherit hover:text-inherit"
       aria-label={`${word}${name}`}
       icon={<CopyMark done={state === 'copied'} className="size-3.5" />}
       onClick={async () => {
@@ -80,17 +80,18 @@ function CopyText({ text, name }: { text: string; name: string }) {
 function Block({ name, text, failed }: { name: string; text: string; failed?: boolean }) {
   return (
     <div>
-      <div className="flex min-h-7 items-center justify-between text-[12px]">{name}<CopyText text={text} name={name} /></div>
+      <div className="flex min-h-7 items-center justify-between text-[length:var(--fu-text-2)]">{name}<CopyText text={text} name={name} /></div>
       <pre tabIndex={0} aria-label={name} className={cn('m-0 max-h-60 overflow-auto whitespace-pre-wrap font-[family-name:var(--fu-mono)] text-xs leading-5 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] text-[var(--fu-ink)]', failed && 'text-[var(--fu-danger-fg)]')}>{text}</pre>
     </div>
   )
 }
 
-function CallRow({ call, open, offline, onToggle }: { call: ToolCall; open: boolean; offline: boolean; onToggle: () => void }) {
+/** reserve keeps the times lined up when other rows have an arrow. */
+function CallRow({ call, open, offline, reserve, onToggle }: { call: ToolCall; open: boolean; reserve: boolean; offline: boolean; onToggle: () => void }) {
   const bodyId = useId()
   const failed = call.status === 'failed'
   const expandable = Boolean(call.input || call.output)
-  const row = 'flex min-h-10 w-full items-center gap-2.5 px-3.5 pointer-coarse:min-h-11 text-left text-[13px] text-[var(--fu-ink)]'
+  const row = 'flex min-h-10 w-full items-center gap-2.5 px-[var(--fu-pad)] pointer-coarse:min-h-11 text-left text-[length:var(--fu-text)] text-[var(--fu-ink)]'
   const line = (
     <>
       <span className="min-w-7 shrink-0 text-[var(--fu-ink-2)]">{call.label ?? kinds[call.kind]}</span>
@@ -104,7 +105,7 @@ function CallRow({ call, open, offline, onToggle }: { call: ToolCall; open: bool
       {expandable ? (
         <ChevronRight aria-hidden className={cn('size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[160ms] motion-reduce:transition-none', open && 'rotate-90')} />
       ) : (
-        <span aria-hidden className="w-3.5 shrink-0" />
+        reserve && <span aria-hidden className="w-3.5 shrink-0" />
       )}
     </>
   )
@@ -116,7 +117,7 @@ function CallRow({ call, open, offline, onToggle }: { call: ToolCall; open: bool
       </button>
       <div id={bodyId} className="fu-fold" data-open={open} inert={!open}>
         <div>
-          <div className={cn('mx-1.5 mb-1.5 flex flex-col gap-1.5 rounded-[7px] bg-[var(--fu-side)] px-2.5 pb-2.5 pt-1 text-[var(--fu-ink-2)]', failed && 'bg-[color-mix(in_srgb,var(--fu-danger-bg)_55%,var(--fu-surface))]')}>
+          <div className={cn('mx-1.5 mb-1.5 flex flex-col gap-1.5 rounded-[var(--fu-r-control)] bg-[var(--fu-side)] px-2.5 pb-2.5 pt-1 text-[var(--fu-ink-2)]', failed && 'bg-[color-mix(in_srgb,var(--fu-danger-bg)_55%,var(--fu-surface))]')}>
             {call.input && <Block name="输入" text={call.input} />}
             {call.output && <Block name="输出" text={call.output} failed={failed} />}
           </div>
@@ -134,10 +135,10 @@ export function ToolActivity({ calls, title = '工具活动', connection, connec
   const empty = emptyText ?? (connection === 'connecting' ? '正在连接，马上就能看到它在做什么。' : connection === 'failed' ? '连不上，暂时看不到记录。' : '还没有调用工具。')
 
   return (
-    <section aria-labelledby={titleId} aria-busy={connection === 'connecting' || undefined} className={cn('w-full overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2">
-        <span id={titleId} className="text-[13px] font-medium">{title}</span>
-        <span role="status" className={cn('ml-auto inline-flex min-w-0 items-center gap-1.5 text-[12px]', state?.text)}>
+    <section aria-labelledby={titleId} aria-busy={connection === 'connecting' || undefined} className={cn('w-full overflow-hidden rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
+      <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 px-[var(--fu-pad)] py-2">
+        <span id={titleId} className="text-[length:var(--fu-text)] font-medium">{title}</span>
+        <span role="status" className={cn('ml-auto inline-flex min-w-0 items-center gap-1.5 text-[length:var(--fu-text-2)]', state?.text)}>
           {state && <><StatusDot tone={state.tone} size={6} pulse={connection === 'connecting'} /><span>{state.label}{connectionNote && <>，{connectionNote}</>}</span></>}
         </span>
         {connection === 'failed' && onRetry && <Button variant="outline" size="sm" icon={<RefreshCw aria-hidden className="size-3.5" />} onClick={onRetry}>重新连接</Button>}
@@ -151,6 +152,7 @@ export function ToolActivity({ calls, title = '工具活动', connection, connec
               <CallRow
                 key={call.id}
                 call={call}
+                reserve={calls.some((other) => other.input || other.output)}
                 open={open}
                 offline={connection === 'failed'}
                 // Closing a row that has not failed is not a choice to hide a later failure.
@@ -160,7 +162,7 @@ export function ToolActivity({ calls, title = '工具活动', connection, connec
           })}
         </ol>
       ) : (
-        <p className={cn('border-t border-[var(--fu-line)] px-4 py-4 text-[13px] leading-5 text-[var(--fu-ink-2)]', connection === 'connecting' && 'fu-shimmer')}>{empty}</p>
+        <p className={cn('border-t border-[var(--fu-line)] px-[var(--fu-pad)] py-4 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]', connection === 'connecting' && 'fu-shimmer')}>{empty}</p>
       )}
     </section>
   )

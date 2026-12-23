@@ -30,7 +30,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
 
   return (
     <div className={cn('w-full text-[var(--fu-ink)]', className)} {...props}>
-      <div className="mb-2 flex justify-between gap-4 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">
+      <div className="mb-2 flex justify-between gap-4 text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">
         <span className="min-w-0 truncate">{beforeLabel}</span>
         <span className="min-w-0 truncate text-right">{afterLabel}</span>
       </div>
@@ -49,7 +49,7 @@ export function PreviewCompare({ before, after, beforeLabel = '改之前', after
         onPointerUp={stop}
         onPointerCancel={stop}
         onLostPointerCapture={stop}
-        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]"
+        className="relative grid cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)]"
       >
         <div role="group" aria-label={beforeLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>{before}</div>
         <div role="group" aria-label={afterLabel} className="pointer-events-none col-start-1 row-start-1 min-w-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>{after}</div>

@@ -73,13 +73,13 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
               event.preventDefault()
               opener.current?.focus()
             }}
-            className={cn('fu-float w-full min-w-0 max-w-[440px] rounded-[14px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-5 py-5 text-[var(--fu-ink)] outline-none', className)}
+            className={cn('fu-float w-full min-w-0 max-w-[440px] rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-[var(--fu-pad)] text-[var(--fu-ink)] outline-none', className)}
           >
-            <Radix.Title className="m-0 break-words text-[14px] font-medium leading-5">{title}</Radix.Title>
-            <Radix.Description className="m-0 mt-1.5 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>
+            <Radix.Title className="m-0 break-words text-[length:var(--fu-text-title)] font-medium leading-5">{title}</Radix.Title>
+            <Radix.Description className="m-0 mt-1.5 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>
             {children && <div className="mt-4">{children}</div>}
             <div role="alert">
-              {failed && <p className="m-0 mt-3 break-words text-[13px] leading-5 text-[var(--fu-danger-fg)]">{errorText}</p>}
+              {failed && <p className="m-0 mt-3 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)]">{errorText}</p>}
             </div>
             <div className="mt-[18px] flex flex-wrap justify-end gap-2">
               <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => setOpen(false)}>{cancelLabel}</Button>

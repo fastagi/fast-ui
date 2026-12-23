@@ -28,8 +28,8 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
   return (
     <Card {...props}>
       {recorded ? <StatusBadge tone="warning">带缺陷接受</StatusBadge> : <StatusBadge tone="attention">还没写去处</StatusBadge>}
-      <div className="mb-1 mt-3 break-words text-[14px] font-medium leading-5">{title}</div>
-      <div className="break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">
+      <div className="mb-1 mt-3 break-words text-[length:var(--fu-text-title)] font-medium leading-5">{title}</div>
+      <div className="break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">
         {impact && <p className="m-0">{impact}</p>}
         {recorded && (
           <p className="m-0">
@@ -54,7 +54,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
             }
           }}
         >
-          <label htmlFor={id} className="text-[13px] leading-[18px]">这个缺陷去哪了</label>
+          <label htmlFor={id} className="text-[length:var(--fu-text)] leading-[18px]">这个缺陷去哪了</label>
           <div className="mt-1.5 flex flex-wrap gap-2">
             <input
               id={id}
@@ -67,11 +67,11 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
                 // Enter that picks a Chinese candidate must not save.
                 if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault()
               }}
-              className="h-8 min-w-0 flex-1 basis-48 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
+              className="h-[calc(var(--fu-h)+4px)] min-w-0 flex-1 basis-48 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
             />
             <Button type="submit" loading={state === 'saving'} disabled={!draft.trim()}>记下来</Button>
           </div>
-          {state === 'failed' && <p id={`${id}-error`} role="alert" className="m-0 mt-2 text-[13px] text-[var(--fu-danger-fg)]">没存上，内容还在，可以再试一次</p>}
+          {state === 'failed' && <p id={`${id}-error`} role="alert" className="m-0 mt-2 text-[length:var(--fu-text)] text-[var(--fu-danger-fg)]">没存上，内容还在，可以再试一次</p>}
         </form>
       )}
     </Card>

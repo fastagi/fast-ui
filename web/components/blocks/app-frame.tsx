@@ -43,10 +43,10 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
   return (
     <div className={cn('flex h-full min-h-0 flex-col bg-[var(--fu-bg)] text-[var(--fu-ink)] md:flex-row', className)} {...props}>
       <div className="hidden w-[208px] shrink-0 flex-col gap-1 overflow-y-auto bg-[var(--fu-side)] px-2.5 py-4 md:flex">
-        <div className="px-3 pb-3.5 text-[13px] font-medium leading-5">{brand}</div>
+        <div className="px-3 pb-3.5 text-[length:var(--fu-text)] font-medium leading-5">{brand}</div>
         <nav aria-label="主导航" className="flex flex-col gap-px">
           {nav.map((item) => (
-            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('flex min-h-8 items-center gap-2.5 rounded-[7px] px-3 text-[13px] transition-colors motion-reduce:transition-none hover:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4', item.id === current && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
+            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('flex min-h-[calc(var(--fu-h)+4px)] items-center gap-2.5 rounded-[var(--fu-r-control)] px-3 text-[length:var(--fu-text)] transition-colors motion-reduce:transition-none hover:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4', item.id === current && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
               {item.icon}
               {item.label}
               {!!item.count && <Count n={item.count} className="ml-auto" />}
@@ -55,9 +55,9 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
         </nav>
         {!!team?.length && (
           <section aria-label="团队" className="pt-4">
-            <h2 className="m-0 px-3 pb-1 text-[12px] font-normal leading-5 text-[var(--fu-ink-2)]">团队</h2>
+            <h2 className="m-0 px-3 pb-1 text-[length:var(--fu-text-2)] font-normal leading-5 text-[var(--fu-ink-2)]">团队</h2>
             {team.map((member) => (
-              <div key={member.name} className="flex min-h-8 items-center gap-2 px-3 text-[13px]">
+              <div key={member.name} className="flex min-h-8 items-center gap-2 px-3 text-[length:var(--fu-text)]">
                 <AgentAvatar name={member.name} size={20} />
                 <span className="min-w-0 truncate">{member.name}</span>
                 <StatusDot tone={member.tone} label={member.status} className="ml-auto" />
@@ -68,7 +68,7 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
       </div>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {offline && (
-          <div role="status" className="flex shrink-0 items-center gap-2 bg-[var(--fu-warning-bg)] px-4 py-2.5 text-[13px] leading-5 text-[var(--fu-warning-fg)] md:px-8">
+          <div role="status" className="flex shrink-0 items-center gap-2 bg-[var(--fu-warning-bg)] px-4 py-2.5 text-[length:var(--fu-text)] leading-5 text-[var(--fu-warning-fg)] md:px-8">
             <CloudOff aria-hidden className="size-4 shrink-0" />
             {offline}
           </div>
@@ -77,7 +77,7 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
       </div>
       <nav aria-label="主导航" className="grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--fu-line)] bg-[var(--fu-surface)] pb-[env(safe-area-inset-bottom)] md:hidden">
         {nav.map((item) => (
-          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[13px] leading-4 text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-ink)]')}>
+          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--fu-text)] leading-4 text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-ink)]')}>
             {item.icon}
             {item.label}
             {!!item.count && <Count n={item.count} className="absolute left-1/2 top-1 ml-1.5" />}
@@ -133,7 +133,7 @@ export function Page({ title, action, loading, error, onRetry, className, childr
 export function PageSection({ title, count, tone, children, className }: { title: string; count?: number; tone?: Tone; children: ReactNode; className?: string }) {
   return (
     <section className={cn('mt-7 first:mt-0', className)}>
-      <h2 className="m-0 mb-2.5 flex items-center gap-2 text-[13px] font-medium leading-5">
+      <h2 className="m-0 mb-2.5 flex items-center gap-2 text-[length:var(--fu-text)] font-medium leading-5">
         {tone && <StatusDot tone={tone} pulse={false} />}
         {title}
         {count !== undefined && <span className="font-normal tabular-nums text-[var(--fu-ink-3)]">{count}</span>}

@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import tokens from '../../tokens/themes.json'
 
-export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, color: theme.light.meter }))
+export const themes = Object.entries(tokens.themes).map(([id, theme]) => ({ id, title: theme.title, name: theme.name, description: theme.description, color: theme.light.primary }))
+export const accents = Object.entries(tokens.accents).map(([id, accent]) => ({ id, title: accent.title }))
 
 const listeners = new Set<() => void>()
 // Pages are also built outside the browser, where the look is always the default.

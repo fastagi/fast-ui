@@ -33,7 +33,7 @@ export interface QuestionBlockProps extends Omit<ComponentProps<'article'>, 'chi
   undoSeconds?: number
 }
 
-const row = 'flex min-h-11 items-center gap-3 rounded-[9px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-card)] px-4 py-2 text-[13px] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] motion-reduce:transition-none'
+const row = 'flex min-h-11 items-center gap-3 rounded-[var(--fu-r-control)] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-card)] px-[var(--fu-pad)] py-2 text-[length:var(--fu-text)] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] motion-reduce:transition-none'
 const radio = 'fu-radio cursor-[inherit] outline-none'
 
 export function QuestionBlock({ question, context, options, defaultValue, allowCustom = true, customPlaceholder = '都不合适，自己写', submitLabel = '就这样定', onCommit, undoSeconds, ...props }: QuestionBlockProps) {
@@ -56,21 +56,21 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
       {...props}
     >
       <form
-        className="fu-in flex flex-col gap-4 p-5"
+        className="fu-in flex flex-col gap-4 p-[var(--fu-pad)]"
         onSubmit={(event) => {
           event.preventDefault()
           if (answer) decide(answer)
         }}
       >
         <fieldset disabled={sending} aria-describedby={context ? `${id}-context` : undefined} className="m-0 min-w-0 border-0 p-0">
-          <legend className="p-0 text-[14px] font-medium leading-5 [overflow-wrap:anywhere]">{question}</legend>
-          {context && <div id={`${id}-context`} className="mt-1 text-[13px] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
+          <legend className="p-0 text-[length:var(--fu-text-title)] font-medium leading-5 [overflow-wrap:anywhere]">{question}</legend>
+          {context && <div id={`${id}-context`} className="mt-1 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
           <div className="mt-3 flex flex-col gap-2">
             {options.map((item) => (
               <label key={item.value} className={cn(row, 'cursor-pointer')}>
                 <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <span className="block font-medium">{item.label}</span>
-                  {item.description && <span id={`${id}-${item.value}`} className="mt-0.5 block text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{item.description}</span>}
+                  {item.description && <span id={`${id}-${item.value}`} className="mt-0.5 block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{item.description}</span>}
                 </span>
                 <input
                   type="radio"
@@ -94,7 +94,7 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
                   placeholder={customPlaceholder}
                   onFocus={() => setWriting(true)}
                   onChange={(event) => setDraft(event.target.value)}
-                  className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[13px] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
+                  className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
                 />
                 <input type="radio" name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className={radio} />
               </div>

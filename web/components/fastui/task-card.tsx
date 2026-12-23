@@ -35,7 +35,7 @@ export interface TaskCardProps extends Omit<ComponentProps<'article'>, 'title'> 
 }
 
 // The stretched ::after makes the whole card the target while the title stays the only tab stop.
-const openClass = 'cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[10px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)]'
+const openClass = 'cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[var(--fu-r-card)] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)]'
 
 export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'card', href, onOpen, className, ...props }: TaskCardProps) {
   const { tone, label } = statuses[status]
@@ -43,22 +43,22 @@ export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'ca
   return (
     <article
       className={cn(
-        'relative w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
+        'relative w-full min-w-0 rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
         (href || onOpen) && 'transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] motion-reduce:transition-none',
-        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3' : 'px-4 py-3.5',
+        row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-[var(--fu-pad)] py-3' : 'px-[var(--fu-pad)] py-3.5',
         className,
       )}
       {...props}
     >
       <div className={cn('min-w-0', row && 'flex-[1_1_200px]')}>
-        <h3 className="text-[13px] font-medium leading-5 [overflow-wrap:anywhere]">
+        <h3 className="text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere]">
           {href ? <a href={href} onClick={onOpen} className={openClass}>{title}</a>
             : onOpen ? <button type="button" onClick={onOpen} className={openClass}>{title}</button>
             : title}
         </h3>
-        {meta && <p className="mt-0.5 truncate text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{meta}</p>}
+        {meta && <p className="mt-0.5 truncate text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{meta}</p>}
       </div>
-      <div className={cn('flex min-w-0 items-center gap-2 text-[12px] leading-5', row ? 'max-w-full flex-[0_1_auto]' : 'mt-3')}>
+      <div className={cn('flex min-w-0 items-center gap-2 text-[length:var(--fu-text-2)] leading-5', row ? 'max-w-full flex-[0_1_auto]' : 'mt-3')}>
         {agent ? (
           <>
             <AgentAvatar {...agent} size={20} aria-hidden />

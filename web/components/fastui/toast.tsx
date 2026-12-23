@@ -24,11 +24,11 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'children'> {
 /** The bar itself. Most products only need ToastProvider and useToast. */
 export function Toast({ message, tone = 'neutral', action, onClose, closeLabel = '关闭', className, ...props }: ToastProps) {
   const control =
-    'inline-flex h-7 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[7px] text-[12px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current pointer-coarse:h-11'
+    'inline-flex h-7 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text-2)] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current pointer-coarse:h-11'
   return (
     <div
       className={cn(
-        'fu-in flex min-h-10 w-full items-center gap-2 rounded-[10px] py-1.5 pl-4 pr-1.5 text-[13px] leading-5 [box-shadow:var(--fu-shadow-pop)]',
+        'fu-in flex min-h-10 w-full items-center gap-2 rounded-[var(--fu-r-card)] py-1.5 pl-4 pr-1.5 text-[length:var(--fu-text)] leading-5 [box-shadow:var(--fu-shadow-pop)]',
         tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-ink)] text-[var(--fu-bg)]',
         className,
       )}
@@ -162,7 +162,7 @@ export function ToastProvider({ children, label = '通知，按 F8 跳到这里'
           if (event.relatedTarget instanceof HTMLElement && !event.currentTarget.contains(event.relatedTarget)) cameFrom.current = event.relatedTarget
         }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
-        className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-[420px] flex-col gap-2 rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]"
+        className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-[420px] flex-col gap-2 rounded-[var(--fu-r-card)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]"
       >
         {toasts.map(({ id, ...options }) => (
           // Inert on the way out, so a second click cannot run the action again.

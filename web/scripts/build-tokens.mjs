@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const at = (p) => new URL(p, import.meta.url)
-const { themes, tones, default: fallback, minTextContrast } = JSON.parse(
+const { themes, accents, tones, default: fallback, minTextContrast } = JSON.parse(
   readFileSync(at('../../tokens/themes.json'), 'utf8'),
 )
 
@@ -31,6 +31,10 @@ for (const mode of ['light', 'dark']) {
     check(`${id}/${mode} on-primary`, c['on-primary'], c.primary)
     check(`${id}/${mode} on-soft`, c['on-soft'], c.soft)
   }
+  for (const [id, accent] of Object.entries(accents)) {
+    check(`${id}/${mode} on-primary`, accent[mode]['on-primary'], accent[mode].primary)
+    check(`${id}/${mode} on-soft`, accent[mode]['on-soft'], accent[mode].soft)
+  }
   for (const [tone, v] of Object.entries(tones[mode])) check(`${mode} ${tone}`, v.fg, v.bg)
 }
 if (problems.length) {
@@ -38,6 +42,10 @@ if (problems.length) {
   process.exit(1)
 }
 
+const colors = (set) => Object.entries(set).map(([k, v]) => `  --fu-${k}: ${v};`).join('\n')
+// Sizes are pixels. The avatar corner is a share of its size.
+const shape = (id) =>
+  Object.entries(themes[id].shape).map(([k, v]) => `\n  --fu-${k}: ${k === 'r-avatar' ? v : `${v}px`};`).join('')
 const vars = (id, mode) =>
   [
     `color-scheme: ${mode};`,
@@ -50,11 +58,16 @@ const vars = (id, mode) =>
     .join('\n')
 
 const blocks = [
-  `:root {\n${vars(fallback, 'light')}\n}`,
+  `:root {\n${vars(fallback, 'light')}${shape(fallback)}\n}`,
   `.dark {\n${vars(fallback, 'dark')}\n}`,
   ...Object.keys(themes).flatMap((id) => [
-    `[data-fu-theme='${id}'] {\n${vars(id, 'light')}\n}`,
+    `[data-fu-theme='${id}'] {\n${vars(id, 'light')}${shape(id)}\n}`,
     `.dark[data-fu-theme='${id}'],\n.dark [data-fu-theme='${id}'] {\n${vars(id, 'dark')}\n}`,
+  ]),
+  // Swaps the main color and keeps everything else of the theme.
+  ...Object.entries(accents).flatMap(([id, accent]) => [
+    `[data-fu-accent='${id}'][data-fu-theme] {\n${colors(accent.light)}\n}`,
+    `.dark[data-fu-accent='${id}'][data-fu-theme],\n.dark [data-fu-accent='${id}'][data-fu-theme] {\n${colors(accent.dark)}\n}`,
   ]),
 ]
 writeFileSync(

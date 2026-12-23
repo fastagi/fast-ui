@@ -1,3 +1,4 @@
+import { themes } from './look'
 import { entries, modules, type Entry } from './catalog'
 import { loadKit, kit, kitSource, type KitInfo } from './kit-index'
 import { screens } from './screens'
@@ -77,11 +78,22 @@ const startMarkdown = () => join(
   `## 4. 用短名字安装\n\n在 \`components.json\` 里加上：\n\n${fence(registryConfig(), 'json')}\n\n之后可以写 \`pnpm dlx shadcn@latest add @fastui/task-card\`，shadcn 的 MCP 也能搜到这些组件。`,
 )
 
+export const themesNote = `// clean 清爽，mist 雾蓝，sand 暖沙
+<html data-fu-theme="mist">
+
+// 深色
+<html data-fu-theme="mist" className="dark">
+
+// 只换主色：pine 松绿，plum 梅紫
+<html data-fu-theme="clean" data-fu-accent="pine">`
+const themesMarkdown = () => join('# 主题', '三套主题的圆角、字号、行距、边框和颜色都不同，组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
+
 const ready = entries.filter((entry) => entry.doc)
 
 export const pages: Page[] = [
   { path: '/', title: 'FastUI，看得懂 agent 在做什么的 React 组件', description: `${ready.length} 个给 AI agent 产品用的 React 组件，从派单、执行、审批到验收和交付。代码复制进你的项目，可以随便改。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
+  { path: '/themes', title: '主题', description: '清爽、雾蓝、暖沙三套主题并排对比，圆角、字号、行距、边框和颜色都不同，浅色和深色都有。', markdown: themesMarkdown },
   { path: '/kit', title: '通用组件', description: `${kit.length} 个按钮、表单、弹层、日期选择这类 React 组件，MIT 协议，附中文示例，可以直接复制。` },
   ...screens.map((screen) => ({ path: `/screens/${screen.slug}`, title: `${screen.title}页面`, description: screen.summary, group: '业务页面' })),
   ...ready.map((entry) => ({ path: `/components/${entry.slug}`, title: `${entry.title} ${entry.name}`, description: entry.doc!.summary, group: entry.module.title, code: true, markdown: () => componentMarkdown(entry) })),
@@ -99,7 +111,7 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}`,
+    `## 开始\n\n${under('/start')}\n${under('/themes')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )

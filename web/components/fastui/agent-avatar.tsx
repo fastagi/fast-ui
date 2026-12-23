@@ -53,7 +53,7 @@ export function AgentAvatar({ name, kind = 'agent', size = 28, initial, src, cla
       role="img"
       aria-label={name}
       className={cn('inline-grid shrink-0 select-none place-items-center overflow-hidden font-medium leading-none', kind === 'agent' ? 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]' : 'bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-[inset_0_0_0_1px_var(--fu-line)]', className)}
-      style={{ width: size, height: size, borderRadius: kind === 'agent' ? Math.round(size / 3) : 999, fontSize: Math.max(11, Math.round(size * 0.43)), ...style }}
+      style={{ width: size, height: size, borderRadius: kind === 'agent' ? `calc(${size}px * var(--fu-r-avatar))` : 999, fontSize: Math.max(11, Math.round(size * 0.43)), ...style }}
       {...props}
     >
       {src && src !== failedSrc ? (
