@@ -40,14 +40,14 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
         {...props}
       >
         <span className="min-w-0 flex-1 truncate"><Radix.Value placeholder={placeholder} /></span>
-        <Radix.Icon asChild><ChevronDown aria-hidden className="size-4 shrink-0" /></Radix.Icon>
+        <Radix.Icon asChild><ChevronDown aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none [[data-state=open]>&]:rotate-180" /></Radix.Icon>
       </Radix.Trigger>
       <Radix.Portal>
         <Radix.Content
           position="popper"
           sideOffset={6}
           collisionPadding={8}
-          className="fu-in z-50 max-h-[min(360px,var(--radix-select-content-available-height))] w-[max(var(--radix-select-trigger-width),180px)] max-w-[calc(100vw-16px)] overflow-hidden rounded-[12px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] text-[var(--fu-ink)]"
+          className="fu-float z-50 max-h-[min(360px,var(--radix-select-content-available-height))] w-[max(var(--radix-select-trigger-width),180px)] max-w-[calc(100vw-16px)] overflow-hidden rounded-[12px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] text-[var(--fu-ink)]"
         >
           <Radix.ScrollUpButton className={scroll}><ChevronUp aria-hidden className="size-4" /></Radix.ScrollUpButton>
           <Radix.Viewport className="p-1">

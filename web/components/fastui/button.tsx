@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const variants = {
-  primary: 'bg-[var(--fu-primary)] text-[var(--fu-on-primary)] hover:opacity-90',
+  primary: 'bg-[var(--fu-primary)] text-[var(--fu-on-primary)] hover:bg-[color-mix(in_srgb,var(--fu-primary)_86%,var(--fu-surface))]',
   outline: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
   secondary: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
   ghost: 'bg-transparent text-[var(--fu-ink-2)] hover:bg-[color-mix(in_srgb,var(--fu-ink)_4%,transparent)] hover:text-[var(--fu-ink)]',

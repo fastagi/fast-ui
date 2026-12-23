@@ -73,7 +73,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <ToolActivity className="max-w-[260px]" connection="live" calls={[{ id: '1', kind: 'edit', target: 'notes.ts', status: 'done', durationMs: 1800 }, { id: '2', kind: 'execute', target: 'pnpm test', status: 'failed', durationMs: 4200, output: '应有 2 条，实际 0 条' }]} />,
   examples: [
     {
       title: '跑完以后的记录',

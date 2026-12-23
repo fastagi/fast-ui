@@ -40,7 +40,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <PermissionScope className="text-left" legend="允许安装 zustand 5" options={defaultPermissionScopes.slice(0, 2)} />,
   examples: [
     {
       title: '换成自己的范围',

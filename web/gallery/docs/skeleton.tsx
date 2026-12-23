@@ -53,7 +53,6 @@ export function AgentRow({ agent }: { agent?: Agent }) {
     </div>
   )
 }`,
-  thumb: () => <div className="w-full max-w-[260px] rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] p-5"><Skeleton avatar delay={0} /></div>,
   examples: [{
     title: '照着真实内容画',
     note: '形状越像，内容出来时越不会跳。',

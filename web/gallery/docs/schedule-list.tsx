@@ -92,17 +92,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => (
-    <div className="w-[250px]">
-      <ScheduleList
-        items={[
-          { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded' },
-          { id: 'deps', title: '每日依赖检查', schedule: '每天 02:00', lastResult: 'missed' },
-          { id: 'branches', title: '清理旧分支', schedule: '每周五 20:00', lastResult: 'none', paused: true, pausedBy: '王磊' },
-        ]}
-      />
-    </div>
-  ),
   examples: [
     {
       title: '还没有任务',

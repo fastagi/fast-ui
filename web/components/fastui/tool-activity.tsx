@@ -1,9 +1,10 @@
 'use client'
 
-import { Check, ChevronRight, Copy, RefreshCw } from 'lucide-react'
+import { ChevronRight, RefreshCw } from 'lucide-react'
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { Elapsed, formatDuration } from '@/components/fastui/elapsed'
+import { CopyMark, copyText } from '@/components/fastui/motion'
 import { StatusDot, type Tone } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
@@ -61,10 +62,10 @@ function CopyText({ text, name }: { text: string; name: string }) {
       size="sm"
       className="-mr-2 text-[13px] text-inherit hover:text-inherit"
       aria-label={`${word}${name}`}
-      icon={state === 'copied' ? <Check aria-hidden className="fu-draw size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+      icon={<CopyMark done={state === 'copied'} className="size-3.5" />}
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(text)
+          await copyText(text)
           setState('copied')
         } catch {
           setState('failed')

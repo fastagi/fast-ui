@@ -62,7 +62,7 @@ export function Menu({ trigger, items, align = 'start', className }: MenuProps) 
             button.current?.focus()
             run()
           }}
-          className={cn('fu-in z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[200px] max-w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-[12px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1 text-[var(--fu-ink)] outline-none', className)}
+          className={cn('fu-float z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[200px] max-w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-[12px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1 text-[var(--fu-ink)] outline-none', className)}
         >
           {safe.map(row)}
           {safe.length > 0 && danger.length > 0 && <Radix.Separator className="my-1.5 h-px bg-[var(--fu-line)]" />}

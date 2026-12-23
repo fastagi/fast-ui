@@ -81,7 +81,6 @@ export default defineDoc({
   },
   render: ({ confirmNote, ...v }) => <Demo {...v} confirmNote={confirmNote || undefined} />,
   code: ({ currentId, visible, confirmNote }) => example(currentId, [attrs({ visible }), attrs({ confirmNote })].map((a) => a.trim()).filter(Boolean).map((a) => `\n      ${a}`).join('')),
-  thumb: () => <VersionHistory versions={versions.slice(0, 3).map(({ time: _, ...v }) => v)} currentId="v3" onRollback={() => {}} />,
   examples: [
     {
       title: '退回失败',

@@ -76,15 +76,6 @@ ${Object.entries({ title, status, number, additions, deletions }).map(([key, val
     />
   )
 }`,
-  thumb: () => (
-    <PullRequestCard
-      className="p-4 sm:p-4"
-      title="完成状态还在"
-      status="merged"
-      number={12}
-      stops={{ requirement: { state: 'done', detail: '#8' }, run: { state: 'done', detail: '6 分钟' }, review: { state: 'done', detail: '5/5' }, merge: { state: 'done', detail: '今天' } }}
-    />
-  ),
   examples: [
     {
       title: '每一站都是链接',

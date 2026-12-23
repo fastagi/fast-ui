@@ -34,8 +34,8 @@ export interface ComponentDoc<C extends Controls = Controls> {
   render: (values: Values<C>) => ReactNode
   /** Complete, pasteable example including imports, matching the current values. */
   code: (values: Values<C>) => string
-  /** Small static-looking preview for the library grid, about 280px wide. */
-  thumb: () => ReactNode
+  /** Still preview for the library grid, about 280px wide. Leave out when gallery/live.tsx has a moving one. */
+  thumb?: () => ReactNode
   examples?: { title: string; note?: string; render: () => ReactNode; code: string }[]
   api: { component: string; props: PropRow[] }[]
   whenToUse: string[]

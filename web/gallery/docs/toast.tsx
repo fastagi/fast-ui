@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
-import { Toast, ToastProvider, useToast } from '@/components/fastui/toast'
+import { ToastProvider, useToast } from '@/components/fastui/toast'
 import { defineDoc } from '../doc'
 
 interface DemoProps { message: string; tone: 'neutral' | 'danger'; actionLabel: string; duration: number }
@@ -56,12 +56,6 @@ function ArchiveButton({ archive${actionLabel ? ', restore' : ''} }: { archive: 
   }
   return <Button variant="outline" onClick={archiveTasks}>归档 3 个任务</Button>
 }`,
-  thumb: () => (
-    <div className="flex w-full max-w-[270px] flex-col gap-2">
-      <Toast message="已归档 3 个任务" action={{ label: '撤销', onClick: () => {} }} />
-      <Toast tone="danger" message="没保存成功" action={{ label: '重试', onClick: () => {} }} />
-    </div>
-  ),
   examples: [{
     title: '失败了给重试',
     note: '失败的不会自己消失，等人处理或关掉。',

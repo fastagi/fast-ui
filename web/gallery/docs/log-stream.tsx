@@ -62,7 +62,6 @@ export function Example({ live = ${live} }: { live?: boolean }) {
 
   return <LogStream lines={lines} live={live}${attrs({ height }, { height: 260 })} />
 }`,
-  thumb: () => <LogStream className="max-w-[260px]" height={150} lines={take(0, 5).map((line) => ({ ...line, text: line.text.trim() }))} />,
   examples: [
     {
       title: '还没有日志',

@@ -33,7 +33,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <BudgetField className="w-[260px]" value={60} costPerTask={12} onValueChange={() => {}} />,
   examples: [
     {
       title: '还没有历史花费',

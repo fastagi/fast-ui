@@ -70,7 +70,6 @@ export function Example() {
     </Card>
   )
 }`,
-  thumb: () => <Card padded={false} className="w-[250px] divide-y divide-[var(--fu-line)]"><DeviceStatus name="studio-mbp" status="busy" task="修丢状态" /><DeviceStatus name="studio-mini" status="online" /></Card>,
   examples: [
     {
       title: '设备列表',

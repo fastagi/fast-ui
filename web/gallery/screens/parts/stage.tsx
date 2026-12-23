@@ -23,7 +23,7 @@ export function Stage({ slug, block, children }: { slug: string; block: string; 
   ]
   const waiting = (agent: string) => mode !== 'empty' && decisions.some((item) => item.agent === agent)
   return (
-    <div className="flex h-[calc(100dvh-56px)] flex-col">
+    <div className="flex h-[calc(100dvh-48px)] lg:h-[calc(100dvh-64px)] lg:overflow-hidden lg:rounded-b-[14px] flex-col">
       <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--fu-line)] px-4 py-2 lg:px-8">
         <label className="flex shrink-0 items-center gap-2 text-[13px]">
           页面状态

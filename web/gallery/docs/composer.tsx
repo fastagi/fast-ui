@@ -134,7 +134,6 @@ ${files ? '    setFiles([])\n' : ''}    setBusy(true) // 回复结束时改回 f
     />
   )
 }`,
-  thumb: () => <Composer defaultValue="@前端员工 刷新后丢状态，修一下" onSend={() => {}} />,
   examples: [
     {
       title: '发送失败后重试',

@@ -32,7 +32,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <ContextMeter className="max-w-[260px]" limit={200_000} segments={[{ label: '代码', tokens: 84_000 }, { label: '对话', tokens: 48_000 }, { label: '日志', tokens: 24_000 }]} />,
   examples: [
     {
       title: '只知道总数',

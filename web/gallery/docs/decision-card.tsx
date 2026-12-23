@@ -126,7 +126,6 @@ export function Example() {
   )
 }`
   },
-  thumb: () => <DecisionCard className="text-left" icon={<KeyRound />} kind="权限申请" title="允许安装 zustand？" actions={samples.permission.actions} onCommit={() => {}} />,
   examples: [
     {
       title: '没提交成功',

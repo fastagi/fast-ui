@@ -94,7 +94,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <CheckList title="PR #12 验收" items={[proven[0], proven[3], { id: 'keyboard', title: '只用键盘能操作', status: 'manual', note: '需要你试一下' }]} />,
   examples: [
     {
       title: '点开看证据',

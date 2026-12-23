@@ -38,7 +38,6 @@ export function Example() {
     </span>
   )
 }`,
-  thumb: () => <Team />,
   examples: [
     { title: '员工列表', note: '旁边有文字，点就不用再念一遍。', render: () => <Team />, code: `import { StatusDot, type Tone } from '@/components/fastui/status'
 

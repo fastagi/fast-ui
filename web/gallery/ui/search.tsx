@@ -22,8 +22,8 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   return (
     <Dialog.Root open={open} onOpenChange={close}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30" />
-        <Dialog.Content aria-describedby={undefined} className="fu-in fixed inset-x-4 top-[14vh] z-50 mx-auto max-w-[560px] overflow-hidden rounded-2xl border border-[var(--fu-line)] bg-[var(--fu-surface)] text-[var(--fu-ink)] shadow-xl">
+        <Dialog.Overlay className="fu-veil fixed inset-0 z-40 bg-black/[0.16]" />
+        <Dialog.Content aria-describedby={undefined} className="fu-float fixed inset-x-4 top-[14vh] z-50 mx-auto max-w-[560px] overflow-hidden rounded-[14px] bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow-pop)]">
           <Dialog.Title className="sr-only">搜索组件</Dialog.Title>
           <div className="flex items-center gap-3 border-b border-[var(--fu-line)] px-4">
             <Search aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
@@ -35,7 +35,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               aria-activedescendant={hits[active] ? `hit-${hits[active].slug}` : undefined}
               aria-label="搜索组件"
               placeholder="搜组件名，或者想做的事"
-              className="h-12 w-full bg-transparent text-[15px] outline-none placeholder:text-[var(--fu-ink-3)]"
+              className="h-11 w-full bg-transparent text-[13px] outline-none placeholder:text-[var(--fu-ink-3)]"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setActive(0) }}
               onKeyDown={(e) => {
@@ -46,7 +46,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               }}
             />
           </div>
-          <div id="search-results" role="listbox" aria-label="结果" className="max-h-[46vh] overflow-auto p-2">
+          <div id="search-results" role="listbox" aria-label="结果" className="max-h-[46vh] overflow-auto p-1">
             {hits.map((hit, i) => (
               <div
                 key={hit.slug}
@@ -56,7 +56,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 ref={i === active ? (node) => node?.scrollIntoView({ block: 'nearest' }) : undefined}
                 onPointerMove={() => setActive(i)}
                 onClick={() => go(hit.slug)}
-                className={cn('flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] px-3 text-sm', i === active && 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]')}
+                className={cn('flex min-h-8 cursor-pointer items-center gap-2 rounded-[8px] px-2.5 text-[13px] pointer-coarse:min-h-11', i === active && 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]')}
               >
                 <span className="font-medium">{hit.title}</span>
                 <span className="font-[family-name:var(--fu-mono)] text-[13px] opacity-75">{hit.name}</span>

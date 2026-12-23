@@ -72,7 +72,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <div className="w-[250px]"><PairDevice status="waiting" code="K7M2QX" onRefresh={() => {}} /></div>,
   examples: [
     {
       title: '分成两段的码',

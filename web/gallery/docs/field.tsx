@@ -56,7 +56,6 @@ export function BranchField() {
     </Field>
   )
 }`.replace(/\n {5}\n/g, '\n'),
-  thumb: () => <Field label="分支" error="分支名不能有中文，试试 feat/reload" className="max-w-[260px]"><Input defaultValue="feat/新功能" /></Field>,
   examples: [
     { title: '帮人改好', note: '能猜到对的写法时，给一个按钮直接改。', render: () => <FixDemo />, code: `import { useState } from 'react'
 import { Field, Input } from '@/components/fastui/field'

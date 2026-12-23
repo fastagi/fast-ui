@@ -21,7 +21,7 @@ export function CapacitySlots({ used, capacity, className, ...props }: CapacityS
   return (
     <span aria-hidden className={cn('grid grid-cols-[repeat(auto-fit,minmax(10px,1fr))] gap-1', className)} {...props}>
       {Array.from({ length: cells + over }, (_, i) => (
-        <span key={i} className={cn('h-2.5 rounded', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
+        <span key={i} className={cn('h-2.5 rounded transition-colors duration-[300ms] motion-reduce:transition-none', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
       ))}
     </span>
   )

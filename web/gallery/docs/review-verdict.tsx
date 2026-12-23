@@ -61,7 +61,6 @@ ${action ? `  const [done, setDone] = useState(false)
    ` : ''} />
   )
 }`,
-  thumb: () => <div className="flex w-full flex-col gap-2"><ReviewVerdict verdict="passed" next={next.passed} /><ReviewVerdict verdict="rejected" next={next.rejected} /></div>,
   examples: [
     {
       title: '三种结论',

@@ -73,13 +73,6 @@ ${lines.map((line) => `      ${line}`).join('\n')}
   )
 }`
   },
-  thumb: () => (
-    <div className="flex w-full flex-col gap-2">
-      <MergeStatus status="mergeable" meta="无冲突" />
-      <MergeStatus status="conflict" resolver={{ name: '前端员工' }} />
-      <MergeStatus status="merged" meta="10:48" />
-    </div>
-  ),
   examples: [
     {
       title: '卡在人这里',

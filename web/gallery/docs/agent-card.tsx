@@ -47,7 +47,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <div className="w-[250px]"><AgentCard name="前端员工" status="waiting" role="改界面" task="计费迁移在等你" used={1} capacity={4} /></div>,
   examples: [
     {
       title: '一队员工',

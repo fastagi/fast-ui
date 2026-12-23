@@ -70,7 +70,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <RunControls className="max-w-[260px]" status="running" onPause={() => {}} onStop={() => {}} />,
   examples: [
     {
       title: '只要状态标签',

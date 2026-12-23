@@ -93,7 +93,6 @@ ${canRequest ? `
     />
   )
 }`,
-  thumb: () => <RepoPicker className="w-[260px] [&>span]:sr-only" repos={[repos[0], repos[2]]} value="notes" onValueChange={() => {}} onRequestAccess={() => {}} />,
   examples: [
     {
       title: '仓库很多',

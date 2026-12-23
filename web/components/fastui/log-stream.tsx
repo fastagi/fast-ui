@@ -87,7 +87,7 @@ export function LogStream({ lines, live = false, height = 260, label = '运行�
           if (!atEnd && following) leaveTail()
         }}
         style={{ maxHeight: height }}
-        className={cn('overflow-y-auto overscroll-contain px-4 py-4 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', following && '[overflow-anchor:none]')}
+        className={cn('overflow-y-auto overscroll-contain [scrollbar-color:var(--fu-line)_transparent] [scrollbar-width:thin] px-4 py-4 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]', following && '[overflow-anchor:none]')}
       >
         {lines.map((line) => {
           const level = levels[line.level ?? 'info']

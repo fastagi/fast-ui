@@ -37,12 +37,6 @@ export function RerunButton({ onRerun }: { onRerun: () => void }) {
     </Tooltip>
   )
 }`,
-  thumb: () => (
-    <div className="flex flex-col items-center gap-2">
-      <span className="rounded-[8px] bg-[var(--fu-ink)] px-3 py-[7px] text-[13px] leading-[18px] text-[var(--fu-bg)]">重新运行 <span className="opacity-80">R</span></span>
-      <Button size="icon" variant="secondary" aria-label="重新运行" icon={<RotateCcw aria-hidden className="size-[18px]" />} />
-    </div>
-  ),
   examples: [{
     title: '按钮为什么点不了',
     note: '照常给按钮写 disabled。包上 Tooltip 后它还能被选中和悬停，但点了不会执行。触屏上点一下就能看到原因。',

@@ -3,6 +3,7 @@
 import { Check, ChevronRight, LoaderCircle, Pause, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
+import { useSmoothHeight } from '@/components/fastui/motion'
 import { toneSurface } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
@@ -273,12 +274,13 @@ export interface DecisionFrameProps extends ComponentProps<'article'> {
 /** Card surface that shrinks to one line and keeps focus and announcements in order. */
 export function DecisionFrame({ label, outcome, className, children, ...props }: DecisionFrameProps) {
   const held = useHeldFocus<HTMLDivElement>()
+  const box = useSmoothHeight<HTMLDivElement>(!!outcome)
   return (
     <article className={cn('w-full min-w-0 rounded-[10px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
-      <div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[8px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
+      <div ref={box}><div {...held} role="group" aria-label={label} tabIndex={-1} className="rounded-[8px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
         <div hidden={!!outcome}>{children}</div>
         <div role="status" className={outcome ? 'px-5 py-2.5' : undefined}>{outcome}</div>
-      </div>
+      </div></div>
     </article>
   )
 }

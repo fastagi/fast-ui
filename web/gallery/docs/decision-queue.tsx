@@ -82,7 +82,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <DecisionQueue className="text-left" items={[{ id: 'a', title: '允许安装 zustand？', actions: [{ id: 'ok', label: '允许', outcome: 'approved' }] }, { id: 'b', title: '追加 200 元？', actions: [{ id: 'ok', label: '追加', outcome: 'approved' }] }]} onCommit={() => {}} />,
   examples: [
     {
       title: '点标题看详情',

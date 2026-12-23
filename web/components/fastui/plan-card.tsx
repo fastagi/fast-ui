@@ -3,6 +3,7 @@
 import { useId, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/fastui/button'
+import { Roll } from '@/components/fastui/motion'
 import { Card, type CardProps } from '@/components/fastui/card'
 
 export type PlanStatus = 'planning' | 'ready' | 'starting'
@@ -68,13 +69,13 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = '�
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 id={`${id}-title`} className="min-w-0 flex-[1_1_180px] text-[15px] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
         <span aria-live="polite" className="text-[13px] leading-5 tabular-nums text-[var(--fu-ink-3)]">
-          {planning ? '正在拆步骤' : estimate(steps, chosen, currency)}
+          <Roll>{planning ? '正在拆步骤' : estimate(steps, chosen, currency)}</Roll>
         </span>
       </div>
 
       <ul className="mb-[18px] mt-3.5">
         {steps.map((step) => (
-          <li key={step.id} className="border-t border-[var(--fu-line)]">
+          <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
             <label className={cn('flex min-h-10 items-center gap-3 py-1.5 text-[13px] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
               <input
                 type="checkbox"

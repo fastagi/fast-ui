@@ -67,7 +67,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <RunTimeline className="max-w-[260px] p-4" steps={[{ id: '1', title: '修改代码', status: 'done', durationMs: 123_000 }, { id: '2', title: '运行测试', status: 'active' }, { id: '3', title: '等你确认', status: 'pending' }]} />,
   examples: [
     {
       title: '正在进行的运行',

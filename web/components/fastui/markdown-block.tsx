@@ -1,8 +1,8 @@
 'use client'
 
-import { Check, Copy } from 'lucide-react'
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
+import { CopyMark, copyText } from '@/components/fastui/motion'
 import { cn } from '@/lib/utils'
 
 interface ListBlock { type: 'list'; ordered: boolean; start: number; items: { text: string; children: ListBlock[] }[] }
@@ -147,7 +147,7 @@ function CodeBlock({ lang, text, caret }: { lang: string; text: string; caret: R
   }, [result])
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text)
+      await copyText(text)
       setResult('copied')
     } catch {
       setResult('failed')
@@ -159,7 +159,7 @@ function CodeBlock({ lang, text, caret }: { lang: string; text: string; caret: R
       <pre tabIndex={0} aria-label={lang ? `${lang} 代码` : '代码'} className="m-0 min-w-0 flex-1 overflow-x-auto rounded-[7px] px-3 py-2.5 font-[family-name:var(--fu-mono)] text-[13px] leading-5 focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]"><code>{text}</code>{caret}</pre>
       {result === 'failed' && <span aria-hidden className="shrink-0 self-center px-1 text-[13px] text-[var(--fu-danger-fg)]">没复制成功</span>}
       <Button variant="ghost" size="icon" aria-label="复制代码" onClick={copy} className="m-0.5 hover:bg-[var(--fu-soft)]">
-        {result === 'copied' ? <Check aria-hidden className="fu-draw size-4" /> : <Copy aria-hidden className="size-4" />}
+        <CopyMark done={result === 'copied'} />
       </Button>
       <span role="status" className="sr-only">{message}</span>
     </div>

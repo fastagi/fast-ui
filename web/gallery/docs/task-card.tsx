@@ -46,12 +46,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => (
-    <div className="flex w-[250px] flex-col gap-2">
-      <TaskCard title="刷新后丢状态" status="running" agent={{ name: '前端员工' }} className="py-3" />
-      <TaskCard title="计费接口迁移" status="waiting" agent={{ name: '后端员工' }} className="py-3" />
-    </div>
-  ),
   examples: [
     {
       title: '放进列表',

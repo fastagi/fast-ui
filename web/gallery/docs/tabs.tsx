@@ -38,7 +38,6 @@ const items = [
 export function ProjectTabs() {
   return <Tabs label="项目" items={items}${defaultValue === 'overview' ? '' : ` defaultValue="${defaultValue}"`}${fill ? ' fill' : ''} />
 }`,
-  thumb: () => <Tabs label="项目" fill items={make()} className="max-w-[260px]" />,
   examples: [{
     title: '从内容里切过去',
     note: '需要自己切换时，用 value 和 onValueChange 控制。',

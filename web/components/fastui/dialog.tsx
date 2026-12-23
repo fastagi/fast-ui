@@ -56,7 +56,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
     <Radix.Root open={open ?? ownOpen} onOpenChange={(next) => { if (!pending) setOpen(next) }}>
       {trigger && <Radix.Trigger asChild>{trigger}</Radix.Trigger>}
       <Radix.Portal>
-        <Radix.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[0.16] p-4">
+        <Radix.Overlay className="fu-veil fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/[0.16] p-4">
           <Radix.Content
             role="alertdialog"
             aria-busy={pending || undefined}
@@ -73,7 +73,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
               event.preventDefault()
               opener.current?.focus()
             }}
-            className={cn('fu-in w-full min-w-0 max-w-[440px] rounded-[14px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-5 py-5 text-[var(--fu-ink)] outline-none', className)}
+            className={cn('fu-float w-full min-w-0 max-w-[440px] rounded-[14px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-5 py-5 text-[var(--fu-ink)] outline-none', className)}
           >
             <Radix.Title className="m-0 break-words text-[15px] font-medium leading-5">{title}</Radix.Title>
             <Radix.Description className="m-0 mt-2 break-words text-[13px] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>

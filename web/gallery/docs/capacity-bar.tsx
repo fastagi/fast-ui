@@ -20,7 +20,6 @@ export default defineDoc({
 export function Example() {
   return <CapacityBar${attrs(v)} />
 }`,
-  thumb: Machines,
   examples: [
     {
       title: '几台设备放在一起比',

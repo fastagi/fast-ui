@@ -90,7 +90,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <PlanCard className="w-[260px] px-4 py-3.5 [&_ul]:my-2" title="修好丢状态" steps={steps.slice(0, 2).map(({ detail: _, ...step }) => step)} onStart={() => {}} />,
   examples: [
     {
       title: '有的步骤估不准',

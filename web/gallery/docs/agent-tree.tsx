@@ -62,7 +62,6 @@ const nodes: AgentTreeNode[] = [
 export function Example() {
   return <AgentTree nodes={nodes}${startCollapsed ? ` defaultCollapsedIds={['test']}` : ''} />
 }`,
-  thumb: () => <AgentTree className="max-w-[260px]" nodes={[{ id: 'r', title: '修好丢状态', status: 'running', meta: '组长', children: [{ id: 'a', title: '改存储', status: 'succeeded', meta: '前端员工' }, { id: 'b', title: '补测试', status: 'running', meta: '测试员工' }] }]} />,
   examples: [
     {
       title: '点任务看详情',

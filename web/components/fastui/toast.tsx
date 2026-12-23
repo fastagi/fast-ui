@@ -104,7 +104,17 @@ export function ToastProvider({ children, label = '通知，按 F8 跳到这里'
   const region = useRef<HTMLDivElement>(null)
   const cameFrom = useRef<HTMLElement | null>(null)
 
-  const dismiss = useCallback((id: number) => setToasts((all) => all.filter((toast) => toast.id !== id)), [])
+  const [leaving, setLeaving] = useState<readonly number[]>([])
+
+  const dismiss = useCallback((id: number) => {
+    const remove = () => {
+      setToasts((all) => all.filter((toast) => toast.id !== id))
+      setLeaving((all) => all.filter((other) => other !== id))
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return remove()
+    setLeaving((all) => [...all, id])
+    setTimeout(remove, 180)
+  }, [])
   const show = useCallback((options: ToastOptions) => {
     const id = ++lastId.current
     setToasts((all) => [...all, { ...options, id }])
@@ -155,7 +165,8 @@ export function ToastProvider({ children, label = '通知，按 F8 跳到这里'
         className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-[420px] flex-col gap-2 rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]"
       >
         {toasts.map(({ id, ...options }) => (
-          <TimedToast key={id} options={options} paused={hovered || focused} closeLabel={closeLabel} onClose={() => close(id)} />
+          // Inert on the way out, so a second click cannot run the action again.
+          <div key={id} inert={leaving.includes(id)} className={leaving.includes(id) ? 'fu-out' : undefined}><TimedToast options={options} paused={hovered || focused} closeLabel={closeLabel} onClose={() => close(id)} /></div>
         ))}
       </div>
     </ToastContext.Provider>

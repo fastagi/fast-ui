@@ -46,7 +46,6 @@ export function Example() {
     />
   )
 }`,
-  thumb: () => <AgentPicker className="w-[260px]" agents={agents.slice(0, 2)} value="frontend" onValueChange={() => {}} />,
   examples: [
     {
       title: '还没有员工',

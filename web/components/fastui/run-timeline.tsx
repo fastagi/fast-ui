@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, Minus, Pause, Play, RotateCcw, X } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { Card } from '@/components/fastui/card'
 import { Elapsed, formatDuration } from '@/components/fastui/elapsed'
@@ -62,7 +62,7 @@ function Step({ step, last }: { step: RunStep; last: boolean }) {
   const quiet = status === 'done' || status === 'pending'
   return (
     <li aria-current={current ? 'step' : undefined} className={cn('relative flex gap-3.5', !last && 'pb-[18px]')}>
-      {!last && <span aria-hidden className={cn('absolute bottom-0 left-[11px] top-[26px] w-0.5 transition-colors duration-[400ms] motion-reduce:transition-none', over ? 'bg-[var(--fu-meter)] opacity-50' : 'bg-[var(--fu-line)]')} />}
+      {!last && <span aria-hidden className={cn('absolute bottom-0 left-[11px] top-[26px] w-0.5 bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:opacity-50 after:transition-transform after:duration-[500ms] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
       <span className={cn('relative grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-[240ms] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2.5 text-[13px] leading-5">
@@ -101,7 +101,8 @@ function PlaybackBar({ steps, playback }: { steps: RunStep[]; playback: RunPlayb
           value={position}
           aria-valuetext={ended ? '全部完成' : `第 ${position + 1} 步，${steps[position].title}`}
           onChange={(e) => onPositionChange(Number(e.target.value))}
-          className="m-0 h-6 w-full cursor-pointer accent-[var(--fu-primary)] pointer-coarse:h-11"
+          style={{ '--fu-at': `${(position / steps.length) * 100}%` } as CSSProperties}
+          className="fu-range m-0 h-6 w-full cursor-pointer pointer-coarse:h-11"
         />
       </label>
     </div>

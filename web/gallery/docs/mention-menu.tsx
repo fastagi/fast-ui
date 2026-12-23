@@ -103,7 +103,6 @@ export function Example() {
     </div>
   )
 }`,
-  thumb: () => <MentionMenu id="people-menu-thumb" people={people} active={0} onSelect={() => {}} className="shadow-none" />,
   api: [
     { component: 'MentionMenu', props: [
       { name: 'id', type: 'string', description: '必填。输入框要靠它指向当前高亮的一行。' },

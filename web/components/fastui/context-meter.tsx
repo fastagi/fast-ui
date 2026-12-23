@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { Card } from '@/components/fastui/card'
+import { Roll } from '@/components/fastui/motion'
 import { StatusBadge } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
@@ -45,7 +46,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
   return (
     <Card className={cn('w-full', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="text-2xl font-medium leading-8 tabular-nums">{percent}%</span>
+        <span className="text-2xl font-medium leading-8 tabular-nums"><Roll>{`${percent}%`}</Roll></span>
         {full ? <StatusBadge tone="danger">已满</StatusBadge> : near && <StatusBadge tone="warning">快满了</StatusBadge>}
         <span className="ml-auto text-[13px] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
       </div>
@@ -58,8 +59,8 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
         aria-valuetext={`已用 ${percent}%，${amount}`}
         className="relative mb-3.5 mt-3 flex h-2 gap-0.5"
       >
-        {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[240ms] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
-        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)]" style={{ flexGrow: limit - used }} />}
+        {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
+        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)] transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
         {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-0.5 rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
       </div>
       {segments.length > 0 && (

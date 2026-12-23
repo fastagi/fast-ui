@@ -1,7 +1,8 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
+import { Roll } from '@/components/fastui/motion'
 import { Card, type CardProps } from '@/components/fastui/card'
 
 /** pause: work stops until someone raises the limit. ask: a person is asked before any more is spent. */
@@ -43,9 +44,9 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
     <Card className={cn('w-full min-w-0', className)} {...props}>
       {/* The slider's value text says the same, so screen readers hear it once. */}
       <div aria-hidden className={cn('flex flex-wrap items-baseline gap-x-1.5 tabular-nums', disabled && 'text-[var(--fu-ink-2)]')}>
-        <span className="text-2xl font-medium leading-8">{amount}</span>
+        <span className="text-2xl font-medium leading-8"><Roll>{amount}</Roll></span>
         <span className="text-[13px]">{currency}</span>
-        <span className="ml-auto text-[13px] text-[var(--fu-ink-3)]">{tasks}</span>
+        <span className="ml-auto text-[13px] text-[var(--fu-ink-3)]"><Roll>{tasks}</Roll></span>
       </div>
       <label className="mb-1.5 mt-2.5 block text-[13px] leading-5 text-[var(--fu-ink-2)]">
         {label}
@@ -59,7 +60,8 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
           aria-valuetext={[`${amount} ${currency}`, tasks].filter(Boolean).join('，')}
           aria-describedby={`${id}-limit`}
           onChange={(event) => onValueChange(event.target.valueAsNumber)}
-          className="m-0 block h-8 w-full cursor-pointer rounded-[7px] accent-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:h-11"
+          style={{ '--fu-at': `${((value - min) / (max - min || 1)) * 100}%` } as CSSProperties}
+          className="fu-range m-0 block h-8 w-full cursor-pointer rounded-[7px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:h-11"
         />
       </label>
       <p id={`${id}-limit`} className="text-[13px] leading-5 text-[var(--fu-ink-2)]">用到 {warnAt}% 提醒，{limitText[atLimit]}</p>

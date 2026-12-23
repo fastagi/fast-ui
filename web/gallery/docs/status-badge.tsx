@@ -31,7 +31,6 @@ export default defineDoc({
 export function Example() {
   return <StatusBadge${attrs({ tone, count }, { tone: 'neutral' })}${dot ? '' : ' icon={false}'}>${jsxText(label)}</StatusBadge>
 }`,
-  thumb: () => <div className="flex flex-wrap justify-center gap-2">{tones.map((t) => <StatusBadge key={t.tone} tone={t.tone}>{t.label}</StatusBadge>)}</div>,
   examples: [
     {
       title: '六档色调',

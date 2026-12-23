@@ -34,7 +34,6 @@ export function Example() {
     </Button>
   )
 }`,
-  thumb: () => <div className="flex flex-wrap justify-center gap-2"><Button>批准并继续</Button><Button variant="outline">查看详情</Button><Button variant="danger">终止</Button></div>,
   examples: [
     { title: '带图标', render: () => <Button variant="outline" icon={<Download aria-hidden className="size-4" />}>下载报告</Button>, code: `<Button variant="outline" icon={<Download aria-hidden className="size-4" />}>\n  下载报告\n</Button>` },
     { title: '用链接跳转', note: '跳转页面时用 asChild 套一个链接，别在按钮里写跳转。', render: () => <Button asChild variant="secondary"><a href="#library">看全部组件</a></Button>, code: `<Button asChild variant="secondary">\n  <a href="/components">看全部组件</a>\n</Button>` },

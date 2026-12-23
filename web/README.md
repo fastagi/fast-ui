@@ -40,7 +40,7 @@ and installing a component leaves them alone. React 19 is required.
 | `components/fastui` | Primitives and agent components. They take data and callbacks, never fetch |
 | `components/affectui` | 51 free affectUI components in its clean style, unchanged, with their MIT license |
 | `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, their frame, and a list-and-detail layout that takes a product's own cards |
-| `gallery` | The local documentation site. Its data is invented |
+| `gallery` | The local documentation site. Its data is invented. `live.tsx` holds the moving library previews |
 | `scripts` | Build `styles/fastui.css` from [tokens](../tokens/README.md), and install files from source |
 
 `styles/fastui.css` and `gallery/public/r` are generated. Do not edit them.

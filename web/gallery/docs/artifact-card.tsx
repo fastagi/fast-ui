@@ -56,12 +56,6 @@ ${lines.map((line) => `      ${line}`).join('\n')}
   )
 }`
   },
-  thumb: () => (
-    <div className="flex w-full flex-col gap-3">
-      <ArtifactCard kind="web" name="交班便签" description="v0.3，可以试用" onAction={() => {}} />
-      <ArtifactCard kind="file" name="验收报告" description="PDF，5 条证据" onAction={() => {}} />
-    </div>
-  ),
   examples: [
     {
       title: '一次交付的几样东西',

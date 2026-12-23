@@ -1,8 +1,9 @@
 'use client'
 
-import { Check, Copy, LoaderCircle, RotateCcw } from 'lucide-react'
+import { Check, LoaderCircle, RotateCcw } from 'lucide-react'
 import { useEffect, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/fastui/button'
+import { CopyMark, copyText } from '@/components/fastui/motion'
 import { toneSurface } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
@@ -48,7 +49,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code)
+      await copyText(code)
       setCopied({ code, ok: true })
     } catch {
       setCopied({ code, ok: false })
@@ -107,7 +108,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
         variant={usable ? 'secondary' : 'primary'}
         className="mt-4"
         loading={status === 'loading'}
-        icon={usable ? (result?.ok ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />) : <RotateCcw aria-hidden className="size-4" />}
+        icon={usable ? <CopyMark done={!!result?.ok} /> : <RotateCcw aria-hidden className="size-4" />}
         onClick={usable ? copy : onRefresh}
       >
         {usable ? (result?.ok ? '已复制' : '复制配对码') : status === 'failed' ? '再试一次' : '换一组'}

@@ -53,13 +53,6 @@ export function Example() {
   return <RunThinking run={{ action: ${JSON.stringify(label)}, startedAt: Date.now() - 12_000${over ? ', durationMs: 372_000' : ''} }} />
 }`
   },
-  thumb: () => (
-    <div className="flex flex-col items-start gap-2">
-      <ThinkingIndicator label="修改保存逻辑" />
-      <ThinkingIndicator state="waiting" label="在等你允许安装依赖" />
-      <ThinkingIndicator state="done" label="完成" durationMs={372_000} />
-    </div>
-  ),
   examples: [
     {
       title: '四种情况，四种说法',

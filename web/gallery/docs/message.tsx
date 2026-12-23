@@ -176,12 +176,6 @@ export function Example() {
     </div>
   )
 }`,
-  thumb: () => (
-    <div className="flex w-full flex-col gap-3">
-      <Message author="person" text="刷新后状态丢了，修一下" />
-      <Message author="agent" name="前端员工" text="改好了，测试都过了。" />
-    </div>
-  ),
   examples: [
     {
       title: '消息里直接回答',
