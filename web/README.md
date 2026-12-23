@@ -30,15 +30,15 @@ pnpm dlx shadcn@latest add http://localhost:5180/r/decision-card.json
 plugins: [({ addVariant }) => addVariant('pointer-coarse', '@media (pointer: coarse)')]
 ```
 
-The components declare `lucide-react` 1.x, so installing them upgrades an older version.
-Review that change before committing it. React 19 is required.
+The project needs `cn` in `lib/utils.ts` and `lucide-react` 0.462 or newer; `shadcn init` adds both,
+and installing a component leaves them alone. React 19 is required.
 
 ## Layout
 
 | Path | Holds |
 | --- | --- |
 | `components/fastui` | Primitives and agent components. They take data and callbacks, never fetch |
-| `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, and their frame |
+| `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, their frame, and a list-and-detail layout that takes a product's own cards |
 | `gallery` | The local documentation site. Its data is invented |
 | `scripts` | Build `styles/fastui.css` from [tokens](../tokens/README.md), and install files from source |
 

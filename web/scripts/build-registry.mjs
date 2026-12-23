@@ -46,8 +46,9 @@ for (const [name, folder] of folderOf) {
   const type = folder === 'blocks' ? 'registry:block' : 'registry:component'
   item(name, {
     type,
-    dependencies: [...new Set(external)].map((d) => `${d}@${pkg.dependencies[d]}`),
-    registryDependencies: ['utils', `${base}/fastui-theme.json`, ...[...new Set(local)].map((l) => `${base}/${l}.json`)],
+    // shadcn projects already have lucide-react and lib/utils. Listing them would upgrade the icons and overwrite utils.
+    dependencies: [...new Set(external)].filter((d) => d !== 'lucide-react').map((d) => `${d}@${pkg.dependencies[d]}`),
+    registryDependencies: [`${base}/fastui-theme.json`, ...[...new Set(local)].map((l) => `${base}/${l}.json`)],
     files: [{ path, type: 'registry:component', target: path, content }],
   })
 }
