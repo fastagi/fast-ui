@@ -78,7 +78,7 @@ export function PullRequestCard({ title, status, number, additions, deletions, s
               </span>
             </>
           )
-          const layout = 'relative flex min-h-11 w-full gap-3 rounded-lg text-left text-[var(--fu-ink)] sm:block sm:pr-2.5'
+          const layout = 'relative flex min-h-11 w-full gap-3 rounded-[var(--fu-r-control)] text-left text-[var(--fu-ink)] sm:block sm:pr-2.5'
           const open = cn(layout, 'group cursor-pointer no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]')
           return (
             <li key={id} className="relative pb-4 last:pb-0 sm:pb-0">

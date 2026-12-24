@@ -7,19 +7,18 @@ import { cn } from '@/lib/utils'
 
 const variants = {
   primary: 'bg-[var(--fu-primary)] text-[var(--fu-on-primary)] [box-shadow:var(--fu-shadow-main)] hover:bg-[color-mix(in_srgb,var(--fu-primary)_86%,var(--fu-surface))]',
-  outline: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
   secondary: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
   ghost: 'bg-transparent text-[var(--fu-ink-2)] hover:bg-[color-mix(in_srgb,var(--fu-ink)_4%,transparent)] hover:text-[var(--fu-ink)]',
   danger: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)] hover:brightness-95',
 }
 const sizes = {
   md: 'h-[var(--fu-h)] px-[var(--fu-px)] pointer-coarse:min-h-11',
-  sm: 'h-[calc(var(--fu-h)-4px)] px-[calc(var(--fu-px)-2px)] text-xs pointer-coarse:min-h-11',
+  sm: 'h-[calc(var(--fu-h)-4px)] px-[calc(var(--fu-px)-2px)] text-[length:var(--fu-text-2)] pointer-coarse:min-h-11',
   icon: 'size-[var(--fu-h)] pointer-coarse:size-11',
 }
 
 export interface ButtonProps extends ComponentProps<'button'> {
-  /** primary is for the one decision on screen. Use outline for page-level actions. */
+  /** primary is for the one decision on screen. Every other action next to it is secondary. */
   variant?: keyof typeof variants
   size?: keyof typeof sizes
   icon?: ReactNode
@@ -34,7 +33,7 @@ export function Button({ variant = 'primary', size = 'md', icon, loading = false
   const explained = props['aria-disabled'] === true
   const classes = cn(
     'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text)] font-medium leading-none',
-    'transition-[transform,color,background-color,box-shadow,opacity] duration-[140ms] active:scale-[0.97] motion-reduce:transition-none',
+    'transition-[transform,color,background-color,box-shadow,opacity] duration-[var(--fu-fast)] active:scale-[0.97] motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
     'disabled:cursor-not-allowed disabled:active:scale-100',
     variants[variant],

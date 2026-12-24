@@ -44,7 +44,7 @@ export interface DevicesPageProps extends PageStateProps {
 
 export function DevicesPage({ devices, agents, schedules, scheduleActions, onFixDevice, onOpenAgent, renderPairing, ...state }: DevicesPageProps) {
   const [pairing, setPairing] = useState(false)
-  const add = <Button variant="outline" icon={pairing ? <X aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />} aria-expanded={pairing} onClick={() => setPairing(!pairing)}>{pairing ? '收起' : '接入设备'}</Button>
+  const add = <Button variant="secondary" icon={pairing ? <X aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />} aria-expanded={pairing} onClick={() => setPairing(!pairing)}>{pairing ? '收起' : '接入设备'}</Button>
 
   return (
     <Page title="设备" action={devices.length > 0 && add} {...state}>

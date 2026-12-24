@@ -4,7 +4,7 @@ import { useEffect, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 export function SkeletonBlock({ className, ...props }: ComponentProps<'span'>) {
-  return <span className={cn('fu-shimmer block h-3 rounded-md bg-[var(--fu-soft)]', className)} {...props} />
+  return <span className={cn('fu-shimmer block h-3 rounded-[var(--fu-r-control)] bg-[var(--fu-soft)]', className)} {...props} />
 }
 
 export interface SkeletonProps extends ComponentProps<'div'> {
@@ -30,10 +30,10 @@ export function Skeleton({ avatar = false, lines = 2, delay = 300, label = 'åŠ è
   return (
     <div role="status" data-shown={shown} className={cn('w-full min-w-0', className)} {...props}>
       {shown && <span className="sr-only">{label}</span>}
-      <div aria-hidden className={cn('transition-opacity duration-200 motion-reduce:transition-none', shown ? 'opacity-100' : 'opacity-0')}>
+      <div aria-hidden className={cn('transition-opacity duration-[var(--fu-base)] motion-reduce:transition-none', shown ? 'opacity-100' : 'opacity-0')}>
         {children ?? (
           <div className="flex items-center gap-3">
-            {avatar && <SkeletonBlock className="size-7 shrink-0 rounded-xl" />}
+            {avatar && <SkeletonBlock className="size-7 shrink-0 rounded-[var(--fu-r-control)]" />}
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               {Array.from({ length: lines }, (_, i) => <SkeletonBlock key={i} className={widths[i % widths.length]} />)}
             </div>

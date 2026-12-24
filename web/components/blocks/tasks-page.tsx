@@ -63,7 +63,7 @@ export function TasksPage({ decisions, tasks, onDecide, onOpenDecision, onOpenTa
       ))}
     </div>
   )
-  const add = onNewTask && <Button variant="outline" icon={<Plus aria-hidden className="size-4" />} onClick={onNewTask}>派个任务</Button>
+  const add = onNewTask && <Button variant="secondary" icon={<Plus aria-hidden className="size-4" />} onClick={onNewTask}>派个任务</Button>
 
   return (
     <Page title="任务" action={(decisions.length > 0 || tasks.length > 0) && add} {...state}>

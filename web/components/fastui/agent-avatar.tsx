@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 export interface AgentAvatarProps extends ComponentProps<'span'> {
   /** Also the source of the agent's mark: the same name always draws the same mark. */
   name: string
-  /** Agents are rounded squares, people are circles. Shape carries the difference, not color. */
+  /** Agents are soft-cornered squares, people are circles. Shape carries the difference, not color. */
   kind?: 'agent' | 'person'
   /** Edge length in px. */
   size?: number

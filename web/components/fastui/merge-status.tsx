@@ -19,7 +19,7 @@ export interface MergeStatusProps extends Omit<ComponentProps<'div'>, 'children'
   action?: ReactNode
 }
 
-const icon = 'size-[13px] stroke-[2.4]'
+const icon = 'size-3.5 stroke-[2.5]'
 const states: Record<MergeState, { tone: Tone; label: string; mark: ReactNode }> = {
   mergeable: { tone: 'success', label: '可以合并', mark: <Check aria-hidden className={cn(icon, 'fu-draw')} /> },
   checking: { tone: 'running', label: '检查进行中', mark: <LoaderCircle aria-hidden className={cn(icon, 'fu-spin')} /> },

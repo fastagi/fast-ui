@@ -81,7 +81,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
             <div role="alert">
               {failed && <p className="m-0 mt-3 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-danger-fg)]">{errorText}</p>}
             </div>
-            <div className="mt-[18px] flex flex-wrap justify-end gap-2">
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
               <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => setOpen(false)}>{cancelLabel}</Button>
               <Button variant="danger" loading={pending} onClick={confirm}>{confirmLabel}</Button>
             </div>

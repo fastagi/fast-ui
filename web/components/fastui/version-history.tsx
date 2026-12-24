@@ -85,7 +85,7 @@ export function VersionHistory({ versions, currentId, rollback, onRollback, conf
               <div className="flex min-h-8 items-center gap-3">
                 <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <div className="font-medium tabular-nums">
-                    {version.href ? <a href={version.href} className="rounded text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{version.name}</a> : version.name}
+                    {version.href ? <a href={version.href} className="rounded-[var(--fu-r-tag)] text-inherit no-underline hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{version.name}</a> : version.name}
                     {current && <> <StatusBadge tone="success" icon={false} className="ml-1">当前版本</StatusBadge></>}
                   </div>
                   <div className="text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{version.summary}</div>

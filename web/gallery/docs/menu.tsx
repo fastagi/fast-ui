@@ -11,7 +11,7 @@ function TaskDemo({ shortcuts, danger, align }: { shortcuts: boolean; danger: bo
     <div className="flex items-center gap-3 text-[13px]">
       <Menu
         align={align}
-        trigger={<Button variant="outline">任务操作</Button>}
+        trigger={<Button variant="secondary">任务操作</Button>}
         items={[
           { label: '重命名', icon: <Pencil />, shortcut: shortcuts ? 'F2' : undefined, onSelect: () => setLast('选了重命名') },
           { label: '换个员工', icon: <UserRound />, onSelect: () => setLast('选了换个员工') },
@@ -47,7 +47,7 @@ interface TaskMenuProps {
 export function TaskMenu({ onRename, onReassign, onPause${danger ? ', onStop' : ''} }: TaskMenuProps) {
   return (
     <Menu${align === 'start' ? '' : `\n      align="${align}"`}
-      trigger={<Button variant="outline">任务操作</Button>}
+      trigger={<Button variant="secondary">任务操作</Button>}
       items={[
         { label: '重命名', icon: <Pencil />,${shortcuts ? " shortcut: 'F2'," : ''} onSelect: onRename },
         { label: '换个员工', icon: <UserRound />, onSelect: onReassign },

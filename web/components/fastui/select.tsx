@@ -40,7 +40,7 @@ export function Select({ options, value, defaultValue, onValueChange, placeholde
         {...props}
       >
         <span className="min-w-0 flex-1 truncate"><Radix.Value placeholder={placeholder} /></span>
-        <Radix.Icon asChild><ChevronDown aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none [[data-state=open]>&]:rotate-180" /></Radix.Icon>
+        <Radix.Icon asChild><ChevronDown aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[var(--fu-base)] ease-[var(--fu-ease)] motion-reduce:transition-none [[data-state=open]>&]:rotate-180" /></Radix.Icon>
       </Radix.Trigger>
       <Radix.Portal>
         <Radix.Content

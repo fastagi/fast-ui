@@ -89,7 +89,7 @@ export function DeviceStatus({ name, status, lastSeen, task, used, capacity, fre
 
   return (
     <div className={cn('flex min-h-10 w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 px-[var(--fu-pad)] py-[var(--fu-row)] text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)]', className)} {...props}>
-      <Laptop aria-hidden strokeWidth={1.8} className="size-[18px] shrink-0 text-[var(--fu-ink-2)]" />
+      <Laptop aria-hidden className="size-5 shrink-0 text-[var(--fu-ink-2)]" />
       <div className="min-w-0 flex-1 basis-40">
         <div className="truncate font-medium" title={name}>{name}</div>
         {/* Relative time depends on when it renders, so server and client text may differ. */}

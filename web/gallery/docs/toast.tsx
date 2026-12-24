@@ -12,7 +12,7 @@ function ArchiveDemo({ message, tone, actionLabel, duration }: DemoProps) {
     setStatus(tone === 'danger' ? '还没保存' : '3 个任务已归档')
     toast.show({ message, tone, duration, action: actionLabel ? { label: actionLabel, onClick: () => setStatus(tone === 'danger' ? '这次保存好了' : '3 个任务回到列表里') } : undefined })
   }
-  return <div className="flex flex-col items-center gap-3 text-[13px]"><Button variant="outline" onClick={run}>{tone === 'danger' ? '保存设置' : '归档 3 个任务'}</Button><span>{status}</span></div>
+  return <div className="flex flex-col items-center gap-3 text-[13px]"><Button variant="secondary" onClick={run}>{tone === 'danger' ? '保存设置' : '归档 3 个任务'}</Button><span>{status}</span></div>
 }
 function RetryButton() {
   const toast = useToast()
@@ -20,7 +20,7 @@ function RetryButton() {
     if (attempt === 1) toast.show({ tone: 'danger', message: '没保存成功，网络断了', action: { label: '重试', onClick: () => save(2) } })
     else toast.show({ message: '设置已保存' })
   }
-  return <Button variant="outline" onClick={() => save(1)}>保存设置</Button>
+  return <Button variant="secondary" onClick={() => save(1)}>保存设置</Button>
 }
 
 export default defineDoc({
@@ -54,7 +54,7 @@ function ArchiveButton({ archive${actionLabel ? ', restore' : ''} }: { archive: 
       message: ${JSON.stringify(message)},${tone === 'neutral' ? '' : `\n      tone: '${tone}',`}${duration === 6000 ? '' : `\n      duration: ${duration},`}${actionLabel ? `\n      action: { label: ${JSON.stringify(actionLabel)}, onClick: restore },` : ''}
     })
   }
-  return <Button variant="outline" onClick={archiveTasks}>归档 3 个任务</Button>
+  return <Button variant="secondary" onClick={archiveTasks}>归档 3 个任务</Button>
 }`,
   examples: [{
     title: '失败了给重试',
@@ -73,7 +73,7 @@ export function SaveButton({ saveSettings }: { saveSettings: () => Promise<void>
       toast.show({ tone: 'danger', message: '没保存成功，网络断了', action: { label: '重试', onClick: save } })
     }
   }
-  return <Button variant="outline" onClick={save}>保存设置</Button>
+  return <Button variant="secondary" onClick={save}>保存设置</Button>
 }`,
   }],
   api: [

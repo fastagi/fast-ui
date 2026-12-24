@@ -51,7 +51,7 @@ export function AgentCard({ name, role, status, statusLabel, task, used, capacit
       </div>
       <div className="mb-2 mt-4 flex min-h-5 items-center gap-3 text-[length:var(--fu-text)] leading-5">
         {onOpenTask ? (
-          <button type="button" onClick={onOpenTask} className="-my-1 inline-flex min-w-0 cursor-pointer items-center gap-0.5 rounded-md py-1 text-left hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11">
+          <button type="button" onClick={onOpenTask} className="-my-1 inline-flex min-w-0 cursor-pointer items-center gap-0.5 rounded-[var(--fu-r-control)] py-1 text-left hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11">
             <span className="truncate">{line}</span>
             <ChevronRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-ink-3)]" />
           </button>

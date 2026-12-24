@@ -3,6 +3,7 @@ import { entries, modules, type Entry } from './catalog'
 import { loadKit, kit, kitSource, type KitInfo } from './kit-index'
 import { screens } from './screens'
 import { exampleOf, installCommand, origin } from './site'
+import { specMarkdown } from './spec'
 
 /** Every address on the site. The built pages, sitemap, llms.txt and Markdown all come from this list. */
 export interface Page {
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 export const agentRule = () => `做界面前先读 ${origin()}/llms.txt，按任务找到最合适的 FastUI 组件。
 用之前读它的 Markdown 页面（组件地址后面加 .md），照里面的规则和参数写。
+尺寸、圆角、颜色和按钮照 ${origin()}/spec.md，用 --fu-* 变量，不写死数值。
 用 shadcn 命令安装，不要凭印象重写组件，也不要编造没列出的参数。`
 
 const startMarkdown = () => join(
@@ -94,6 +96,7 @@ export const pages: Page[] = [
   { path: '/', title: 'FastUI，看得懂 agent 在做什么的 React 组件', description: `${ready.length} 个给 AI agent 产品用的 React 组件，从派单、执行、审批到验收和交付。代码复制进你的项目，可以随便改。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
   { path: '/themes', title: '主题', description: '清爽、雾蓝、暖沙三套主题并排对比，圆角、字号、行距、边框和颜色都不同，浅色和深色都有。', markdown: themesMarkdown },
+  { path: '/spec', title: '设计规范', description: '按钮、高度、圆角、间距、文字、颜色、图标和动效的统一规则，每条都有数值和变量名。', markdown: specMarkdown },
   { path: '/kit', title: '通用组件', description: `${kit.length} 个按钮、表单、弹层、日期选择这类 React 组件，MIT 协议，附中文示例，可以直接复制。` },
   ...screens.map((screen) => ({ path: `/screens/${screen.slug}`, title: `${screen.title}页面`, description: screen.summary, group: '业务页面' })),
   ...ready.map((entry) => ({ path: `/components/${entry.slug}`, title: `${entry.title} ${entry.name}`, description: entry.doc!.summary, group: entry.module.title, code: true, markdown: () => componentMarkdown(entry) })),
@@ -111,14 +114,14 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}\n${under('/themes')}`,
+    `## 开始\n\n${under('/start')}\n${under('/themes')}\n${under('/spec')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )
 }
 
 /** Everything about our own components in one file. */
-export const llmsFull = () => [startMarkdown(), ...ready.map((entry) => componentMarkdown(entry))].join('\n---\n\n')
+export const llmsFull = () => [startMarkdown(), specMarkdown(), ...ready.map((entry) => componentMarkdown(entry))].join('\n---\n\n')
 
 export function structuredData(page: Page) {
   const url = origin() + page.path

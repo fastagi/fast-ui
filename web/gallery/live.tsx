@@ -260,7 +260,7 @@ function LiveSchedule() {
 
 function LiveButtons() {
   const f = useFrames(twoFrames)
-  return <div className="flex flex-wrap justify-center gap-2"><Button loading={f === 1}>批准并继续</Button><Button variant="outline">查看详情</Button><Button variant="danger">终止</Button></div>
+  return <div className="flex flex-wrap justify-center gap-2"><Button loading={f === 1}>批准并继续</Button><Button variant="secondary">查看详情</Button><Button variant="danger">终止</Button></div>
 }
 
 const tones: [Tone, string][] = [['neutral', '排队中'], ['running', '运行中'], ['attention', '等你处理'], ['success', '已完成']]

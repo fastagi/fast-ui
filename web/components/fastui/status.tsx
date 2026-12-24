@@ -39,7 +39,7 @@ export function StatusDot({ tone = 'neutral', size = 8, pulse = tone === 'runnin
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cn('inline-block shrink-0 rounded-full transition-colors duration-[240ms] motion-reduce:transition-none', dots[tone], pulse && 'fu-pulse', className)}
+      className={cn('inline-block shrink-0 rounded-full transition-colors duration-[var(--fu-base)] motion-reduce:transition-none', dots[tone], pulse && 'fu-pulse', className)}
       style={{ width: size, height: size, ...style }}
       {...props}
     />
@@ -57,7 +57,7 @@ export interface StatusBadgeProps extends ComponentProps<'span'> {
 export function StatusBadge({ tone = 'neutral', icon, count, className, children, ...props }: StatusBadgeProps) {
   return (
     <span
-      className={cn('inline-flex h-5 items-center gap-[5px] whitespace-nowrap rounded-[var(--fu-r-tag)] px-[7px] text-xs font-medium transition-colors duration-[240ms] motion-reduce:transition-none', toneSurface[tone], className)}
+      className={cn('inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-[var(--fu-r-tag)] px-2 text-[length:var(--fu-text-2)] font-medium transition-colors duration-[var(--fu-base)] motion-reduce:transition-none', toneSurface[tone], className)}
       {...props}
     >
       {icon === false ? null : (icon ?? <StatusDot tone={tone} size={6} />)}

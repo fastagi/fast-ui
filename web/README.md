@@ -47,6 +47,12 @@ and installing a component leaves them alone. React 19 is required.
 
 `styles/fastui.css` and `gallery/public/r` are generated. Do not edit them.
 
+## Design spec
+
+`gallery/spec.ts` holds the rules for buttons, heights, corners, spacing, type, color, icons and motion.
+The site shows them at `/spec` and serves them to coding agents at `/spec.md`. `tests/spec.test.tsx`
+fails when a component writes a corner, text size, spacing, duration or color outside of them.
+
 ## Third-party components
 
 The files in `components/kit` come from <https://github.com/flohoeller/affectui> at commit

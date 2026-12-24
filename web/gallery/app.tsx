@@ -9,6 +9,7 @@ import { ComponentPage } from './ui/component-page'
 import { Home } from './ui/home'
 import { KitPage, KitHome } from './ui/kit-page'
 import { Shell } from './ui/shell'
+import { Spec } from './ui/spec'
 import { Start } from './ui/start'
 import { Themes } from './ui/themes'
 
@@ -26,7 +27,7 @@ export function App() {
   if (screen) return <Shell bare><Boundary key={slug}><screen.Component /></Boundary></Shell>
   return (
     <Shell>
-      {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
+      {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
         <><h1 className="text-[20px] font-medium">这里还没有内容</h1><p className="mt-2 text-[var(--fu-ink-2)]">组件可能还在开发，或者地址写错了。</p><Link href="/" className="mt-4 inline-block underline">看全部组件</Link></>
       )}
     </Shell>

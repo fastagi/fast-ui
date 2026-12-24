@@ -44,7 +44,7 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
     <Card className={cn('w-full min-w-0', className)} {...props}>
       {/* The slider's value text says the same, so screen readers hear it once. */}
       <div aria-hidden className={cn('flex flex-wrap items-baseline gap-x-1.5 tabular-nums', disabled && 'text-[var(--fu-ink-2)]')}>
-        <span className="text-[26px] font-medium leading-8 tracking-[-0.02em]"><Roll>{amount}</Roll></span>
+        <span className="text-[length:var(--fu-text-figure)] font-medium leading-8 tracking-[-0.02em]"><Roll>{amount}</Roll></span>
         <span className="text-[length:var(--fu-text)]">{currency}</span>
         <span className="ml-auto text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]"><Roll>{tasks}</Roll></span>
       </div>

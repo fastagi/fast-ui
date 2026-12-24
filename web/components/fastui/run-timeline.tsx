@@ -48,9 +48,9 @@ const marker: Record<StepStatus, { className: string; icon: ReactNode }> = {
   pending: { className: 'shadow-[inset_0_0_0_1px_var(--fu-line)]', icon: <span className="size-1 rounded-full bg-[var(--fu-ink-3)] opacity-40" /> },
   active: { className: 'bg-[var(--fu-running-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-running-dot)_45%,transparent)]', icon: <StatusDot tone="running" size={6} /> },
   waiting: { className: 'bg-[var(--fu-attention-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-attention-dot)_60%,transparent)]', icon: <StatusDot tone="attention" size={6} className="fu-pop" /> },
-  done: { className: 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', icon: <Check aria-hidden strokeWidth={2.6} className="fu-draw size-3" /> },
-  skipped: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Minus aria-hidden strokeWidth={2.6} className="size-3" /> },
-  failed: { className: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]', icon: <X aria-hidden strokeWidth={2.6} className="fu-pop size-3" /> },
+  done: { className: 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', icon: <Check aria-hidden strokeWidth={2.5} className="fu-draw size-3" /> },
+  skipped: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Minus aria-hidden strokeWidth={2.5} className="size-3" /> },
+  failed: { className: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]', icon: <X aria-hidden strokeWidth={2.5} className="fu-pop size-3" /> },
 }
 const words: Record<StepStatus, string> = { pending: '未开始', active: '进行中', waiting: '等你', done: '已完成', skipped: '已跳过', failed: '失败' }
 
@@ -62,8 +62,8 @@ function Step({ step, last }: { step: RunStep; last: boolean }) {
   const quiet = status === 'done' || status === 'pending'
   return (
     <li aria-current={current ? 'step' : undefined} className={cn('relative flex gap-3', !last && 'pb-4')}>
-      {!last && <span aria-hidden className={cn('absolute bottom-[3px] left-[9.5px] top-[23px] w-px bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:transition-transform after:duration-[500ms] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
-      <span className={cn('relative grid size-5 shrink-0 place-items-center rounded-full transition-[color,background-color,box-shadow] duration-[240ms] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
+      {!last && <span aria-hidden className={cn('absolute bottom-[3px] left-[9.5px] top-[23px] w-px bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:transition-transform after:duration-[var(--fu-slow)] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
+      <span className={cn('relative grid size-5 shrink-0 place-items-center rounded-full transition-[color,background-color,box-shadow] duration-[var(--fu-base)] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2.5 text-[length:var(--fu-text)] leading-5">
           <span className={cn('min-w-0 break-words font-medium', status === 'pending' && 'font-normal text-[var(--fu-ink-3)]')}>{step.title}</span>

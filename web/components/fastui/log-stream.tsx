@@ -108,9 +108,9 @@ export function LogStream({ lines, live = false, height = 260, label = '运行�
       {!following && (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
-            className="fu-in pointer-events-auto tabular-nums shadow-[inset_0_0_0_1px_var(--fu-line),0_4px_12px_rgb(0_0_0/0.12)]"
+            className="fu-in pointer-events-auto tabular-nums [box-shadow:var(--fu-shadow-pop)]"
             icon={<ArrowDown aria-hidden className="size-3.5" />}
             onClick={() => {
               toLatest()

@@ -73,7 +73,7 @@ function Row<Item extends DecisionQueueItem>({ item, undoSeconds, onCommit, onOp
             <div className="fu-in flex flex-wrap items-center gap-x-3.5 gap-y-2 py-3">
               <div className="min-w-0 flex-[1_1_240px]">
                 {onOpen ? (
-                  <button type="button" onClick={() => onOpen(item)} className={cn('max-w-full cursor-pointer rounded text-left text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
+                  <button type="button" onClick={() => onOpen(item)} className={cn('max-w-full cursor-pointer rounded-[var(--fu-r-tag)] text-left text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
                 ) : (
                   <div className="text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere]">{item.title}</div>
                 )}
@@ -127,8 +127,8 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
   return (
     <section aria-busy={loading || undefined} className={cn('w-full min-w-0 overflow-hidden rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]', className)} {...props}>
       <div className="flex items-center gap-2.5 px-[var(--fu-pad)] py-3">
-        <h3 ref={heading} tabIndex={-1} className={cn('m-0 rounded text-[length:var(--fu-text)] font-medium leading-5', focusRing)}>{title}</h3>
-        {ready && <StatusBadge aria-hidden tone={count ? 'attention' : 'neutral'} icon={false} className="min-w-6 justify-center px-[7px] tabular-nums">{count > 99 ? '99+' : count}</StatusBadge>}
+        <h3 ref={heading} tabIndex={-1} className={cn('m-0 rounded-[var(--fu-r-tag)] text-[length:var(--fu-text)] font-medium leading-5', focusRing)}>{title}</h3>
+        {ready && <StatusBadge aria-hidden tone={count ? 'attention' : 'neutral'} icon={false} className="min-w-6 justify-center px-2 tabular-nums">{count > 99 ? '99+' : count}</StatusBadge>}
         <span role="status" className="sr-only">{ready ? (count ? `还有 ${count} 件等你处理` : emptyTitle) : loading ? '正在加载' : ''}</span>
       </div>
 
@@ -136,7 +136,7 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
         <div aria-hidden className="flex flex-col">
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex items-center gap-4 border-t border-[var(--fu-line)] px-[var(--fu-pad)] py-4">
-              <div className="fu-shimmer flex flex-1 flex-col gap-2"><span className="h-3 w-3/5 rounded-md bg-[var(--fu-fill)]" /><span className="h-3 w-2/5 rounded-md bg-[var(--fu-fill)]" /></div>
+              <div className="fu-shimmer flex flex-1 flex-col gap-2"><span className="h-3 w-3/5 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)]" /><span className="h-3 w-2/5 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)]" /></div>
               <span className="fu-shimmer h-8 w-16 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)]" />
             </div>
           ))}
@@ -167,7 +167,7 @@ export function DecisionQueue<Item extends DecisionQueueItem>({ title = '等你�
           ))}
         </ul>
         {empty && (
-          <div className="fu-in flex flex-col items-center border-t border-[var(--fu-line)] px-[var(--fu-pad)] pb-8 pt-7 text-center">
+          <div className="fu-in flex flex-col items-center border-t border-[var(--fu-line)] px-[var(--fu-pad)] pb-8 pt-6 text-center">
             <CircleCheck aria-hidden className="mb-2 size-6 text-[var(--fu-success-dot)]" />
             <div className="text-[length:var(--fu-text)] font-medium leading-5">{emptyTitle}</div>
             <div className="mt-1 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{emptyText}</div>

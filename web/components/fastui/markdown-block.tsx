@@ -107,7 +107,7 @@ const INLINE = /(`+)([^`]+)\1(?!`)|\*\*(?=\S)([\s\S]+?)\*\*|\[([^\]\n]+)\]\(([^(
 function Anchor({ href, children }: { href: string; children: ReactNode }) {
   const external = /^(https?:)?\/\//i.test(href)
   return (
-    <a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="rounded-sm underline decoration-[var(--fu-ink-3)] underline-offset-[3px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
+    <a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="rounded-[var(--fu-r-tag)] underline decoration-[var(--fu-ink-3)] underline-offset-[3px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
       {children}
     </a>
   )
@@ -121,7 +121,7 @@ function inline(text: string, linked = false): ReactNode[] {
     const key = match.index
     let node: ReactNode = whole
     let end = key + whole.length
-    if (code !== undefined) node = <code key={key} className="rounded-[5px] bg-[var(--fu-fill)] px-[5px] py-0.5 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)]">{code.trim() || code}</code>
+    if (code !== undefined) node = <code key={key} className="rounded-[var(--fu-r-tag)] bg-[var(--fu-fill)] px-1 py-0.5 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)]">{code.trim() || code}</code>
     else if (bold !== undefined) node = <strong key={key} className="font-medium">{inline(bold, linked)}</strong>
     else if (label !== undefined) {
       const href = safeHref(target)
@@ -207,7 +207,7 @@ export function MarkdownBlock({ text, streaming = false, className, ...props }: 
     if (last) last.text = settle(last.text)
     return parsed
   }, [text, streaming])
-  const caret = streaming ? <span aria-hidden data-caret className="fu-caret ml-[3px] inline-block h-4 w-2 rounded-[2px] bg-[var(--fu-ink)] align-[-3px]" /> : null
+  const caret = streaming ? <span aria-hidden data-caret className="fu-caret ml-0.5 inline-block h-4 w-2 bg-[var(--fu-ink)] align-[-3px]" /> : null
 
   return (
     <div className={cn('min-w-0 break-words text-[length:var(--fu-text)] leading-[22px] text-[var(--fu-ink)] [&>*+*]:mt-2.5 [&>[data-heading]+*]:mt-1', className)} {...props}>

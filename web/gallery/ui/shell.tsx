@@ -27,7 +27,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   )
   return (
     <nav aria-label="组件" className="flex flex-col gap-5 pb-10">
-      <div className="flex flex-col gap-px">{row('/', '全部组件')}{row('/start', '开始使用')}{row('/themes', '主题')}{row('/kit', '通用组件')}</div>
+      <div className="flex flex-col gap-px">{row('/', '全部组件')}{row('/start', '开始使用')}{row('/themes', '主题')}{row('/spec', '设计规范')}{row('/kit', '通用组件')}</div>
       {screens.length > 0 && (
         <div className="flex flex-col gap-px">
           <div className="px-2.5 pb-1 text-[12px] text-[var(--fu-ink-3)]">业务页面</div>

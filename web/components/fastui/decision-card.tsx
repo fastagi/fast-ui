@@ -188,7 +188,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
           <p className="m-0 min-w-0 flex-[1_1_200px] break-words">{asking.confirmText ?? '这一步不能撤销，确定继续吗？'}</p>
           <div className="flex flex-wrap gap-2">
             {/* Focus starts on the safe choice, so a second Enter never confirms by accident. */}
-            <Button autoFocus size={size} variant="outline" onClick={() => setAsking(null)}>先不</Button>
+            <Button autoFocus size={size} variant="secondary" onClick={() => setAsking(null)}>先不</Button>
             <Button
               size={size}
               variant="danger"
@@ -241,8 +241,8 @@ export function DecisionOutcome({ state, left, onUndo, children }: DecisionOutco
     <div className="fu-in flex min-h-8 items-center gap-3 text-[length:var(--fu-text)] leading-5 pointer-coarse:min-h-11">
       <span key={state} aria-hidden className={cn('fu-pop grid size-6 shrink-0 place-items-center rounded-full', toneSurface[tone])}>
         {state === 'sending' && <LoaderCircle className="fu-spin size-3.5" />}
-        {state === 'approved' && <Check strokeWidth={2.6} className="fu-draw size-3.5" />}
-        {state === 'rejected' && <X strokeWidth={2.6} className="size-3.5" />}
+        {state === 'approved' && <Check strokeWidth={2.5} className="fu-draw size-3.5" />}
+        {state === 'rejected' && <X strokeWidth={2.5} className="size-3.5" />}
         {state === 'expired' && <Pause className="size-3.5" />}
       </span>
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{children}</span>
@@ -342,14 +342,14 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
               type="button"
               aria-expanded={showEvidence}
               onClick={() => setShowEvidence(!showEvidence)}
-              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg text-[length:var(--fu-text)] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
+              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--fu-r-control)] text-[length:var(--fu-text)] font-medium text-[var(--fu-ink-2)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:min-h-11"
             >
-              <ChevronRight aria-hidden className={cn('size-3.5 transition-transform duration-150 motion-reduce:transition-none', showEvidence && 'rotate-90')} />
+              <ChevronRight aria-hidden className={cn('size-3.5 transition-transform duration-[var(--fu-fast)] motion-reduce:transition-none', showEvidence && 'rotate-90')} />
               {evidenceLabel}
             </button>
             <div className="fu-fold" data-open={showEvidence}>
               {/* visibility keeps folded links out of the tab order */}
-              <div className={cn('transition-[visibility] duration-[240ms] motion-reduce:transition-none', !showEvidence && 'invisible')}>
+              <div className={cn('transition-[visibility] duration-[var(--fu-base)] motion-reduce:transition-none', !showEvidence && 'invisible')}>
                 <div className="mt-1.5 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-[var(--fu-r-control)] bg-[var(--fu-fill)] px-3.5 py-3 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{evidence}</div>
               </div>
             </div>

@@ -45,6 +45,8 @@
   --fu-text: 13px;
   --fu-text-2: 12px;
   --fu-text-title: 14px;
+  --fu-text-page: 18px;
+  --fu-text-figure: 26px;
 }
 
 .dark {
@@ -128,6 +130,8 @@
   --fu-text: 13px;
   --fu-text-2: 12px;
   --fu-text-title: 14px;
+  --fu-text-page: 18px;
+  --fu-text-figure: 26px;
 }
 
 .dark[data-fu-theme='clean'],
@@ -212,6 +216,8 @@
   --fu-text: 13px;
   --fu-text-2: 12px;
   --fu-text-title: 13px;
+  --fu-text-page: 16px;
+  --fu-text-figure: 24px;
 }
 
 .dark[data-fu-theme='mist'],
@@ -296,6 +302,8 @@
   --fu-text: 14px;
   --fu-text-2: 13px;
   --fu-text-title: 15px;
+  --fu-text-page: 20px;
+  --fu-text-figure: 28px;
 }
 
 .dark[data-fu-theme='sand'],
@@ -374,6 +382,10 @@
   --fu-mono: 'Geist Mono Variable', 'Geist Mono', 'Noto Sans SC Variable', 'PingFang SC', ui-monospace, monospace;
   --fu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fu-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  /* A press or a turning arrow, a changed state, a filling bar. */
+  --fu-fast: 140ms;
+  --fu-base: 240ms;
+  --fu-slow: 600ms;
 }
 :root, [data-fu-theme='clean'] {
   /* Hairline shadows instead of borders: a control, a card, either on hover, the chosen one, anything that floats, and the main button's lit top edge. */

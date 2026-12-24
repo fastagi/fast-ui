@@ -22,7 +22,7 @@ function LoadDemo(v: { avatar: boolean; lines: number; delay: number }) {
           </div>
         )}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" onClick={() => load(200)}>0.2 秒加载完</Button><Button variant="outline" onClick={() => load(3000)}>3 秒加载完</Button></div>
+      <div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => load(200)}>0.2 秒加载完</Button><Button variant="secondary" onClick={() => load(3000)}>3 秒加载完</Button></div>
     </div>
   )
 }

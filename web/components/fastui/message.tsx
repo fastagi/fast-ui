@@ -61,7 +61,7 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
   if (author === 'person') {
     return (
       <article {...root} className={cn('fu-in flex flex-col items-end gap-1.5 text-[var(--fu-ink)]', className)}>
-        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[calc(var(--fu-r-card)+4px)] rounded-br-[5px] bg-[var(--fu-soft)] px-3.5 py-2 text-[length:var(--fu-text)] leading-[22px] text-[var(--fu-on-soft)]">{text}</div>}
+        {text && <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-[calc(var(--fu-r-card)+4px)] rounded-br-[var(--fu-r-tag)] bg-[var(--fu-soft)] px-3.5 py-2 text-[length:var(--fu-text)] leading-[22px] text-[var(--fu-on-soft)]">{text}</div>}
         {children && <div className="min-w-0 max-w-[80%]">{children}</div>}
         {time && <span className="text-[length:var(--fu-text-2)] leading-[18px] tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
         {note}
@@ -76,7 +76,7 @@ export function Message({ author, status = 'done', name = author === 'person' ? 
           <span className="min-w-0 truncate font-medium">{name}</span>
           {time && <span className="shrink-0 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
         </div>
-        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[length:var(--fu-text)] leading-[23px]" />}
+        {(text || streaming) && <MarkdownBlock text={text} streaming={streaming} className="text-[length:var(--fu-text)] leading-[22px]" />}
         {streaming && !text && <span className="sr-only">正在回复</span>}
         {children && <div className="mt-2.5">{children}</div>}
         {note}
@@ -128,11 +128,11 @@ export function MessageList({ label = '对话', jumpKey, jumpLabel = '回到最�
   return (
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)} {...props}>
       <div ref={box} role="log" aria-label={label} tabIndex={0} onScroll={onScroll} className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 rounded-[var(--fu-r-control)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]">
-        <div ref={content} className="flex flex-col gap-[22px]">{children}</div>
+        <div ref={content} className="flex flex-col gap-5">{children}</div>
       </div>
       {away && (
         <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
-          <Button variant="outline" size="sm" icon={<ArrowDown aria-hidden className="size-3.5" />} onClick={() => { jump(); box.current?.focus() }} className="fu-in pointer-events-auto">{jumpLabel}</Button>
+          <Button variant="secondary" size="sm" icon={<ArrowDown aria-hidden className="size-3.5" />} onClick={() => { jump(); box.current?.focus() }} className="fu-in pointer-events-auto">{jumpLabel}</Button>
         </div>
       )}
     </div>

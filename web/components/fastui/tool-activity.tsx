@@ -81,7 +81,7 @@ function Block({ name, text, failed }: { name: string; text: string; failed?: bo
   return (
     <div>
       <div className="flex min-h-7 items-center justify-between text-[length:var(--fu-text-2)]">{name}<CopyText text={text} name={name} /></div>
-      <pre tabIndex={0} aria-label={name} className={cn('m-0 max-h-60 overflow-auto whitespace-pre-wrap font-[family-name:var(--fu-mono)] text-xs leading-5 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] text-[var(--fu-ink)]', failed && 'text-[var(--fu-danger-fg)]')}>{text}</pre>
+      <pre tabIndex={0} aria-label={name} className={cn('m-0 max-h-60 overflow-auto whitespace-pre-wrap font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] text-[var(--fu-ink)]', failed && 'text-[var(--fu-danger-fg)]')}>{text}</pre>
     </div>
   )
 }
@@ -95,15 +95,15 @@ function CallRow({ call, open, offline, reserve, onToggle }: { call: ToolCall; o
   const line = (
     <>
       <span className="min-w-7 shrink-0 text-[var(--fu-ink-2)]">{call.label ?? kinds[call.kind]}</span>
-      <span title={call.target} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-xs">{call.target}</span>
-      <span className={cn('ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs tabular-nums text-[var(--fu-ink-3)]', failed && 'text-[var(--fu-danger-fg)]')}>
+      <span title={call.target} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)]">{call.target}</span>
+      <span className={cn('ml-auto inline-flex shrink-0 items-center gap-1.5 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]', failed && 'text-[var(--fu-danger-fg)]')}>
         {call.status === 'running' && (offline ? '断开前进行中' : <><StatusDot tone="running" size={6} className="mr-0.5" />进行中{call.startedAt !== undefined && <Elapsed since={call.startedAt} />}</>)}
         {failed && '失败'}
         {call.status === 'done' && <span className="sr-only">完成</span>}
         {call.status !== 'running' && call.durationMs !== undefined && <span>{formatDuration(call.durationMs)}</span>}
       </span>
       {expandable ? (
-        <ChevronRight aria-hidden className={cn('size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[160ms] motion-reduce:transition-none', open && 'rotate-90')} />
+        <ChevronRight aria-hidden className={cn('size-3.5 shrink-0 text-[var(--fu-ink-3)] transition-transform duration-[var(--fu-fast)] motion-reduce:transition-none', open && 'rotate-90')} />
       ) : (
         reserve && <span aria-hidden className="w-3.5 shrink-0" />
       )}
@@ -141,7 +141,7 @@ export function ToolActivity({ calls, title = '工具活动', connection, connec
         <span role="status" className={cn('ml-auto inline-flex min-w-0 items-center gap-1.5 text-[length:var(--fu-text-2)]', state?.text)}>
           {state && <><StatusDot tone={state.tone} size={6} pulse={connection === 'connecting'} /><span>{state.label}{connectionNote && <>，{connectionNote}</>}</span></>}
         </span>
-        {connection === 'failed' && onRetry && <Button variant="outline" size="sm" icon={<RefreshCw aria-hidden className="size-3.5" />} onClick={onRetry}>重新连接</Button>}
+        {connection === 'failed' && onRetry && <Button variant="secondary" size="sm" icon={<RefreshCw aria-hidden className="size-3.5" />} onClick={onRetry}>重新连接</Button>}
       </div>
       {calls.length ? (
         <ol className="m-0 list-none p-0">

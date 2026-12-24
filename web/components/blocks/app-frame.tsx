@@ -77,7 +77,7 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
       </div>
       <nav aria-label="主导航" className="grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--fu-line)] bg-[var(--fu-surface)] pb-[env(safe-area-inset-bottom)] md:hidden">
         {nav.map((item) => (
-          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--fu-text)] leading-4 text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-ink)]')}>
+          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--fu-text)] leading-[18px] text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-ink)]')}>
             {item.icon}
             {item.label}
             {!!item.count && <Count n={item.count} className="absolute left-1/2 top-1 ml-1.5" />}
@@ -89,7 +89,7 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
 }
 
 function Count({ n, className }: { n: number; className?: string }) {
-  return <span className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1 text-[11px] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : n}</span>
+  return <span className={cn('grid h-5 min-w-5 place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1 text-[length:var(--fu-text-2)] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : n}</span>
 }
 
 /** What every page needs besides its data. */
@@ -111,9 +111,9 @@ export interface PageProps extends PageStateProps {
 /** Title row plus the loading and error states, so each page only writes its content. */
 export function Page({ title, action, loading, error, onRetry, className, children }: PageProps) {
   return (
-    <div className={cn('mx-auto max-w-[920px] px-4 pb-12 pt-6 md:px-8 md:pt-7', className)}>
+    <div className={cn('mx-auto max-w-[920px] px-4 pb-12 pt-6 md:px-8 md:pt-8', className)}>
       <div className="mb-5 flex min-h-8 items-center gap-3">
-        <h1 className="m-0 text-[17px] font-medium leading-7 tracking-[-0.01em]">{title}</h1>
+        <h1 className="m-0 text-[length:var(--fu-text-page)] font-medium leading-7 tracking-[-0.01em]">{title}</h1>
         {!loading && !error && action && <div className="ml-auto">{action}</div>}
       </div>
       {loading ? (
@@ -123,7 +123,7 @@ export function Page({ title, action, loading, error, onRetry, className, childr
           icon={<CloudOff aria-hidden />}
           title="没加载出来"
           description={error}
-          action={onRetry && <Button variant="outline" icon={<RotateCw aria-hidden className="size-4" />} onClick={onRetry}>重试</Button>}
+          action={onRetry && <Button variant="secondary" icon={<RotateCw aria-hidden className="size-4" />} onClick={onRetry}>重试</Button>}
         />
       ) : children}
     </div>

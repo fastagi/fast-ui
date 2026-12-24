@@ -34,7 +34,7 @@ function StreamDemo() {
   return (
     <div className="flex w-full max-w-[520px] flex-col items-start gap-3">
       <div className={surface}><MarkdownBlock text={length ? SAMPLE.slice(0, length) : '点下面的按钮，看它一段段写出来。'} streaming={playing && !done} /></div>
-      <Button variant="outline" onClick={() => { if (done || !length) setLength(1); setPlaying(done || !playing) }}>{done ? '再放一次' : playing ? '暂停' : '开始'}</Button>
+      <Button variant="secondary" onClick={() => { if (done || !length) setLength(1); setPlaying(done || !playing) }}>{done ? '再放一次' : playing ? '暂停' : '开始'}</Button>
     </div>
   )
 }

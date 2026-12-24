@@ -357,7 +357,7 @@ export function DiffView({
                                   style={columns}
                                   className="grid cursor-pointer pointer-coarse:min-h-9 pointer-coarse:items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
                                 >
-                                  <Plus aria-hidden className="ml-1.5 size-4 self-center rounded-[5px] bg-[var(--fu-soft)] p-0.5 text-[var(--fu-on-soft)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100" />
+                                  <Plus aria-hidden className="ml-1.5 size-4 self-center rounded-[var(--fu-r-tag)] bg-[var(--fu-soft)] p-0.5 text-[var(--fu-on-soft)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100" />
                                   {gutter}
                                   <span className={cn('text-center', signTone[kind])}>{signs[kind]}</span>
                                 </button>

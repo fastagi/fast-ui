@@ -73,7 +73,7 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = 'å…
         </span>
       </div>
 
-      <ul className="mb-[18px] mt-3.5">
+      <ul className="mb-5 mt-3.5">
         {steps.map((step) => (
           <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
             <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[length:var(--fu-text)] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
@@ -93,8 +93,8 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = 'å…
         ))}
         {planning && Array.from({ length: steps.length ? 1 : 3 }, (_, i) => (
           <li key={i} aria-hidden className="flex min-h-10 items-center gap-3 border-t border-[var(--fu-line)]">
-            <span className="fu-shimmer size-4 rounded-[4.5px] bg-[var(--fu-fill)]" />
-            <span className="fu-shimmer h-3 w-1/2 rounded-md bg-[var(--fu-fill)]" />
+            <span className="fu-shimmer size-4 rounded-[var(--fu-r-tag)] bg-[var(--fu-fill)]" />
+            <span className="fu-shimmer h-3 w-1/2 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)]" />
           </li>
         ))}
       </ul>

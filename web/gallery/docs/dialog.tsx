@@ -17,7 +17,7 @@ function FromMenu() {
   const [tries, setTries] = useState(0)
   return (
     <>
-      <Menu trigger={<Button variant="outline">交班便签</Button>} items={[{ label: '删除项目', icon: <Trash2 />, danger: true, onSelect: () => setOpen(true) }]} />
+      <Menu trigger={<Button variant="secondary">交班便签</Button>} items={[{ label: '删除项目', icon: <Trash2 />, danger: true, onSelect: () => setOpen(true) }]} />
       <Dialog open={open} onOpenChange={setOpen} title="删除“交班便签”？" description="3 次运行记录会一起删除，不能恢复。" confirmLabel="删除项目" errorText="网络断了，项目还在。再试一次。" onConfirm={async () => { await wait(); setTries(tries + 1); if (tries % 2 === 0) throw new Error('offline') }} />
     </>
   )
@@ -71,7 +71,7 @@ export function ProjectMenu({ deleteProject }: { deleteProject: () => Promise<vo
   return (
     <>
       <Menu
-        trigger={<Button variant="outline">交班便签</Button>}
+        trigger={<Button variant="secondary">交班便签</Button>}
         items={[{ label: '删除项目', icon: <Trash2 />, danger: true, onSelect: () => setConfirming(true) }]}
       />
       <Dialog

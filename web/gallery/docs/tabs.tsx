@@ -10,7 +10,7 @@ function Jump() {
   const [tab, setTab] = useState('overview')
   return (
     <Tabs label="项目" className="max-w-[420px]" value={tab} onValueChange={setTab} items={[
-      { value: 'overview', label: '概览', content: <Button variant="outline" onClick={() => setTab('runs')}>看最近一次运行</Button> },
+      { value: 'overview', label: '概览', content: <Button variant="secondary" onClick={() => setTab('runs')}>看最近一次运行</Button> },
       { value: 'runs', label: '运行', content: '最近一次运行用了 6 分 12 秒。' },
       { value: 'cost', label: '花费', disabled: true, content: '' },
     ]} />
@@ -55,7 +55,7 @@ export function ProjectTabs() {
       value={tab}
       onValueChange={setTab}
       items={[
-        { value: 'overview', label: '概览', content: <Button variant="outline" onClick={showRuns}>看最近一次运行</Button> },
+        { value: 'overview', label: '概览', content: <Button variant="secondary" onClick={showRuns}>看最近一次运行</Button> },
         { value: 'runs', label: '运行', content: '最近一次运行用了 6 分 12 秒。' },
         { value: 'cost', label: '花费', disabled: true, content: '' },
       ]}

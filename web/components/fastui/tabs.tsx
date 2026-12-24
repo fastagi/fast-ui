@@ -54,7 +54,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
           <span
             aria-hidden
             data-indicator=""
-            className="absolute bottom-0.5 left-0 top-0.5 rounded-[calc(var(--fu-r-control)-2px)] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-[transform,width] duration-[240ms] ease-[var(--fu-ease)] motion-reduce:transition-none"
+            className="absolute bottom-0.5 left-0 top-0.5 rounded-[calc(var(--fu-r-control)-2px)] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-[transform,width] duration-[var(--fu-base)] ease-[var(--fu-ease)] motion-reduce:transition-none"
             style={{ width: box.width, transform: `translateX(${box.left}px)` }}
           />
         )}

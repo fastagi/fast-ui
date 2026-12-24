@@ -125,9 +125,9 @@ export function CheckList({
           </span>
         </div>
         {items.length > 0 && (
-          <div aria-hidden className={cn('mt-3 flex', items.length <= 30 && 'gap-[3px]')}>
+          <div aria-hidden className={cn('mt-3 flex', items.length <= 30 && 'gap-0.5')}>
             {items.map((item) => (
-              <span key={item.id} className={cn('h-1 min-w-0 flex-1 rounded-full transition-colors duration-[240ms] motion-reduce:transition-none', views[viewOf(item)].bar)} />
+              <span key={item.id} className={cn('h-1 min-w-0 flex-1 rounded-full transition-colors duration-[var(--fu-base)] motion-reduce:transition-none', views[viewOf(item)].bar)} />
             ))}
           </div>
         )}
@@ -150,7 +150,7 @@ export function CheckList({
             <li key={item.id} className="border-t border-[var(--fu-line)] text-[length:var(--fu-text)] leading-5">
               <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 px-[var(--fu-pad)] py-2">
                 <span key={view} role="img" aria-label={label} className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[tone], view === 'manual' && 'fu-pop')}>
-                  <Icon aria-hidden className={cn('size-3', view === 'passed' && 'fu-draw')} strokeWidth={2.6} />
+                  <Icon aria-hidden className={cn('size-3', view === 'passed' && 'fu-draw')} strokeWidth={2.5} />
                 </span>
                 {item.detail ? (
                   <button
@@ -168,7 +168,7 @@ export function CheckList({
                 )}
                 {view === 'manual' && (onPass || onAcceptDefect) && (
                   <div role="group" aria-label={item.title} className="ml-auto flex gap-1.5">
-                    {onPass && <Button data-decide variant={item.id === firstManual ? 'primary' : 'outline'} onClick={() => decide(onPass, item.id)}>通过</Button>}
+                    {onPass && <Button data-decide variant={item.id === firstManual ? 'primary' : 'secondary'} onClick={() => decide(onPass, item.id)}>通过</Button>}
                     {onAcceptDefect && <Button data-decide variant="secondary" onClick={() => decide(onAcceptDefect, item.id)}>带缺陷接受</Button>}
                   </div>
                 )}
@@ -186,7 +186,7 @@ export function CheckList({
       {onMerge && (
         <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--fu-line)] px-[var(--fu-pad)] py-3.5">
           {mergeState === 'merged' ? (
-            <span className={cn('fu-in inline-flex h-[var(--fu-h)] items-center gap-1.5 rounded-[var(--fu-r-button)] px-[15px] text-[length:var(--fu-text)] font-medium', toneSurface.success)}>
+            <span className={cn('fu-in inline-flex h-[var(--fu-h)] items-center gap-1.5 rounded-[var(--fu-r-button)] px-[var(--fu-px)] text-[length:var(--fu-text)] font-medium', toneSurface.success)}>
               <Check aria-hidden className="fu-draw size-4" />
               {mergedLabel}
             </span>

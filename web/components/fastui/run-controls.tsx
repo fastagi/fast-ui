@@ -54,8 +54,8 @@ export function RunControls({ status, statusLabel, onPause, onResume, onStop, pe
         <span role="status" className="mr-auto inline-flex"><RunStatusBadge status={status}>{statusLabel}</RunStatusBadge></span>
         {toggle && (
           <Button
-            variant={paused ? 'outline' : 'secondary'}
-            icon={paused ? <Play aria-hidden className="size-3.5" /> : <Pause aria-hidden className="size-[15px]" />}
+            variant="secondary"
+            icon={paused ? <Play aria-hidden className="size-3.5" /> : <Pause aria-hidden className="size-4" />}
             loading={pending === 'pause' || pending === 'resume'}
             disabled={pending === 'stop'}
             onClick={toggle}

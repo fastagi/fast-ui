@@ -46,11 +46,11 @@ export function BudgetGate({ used, limit, estimate, remaining = '剩下的工作
     >
       <div className="fu-in px-[var(--fu-pad)] py-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 tabular-nums">
-          <span className="text-[26px] font-medium leading-8 tracking-[-0.02em]"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
+          <span className="text-[length:var(--fu-text-figure)] font-medium leading-8 tracking-[-0.02em]"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
           <span className="text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-3)]">上限 {formatAmount(limit)}</span>
         </div>
         <div role="meter" aria-label="预算用量" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} aria-valuetext={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} className="my-3 h-1.5 overflow-hidden rounded-full bg-[var(--fu-fill)]">
-          <div className={cn('h-full rounded-full transition-[width] duration-[240ms] motion-reduce:transition-none', room < 0 ? 'bg-[var(--fu-danger-dot)]' : 'bg-[var(--fu-attention-dot)]')} style={{ width: `${percent}%` }} />
+          <div className={cn('h-full rounded-full transition-[width] duration-[var(--fu-base)] motion-reduce:transition-none', room < 0 ? 'bg-[var(--fu-danger-dot)]' : 'bg-[var(--fu-attention-dot)]')} style={{ width: `${percent}%` }} />
         </div>
         <div className="mb-4 text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]">
           {room < 0 && <p className="m-0 font-medium text-[var(--fu-danger-fg)]">已经超出 {formatAmount(-room)}</p>}

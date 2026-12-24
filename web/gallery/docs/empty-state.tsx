@@ -7,7 +7,7 @@ import { attrs, defineDoc } from '../doc'
 function PairDemo({ icon, title, description, actionLabel }: { icon: boolean; title: string; description: string; actionLabel: string }) {
   const [paired, setPaired] = useState(false)
   if (paired) return <div className="flex items-center gap-3 text-[13px]"><Laptop aria-hidden className="size-4" />王磊的 Mac<Button variant="secondary" size="sm" onClick={() => setPaired(false)}>移除</Button></div>
-  return <EmptyState icon={icon && <Laptop />} title={title} description={description} action={actionLabel && <Button variant="outline" onClick={() => setPaired(true)}>{actionLabel}</Button>} />
+  return <EmptyState icon={icon && <Laptop />} title={title} description={description} action={actionLabel && <Button variant="secondary" onClick={() => setPaired(true)}>{actionLabel}</Button>} />
 }
 function SearchDemo() {
   const [query, setQuery] = useState('登录页改版')
@@ -36,11 +36,11 @@ export function NoDevices(${actionLabel ? '{ onPair }: { onPair: () => void }' :
   return (
     <EmptyState${icon ? '\n      icon={<Laptop />}' : ''}
      ${attrs({ title }) || ' title=""'}
-     ${attrs({ description })}${actionLabel ? `\n      action={<Button variant="outline" onClick={onPair}>${jsxText(actionLabel)}</Button>}` : ''}
+     ${attrs({ description })}${actionLabel ? `\n      action={<Button variant="secondary" onClick={onPair}>${jsxText(actionLabel)}</Button>}` : ''}
     />
   )
 }`.replace(/\n {5}\n/g, '\n'),
-  thumb: () => <EmptyState icon={<Laptop />} title="还没有设备" description="配对一台 Mac 后，员工才能开始干活。" action={<Button variant="outline">配对设备</Button>} className="p-0" />,
+  thumb: () => <EmptyState icon={<Laptop />} title="还没有设备" description="配对一台 Mac 后，员工才能开始干活。" action={<Button variant="secondary">配对设备</Button>} className="p-0" />,
   examples: [{
     title: '搜不到结果',
     note: '搜不到和本来就没有是两回事，按钮也不一样。',
@@ -68,5 +68,5 @@ export function NoResults({ query, onClear }: { query: string; onClear: () => vo
   ] }],
   whenToUse: ['列表第一次打开，还什么都没有', '搜索或筛选之后没有结果'],
   whenNot: ['还在加载，用 Skeleton', '加载失败，要说明原因并给重试'],
-  forAgents: ['加载中和出错都不能显示 EmptyState', 'title 说没有什么，description 说怎么才会有', '最多一个按钮，用 outline 或 secondary', '不要写“暂无数据”'],
+  forAgents: ['加载中和出错都不能显示 EmptyState', 'title 说没有什么，description 说怎么才会有', '最多一个按钮，用 secondary', '不要写“暂无数据”'],
 })

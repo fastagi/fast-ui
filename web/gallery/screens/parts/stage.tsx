@@ -36,7 +36,7 @@ export function Stage({ slug, block, children }: { slug: string; block: string; 
         <Button variant="ghost" size="sm" icon={<RotateCcw aria-hidden className="size-4" />} onClick={() => resetDemo(mode)}>重来</Button>
         <div className="ml-auto flex shrink-0 gap-2">
           <Button variant="ghost" size="sm" aria-pressed={code} onClick={() => setCode(!code)}>{code ? '看页面' : '看源码'}</Button>
-          <CopyButton variant="outline" text={installCommand(block, useManager())} label="复制安装命令" />
+          <CopyButton variant="secondary" text={installCommand(block, useManager())} label="复制安装命令" />
         </div>
       </div>
       {code && <div className="min-h-0 flex-1 p-4"><LazyCode load={sources[`../../../components/blocks/${block}.tsx`]} file={`components/blocks/${block}.tsx`} className="h-full" /></div>}

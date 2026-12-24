@@ -49,7 +49,7 @@ export function AwaySummary({ duration, items, limit = 5, onOpen, className, ...
             const { tone, label, icon } = look[item.status]
             const content = (
               <>
-                <span aria-hidden className={cn('grid size-5 shrink-0 place-items-center rounded-full [&_svg]:size-3 [&_svg]:stroke-[2.4]', toneSurface[tone])}>{item.icon ?? icon}</span>
+                <span aria-hidden className={cn('grid size-5 shrink-0 place-items-center rounded-full [&_svg]:size-3 [&_svg]:stroke-[2.5]', toneSurface[tone])}>{item.icon ?? icon}</span>
                 <span className="min-w-0 flex-1 truncate" title={item.title}><span className="sr-only">{label}：</span>{item.title}</span>
               </>
             )

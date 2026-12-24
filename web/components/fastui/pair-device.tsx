@@ -62,7 +62,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
     return (
       <div className={root} {...props}>
         <div role="status" className="fu-in flex min-h-[132px] flex-col items-center justify-center">
-          <span className={cn('grid size-10 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.4} className="fu-draw size-5" /></span>
+          <span className={cn('grid size-10 place-items-center rounded-full', toneSurface.success)}><Check aria-hidden strokeWidth={2.5} className="fu-draw size-5" /></span>
           <p className="mt-3 max-w-full break-words text-[length:var(--fu-text)] font-medium leading-5">{deviceName ?? '新设备'} 已连接</p>
           <p className="text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">现在可以给它派任务了</p>
         </div>
@@ -91,7 +91,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
               char === '-' || char === ' ' ? (
                 <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
               ) : (
-                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[18px] font-medium">{char}</span>
+                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-page)] font-medium">{char}</span>
               ),
             )}
           </div>

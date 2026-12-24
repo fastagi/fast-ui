@@ -196,7 +196,7 @@ export function Composer({
                     aria-label={`移除 ${file.name}`}
                     disabled={disabled || phase === 'sending'}
                     onClick={() => { onRemoveAttachment(file.id); input.current?.focus() }}
-                    className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--fu-ink-2)] hover:bg-[var(--fu-soft)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:size-11"
+                    className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[var(--fu-r-control)] text-[var(--fu-ink-2)] hover:bg-[var(--fu-soft)] hover:text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:size-11"
                   >
                     <X aria-hidden className="size-3.5" />
                   </button>
@@ -248,7 +248,7 @@ export function Composer({
             className={cn('rounded-full', failed && !busy && 'bg-[var(--fu-danger-fg)] text-[var(--fu-danger-bg)]')}
           >
             <span key={action} className="fu-pop grid">
-              {busy ? <Square aria-hidden className="size-3.5 fill-current" /> : failed ? <RotateCcw aria-hidden className="size-[18px]" /> : <ArrowUp aria-hidden className="size-[18px]" />}
+              {busy ? <Square aria-hidden className="size-3.5 fill-current" /> : failed ? <RotateCcw aria-hidden className="size-4" /> : <ArrowUp aria-hidden className="size-4" />}
             </span>
           </Button>
         </div>

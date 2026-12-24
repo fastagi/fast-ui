@@ -46,7 +46,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
   return (
     <Card className={cn('w-full', className)} {...props}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="text-[26px] font-medium leading-8 tracking-[-0.02em] tabular-nums"><Roll>{`${percent}%`}</Roll></span>
+        <span className="text-[length:var(--fu-text-figure)] font-medium leading-8 tracking-[-0.02em] tabular-nums"><Roll>{`${percent}%`}</Roll></span>
         {full ? <StatusBadge tone="danger">已满</StatusBadge> : near && <StatusBadge tone="warning">快满了</StatusBadge>}
         <span className="ml-auto text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">{amount}</span>
       </div>
@@ -59,8 +59,8 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
         aria-valuetext={`已用 ${percent}%，${amount}`}
         className="relative mb-3.5 mt-3 flex h-1.5 gap-0.5"
       >
-        {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
-        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)] transition-[flex-grow] duration-[600ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
+        {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
+        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)] transition-[flex-grow] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
         {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-px rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
       </div>
       {segments.length > 0 && (

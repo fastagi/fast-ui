@@ -19,9 +19,9 @@ export function CapacitySlots({ used, capacity, className, ...props }: CapacityS
   const filled = used >= capacity ? cells : Math.min(cells - 1, Math.ceil(used / perCell))
   const over = Math.min(maxCells, Math.ceil(Math.max(0, used - capacity) / perCell))
   return (
-    <span aria-hidden className={cn('grid grid-cols-[repeat(auto-fit,minmax(10px,1fr))] gap-[3px]', className)} {...props}>
+    <span aria-hidden className={cn('grid grid-cols-[repeat(auto-fit,minmax(10px,1fr))] gap-0.5', className)} {...props}>
       {Array.from({ length: cells + over }, (_, i) => (
-        <span key={i} className={cn('h-1.5 rounded-full transition-colors duration-[300ms] motion-reduce:transition-none', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
+        <span key={i} className={cn('h-1.5 rounded-full transition-colors duration-[var(--fu-base)] motion-reduce:transition-none', i >= cells ? 'bg-[var(--fu-warning-dot)]' : i < filled ? 'bg-[var(--fu-meter)]' : 'bg-[var(--fu-soft)]')} />
       ))}
     </span>
   )

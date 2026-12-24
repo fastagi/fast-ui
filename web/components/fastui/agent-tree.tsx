@@ -43,7 +43,7 @@ function Mark({ status }: { status: RunStatus }) {
   const Icon = { succeeded: Check, failed: X, paused: Pause, cancelled: Minus }[status as string]
   return (
     <span className="grid size-4 shrink-0 place-items-center">
-      {Icon ? <Icon aria-hidden strokeWidth={2.4} className={cn('size-3.5', { success: 'text-[var(--fu-success-fg)]', danger: 'text-[var(--fu-danger-fg)]' }[tone as string] ?? 'text-[var(--fu-neutral-fg)]')} /> : <StatusDot tone={tone} />}
+      {Icon ? <Icon aria-hidden strokeWidth={2.5} className={cn('size-3.5', { success: 'text-[var(--fu-success-fg)]', danger: 'text-[var(--fu-danger-fg)]' }[tone as string] ?? 'text-[var(--fu-neutral-fg)]')} /> : <StatusDot tone={tone} />}
       <span className="sr-only">{label}</span>
     </span>
   )
@@ -134,7 +134,7 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
               className="-mx-1 grid size-6 shrink-0 place-items-center text-[var(--fu-ink-3)] pointer-coarse:-mx-3.5 pointer-coarse:size-11"
               onClick={branch ? (e) => { e.stopPropagation(); setOpen(node.id, !open) } : undefined}
             >
-              {branch && <ChevronRight className={cn('size-3.5 transition-transform duration-[160ms] motion-reduce:transition-none', open && 'rotate-90')} />}
+              {branch && <ChevronRight className={cn('size-3.5 transition-transform duration-[var(--fu-fast)] motion-reduce:transition-none', open && 'rotate-90')} />}
             </span>
             <Mark status={node.status} />
             <span title={node.title} className={cn('min-w-0 flex-1 truncate', level === 1 && 'font-medium')}>{node.title}</span>

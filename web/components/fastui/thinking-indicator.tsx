@@ -36,7 +36,7 @@ export function ThinkingIndicator({ state = 'working', label, startedAt, duratio
       {icons[state]}
       {/* The timer stays outside so it is not read out every second. */}
       <span role="status" className="min-w-0 break-words"><span key={label} className="fu-in inline-block"><span className={state === 'working' ? 'fu-glint' : undefined}>{label}</span></span></span>
-      {time && <span className="shrink-0 text-xs font-normal tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
+      {time && <span className="shrink-0 text-[length:var(--fu-text-2)] font-normal tabular-nums text-[var(--fu-ink-3)]">{time}</span>}
       {action}
     </div>
   )

@@ -84,7 +84,7 @@ function ScheduleRow({ item, now, onRunNow, onPause, onResume }: { item: Schedul
   return (
     <li className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1 px-[var(--fu-pad)] py-[var(--fu-row)]">
       <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[mark.tone])}>
-        <Icon aria-hidden strokeWidth={2.4} className={cn('size-3', !paused && lastResult === 'running' && 'fu-spin')} />
+        <Icon aria-hidden strokeWidth={2.5} className={cn('size-3', !paused && lastResult === 'running' && 'fu-spin')} />
       </span>
       <div className="min-w-0 flex-1 basis-44">
         <div className="truncate font-medium" title={title}>{title}</div>
@@ -138,7 +138,7 @@ export function ScheduleList({ items, onRunNow, onPause, onResume, loading = fal
           <li key={i} className="flex min-h-14 items-center gap-2.5 px-[var(--fu-pad)]">
             {i === 0 && <span className="sr-only">正在加载</span>}
             <span aria-hidden className="fu-shimmer size-5 shrink-0 rounded-full bg-[var(--fu-fill)]" />
-            <span aria-hidden className="fu-shimmer h-3.5 w-2/5 rounded bg-[var(--fu-fill)]" />
+            <span aria-hidden className="fu-shimmer h-3.5 w-2/5 rounded-[var(--fu-r-tag)] bg-[var(--fu-fill)]" />
           </li>
         ))
       ) : items.length ? (

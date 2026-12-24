@@ -29,7 +29,7 @@ export function ReviewVerdict({ verdict, next, label, action, ...props }: Review
     <Card {...props}>
       <div className="flex items-center gap-2.5 text-[length:var(--fu-text-title)] font-medium">
         <span className={cn('grid size-5 shrink-0 place-items-center rounded-full', toneSurface[tone])}>
-          <Icon aria-hidden className={cn('size-3', verdict === 'passed' && 'fu-draw')} strokeWidth={2.4} />
+          <Icon aria-hidden className={cn('size-3', verdict === 'passed' && 'fu-draw')} strokeWidth={2.5} />
         </span>
         <span className="min-w-0 break-words">{label ?? fallback}</span>
       </div>
