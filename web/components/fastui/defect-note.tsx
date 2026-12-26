@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/fastui/button'
+import { Input } from '@/components/fastui/field'
 import { Card } from '@/components/fastui/card'
 import { StatusBadge } from '@/components/fastui/status'
 
@@ -56,7 +57,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
         >
           <label htmlFor={id} className="text-[length:var(--fu-text)] leading-[18px]">这个缺陷去哪了</label>
           <div className="mt-1.5 flex flex-wrap gap-2">
-            <input
+            <Input
               id={id}
               autoComplete="off"
               value={draft}
@@ -67,7 +68,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
                 // Enter that picks a Chinese candidate must not save.
                 if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault()
               }}
-              className="h-[calc(var(--fu-h)+4px)] min-w-0 flex-1 basis-48 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
+              className="w-auto flex-1 basis-48"
             />
             <Button type="submit" loading={state === 'saving'} disabled={!draft.trim()}>记下来</Button>
           </div>

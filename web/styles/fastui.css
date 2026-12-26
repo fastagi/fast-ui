@@ -9,8 +9,8 @@
   --fu-ink-2: #525252;
   --fu-ink-3: #6b6b6b;
   --fu-fill: #f0f0f0;
-  --fu-primary: #1f1f1f;
-  --fu-on-primary: #fcfcfc;
+  --fu-primary: #454a52;
+  --fu-on-primary: #ffffff;
   --fu-soft: #ececec;
   --fu-on-soft: #1f1f1f;
   --fu-meter: #8a8a8a;
@@ -32,19 +32,19 @@
   --fu-attention-bg: #fff0c7;
   --fu-attention-fg: #7a4d00;
   --fu-attention-dot: #f2a50c;
-  --fu-r-tag: 5px;
-  --fu-r-button: 6px;
-  --fu-r-control: 7px;
-  --fu-r-card: 10px;
-  --fu-r-panel: 14px;
+  --fu-r-tag: 6px;
+  --fu-r-button: 8px;
+  --fu-r-control: 8px;
+  --fu-r-card: 12px;
+  --fu-r-panel: 16px;
   --fu-r-avatar: 0.33;
-  --fu-h: 28px;
-  --fu-px: 10px;
+  --fu-h: 32px;
+  --fu-px: 12px;
   --fu-pad: 16px;
   --fu-row: 10px;
-  --fu-text: 13px;
+  --fu-text: 14px;
   --fu-text-2: 12px;
-  --fu-text-title: 14px;
+  --fu-text-title: 15px;
   --fu-text-page: 18px;
   --fu-text-figure: 26px;
 }
@@ -59,8 +59,8 @@
   --fu-ink-2: #b4b4b6;
   --fu-ink-3: #969697;
   --fu-fill: #262628;
-  --fu-primary: #e6e6e6;
-  --fu-on-primary: #161618;
+  --fu-primary: #c3c7cd;
+  --fu-on-primary: #1b1d20;
   --fu-soft: #303033;
   --fu-on-soft: #e6e6e6;
   --fu-meter: #808082;
@@ -94,8 +94,8 @@
   --fu-ink-2: #525252;
   --fu-ink-3: #6b6b6b;
   --fu-fill: #f0f0f0;
-  --fu-primary: #1f1f1f;
-  --fu-on-primary: #fcfcfc;
+  --fu-primary: #454a52;
+  --fu-on-primary: #ffffff;
   --fu-soft: #ececec;
   --fu-on-soft: #1f1f1f;
   --fu-meter: #8a8a8a;
@@ -117,19 +117,19 @@
   --fu-attention-bg: #fff0c7;
   --fu-attention-fg: #7a4d00;
   --fu-attention-dot: #f2a50c;
-  --fu-r-tag: 5px;
-  --fu-r-button: 6px;
-  --fu-r-control: 7px;
-  --fu-r-card: 10px;
-  --fu-r-panel: 14px;
+  --fu-r-tag: 6px;
+  --fu-r-button: 8px;
+  --fu-r-control: 8px;
+  --fu-r-card: 12px;
+  --fu-r-panel: 16px;
   --fu-r-avatar: 0.33;
-  --fu-h: 28px;
-  --fu-px: 10px;
+  --fu-h: 32px;
+  --fu-px: 12px;
   --fu-pad: 16px;
   --fu-row: 10px;
-  --fu-text: 13px;
+  --fu-text: 14px;
   --fu-text-2: 12px;
-  --fu-text-title: 14px;
+  --fu-text-title: 15px;
   --fu-text-page: 18px;
   --fu-text-figure: 26px;
 }
@@ -145,8 +145,8 @@
   --fu-ink-2: #b4b4b6;
   --fu-ink-3: #969697;
   --fu-fill: #262628;
-  --fu-primary: #e6e6e6;
-  --fu-on-primary: #161618;
+  --fu-primary: #c3c7cd;
+  --fu-on-primary: #1b1d20;
   --fu-soft: #303033;
   --fu-on-soft: #e6e6e6;
   --fu-meter: #808082;
@@ -454,7 +454,7 @@
   --fu-veil: rgb(0 0 0 / 0.55);
 }
 
-/* Kit components take the readable gray and status text colors, which are darker than their own. */
+/* Kit components take the main color of the theme, and the readable gray and status text colors, which are darker than their own. */
 :root, [data-fu-theme], .dark {
   --aui-muted: var(--fu-ink-2);
   --aui-placeholder: var(--fu-ink-3);
@@ -465,9 +465,6 @@
   --aui-radius-sm: calc(var(--fu-r-control) - 2px);
   --aui-radius: var(--fu-r-control);
   --aui-radius-lg: var(--fu-r-card);
-}
-/* Kit components keep their own colors under the clean theme and take the main color of any other theme. */
-[data-fu-theme]:not([data-fu-theme='clean']), [data-fu-theme][data-fu-accent] {
   --aui-primary: var(--fu-primary);
   --aui-on-primary: var(--fu-on-primary);
 }

@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
+import { OptionRow, Radio, optionRow } from '@/components/fastui/choice'
 import { DecisionError, DecisionFrame, DecisionOutcome, useDecision } from '@/components/fastui/decision-card'
 import { cn } from '@/lib/utils'
 
@@ -33,8 +34,7 @@ export interface QuestionBlockProps extends Omit<ComponentProps<'article'>, 'chi
   undoSeconds?: number
 }
 
-const row = 'flex min-h-11 items-center gap-3 rounded-[var(--fu-r-control)] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-card)] px-[var(--fu-pad)] py-2 text-[length:var(--fu-text)] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] motion-reduce:transition-none'
-const radio = 'fu-radio cursor-[inherit] outline-none'
+const radio = 'cursor-[inherit] outline-none'
 
 export function QuestionBlock({ question, context, options, defaultValue, allowCustom = true, customPlaceholder = '都不合适，自己写', submitLabel = '就这样定', onCommit, undoSeconds, ...props }: QuestionBlockProps) {
   const id = useId()
@@ -67,25 +67,19 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
           {context && <div id={`${id}-context`} className="mt-1 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
           <div className="mt-3 flex flex-col gap-2">
             {options.map((item) => (
-              <label key={item.value} className={cn(row, 'cursor-pointer')}>
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                  <span className="block font-medium">{item.label}</span>
-                  {item.description && <span id={`${id}-${item.value}`} className="mt-0.5 block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{item.description}</span>}
-                </span>
-                <input
-                  type="radio"
+              <OptionRow key={item.value} title={item.label} description={item.description} descriptionId={`${id}-${item.value}`}>
+                <Radio
                   name={id}
                   value={item.value}
                   checked={!writing && picked === item.value}
                   aria-label={item.label}
                   aria-describedby={item.description ? `${id}-${item.value}` : undefined}
                   onChange={() => { setPicked(item.value); setWriting(false) }}
-                  className={radio}
                 />
-              </label>
+              </OptionRow>
             ))}
             {allowCustom && (
-              <div className={row}>
+              <div className={cn(optionRow, 'hover:[box-shadow:var(--fu-shadow-hover)]')}>
                 {/* Starting to write is choosing this option; no extra click on the radio. */}
                 <textarea
                   rows={1}
@@ -96,7 +90,7 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
                   onChange={(event) => setDraft(event.target.value)}
                   className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
                 />
-                <input type="radio" name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className={radio} />
+                <Radio name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className={radio} />
               </div>
             )}
           </div>

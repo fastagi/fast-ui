@@ -119,6 +119,7 @@ export function NewProject({ onCreate }: { onCreate: (data: FormData) => void })
       { name: 'children', type: 'ReactElement', description: '一个控件：Input、Select，或者能接收 id 和 aria 属性的元素。' },
     ] },
     { component: 'Input', props: [{ name: '...props', type: "ComponentProps<'input'>", description: '和原生 input 一样。放在 Field 里不用自己写 id。' }] },
+    { component: 'Textarea', props: [{ name: '...props', type: "ComponentProps<'textarea'>", description: '多行文字用它，和原生 textarea 一样，会跟着内容变高。同样可以放在 Field 里。' }] },
   ],
   whenToUse: ['任何要人填一行字或选一个值的地方'],
   whenNot: ['给员工派活的大输入框，用 Composer', '只有占位文字没有标签，开始打字就不知道要填什么了'],

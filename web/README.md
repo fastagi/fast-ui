@@ -21,7 +21,7 @@ pnpm dlx shadcn@latest add http://localhost:5180/r/decision-card.json
 ```
 
 1. Import `styles/fastui.css` once in the root layout.
-2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the default), `mist` for dense
+2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the standard style), `mist` for dense
    admin pages, or `sand` for roomy chat pages. `data-fu-accent="pine"` or `"plum"` next to it swaps
    only the main color. Add the class `dark` for dark mode. Menus and dialogs open at the end of
    `<body>`, so they follow the theme on `<html>`, not one set on a smaller block.
@@ -60,8 +60,8 @@ The files in `components/kit` come from <https://github.com/flohoeller/affectui>
 updated. Every install carries the `LICENSE` file along; keep it.
 
 affectUI Pro items are not here. Their license forbids shipping them in a component library, so do
-not add or rebuild them. FastUI's own components share the same scale (13px text, 28px buttons,
-32px fields, 10px cards, half-pixel shadows) and are written from scratch.
+not add or rebuild them. FastUI's own components are written from scratch. Kit components keep their own fixed sizes (13px
+text, 28px buttons), one step smaller than the clean theme (14px text, 32px buttons).
 
 ## Checks
 

@@ -40,7 +40,7 @@ export function Example() {
   ],
   api: [{ component: 'Button', props: [
     { name: 'variant', type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'primary'", description: '视觉分量。primary 只留给这一屏最重要的决定。' },
-    { name: 'size', type: "'md' | 'sm' | 'icon'", default: "'md'", description: '高 28 或 24。触屏上点击高度不低于 44。' },
+    { name: 'size', type: "'md' | 'sm' | 'icon'", default: "'md'", description: 'md 是标准高度，sm 矮 4 像素，数值随主题变。触屏上点击高度不低于 44。' },
     { name: 'icon', type: 'ReactNode', description: '放在文字前面。只有图标时要写 aria-label。' },
     { name: 'loading', type: 'boolean', default: 'false', description: '显示转圈，宽度不变，同时防止连点。' },
     { name: 'asChild', type: 'boolean', default: 'false', description: '把样式交给子元素，比如链接。' },

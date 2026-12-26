@@ -1,10 +1,11 @@
 'use client'
 
 import { Check, Minus, Pause, Play, RotateCcw, X } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { Card } from '@/components/fastui/card'
 import { Elapsed, formatDuration } from '@/components/fastui/elapsed'
+import { Slider } from '@/components/fastui/slider'
 import { RunStatusBadge, type RunStatus } from '@/components/fastui/run-controls'
 import { StatusDot } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
@@ -93,16 +94,13 @@ function PlaybackBar({ steps, playback }: { steps: RunStep[]; playback: RunPlayb
       </Button>
       <label className="flex min-w-0 flex-1 flex-col gap-0.5 text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">
         拖动回看任意一步
-        <input
-          type="range"
-          min={0}
+        <Slider
           max={steps.length}
           step={1}
           value={position}
           aria-valuetext={ended ? '全部完成' : `第 ${position + 1} 步，${steps[position].title}`}
-          onChange={(e) => onPositionChange(Number(e.target.value))}
-          style={{ '--fu-at': `${(position / steps.length) * 100}%` } as CSSProperties}
-          className="fu-range m-0 h-6 w-full cursor-pointer pointer-coarse:h-11"
+          onValueChange={onPositionChange}
+          className="h-6"
         />
       </label>
     </div>

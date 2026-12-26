@@ -3,6 +3,7 @@
 import { FileText, Plus } from 'lucide-react'
 import { Fragment, useId, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react'
 import { Button } from '@/components/fastui/button'
+import { Input } from '@/components/fastui/field'
 import { cn } from '@/lib/utils'
 
 export type DiffLineKind = 'add' | 'del' | 'context' | 'hunk' | 'meta'
@@ -192,7 +193,7 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
     >
       <label htmlFor={id} className="text-[length:var(--fu-text)] leading-[18px] text-[var(--fu-ink-2)]">{label}</label>
       <div className="mt-1.5 flex flex-wrap gap-2">
-        <input
+        <Input
           id={id}
           autoFocus
           autoComplete="off"
@@ -207,7 +208,7 @@ function CommentForm({ label, submitLabel, value, onChange, onCancel, onSubmit }
             }
             if (event.key === 'Escape') { event.stopPropagation(); onCancel() }
           }}
-          className="h-[calc(var(--fu-h)+4px)] min-w-0 flex-1 basis-40 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11 pointer-coarse:text-base"
+          className="w-auto flex-1 basis-40"
         />
         <Button type="submit" loading={state === 'sending'} disabled={!value.trim()}>{submitLabel}</Button>
         <Button variant="ghost" onClick={onCancel}>取消</Button>

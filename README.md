@@ -36,5 +36,6 @@ its platform's focus, keyboard, pointer, touch, accessibility, and window behavi
 Start with [the architecture](docs/ARCHITECTURE.md) and [the first milestone](docs/ROADMAP.md).
 How styles reach AI coding agents is proposed in [AI-ready design](docs/AI-READY-DESIGN.md).
 Agent component layers are proposed in [component framework](docs/COMPONENT-FRAMEWORK.md).
+How each gallery page is laid out is fixed in [page structure](docs/PAGE-STRUCTURE.md).
 Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). Original contributions use the
 [MIT license](LICENSE); third-party code retains its own required notices.

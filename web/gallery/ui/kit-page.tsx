@@ -25,8 +25,7 @@ export function KitPage({ doc }: { doc: KitInfo }) {
       <p className="text-[13px] text-[var(--fu-ink-3)]"><Link href="/kit">通用组件</Link></p>
       <h1 className="mt-1 text-[20px] font-medium leading-7 tracking-[-0.01em]">{doc.title}<span className="ml-2 text-[13px] font-normal text-[var(--fu-ink-3)]">{doc.name}</span></h1>
       <p className="mt-0.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{doc.summary}</p>
-      <Install item={`${doc.slug}-clean`} />
-      <div className="mt-6 flex flex-wrap justify-end gap-2">
+      <div className="mt-5 flex flex-wrap justify-end gap-2">
         <Button variant="ghost" icon={<RotateCcw aria-hidden className="size-3.5" />} onClick={() => setRun(run + 1)}>重播</Button>
         <ForAI path={`/kit/${doc.slug}`} markdown={() => kitMarkdown(doc)} />
         <CopyButton size="md" variant="primary" text={() => kitSource(doc.slug)} label="复制代码" />
@@ -40,12 +39,13 @@ export function KitPage({ doc }: { doc: KitInfo }) {
               <Boundary key={run}><div data-kit={doc.slug} className="flex w-full justify-center"><Suspense><Preview slug={doc.slug} /></Suspense></div></Boundary>
             </div>
           ) },
+          { value: 'usage', label: '用法代码', content: <Suspense><Usage slug={doc.slug} /></Suspense> },
           { value: 'source', label: '组件源码', content: <LazyCode load={() => kitSource(doc.slug)} file={file} className="h-[600px]" /> },
         ]}
       />
       <section className="mt-12">
-        <h2 className="mb-3 text-[15px] font-medium">用法代码</h2>
-        <Suspense><Usage slug={doc.slug} /></Suspense>
+        <h2 className="mb-3 text-[15px] font-medium">安装</h2>
+        <Install item={`${doc.slug}-clean`} />
       </section>
       <p className="mt-4 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">
         组件文件来自开源项目，MIT 协议，内容没有改动。安装时会一起带上许可文件，请保留它。

@@ -3,6 +3,7 @@
 import { useId, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { AgentAvatar } from '@/components/fastui/agent-avatar'
+import { OptionRow, Radio } from '@/components/fastui/choice'
 
 export interface AgentOption {
   id: string
@@ -43,28 +44,16 @@ export function AgentPicker({ agents, value, onValueChange, label = '派给谁',
       {!loading && sorted.map((agent) => {
         const off = disabled || !!agent.unavailable
         return (
-          <label
+          <OptionRow
             key={agent.id}
-            className={cn(
-              'flex min-h-11 items-center gap-3 rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] py-2.5 pl-3 pr-3.5 transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none',
-              off ? 'cursor-not-allowed' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]',
-            )}
+            title={agent.name}
+            description={agent.unavailable || agent.reason}
+            disabled={off}
+            leading={<AgentAvatar name={agent.name} initial={agent.initial} src={agent.src} size={32} aria-hidden className={cn(off && 'opacity-60')} />}
+            className="rounded-[var(--fu-r-card)] py-2.5 pl-3 pr-3.5"
           >
-            <AgentAvatar name={agent.name} initial={agent.initial} src={agent.src} size={32} aria-hidden className={cn(off && 'opacity-60')} />
-            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-              <span className={cn('block font-medium', off && 'text-[var(--fu-ink-2)]')}>{agent.name}</span>
-              <span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{agent.unavailable || agent.reason}</span>
-            </span>
-            <input
-              type="radio"
-              name={id}
-              value={agent.id}
-              checked={value === agent.id}
-              disabled={off}
-              onChange={() => onValueChange(agent.id)}
-              className="fu-radio cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
-            />
-          </label>
+            <Radio name={id} value={agent.id} checked={value === agent.id} disabled={off} onChange={() => onValueChange(agent.id)} />
+          </OptionRow>
         )
       })}
     </div>

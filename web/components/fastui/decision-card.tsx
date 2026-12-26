@@ -207,7 +207,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
               data-action={action.id}
               size={size}
               variant={quiet ? (index ? 'ghost' : 'secondary') : index ? 'secondary' : 'primary'}
-              className={cn('h-auto max-w-full whitespace-normal py-1.5 leading-5', quiet ? 'min-h-8' : 'min-h-8', !quiet && !index && 'min-w-[104px]')}
+              className="h-auto min-h-8 max-w-full whitespace-normal py-1.5 leading-5"
               loading={sendingId === action.id}
               disabled={sendingId !== undefined}
               onClick={() => {

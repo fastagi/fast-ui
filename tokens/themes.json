@@ -73,7 +73,7 @@
     "clean": {
       "name": "Clean",
       "title": "清爽",
-      "description": "黑白灰，细线加很轻的阴影。什么产品都能用，是默认主题。",
+      "description": "标准风格。灰阶、细线、轻阴影。",
       "light": {
         "bg": "#fafafa",
         "side": "#f5f5f5",
@@ -83,8 +83,8 @@
         "ink-2": "#525252",
         "ink-3": "#6b6b6b",
         "fill": "#f0f0f0",
-        "primary": "#1f1f1f",
-        "on-primary": "#fcfcfc",
+        "primary": "#454a52",
+        "on-primary": "#ffffff",
         "soft": "#ececec",
         "on-soft": "#1f1f1f",
         "meter": "#8a8a8a"
@@ -98,26 +98,26 @@
         "ink-2": "#b4b4b6",
         "ink-3": "#969697",
         "fill": "#262628",
-        "primary": "#e6e6e6",
-        "on-primary": "#161618",
+        "primary": "#c3c7cd",
+        "on-primary": "#1b1d20",
         "soft": "#303033",
         "on-soft": "#e6e6e6",
         "meter": "#808082"
       },
       "shape": {
-        "r-tag": 5,
-        "r-button": 6,
-        "r-control": 7,
-        "r-card": 10,
-        "r-panel": 14,
+        "r-tag": 6,
+        "r-button": 8,
+        "r-control": 8,
+        "r-card": 12,
+        "r-panel": 16,
         "r-avatar": 0.33,
-        "h": 28,
-        "px": 10,
+        "h": 32,
+        "px": 12,
         "pad": 16,
         "row": 10,
-        "text": 13,
+        "text": 14,
         "text-2": 12,
-        "text-title": 14,
+        "text-title": 15,
         "text-page": 18,
         "text-figure": 26
       }
@@ -125,7 +125,7 @@
     "mist": {
       "name": "Mist",
       "title": "雾蓝",
-      "description": "小圆角、实线边框、行距紧，一屏能看更多。适合企业后台和数据多的页面。",
+      "description": "紧凑版。字小一号，适合数据多的后台。",
       "light": {
         "bg": "#ffffff",
         "side": "#eef3f8",
@@ -177,7 +177,7 @@
     "sand": {
       "name": "Sand",
       "title": "暖沙",
-      "description": "大圆角、胶囊按钮、字大一号、留白多。适合对话和面向普通用户的产品。",
+      "description": "暖色版。圆角大、留白多，适合对话类产品。",
       "light": {
         "bg": "#faf7f1",
         "side": "#f3eee5",

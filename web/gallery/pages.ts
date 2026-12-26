@@ -88,14 +88,14 @@ export const themesNote = `// clean 清爽，mist 雾蓝，sand 暖沙
 
 // 只换主色：pine 松绿，plum 梅紫
 <html data-fu-theme="clean" data-fu-accent="pine">`
-const themesMarkdown = () => join('# 主题', '三套主题的圆角、字号、行距、边框和颜色都不同，组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
+const themesMarkdown = () => join('# 主题', '清爽是标准风格，雾蓝是它的紧凑版，暖沙是暖色版。组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
 
 const ready = entries.filter((entry) => entry.doc)
 
 export const pages: Page[] = [
   { path: '/', title: 'FastUI，看得懂 agent 在做什么的 React 组件', description: `${ready.length} 个给 AI agent 产品用的 React 组件，从派单、执行、审批到验收和交付。代码复制进你的项目，可以随便改。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
-  { path: '/themes', title: '主题', description: '清爽、雾蓝、暖沙三套主题并排对比，圆角、字号、行距、边框和颜色都不同，浅色和深色都有。', markdown: themesMarkdown },
+  { path: '/themes', title: '主题', description: '清爽是标准风格，雾蓝和暖沙是它的两个变体，三套并排对比，浅色和深色都有。', markdown: themesMarkdown },
   { path: '/spec', title: '设计规范', description: '按钮、高度、圆角、间距、文字、颜色、图标和动效的统一规则，每条都有数值和变量名。', markdown: specMarkdown },
   { path: '/kit', title: '通用组件', description: `${kit.length} 个按钮、表单、弹层、日期选择这类 React 组件，MIT 协议，附中文示例，可以直接复制。` },
   ...screens.map((screen) => ({ path: `/screens/${screen.slug}`, title: `${screen.title}页面`, description: screen.summary, group: '业务页面' })),

@@ -5,10 +5,13 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { Button } from '../components/fastui/button'
 import { Card } from '../components/fastui/card'
 import { Dialog } from '../components/fastui/dialog'
-import { Field, Input } from '../components/fastui/field'
+import { Checkbox, OptionRow, Radio } from '../components/fastui/choice'
+import { Field, Input, Textarea } from '../components/fastui/field'
 import { Menu } from '../components/fastui/menu'
+import { Progress } from '../components/fastui/progress'
 import { Select } from '../components/fastui/select'
 import { Skeleton } from '../components/fastui/skeleton'
+import { Slider } from '../components/fastui/slider'
 import { Tabs } from '../components/fastui/tabs'
 import { ToastProvider, useToast, type ToastOptions } from '../components/fastui/toast'
 import { Tooltip } from '../components/fastui/tooltip'
@@ -236,4 +239,56 @@ test('Card onSelect does not swallow the action button', async () => {
   expect(select).not.toHaveBeenCalled()
   await user.click(screen.getByRole('button', { name: '网页小组', pressed: true }))
   expect(select).toHaveBeenCalledTimes(1)
+})
+
+describe('Choice', () => {
+  test('clicking anywhere on an option row picks its radio', async () => {
+    const onChange = vi.fn()
+    render(
+      <div role="radiogroup" aria-label="允许多久">
+        <OptionRow title="只这一次" description="下次还会问你" descriptionId="once-note"><Radio name="scope" aria-describedby="once-note" onChange={onChange} /></OptionRow>
+      </div>,
+    )
+    await userEvent.click(screen.getByText('下次还会问你'))
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect((screen.getByRole('radio', { name: /只这一次/ }) as HTMLInputElement).checked).toBe(true)
+    expect(describedText(screen.getByRole('radio'))).toBe('下次还会问你')
+  })
+
+  test('a disabled checkbox does not change', async () => {
+    const onChange = vi.fn()
+    render(<label><Checkbox disabled onChange={onChange} />合并后删除分支</label>)
+    await userEvent.click(screen.getByRole('checkbox', { name: '合并后删除分支' }))
+    expect(onChange).not.toHaveBeenCalled()
+  })
+})
+
+describe('Slider', () => {
+  test('reports numbers and fills up to the value', () => {
+    const onValueChange = vi.fn()
+    render(<Slider aria-label="预算" min={50} max={150} value={100} onValueChange={onValueChange} />)
+    const slider = screen.getByRole('slider', { name: '预算' })
+    expect(slider.style.getPropertyValue('--fu-at')).toBe('50%')
+    fireEvent.change(slider, { target: { value: '120' } })
+    expect(onValueChange).toHaveBeenCalledWith(120)
+  })
+})
+
+describe('Progress', () => {
+  test('keeps the value inside its range', () => {
+    render(<Progress label="预算用量" role="meter" value={1200} max={1000} valueText="已用 1,200 元" />)
+    const meter = screen.getByRole('meter', { name: '预算用量' })
+    expect(meter.getAttribute('aria-valuenow')).toBe('1000')
+    expect(meter.getAttribute('aria-valuetext')).toBe('已用 1,200 元')
+    expect((meter.firstElementChild as HTMLElement).style.width).toBe('100%')
+  })
+})
+
+describe('Textarea', () => {
+  test('gets its label and error from Field', () => {
+    render(<Field label="说明" error="写一句为什么"><Textarea /></Field>)
+    const box = screen.getByRole('textbox', { name: '说明' })
+    expect(box.getAttribute('aria-invalid')).toBe('true')
+    expect(describedText(box)).toBe('写一句为什么')
+  })
 })

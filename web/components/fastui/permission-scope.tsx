@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
+import { OptionRow, Radio } from '@/components/fastui/choice'
 
 export interface PermissionScopeOption {
   value: string
@@ -35,16 +36,14 @@ export function PermissionScope({ legend = '允许到什么范围', options = de
       <legend className="mb-2 p-0 text-[length:var(--fu-text)] font-medium leading-5 text-[var(--fu-ink-2)]">{legend}</legend>
       <div className="flex flex-col gap-2">
         {options.map((option) => (
-          <label
+          <OptionRow
             key={option.value}
-            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-2 text-[length:var(--fu-text)] leading-5 transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] has-[:checked]:[box-shadow:var(--fu-shadow-on)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--fu-focus)] has-[:disabled]:cursor-not-allowed motion-reduce:transition-none"
+            title={option.label}
+            description={option.description}
+            descriptionId={`${id}-${option.value}`}
+            className="has-[:disabled]:cursor-not-allowed"
           >
-            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-              <span className="block font-medium">{option.label}</span>
-              {option.description && <span id={`${id}-${option.value}`} className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{option.description}</span>}
-            </span>
-            <input
-              type="radio"
+            <Radio
               name={name ?? id}
               value={option.value}
               checked={current === option.value}
@@ -54,9 +53,8 @@ export function PermissionScope({ legend = '允许到什么范围', options = de
                 setPicked(option.value)
                 onValueChange?.(option.value)
               }}
-              className="fu-radio cursor-[inherit] outline-none"
             />
-          </label>
+          </OptionRow>
         ))}
       </div>
     </fieldset>

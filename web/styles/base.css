@@ -76,7 +76,7 @@
   --fu-veil: rgb(0 0 0 / 0.55);
 }
 
-/* Kit components take the readable gray and status text colors, which are darker than their own. */
+/* Kit components take the main color of the theme, and the readable gray and status text colors, which are darker than their own. */
 :root, [data-fu-theme], .dark {
   --aui-muted: var(--fu-ink-2);
   --aui-placeholder: var(--fu-ink-3);
@@ -87,9 +87,6 @@
   --aui-radius-sm: calc(var(--fu-r-control) - 2px);
   --aui-radius: var(--fu-r-control);
   --aui-radius-lg: var(--fu-r-card);
-}
-/* Kit components keep their own colors under the clean theme and take the main color of any other theme. */
-[data-fu-theme]:not([data-fu-theme='clean']), [data-fu-theme][data-fu-accent] {
   --aui-primary: var(--fu-primary);
   --aui-on-primary: var(--fu-on-primary);
 }

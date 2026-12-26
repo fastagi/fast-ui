@@ -1,8 +1,9 @@
 'use client'
 
-import { useId, type CSSProperties } from 'react'
+import { useId } from 'react'
 import { cn } from '@/lib/utils'
 import { Roll } from '@/components/fastui/motion'
+import { Slider } from '@/components/fastui/slider'
 import { Card, type CardProps } from '@/components/fastui/card'
 
 /** pause: work stops until someone raises the limit. ask: a person is asked before any more is spent. */
@@ -50,8 +51,7 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
       </div>
       <label className="mb-1.5 mt-2.5 block text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]">
         {label}
-        <input
-          type="range"
+        <Slider
           min={min}
           max={max}
           step={step}
@@ -59,9 +59,7 @@ export function BudgetField({ value, onValueChange, costPerTask, min = 10, max =
           disabled={disabled}
           aria-valuetext={[`${amount} ${currency}`, tasks].filter(Boolean).join('，')}
           aria-describedby={`${id}-limit`}
-          onChange={(event) => onValueChange(event.target.valueAsNumber)}
-          style={{ '--fu-at': `${((value - min) / (max - min || 1)) * 100}%` } as CSSProperties}
-          className="fu-range m-0 block h-8 w-full cursor-pointer rounded-[var(--fu-r-control)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] disabled:cursor-not-allowed pointer-coarse:h-11"
+          onValueChange={onValueChange}
         />
       </label>
       <p id={`${id}-limit`} className="text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">用到 {warnAt}% 提醒，{limitText[atLimit]}</p>

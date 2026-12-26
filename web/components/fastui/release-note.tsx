@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Button } from '@/components/fastui/button'
+import { Textarea } from '@/components/fastui/field'
 import { Card, type CardProps } from '@/components/fastui/card'
 import { StatusBadge } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
@@ -112,14 +113,14 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
       {edit ? (
         <div className="fu-in mt-3.5" onKeyDown={onKeyDown}>
           <label htmlFor={`${id}-text`} className="mb-2 block text-[length:var(--fu-text)] text-[var(--fu-ink-2)]">一行写一条变化</label>
-          <textarea
+          <Textarea
             ref={editor}
             id={`${id}-text`}
             value={edit.text}
             readOnly={busy === 'save'}
             onChange={(event) => { setEdit({ ...edit, text: event.target.value }); setLeaving(false) }}
             rows={Math.min(12, Math.max(4, edit.text.split('\n').length + 1))}
-            className="block w-full resize-y rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-3 py-2.5 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--fu-focus)] pointer-coarse:text-base"
+            className="px-3 py-2.5"
           />
           {saved !== edit.base && <p role="status" className="m-0 mt-2 text-[length:var(--fu-text)] leading-5 text-[var(--fu-warning-fg)]">你修改的时候，草稿被更新过。现在保存会盖掉那次更新。</p>}
           <div className="mt-3 flex min-h-8 flex-wrap items-center justify-end gap-2">

@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react'
 import { DecisionButtons, DecisionError, DecisionFrame, DecisionOutcome, decisionResult, useDecision, type DecisionAction, type DecisionActions } from '@/components/fastui/decision-card'
-import { cn } from '@/lib/utils'
+import { Progress } from '@/components/fastui/progress'
 
 export type BudgetChoice = 'topup' | 'pause'
 
@@ -49,9 +49,7 @@ export function BudgetGate({ used, limit, estimate, remaining = '剩下的工作
           <span className="text-[length:var(--fu-text-figure)] font-medium leading-8 tracking-[-0.02em]"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
           <span className="text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-3)]">上限 {formatAmount(limit)}</span>
         </div>
-        <div role="meter" aria-label="预算用量" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} aria-valuetext={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} className="my-3 h-1.5 overflow-hidden rounded-full bg-[var(--fu-fill)]">
-          <div className={cn('h-full rounded-full transition-[width] duration-[var(--fu-base)] motion-reduce:transition-none', room < 0 ? 'bg-[var(--fu-danger-dot)]' : 'bg-[var(--fu-attention-dot)]')} style={{ width: `${percent}%` }} />
-        </div>
+        <Progress role="meter" label="预算用量" value={Math.round(percent)} valueText={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} tone={room < 0 ? 'danger' : 'attention'} className="my-3" />
         <div className="mb-4 text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]">
           {room < 0 && <p className="m-0 font-medium text-[var(--fu-danger-fg)]">已经超出 {formatAmount(-room)}</p>}
           {estimate && <p className="m-0">{remaining}还要 {range(...estimate)}</p>}

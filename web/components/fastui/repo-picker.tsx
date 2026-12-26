@@ -4,6 +4,8 @@ import { BookMarked, KeyRound } from 'lucide-react'
 import { useId, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/fastui/button'
+import { OptionRow, Radio } from '@/components/fastui/choice'
+import { Input } from '@/components/fastui/field'
 
 /** write: can be picked. none: no write access. requesting: request in flight. requested: waiting for an admin. */
 export type RepoAccess = 'write' | 'none' | 'requesting' | 'requested'
@@ -35,7 +37,7 @@ export interface RepoPickerProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 const accessText = { none: '没有写入权限', requesting: '没有写入权限', requested: '已申请，等管理员开通' }
-const rowClass = 'flex min-h-11 items-center gap-3 rounded-[var(--fu-r-card)] py-2.5 pl-3.5 pr-3.5'
+const rowClass = 'rounded-[var(--fu-r-card)] py-2.5 pl-3.5 pr-3.5'
 // Short lists are quicker to scan than to search.
 const searchFrom = 8
 
@@ -52,14 +54,7 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
     <div aria-busy={loading || undefined} className={cn('flex w-full min-w-0 flex-col gap-2 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)]', className)} {...props}>
       <span id={`${id}-label`} className="font-medium">{label}</span>
       {searchable && !loading && (
-        <input
-          type="search"
-          aria-label="搜索仓库"
-          placeholder="搜索仓库"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          className="h-[calc(var(--fu-h)+4px)] w-full rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] placeholder:text-[var(--fu-ink-3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)] pointer-coarse:h-11"
-        />
+        <Input type="search" aria-label="搜索仓库" placeholder="搜索仓库" value={query} onChange={(event) => setQuery(event.target.value)} />
       )}
       {error && (
         <div role="alert" className="flex flex-wrap items-center gap-2 text-[length:var(--fu-text)] text-[var(--fu-danger-fg)]">
@@ -77,29 +72,23 @@ export function RepoPicker({ repos, value, onValueChange, onRequestAccess, label
           {writable.length > 0 && (
             <div role="radiogroup" aria-labelledby={`${id}-label`} className="flex flex-col gap-2">
               {writable.map((repo) => (
-                <label key={repo.id} className={cn(rowClass, 'bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-card)] transition-[color,background-color,box-shadow] has-[:checked]:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none', disabled ? 'cursor-not-allowed text-[var(--fu-ink-2)]' : 'cursor-pointer hover:[box-shadow:var(--fu-shadow-hover)]')}>
-                  <BookMarked aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
-                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                    <span className="block font-medium">{repo.name}</span>
-                    <span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{[repo.branch, repo.synced].filter(Boolean).join('，')}</span>
-                  </span>
-                  <input
-                    type="radio"
-                    name={id}
-                    value={repo.id}
-                    checked={value === repo.id}
-                    disabled={disabled}
-                    onChange={() => onValueChange(repo.id)}
-                    className="fu-radio cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
-                  />
-                </label>
+                <OptionRow
+                  key={repo.id}
+                  title={repo.name}
+                  description={[repo.branch, repo.synced].filter(Boolean).join('，')}
+                  disabled={disabled}
+                  leading={<BookMarked aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />}
+                  className={rowClass}
+                >
+                  <Radio name={id} value={repo.id} checked={value === repo.id} disabled={disabled} onChange={() => onValueChange(repo.id)} />
+                </OptionRow>
               ))}
             </div>
           )}
           {locked.length > 0 && (
             <ul aria-label="没有写入权限的仓库" className="flex flex-col gap-2">
               {locked.map((repo) => (
-                <li key={repo.id} className={cn(rowClass, 'bg-[var(--fu-fill)]')}>
+                <li key={repo.id} className={cn('flex min-h-11 items-center gap-3 bg-[var(--fu-fill)]', rowClass)}>
                   <KeyRound aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-2)]" />
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <span className="block font-medium">{repo.name}</span>

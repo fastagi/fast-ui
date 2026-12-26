@@ -3,6 +3,7 @@
 import { useId, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/fastui/button'
+import { Checkbox } from '@/components/fastui/choice'
 import { Roll } from '@/components/fastui/motion'
 import { Card, type CardProps } from '@/components/fastui/card'
 
@@ -77,12 +78,11 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = 'å…
         {steps.map((step) => (
           <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
             <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[length:var(--fu-text)] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={isOn(step)}
                 disabled={status === 'starting'}
                 onChange={(event) => setChanged({ ...changed, [step.id]: event.target.checked })}
-                className="fu-check mt-0.5 cursor-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]"
+                className="mt-0.5 cursor-[inherit]"
               />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 <span className={cn('block font-medium transition-colors motion-reduce:transition-none', !isOn(step) && 'text-[var(--fu-ink-2)]')}>{step.title}</span>

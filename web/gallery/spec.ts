@@ -49,12 +49,14 @@ export const type: { name: string; key: Extract<Shape, `text${string}`>; leading
 ]
 
 export const buttons = [
-  { variant: 'primary', name: '主按钮', sample: '合并', use: '这一屏最重要的决定，最多一个' },
-  { variant: 'secondary', name: '次按钮', sample: '打回', use: '其他操作，包括右上角的“新建”' },
+  { variant: 'primary', name: '主按钮', sample: '合并', use: '实色底。这一屏最重要的决定，最多一个' },
+  { variant: 'secondary', name: '次按钮', sample: '打回', use: '白底细边。其他操作，包括右上角的“新建”' },
   { variant: 'ghost', name: '文字按钮', sample: '稍后再说', use: '最不重要的操作，工具栏图标' },
   { variant: 'danger', name: '危险按钮', sample: '终止', use: '停止、删除。要先弹窗确认' },
 ] as const
 export const buttonRules = [
+  '主按钮用主题的主色，默认是石墨灰，不用纯黑',
+  '宽度跟着文字走，不特意拉宽',
   '卡片里靠左排，主按钮在最左边',
   '弹窗里靠右排，主按钮在最右边，“取消”在它左边',
   '点了以后按钮自己转圈，宽度不变，不能再点',
@@ -119,6 +121,7 @@ const names = themeIds.map((id) => tokens.themes[id].title)
 
 export const specMarkdown = () => `# 设计规范
 
+> 标准风格是清爽（clean）：灰阶为主，石墨灰按钮，彩色只表示状态，细线加轻阴影。雾蓝和暖沙是它的变体。
 > 尺寸单位都是像素。写组件时用变量，不写死数值。
 
 ## 原则

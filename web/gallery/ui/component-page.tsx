@@ -15,9 +15,9 @@ import { Install } from './install'
 import { Mentions } from './mentions'
 import { Neighbors } from './neighbors'
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="mt-12">
+    <section id={id} className="mt-12 scroll-mt-6">
       <h2 className="mb-3 text-[15px] font-medium">{title}</h2>
       {children}
     </section>
@@ -49,9 +49,8 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
       </div>
       <p className="mt-0.5 max-w-[46em] text-[13px] leading-5 text-[var(--fu-ink-2)]">{doc.summary}</p>
 
-      <Install item={doc.source} />
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
         <div role="tablist" aria-label="查看方式" className="relative flex rounded-[8px] bg-[var(--fu-track)] p-0.5">
           <span aria-hidden className="absolute inset-y-0.5 left-0.5 w-20 rounded-[6px] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-transform duration-[260ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ transform: `translateX(${tabs.findIndex(([id]) => id === tab) * 100}%)` }} />
           {tabs.map(([id, label], i) => (
@@ -105,13 +104,15 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
         )}
       </div>
 
-      <div className="grid gap-x-12 md:grid-cols-2">
-        <Section title="什么时候用"><Bullets items={doc.whenToUse} slug={entry.slug} /></Section>
-        <Section title="什么时候不用"><Bullets items={doc.whenNot} slug={entry.slug} /></Section>
+      <Section id="install" title="安装"><Install item={doc.source} /></Section>
+
+      <div id="when" className="grid scroll-mt-6 gap-x-12 md:grid-cols-2">
+        <Section id="when-yes" title="什么时候用"><Bullets items={doc.whenToUse} slug={entry.slug} /></Section>
+        <Section id="when-not" title="什么时候不用"><Bullets items={doc.whenNot} slug={entry.slug} /></Section>
       </div>
 
       {doc.examples?.length ? (
-        <Section title="更多用法">
+        <Section id="examples" title="更多用法">
           <div className="flex flex-col gap-10">
             {doc.examples.map((example) => (
               <div key={example.title}>
@@ -127,7 +128,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
         </Section>
       ) : null}
 
-      <Section title="参数表">
+      <Section id="api" title="参数表">
         <div className="flex flex-col gap-8">
           {doc.api.map((table) => (
             <div key={table.component}>
@@ -153,7 +154,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
       </Section>
 
       {doc.keyboard?.length ? (
-        <Section title="键盘操作">
+        <Section id="keyboard" title="键盘操作">
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-[13px]">
             {doc.keyboard.map((row) => (
               <div key={row.keys} className="contents">
@@ -165,7 +166,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
         </Section>
       ) : null}
 
-      <Section title="给 AI 的规则"><Bullets items={doc.forAgents} slug={entry.slug} /></Section>
+      <Section id="rules" title="给 AI 的规则"><Bullets items={doc.forAgents} slug={entry.slug} /></Section>
       <Neighbors items={ordered} href={`/components/${entry.slug}`} />
     </article>
   )

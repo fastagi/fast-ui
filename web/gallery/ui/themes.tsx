@@ -34,7 +34,7 @@ export function Themes() {
   return (
     <>
       <h1 className="text-[20px] font-medium leading-7 tracking-[-0.01em]">主题</h1>
-      <p className="mt-0.5 max-w-[46em] text-[13px] leading-5 text-[var(--fu-ink-2)]">三套主题的圆角、字号、行距、边框和颜色都不同，组件代码完全一样。右上角可以切换深色。</p>
+      <p className="mt-0.5 max-w-[46em] text-[13px] leading-5 text-[var(--fu-ink-2)]">三套主题，组件代码完全一样。右上角可以切换深色。</p>
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-3">
         {themes.map((theme) => (
           <section key={theme.id} data-fu-theme={theme.id} aria-labelledby={`theme-${theme.id}`} className="overflow-hidden rounded-[14px] bg-[var(--fu-bg)] text-[var(--fu-ink)] shadow-[0_0_0_1px_var(--fu-line)]">

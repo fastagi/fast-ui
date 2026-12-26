@@ -71,7 +71,7 @@ export function Spec() {
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h1 className="text-[20px] font-medium leading-7 tracking-[-0.01em]">设计规范</h1>
-          <p className="mt-0.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">单位都是像素。右上角换主题或深色，下面的样子和数值会一起变。</p>
+          <p className="mt-0.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">以清爽主题为标准，单位是像素。右上角换主题，数值跟着变。</p>
         </div>
         <ForAI path="/spec" markdown={pageAt('/spec')!.markdown!} prompt={(url) => `先读 ${url}，做界面时照里面的尺寸、圆角、颜色和按钮规则写。`} />
       </div>

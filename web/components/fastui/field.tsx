@@ -63,3 +63,21 @@ export function Input({ type = 'text', className, ...props }: InputProps) {
     />
   )
 }
+
+export type TextareaProps = ComponentProps<'textarea'>
+
+/** Grows with its text where the browser supports it. */
+export function Textarea({ className, ...props }: TextareaProps) {
+  return (
+    <textarea
+      className={cn(
+        'block min-h-20 w-full min-w-0 resize-y rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] py-2 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink)] transition-[color,background-color,box-shadow] [field-sizing:content] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
+        'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
+        'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot),0_0_0_4px_color-mix(in_srgb,var(--fu-danger-dot)_12%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
+        'pointer-coarse:text-base',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
