@@ -1,7 +1,9 @@
 import { catalogPath, publicPath } from '../../mount'
 import { screenIcons } from '../../navigation-icons'
 import { Snapshot } from '../../ui/snapshot'
-import { Code2, Maximize2, Minimize2, Moon, PanelsTopLeft, RotateCcw, Sun } from 'lucide-react'
+import { useAvatars, setAvatars, avatarCode } from '../../product-avatars'
+import { useEnglish } from '../../locale'
+import { Smile, Code2, Maximize2, Minimize2, Moon, PanelsTopLeft, RotateCcw, Sun } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { AppFrame, type FrameNavItem } from '@/components/blocks/app-frame'
 import { Button } from '@/components/fastui/button'
@@ -28,6 +30,10 @@ export function Stage({ slug, block, children, onReset }: { slug: string; block:
   const preview = useScreenPreview()
   const { dark } = useLook()
   const manager = useManager()
+  const avatars = useAvatars()
+  const en = useEnglish()
+  const avatarLabel = en ? 'Sprite avatars' : '精灵头像'
+  const command = installCommand(avatars.enabled ? [block, 'agent-sprite-provider'] : block, manager)
   const modeLabel = preview ? '退出独立预览' : '独立预览'
   const toggleLabel = code ? '看页面' : '看源码'
   const suffix = preview ? '?preview=1' : ''
@@ -54,6 +60,11 @@ export function Stage({ slug, block, children, onReset }: { slug: string; block:
           </select>
         </label>
         <Button variant="ghost" size="sm" title="重来" icon={<RotateCcw aria-hidden className="size-4" />} onClick={() => { onReset?.(); resetDemo(mode) }}><span className="max-sm:sr-only">重来</span></Button>
+        <Button size="sm" variant="ghost" aria-pressed={avatars.enabled} aria-label={avatarLabel} title={avatarLabel}
+          icon={<Smile size={15}/>} onClick={() => setAvatars({ enabled: !avatars.enabled })}>
+          <span className="max-sm:sr-only">{avatarLabel}</span>
+        </Button>
+        {code && avatars.enabled && <CopyButton text={avatarCode(avatars)} label={en ? 'Copy avatar config' : '复制头像配置'} />}
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           {!code && <Snapshot target={frame} name={slug} title={nav.find((item) => item.id === slug)?.label ?? slug} />}
           {preview && <Button variant="ghost" size="icon" aria-label={dark ? '换成浅色' : '换成深色'}
@@ -62,8 +73,8 @@ export function Stage({ slug, block, children, onReset }: { slug: string; block:
             icon={code ? <PanelsTopLeft size={15} /> : <Code2 size={15} />} onClick={() => setCode(!code)}>
             <span className="max-sm:sr-only">{toggleLabel}</span>
           </Button>
-          <CopyButton variant="secondary" className="max-sm:hidden" text={installCommand(block, manager)} label="复制安装命令" />
-          <CopyButton variant="ghost" className="sm:hidden" size="icon" text={installCommand(block, manager)} label="复制安装命令" />
+          <CopyButton variant="secondary" className="max-sm:hidden" text={command} label="复制安装命令" />
+          <CopyButton variant="ghost" className="sm:hidden" size="icon" text={command} label="复制安装命令" />
         </div>
       </div>
       {code && <div className="min-h-0 flex-1 p-4"><LazyCode load={sources[`../../../components/blocks/${block}.tsx`]} file={`components/blocks/${block}.tsx`} className="h-full" /></div>}

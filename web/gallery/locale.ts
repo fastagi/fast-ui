@@ -25,7 +25,7 @@ export function useEnglish() {
 }
 
 const names: Record<string, string> = {
-  动效与插画: 'Motion & illustrations', 品牌标识: 'Brand', 表面材质: 'Surface materials', 动效试验台: 'Motion in context', 主题设计器: 'Theme designer',
+  精灵桌面: 'Sprite desktop', 精灵: 'Sprites', 精灵头像配置: 'Sprite avatars', 动效与插画: 'Motion & illustrations', 品牌标识: 'Brand', 表面材质: 'Surface materials', 动效试验台: 'Motion in context', 主题设计器: 'Theme designer',
   动效示例: 'Motion', 页面区块: 'Blocks', 场景插画: 'Illustrations',
   全部: 'All', 通用: 'UI kit', 预览: 'Preview', 用法代码: 'Example', 组件源码: 'Source',
   玻璃组件: 'Liquid Glass', 液态玻璃组件: 'Liquid Glass', 图标库: 'Icon library', 全部组件: 'All components', 通用组件: 'UI kit', 主题示例: 'Themes', 设计规范: 'Design guide', 开始使用: 'Get started',

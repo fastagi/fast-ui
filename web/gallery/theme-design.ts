@@ -15,21 +15,63 @@ export const swatches = [
 export const corners = ['直角', '小', '标准', '大', '全圆'] as const
 export const scales = [90, 95, 100, 105, 110] as const
 export const materials = ['实底', '柔雾', '玻璃'] as const
-export type Look = { material: number; theme: Theme; dark: boolean; accent: string; gray: number; radius: number; scale: number }
-export const defaults: Look = { material: 0, theme: 'clean', dark: false, accent: '', gray: 0, radius: 2, scale: 100 }
+export type Look = { material: number; theme: Theme; dark: boolean; accent: string; gray: number; radius: number; scale: number; brand: string }
+export const defaults: Look = { material: 0, theme: 'clean', dark: false, accent: '', gray: 0, radius: 2, scale: 100, brand: '' }
 
-/** Starting points drawn from public brand styles: accent, neutral, corners and mode on top of a FastUI theme. Not official themes. */
-export const brandLooks: readonly { name: string; look: Omit<Look, 'material'> }[] = [
-  { name: 'Linear', look: { theme: 'clean', dark: true, accent: '#5e6ad2', gray: 4, radius: 2, scale: 100 } },
-  { name: 'Stripe', look: { theme: 'clean', dark: false, accent: '#533afd', gray: 2, radius: 1, scale: 100 } },
-  { name: 'Vercel', look: { theme: 'swiss', dark: false, accent: '#171717', gray: 1, radius: 2, scale: 100 } },
-  { name: 'GitHub', look: { theme: 'clean', dark: false, accent: '#08872b', gray: 2, radius: 2, scale: 100 } },
-  { name: 'Notion', look: { theme: 'clean', dark: false, accent: '#5645d4', gray: 5, radius: 1, scale: 100 } },
-  { name: 'Supabase', look: { theme: 'clean', dark: true, accent: '#3ecf8e', gray: 1, radius: 2, scale: 100 } },
-  { name: 'Apple', look: { theme: 'clean', dark: false, accent: '#0066cc', gray: 1, radius: 4, scale: 100 } },
-  { name: 'Airbnb', look: { theme: 'clean', dark: false, accent: '#ff385c', gray: 1, radius: 2, scale: 105 } },
-  { name: 'Spotify', look: { theme: 'clean', dark: true, accent: '#1ed760', gray: 1, radius: 4, scale: 100 } },
-  { name: 'Claude', look: { theme: 'sand', dark: false, accent: '#cc785c', gray: 5, radius: 2, scale: 100 } },
+type Brand = {
+  name: string
+  look: Omit<Look, 'material'>
+  /** Values for the brand's own mode. Color names replace theme colors; other names become extra variables. */
+  tone: Record<string, string>
+  /** Exact corner sizes in px. */
+  shape: Record<'r-tag' | 'r-button' | 'r-control' | 'r-card' | 'r-panel', number>
+  /** Extra variables for both modes: depth and type. */
+  vars?: Record<string, string>
+}
+const cjk = "'PingFang SC', 'Noto Sans SC Variable', 'Noto Sans SC', sans-serif"
+const hairline = '0 0 0 var(--fu-stroke) var(--fu-line)'
+const brand = (name: string, theme: Theme, dark: boolean, accent: string, scale = 100) => ({ name, look: { theme, dark, accent, gray: 0, radius: 2, scale, brand: name } })
+const radii = (tag: number, button: number, control: number, card: number, panel: number) => ({ 'r-tag': tag, 'r-button': button, 'r-control': control, 'r-card': card, 'r-panel': panel })
+
+/**
+ * Starting points drawn from public brand styles: surfaces, text, lines, corners, depth and type on top of a FastUI theme.
+ * Values follow the public notes in VoltAgent/awesome-design-md (MIT) where they exist. Not official themes.
+ */
+export const brandLooks: readonly Brand[] = [
+  { ...brand('Linear', 'clean', true, '#5e6ad2'), shape: radii(4, 6, 6, 8, 12),
+    tone: { bg: '#010102', side: '#0f1011', surface: '#0f1011', fill: '#18191a', line: '#23252a', ink: '#f7f8f8', 'ink-2': '#d0d6e0', 'ink-3': '#8a8f98' },
+    vars: { 'shadow-card': hairline, 'shadow-card-hover': '0 0 0 var(--fu-stroke) var(--fu-edge-hover)' } },
+  { ...brand('Stripe', 'clean', false, '#533afd'), shape: radii(4, 6, 6, 12, 16),
+    tone: { bg: '#f6f9fc', side: '#f6f9fc', surface: '#ffffff', fill: '#edf1f6', line: '#e3e8ee', ink: '#0d253d', 'ink-2': '#273951', 'ink-3': '#64748d', shade: 'rgb(0 55 112 / 0.08)' },
+    vars: { sans: `'sohne-var', 'SF Pro Display', system-ui, -apple-system, ${cjk}`, 'shadow-card': `${hairline}, 0 1px 3px var(--fu-shade)`,
+      'shadow-pop': `${hairline}, 0 2px 6px color-mix(in srgb, var(--fu-shade) 50%, transparent), 0 8px 24px var(--fu-shade)` } },
+  { ...brand('Vercel', 'swiss', false, '#171717'), shape: radii(4, 6, 6, 8, 12),
+    tone: { bg: '#fafafa', side: '#fafafa', surface: '#ffffff', fill: '#f2f2f2', line: '#ebebeb', ink: '#171717', 'ink-2': '#4d4d4d', 'ink-3': '#888888' },
+    vars: { sans: `Geist, Inter, system-ui, -apple-system, ${cjk}`, 'shadow-card': hairline, 'shadow-card-hover': '0 0 0 var(--fu-stroke) var(--fu-edge-hover)' } },
+  { ...brand('GitHub', 'clean', false, '#08872b'), shape: radii(4, 6, 6, 8, 12),
+    tone: { bg: '#ffffff', side: '#f2f5f3', surface: '#ffffff', fill: '#f0f0f0', line: '#d2d9d4', ink: '#1f2328', 'ink-2': '#58635b', 'ink-3': '#69746c' },
+    vars: { sans: `'Mona Sans', -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, ${cjk}`, 'shadow-card': hairline } },
+  { ...brand('Notion', 'clean', false, '#5645d4'), shape: radii(4, 8, 8, 12, 16),
+    tone: { bg: '#ffffff', side: '#f6f5f4', surface: '#ffffff', fill: '#f0eeec', line: '#e5e3df', ink: '#1a1a1a', 'ink-2': '#5d5b54', 'ink-3': '#787671', shade: 'rgb(15 15 15 / 0.06)' },
+    vars: { 'shadow-card': hairline, 'shadow-pop': `${hairline}, 0 24px 48px -8px rgb(15 15 15 / 0.2)` } },
+  { ...brand('Supabase', 'clean', true, '#3ecf8e'), shape: radii(4, 6, 6, 8, 12),
+    tone: { bg: '#171717', side: '#1c1c1c', surface: '#202020', fill: '#2a2a2a', line: '#2e2e2e', ink: '#fafafa', 'ink-2': '#b4b4b4', 'ink-3': '#9a9a9a' },
+    vars: { sans: `Circular, 'Helvetica Neue', Helvetica, Arial, ${cjk}`, 'shadow-card': hairline } },
+  { ...brand('Apple', 'clean', false, '#0066cc'), shape: radii(999, 999, 11, 18, 22),
+    tone: { bg: '#f5f5f7', side: '#fafafc', surface: '#ffffff', fill: '#e8e8ed', line: '#e0e0e0', ink: '#1d1d1f', 'ink-2': '#333333', 'ink-3': '#7a7a7a' },
+    vars: { sans: `-apple-system, 'SF Pro Text', system-ui, ${cjk}`, 'shadow-card': hairline, 'shadow-card-hover': '0 0 0 var(--fu-stroke) var(--fu-edge-hover)' } },
+  { ...brand('Airbnb', 'clean', false, '#ff385c', 105), shape: radii(999, 8, 8, 14, 20),
+    tone: { bg: '#ffffff', side: '#f7f7f7', surface: '#ffffff', fill: '#f2f2f2', line: '#dddddd', ink: '#222222', 'ink-2': '#3f3f3f', 'ink-3': '#6a6a6a' },
+    vars: { sans: `'Airbnb Cereal VF', Circular, -apple-system, system-ui, Roboto, 'Helvetica Neue', ${cjk}`, 'shadow-card': hairline,
+      'shadow-card-hover': '0 0 0 1px rgb(0 0 0 / 0.02), 0 2px 6px rgb(0 0 0 / 0.04), 0 4px 8px rgb(0 0 0 / 0.1)',
+      'shadow-pop': '0 0 0 1px rgb(0 0 0 / 0.02), 0 2px 6px rgb(0 0 0 / 0.04), 0 4px 8px rgb(0 0 0 / 0.1)' } },
+  { ...brand('Spotify', 'clean', true, '#1ed760'), shape: radii(999, 999, 8, 8, 8),
+    tone: { bg: '#121212', side: '#121212', surface: '#181818', fill: '#252525', line: '#292929', ink: '#ffffff', 'ink-2': '#cbcbcb', 'ink-3': '#b3b3b3' },
+    vars: { sans: `CircularSp, Circular, 'Helvetica Neue', Helvetica, Arial, ${cjk}`, 'shadow-card': '0 0 0 var(--fu-stroke) transparent',
+      'shadow-card-hover': '0 8px 8px rgb(0 0 0 / 0.3)', 'shadow-pop': '0 8px 24px rgb(0 0 0 / 0.5)' } },
+  { ...brand('Claude', 'sand', false, '#cc785c'), shape: radii(6, 8, 8, 12, 16),
+    tone: { bg: '#faf9f5', side: '#f5f0e8', surface: '#ffffff', fill: '#efe9de', line: '#e6dfd8', ink: '#141413', 'ink-2': '#3d3d3a', 'ink-3': '#6c6a64', shade: 'rgb(20 20 19 / 0.08)' },
+    vars: { 'shadow-card': hairline, 'shadow-card-hover': `${hairline}, 0 1px 3px var(--fu-shade)` } },
 ]
 
 export function normalize(input: Partial<Look>): Look {
@@ -41,6 +83,7 @@ export function normalize(input: Partial<Look>): Look {
     gray: Number.isInteger(input?.gray) && grayOptions[input.gray!] ? input.gray! : 0,
     radius: Number.isInteger(input?.radius) && corners[input.radius!] ? input.radius! : 2,
     scale: scales.find((s) => s === input?.scale) ?? 100,
+    brand: brandLooks.some((b) => b.name === input?.brand) ? input.brand! : '',
   }
 }
 
@@ -74,6 +117,25 @@ export function resolveLook(look: Look) {
   const colors = { ...base[mode] }
   const shape = { ...base.shape }
   const ink = look.dark ? '#ffffff' : '#000000'
+  const brand = brandLooks.find((b) => b.name === look.brand)
+  const extra: Record<string, string> = { ...brand?.vars }
+  const text = () => {
+    for (const key of ['ink', 'ink-2', 'ink-3'] as const) {
+      for (const bg of ['bg', 'side', 'surface', 'fill', 'nav'] as const) colors[key] = readable(colors[key], colors[bg], ink)
+    }
+  }
+  if (brand) Object.assign(shape, brand.shape)
+  // The brand's surfaces belong to its own mode. The other mode keeps the theme's.
+  if (brand && brand.look.dark === look.dark) {
+    for (const [key, value] of Object.entries(brand.tone)) {
+      if (key in colors) (colors as Record<string, string>)[key] = value
+      else extra[key] = value
+    }
+    colors.nav = colors.side
+    colors['nav-hover'] = mix(colors.side, colors.ink, 0.05)
+    colors['nav-current'] = mix(colors.side, colors.ink, 0.09)
+    text()
+  }
   if (look.gray) {
     // Preserve each step's brightness while shifting its hue toward the chosen neutral.
     const seed = channels(grayOptions[look.gray][1])
@@ -83,9 +145,7 @@ export function resolveLook(look: Look) {
       const strength = Math.min(key.startsWith('nav') ? 0.18 : 0.8, (255 - value) / 48, value / 86)
       colors[key] = toHex(seed.map((n) => value + (n - mean) * strength))
     }
-    for (const key of ['ink', 'ink-2', 'ink-3'] as const) {
-      for (const bg of ['bg', 'side', 'surface', 'fill', 'nav'] as const) colors[key] = readable(colors[key], colors[bg], ink)
-    }
+    text()
   }
   if (look.accent) {
     colors.primary = look.accent
@@ -126,13 +186,14 @@ export function resolveLook(look: Look) {
     'soft-pressed': tinted(colors.soft, colors['on-soft'], 0.1),
     'danger-hover': tinted(danger.bg, danger.fg, 0.05),
     'danger-pressed': tinted(danger.bg, danger.fg, 0.1),
+    ...extra,
   }
   for (const [k, v] of Object.entries(shape)) vars[k] = k === 'r-avatar' ? String(v) : v + 'px'
   return { colors, shape, vars }
 }
 
 export function isCustomized(look: Look) {
-  return !!look.accent || look.gray !== defaults.gray || look.scale !== defaults.scale || look.radius !== defaults.radius
+  return !!look.brand || !!look.accent || look.gray !== defaults.gray || look.scale !== defaults.scale || look.radius !== defaults.radius
 }
 
 export function designCss(look: Look) {

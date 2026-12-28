@@ -578,3 +578,120 @@
 .fu-agent-mark { width: 61%; height: 61%; stroke-width: 1.75; }
 .fu-agent-avatar[data-compact=true] { background: transparent; box-shadow: none; }
 .fu-agent-avatar[data-compact=true] .fu-agent-mark { width: 94%; height: 94%; }
+
+/* Illustration colors stay recognizable across light and dark product themes. */
+:root {
+  --fu-sprite-eyes: rgb(4 22 68);
+  --fu-sprite-drift: rgb(0 162 251);
+  --fu-sprite-spark: rgb(255 156 0);
+  --fu-sprite-pixel: rgb(130 100 252);
+  --fu-sprite-puff: rgb(0 229 216);
+  --fu-sprite-bloom: rgb(255 106 143);
+  --fu-sprite-wave: rgb(77 105 252);
+  --fu-sprite-sunny: rgb(255 204 0);
+  --fu-sprite-sprout: rgb(74 241 55);
+  --fu-sprite-mint: rgb(38 237 165);
+  --fu-sprite-ember: rgb(255 84 40);
+  --fu-sprite-jelly: rgb(184 94 249);
+  --fu-sprite-bean: rgb(0 162 251);
+  --fu-sprite-bunny: rgb(212 138 255);
+  --fu-sprite-kitty: rgb(245 146 86);
+  --fu-sprite-cub: rgb(216 152 92);
+  --fu-sprite-foxy: rgb(255 123 50);
+  --fu-sprite-mouse: rgb(135 155 238);
+  --fu-sprite-owl: rgb(117 106 222);
+  --fu-sprite-pup: rgb(239 186 114);
+  --fu-sprite-antler: rgb(232 139 97);
+  --fu-sprite-hedge: rgb(181 124 88);
+  --fu-sprite-squirrel: rgb(230 155 55);
+  --fu-sprite-koala: rgb(132 165 193);
+  --fu-sprite-whale: rgb(65 140 250);
+  --fu-sprite-octo: rgb(180 134 250);
+  --fu-sprite-ray: rgb(66 199 228);
+  --fu-sprite-crab: rgb(255 115 94);
+  --fu-sprite-shell: rgb(255 148 175);
+  --fu-sprite-fin: rgb(57 203 196);
+  --fu-sprite-coral: rgb(255 110 137);
+  --fu-sprite-pearl: rgb(156 205 247);
+  --fu-sprite-turtle: rgb(32 199 142);
+  --fu-sprite-seal: rgb(101 169 223);
+  --fu-sprite-reef: rgb(230 151 255);
+  --fu-sprite-acorn: rgb(204 147 82);
+  --fu-sprite-bud: rgb(93 211 82);
+  --fu-sprite-tulip: rgb(255 102 133);
+  --fu-sprite-lotus: rgb(246 131 194);
+  --fu-sprite-cactus: rgb(39 198 141);
+  --fu-sprite-maple: rgb(255 119 72);
+  --fu-sprite-ginkgo: rgb(247 197 38);
+  --fu-sprite-clover: rgb(46 212 146);
+  --fu-sprite-bamboo: rgb(119 205 69);
+  --fu-sprite-shroom: rgb(253 104 89);
+  --fu-sprite-ginger: rgb(255 182 56);
+  --fu-sprite-toast: rgb(244 164 86);
+  --fu-sprite-mochi: rgb(255 158 201);
+  --fu-sprite-berry: rgb(248 76 104);
+  --fu-sprite-pear: rgb(187 213 58);
+  --fu-sprite-cake: rgb(255 201 60);
+  --fu-sprite-brew: rgb(211 149 116);
+  --fu-sprite-peach: rgb(255 138 136);
+  --fu-sprite-cookie: rgb(223 160 92);
+  --fu-sprite-popsicle: rgb(56 206 236);
+  --fu-sprite-bun: rgb(232 149 73);
+  --fu-sprite-candy: rgb(247 113 197);
+  --fu-sprite-luna: rgb(152 128 255);
+  --fu-sprite-sunbeam: rgb(255 168 20);
+  --fu-sprite-drop: rgb(60 170 252);
+  --fu-sprite-bolt: rgb(251 211 48);
+  --fu-sprite-snow: rgb(82 214 246);
+  --fu-sprite-kite: rgb(67 127 250);
+  --fu-sprite-mist: rgb(123 183 247);
+  --fu-sprite-comet: rgb(255 132 89);
+  --fu-sprite-arc: rgb(228 121 237);
+  --fu-sprite-eclipse: rgb(105 116 237);
+  --fu-sprite-gust: rgb(34 205 180);
+  --fu-sprite-note: rgb(123 109 250);
+  --fu-sprite-duet: rgb(248 118 175);
+  --fu-sprite-bell: rgb(255 189 33);
+  --fu-sprite-drum: rgb(255 116 101);
+  --fu-sprite-disc: rgb(93 124 249);
+  --fu-sprite-headset: rgb(34 193 228);
+  --fu-sprite-pulse: rgb(17 192 161);
+  --fu-sprite-vinyl: rgb(164 146 240);
+  --fu-sprite-horn: rgb(246 160 64);
+  --fu-sprite-chime: rgb(108 216 221);
+  --fu-sprite-mic: rgb(242 105 132);
+  --fu-sprite-boat: rgb(41 175 236);
+  --fu-sprite-plane: rgb(84 131 255);
+  --fu-sprite-tent: rgb(55 201 153);
+  --fu-sprite-balloon: rgb(244 122 166);
+  --fu-sprite-train: rgb(139 116 235);
+  --fu-sprite-bag: rgb(241 143 67);
+  --fu-sprite-mount: rgb(65 158 184);
+  --fu-sprite-island: rgb(37 202 172);
+  --fu-sprite-flag: rgb(251 98 98);
+  --fu-sprite-rocket: rgb(140 135 255);
+  --fu-sprite-cabin: rgb(217 152 100);
+  --fu-sprite-page: rgb(99 153 248);
+  --fu-sprite-pencil: rgb(248 183 42);
+  --fu-sprite-brush: rgb(235 118 187);
+  --fu-sprite-folder: rgb(86 182 250);
+  --fu-sprite-tag: rgb(40 184 156);
+  --fu-sprite-cursor: rgb(128 112 252);
+  --fu-sprite-chat: rgb(28 206 191);
+  --fu-sprite-book: rgb(113 128 238);
+  --fu-sprite-pin: rgb(239 102 126);
+  --fu-sprite-clip: rgb(232 151 66);
+  --fu-sprite-glue: rgb(164 112 237);
+}
+
+/* Motion is opt-in. The silhouette stays fixed so the avatar never changes line height. */
+@media (prefers-reduced-motion: no-preference) {
+  svg[data-sprite][data-floating] > circle { animation: fu-orbit-dot 3.2s ease-in-out infinite; }
+  svg[data-sprite][data-floating] > g > g {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: fu-sprite-blink 5.2s linear infinite;
+  }
+  @keyframes fu-orbit-dot { 50% { transform: translate(-1px, -4px); } }
+  @keyframes fu-sprite-blink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+}

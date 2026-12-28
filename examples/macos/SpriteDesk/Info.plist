@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>FastUI Sprites</string>
+<key>CFBundleDisplayName</key><string>FastUI Sprites</string>
+<key>CFBundleIdentifier</key><string>com.fast-ui.sprites</string>
+<key>CFBundleExecutable</key><string>FastUISprites</string>
+<key>CFBundleIconFile</key><string>Sprite.icns</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>LSUIElement</key><true/>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>CFBundleURLTypes</key><array><dict>
+<key>CFBundleURLName</key><string>com.fast-ui.sprites.select</string>
+<key>CFBundleURLSchemes</key><array><string>fastuisprites</string></array>
+</dict></array>
+</dict></plist>

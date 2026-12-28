@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
+import { AgentSpriteProvider } from '@/components/fastui/agent-sprite-provider'
+import { useAvatars } from './product-avatars'
 import { entries } from './catalog'
 import { kit } from './kit-index'
 import { pageAt, titleOf } from './pages'
@@ -15,10 +17,16 @@ import { useEnglish } from './locale'
 
 // Static page generation renders synchronously. Keep the reference pages off the browser's entry path.
 const Themes = import.meta.env.SSR ? (await import('./ui/themes')).Themes : lazy(() => import('./ui/themes').then(({ Themes }) => ({ default: Themes })))
+const Sprites = import.meta.env.SSR ? (await import('./ui/sprites')).Sprites : lazy(() => import('./ui/sprites').then(({ Sprites }) => ({ default: Sprites })))
 const Icons = import.meta.env.SSR ? (await import('./ui/icons')).Icons : lazy(() => import('./ui/icons').then(({ Icons }) => ({ default: Icons })))
 const Spec = import.meta.env.SSR ? (await import('./ui/spec')).Spec : lazy(() => import('./ui/spec').then(({ Spec }) => ({ default: Spec })))
 
 export function App() {
+  const avatars = useAvatars()
+  return <AgentSpriteProvider {...avatars}><Gallery /></AgentSpriteProvider>
+}
+
+function Gallery() {
   const en = useEnglish()
   const loading = <div role="status" className="p-4 text-sm text-[var(--fu-ink-2)]">{en ? 'Loading…' : '加载中…'}</div>
   const path = usePath().replace(/(.)\/$/, '$1')
@@ -38,7 +46,7 @@ export function App() {
   return (
     <Shell>
       <Suspense fallback={loading}>
-        {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/glass' ? <GlassCollection /> : path === '/icons' ? <Icons /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
+        {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/glass' ? <GlassCollection /> : path === '/sprites' ? <Sprites /> : path === '/icons' ? <Icons /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
           <><h1 className="text-[20px] font-medium">这里还没有内容</h1><p className="mt-2 text-[var(--fu-ink-2)]">组件可能还在开发，或者地址写错了。</p><Link href="/" className="mt-4 inline-block underline">看全部组件</Link></>
         )}
       </Suspense>

@@ -124,6 +124,30 @@ it('applies each brand style as a valid, readable look', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(look.dark)
     const { colors: c } = resolveLook({ ...look, material: 0 })
     expect(contrast(c.primary, c['on-primary'])).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(c.ink, c.surface)).toBeGreaterThanOrEqual(4.5)
+    for (const text of ['ink', 'ink-2', 'ink-3'] as const) {
+      for (const ground of ['bg', 'side', 'surface', 'fill', 'nav'] as const) expect(contrast(c[text], c[ground]), `${name} ${text} on ${ground}`).toBeGreaterThanOrEqual(4.5)
+    }
   }
+})
+
+it('gives a brand its own surfaces, corners and depth, and clears them with the brand', () => {
+  const style = document.documentElement.style
+  const [linear, stripe] = brandLooks
+  setLook(stripe.look)
+  expect(style.getPropertyValue('--fu-bg')).toBe(stripe.tone.bg)
+  expect(style.getPropertyValue('--fu-r-card')).toBe('12px')
+  expect(style.getPropertyValue('--fu-shade')).toBe(stripe.tone.shade)
+  expect(style.getPropertyValue('--fu-sans')).toContain('sohne-var')
+  expect(designCss({ ...stripe.look, material: 0 })).toContain(`--fu-shadow-card: ${stripe.vars!['shadow-card']}`)
+  // The other mode keeps the theme's surfaces but the brand's corners.
+  setLook({ dark: true })
+  expect(style.getPropertyValue('--fu-bg')).toBe(tokens.themes.clean.dark.bg)
+  expect(style.getPropertyValue('--fu-shade')).toBe('')
+  expect(style.getPropertyValue('--fu-r-card')).toBe('12px')
+  setLook(linear.look)
+  expect(style.getPropertyValue('--fu-surface')).toBe(linear.tone.surface)
+  expect(style.getPropertyValue('--fu-sans')).toBe('')
+  setLook({ theme: 'clean' })
+  expect(style.getPropertyValue('--fu-shadow-card')).toBe('')
+  expect(style.getPropertyValue('--fu-surface')).toBe(tokens.themes.clean.dark.surface)
 })

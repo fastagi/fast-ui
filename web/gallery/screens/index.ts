@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from 'react'
 
 const pages = [
+  { slug: 'desktop', title: '精灵桌面', order: 6, summary: '选择精灵、调整表情，体验桌面窗口、消息和今日任务。' },
   { slug: 'inbox', title: '待处理', order: 1, summary: '员工等你决定的事，一件一件处理完。' },
   { slug: 'workbench', title: '工作台', order: 2, summary: '一边说话，一边看进度、改动和验收。' },
   { slug: 'tasks', title: '任务', order: 3, summary: '最久没处理的事放在最前，其余排成行。' },

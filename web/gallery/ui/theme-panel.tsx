@@ -1,4 +1,5 @@
 import { useEnglish, translate } from '../locale'
+import { AvatarStyle } from './product-avatars'
 import { Check, Moon, PanelRightClose, Pipette, RotateCcw, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { setLook, useLook } from '../look'
@@ -44,7 +45,7 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
         <legend>{en ? 'Brand styles' : '品牌风格'}</legend>
         <div className="brand-looks">
           {brandLooks.map(({ name, look: brand }) => {
-            const on = (Object.keys(brand) as (keyof typeof brand)[]).every((k) => look[k] === brand[k])
+            const on = look.brand === name
             return (
               <button type="button" key={name} aria-pressed={on} onClick={() => setLook(brand)}>
                 <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: brand.accent }} />{name}
@@ -52,8 +53,9 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
             )
           })}
         </div>
-        <p className="mt-2 text-xs text-[var(--fu-ink-3)]">{en ? 'Based on public brand colors. Not official themes.' : '参考公开的品牌配色，不是官方主题。'}</p>
+        <p className="mt-2 text-xs text-[var(--fu-ink-3)]">{en ? 'Based on public brand styles: colors, corners, depth and type. Not official themes.' : '参考公开的品牌风格：配色、圆角、层次和字体。不是官方主题。'}</p>
       </fieldset>
+      <AvatarStyle/>
       <fieldset>
         <legend>{en ? 'Accent' : '主色'}</legend>
         <div className="flex items-center justify-between gap-2">

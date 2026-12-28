@@ -34,7 +34,7 @@ export interface ComponentDoc<C extends Controls = Controls> {
   /** Controls that initialize a new scenario. An empty list means all changes are live. */
   restartOn?: readonly (keyof C & string)[]
   /** Live preview. Must be fully interactive and use local sample data only. */
-  render: (values: Values<C>, locale?: Locale) => ReactNode
+  render: (values: Values<C>, locale?: Locale, update?: (patch: Partial<Values<C>>) => void) => ReactNode
   /** Complete, pasteable example including imports, matching the current values. */
   code: (values: Values<C>, locale?: Locale) => string
   /** Still preview for the library grid, about 280px wide. Leave out when gallery/live.tsx has a moving one. */

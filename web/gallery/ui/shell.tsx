@@ -2,7 +2,7 @@ import { mount } from '../mount'
 import { setLanguage, useEnglish, translate, displayName } from '../locale'
 import { controlSpecs } from '../control-spec'
 import * as Dialog from '@radix-ui/react-dialog'
-import { BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
@@ -125,6 +125,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
         {row('/kit', '通用组件', GalleryVerticalEnd)}
         {row('/icons', '图标库', Shapes)}
         {row('/glass', '玻璃组件', Droplets)}
+        {row('/sprites', '精灵', Smile)}
         {row('/start', '开始使用', BookOpen)}
         {row('/themes', '主题示例', Palette)}
         {row('/spec', '设计规范', Ruler)}

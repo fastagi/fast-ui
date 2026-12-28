@@ -1,4 +1,5 @@
 import { catalogPath } from './mount'
+import { restoreAvatars, syncAvatars } from './product-avatars'
 import { restoreLanguage } from './locale'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/geist-mono'
@@ -11,6 +12,8 @@ import { loadKit, kit } from './kit-index'
 import './gallery.css'
 
 restoreLanguage()
+restoreAvatars()
+window.addEventListener('storage', syncAvatars)
 restoreLook()
 window.addEventListener('storage', syncLook)
 const kitDoc = kit.find((doc) => catalogPath(location.pathname).replace(/\/$/, '') === `/kit/${doc.slug}`)

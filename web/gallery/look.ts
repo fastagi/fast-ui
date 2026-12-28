@@ -7,13 +7,18 @@ export const accents = Object.entries(tokens.accents).map(([id, accent]) => ({ i
 const listeners = new Set<() => void>()
 const key = 'fastui-look'
 let current = defaults
+let applied: string[] = []
 
 function apply(look: Look) {
   current = look
   const root = document.documentElement
   root.dataset.fuTheme = look.theme
   root.classList.toggle('dark', look.dark)
-  for (const [name, value] of Object.entries(resolveLook(look).vars)) root.style.setProperty(`--fu-${name}`, value)
+  const vars = resolveLook(look).vars
+  // A brand adds variables that the next look may not set.
+  for (const name of applied) if (!(name in vars)) root.style.removeProperty(`--fu-${name}`)
+  applied = Object.keys(vars)
+  for (const [name, value] of Object.entries(vars)) root.style.setProperty(`--fu-${name}`, value)
   listeners.forEach((listener) => listener())
 }
 

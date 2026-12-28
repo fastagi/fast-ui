@@ -51,7 +51,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
         controls={hasControls && <ControlPanel controls={doc.controls} values={values} onChange={(key, value) => setValues((v) => ({ ...v, [key]: value }) as Values<Controls>)} />}
         reset={changed ? () => { setValues(initial); setReset((n) => n + 1) } : undefined}
       >
-        <Boundary key={instance}><div data-snapshot-example className="flex w-full justify-center">{doc.render(values, locale)}</div></Boundary>
+        <Boundary key={instance}><div data-snapshot-example className="flex w-full justify-center">{doc.render(values, locale, (patch) => setValues((v) => ({ ...v, ...patch }) as Values<Controls>))}</div></Boundary>
       </PreviewStage>
 
       <Section id="install" title="安装"><Install item={docItems(doc)} /></Section>

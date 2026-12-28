@@ -8,6 +8,8 @@ export const descriptions: Record<string, string> = {
   '/components/glass-status': 'Pair a colored indicator with a readable status.',
   '/components/glass-toolbar': 'Group related formatting actions on a single glass surface.',
   '/components/glass-progress': 'Show measurable progress with a numerical readout.',
+  '/components/agent-sprite-provider': 'Opt into sprite avatars for a product or team, with role and name overrides.',
+  '/components/agent-sprite': 'Choose from 100 vector companions and customize their expressions, size and motion.',
   '/components/agent-avatar': 'Identify agent roles with line icons, and people with circular avatars.',
   '/components/agent-card': 'See the current assignment, available capacity and requests for help together.',
   '/components/agent-picker': 'Compare availability and see why a particular agent fits the task.',

@@ -88,7 +88,9 @@ export function Snapshot({ target, title, name, settings }: Props) {
         : undefined
       const w = Math.round(crop?.width ?? width)
       const h = Math.round(crop?.height ?? height)
-      const context = [designContext(title, look, w, h, catalogPath(location.pathname), en), settings].filter(Boolean).join('\n')
+      const marks = new Set(Array.from(node.querySelectorAll('.fu-agent-custom [data-sprite]'), el => el.getAttribute('data-sprite')))
+      const avatars = marks.size ? 'AgentSprite · ' + [...marks].join(', ') : undefined
+      const context = [designContext(title, look, w, h, catalogPath(location.pathname), en), settings, avatars].filter(Boolean).join('\n')
       const [{ toBlob }] = await Promise.all([import('html-to-image'), document.fonts?.ready])
       if (current !== generation.current) return
       let blob = await toBlob(node, {

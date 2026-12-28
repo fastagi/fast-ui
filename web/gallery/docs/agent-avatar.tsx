@@ -75,6 +75,7 @@ export function Pair() {
     { name: 'kind', type: "'agent' | 'person'", default: "'agent'", description: '员工是圆角方形，人是圆形。' },
     { name: 'size', type: 'number', default: '28', description: '边长，单位 px。20 及以下为紧凑图标。' },
     { name: 'initial', type: 'string', description: '一到两个字，代替员工的图案。人默认用名字的第一个字。' },
+    { name: 'agentRole', type: 'AgentRole', description: '显式指定岗位，优先于名称推断。可用 AgentSpriteProvider 为岗位分配精灵。' },
     { name: 'symbol', type: 'LucideIcon', description: '指定岗位图标组件，可覆盖名称匹配。' },
     { name: 'src', type: 'string', description: '图片地址。加载失败会退回图案或文字。' },
   ] }],

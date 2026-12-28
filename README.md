@@ -4,8 +4,8 @@ A cross-platform UI exploration library for AI-assisted development: design foun
 themes, components, and interaction patterns with inspectable source.
 
 **Status: early Web implementation.** [web](web/README.md) holds React components for agent
-products, five composed pages, four themes with two accents, a design spec, and a local gallery. Nothing is published to
-npm and there is no public registry yet. Mobile and desktop are planned.
+products, six composed pages, four themes with two accents, a design spec, and a local gallery. Nothing is published to
+npm and there is no public registry yet. A [native macOS companion](examples/macos/SpriteDesk/README.md) is available as an example. Mobile and reusable Rust desktop components are planned.
 No performance or cross-platform compatibility claims have been verified.
 
 ## Repository map

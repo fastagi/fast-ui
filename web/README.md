@@ -3,6 +3,15 @@
 React and TypeScript components for products where people work with AI agents, styled with
 Tailwind CSS and built on Radix primitives. Public marketing pages do not live here.
 
+## Optional agent sprites
+
+Choose a sprite in the gallery at `/sprites` and assign it to a role. Theme settings
+let you edit all roles or switch back to icons. Preferences are local to the browser.
+Install `agent-sprite-provider` from the registry and wrap your layout with the
+copied `ProductAvatars` component to use the same assignments in your product.
+See [AgentSpriteProvider](components/fastui/agent-sprite-provider.tsx) for name
+overrides and per-role opt-outs. Existing AgentAvatar users need no extra assets.
+
 ## Run the gallery
 
 ```bash
@@ -148,3 +157,9 @@ keeps browser observations separate from these build checks.
 Open [the collection](http://localhost:5180/kit?collection=motion) to see them together.
 For an HTTPS production build, keep the same SITE_URL set when running
 `node scripts/check-release.mjs` to validate canonical URLs, the sitemap and registry links.
+
+## Sprite desktop
+
+[AgentSprite](http://localhost:5180/components/agent-sprite) offers 100 inline SVG companions in [nine families](http://localhost:5180/sprites). Pick a shape, expression, size and accent dot before copying JSX or saving a static SVG. Load the generated FastUI stylesheet for the illustration colors and optional animation. The eyes and dot respect reduced motion.
+
+[Desktop preview](http://localhost:5180/screens/desktop?preview=1) runs inside the browser. Choose a companion, place it on the canvas and move it by dragging or using arrow keys. Click it or press Enter to restore the window. The selection, favorites and wallpaper are local preferences. Messages and tasks are sample data. This browser preview is separate from the [native Mac companion](../examples/macos/SpriteDesk/README.md). The gallery can request a preview in the locally installed app using the fastuisprites scheme.
