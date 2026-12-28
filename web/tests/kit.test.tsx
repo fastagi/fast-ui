@@ -4,12 +4,6 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { groupedKit } from '../gallery/kit-groups'
 import { loadKit, kit, kitItem, kitSource } from '../gallery/kit-index'
 
-// jsdom does not implement SVG path measurement. Geometry is checked in a browser.
-const path = SVGElement.prototype as SVGElement & Partial<Pick<SVGPathElement, 'getTotalLength' | 'getPointAtLength'>>
-path.getTotalLength ??= () => 100
-path.getPointAtLength ??= (x) => new DOMPoint(x, 0)
-Element.prototype.scrollTo ??= () => {}
-
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 it('has one page for every kit component', () => {

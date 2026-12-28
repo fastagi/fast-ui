@@ -10,3 +10,9 @@ Element.prototype.scrollIntoView ??= () => {}
 Element.prototype.hasPointerCapture ??= () => false
 Element.prototype.releasePointerCapture ??= () => {}
 globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof IntersectionObserver
+
+// jsdom does not implement SVG path measurement. Geometry is checked in a browser.
+const path = SVGElement.prototype as SVGElement & Partial<Pick<SVGPathElement, 'getTotalLength' | 'getPointAtLength'>>
+path.getTotalLength ??= () => 100
+path.getPointAtLength ??= (x) => new DOMPoint(x, 0)
+Element.prototype.scrollTo ??= () => {}
