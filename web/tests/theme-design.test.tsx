@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
-import { defaults, designCss, normalize, resolveLook, contrast, grayOptions, swatches, scales, corners } from '../gallery/theme-design'
+import { brandLooks, defaults, designCss, normalize, resolveLook, contrast, grayOptions, swatches, scales, corners } from '../gallery/theme-design'
 import { buttonDimensions } from '../gallery/spec'
 import { restoreLook, setLook, syncLook, themes } from '../gallery/look'
 import { ThemePanel } from '../gallery/ui/theme-panel'
@@ -112,4 +112,18 @@ it('preserves the base preset and surface finish independently, including after 
   render(<ThemePanel />)
   fireEvent.click(screen.getByRole('button', { name: '重置' }))
   expect(surface()).toBe(tokens.themes.mist.light.surface)
+})
+
+it('applies each brand style as a valid, readable look', () => {
+  render(<ThemePanel />)
+  for (const { name, look } of brandLooks) {
+    expect(normalize(look)).toEqual({ ...look, material: 0 })
+    fireEvent.click(screen.getByRole('button', { name }))
+    expect(screen.getByRole('button', { name }).getAttribute('aria-pressed')).toBe('true')
+    expect(document.documentElement.style.getPropertyValue('--fu-primary')).toBe(look.accent)
+    expect(document.documentElement.classList.contains('dark')).toBe(look.dark)
+    const { colors: c } = resolveLook({ ...look, material: 0 })
+    expect(contrast(c.primary, c['on-primary'])).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(c.ink, c.surface)).toBeGreaterThanOrEqual(4.5)
+  }
 })

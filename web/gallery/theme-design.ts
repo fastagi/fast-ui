@@ -18,6 +18,20 @@ export const materials = ['实底', '柔雾', '玻璃'] as const
 export type Look = { material: number; theme: Theme; dark: boolean; accent: string; gray: number; radius: number; scale: number }
 export const defaults: Look = { material: 0, theme: 'clean', dark: false, accent: '', gray: 0, radius: 2, scale: 100 }
 
+/** Starting points drawn from public brand styles: accent, neutral, corners and mode on top of a FastUI theme. Not official themes. */
+export const brandLooks: readonly { name: string; look: Omit<Look, 'material'> }[] = [
+  { name: 'Linear', look: { theme: 'clean', dark: true, accent: '#5e6ad2', gray: 4, radius: 2, scale: 100 } },
+  { name: 'Stripe', look: { theme: 'clean', dark: false, accent: '#533afd', gray: 2, radius: 1, scale: 100 } },
+  { name: 'Vercel', look: { theme: 'swiss', dark: false, accent: '#171717', gray: 1, radius: 2, scale: 100 } },
+  { name: 'GitHub', look: { theme: 'clean', dark: false, accent: '#08872b', gray: 2, radius: 2, scale: 100 } },
+  { name: 'Notion', look: { theme: 'clean', dark: false, accent: '#5645d4', gray: 5, radius: 1, scale: 100 } },
+  { name: 'Supabase', look: { theme: 'clean', dark: true, accent: '#3ecf8e', gray: 1, radius: 2, scale: 100 } },
+  { name: 'Apple', look: { theme: 'clean', dark: false, accent: '#0066cc', gray: 1, radius: 4, scale: 100 } },
+  { name: 'Airbnb', look: { theme: 'clean', dark: false, accent: '#ff385c', gray: 1, radius: 2, scale: 105 } },
+  { name: 'Spotify', look: { theme: 'clean', dark: true, accent: '#1ed760', gray: 1, radius: 4, scale: 100 } },
+  { name: 'Claude', look: { theme: 'sand', dark: false, accent: '#cc785c', gray: 5, radius: 2, scale: 100 } },
+]
+
 export function normalize(input: Partial<Look>): Look {
   return {
     theme: typeof input?.theme === 'string' && Object.hasOwn(tokens.themes, input.theme) ? input.theme : 'clean',

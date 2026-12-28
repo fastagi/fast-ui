@@ -2,7 +2,7 @@ import { useEnglish, translate } from '../locale'
 import { Check, Moon, PanelRightClose, Pipette, RotateCcw, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { setLook, useLook } from '../look'
-import { contrast, corners, materials, designCss, grayOptions, resolveLook, scales, swatches } from '../theme-design'
+import { brandLooks, contrast, corners, materials, designCss, grayOptions, resolveLook, scales, swatches } from '../theme-design'
 import { CopyButton } from './copy'
 
 function HexInput({ color }: { color: string }) {
@@ -40,6 +40,20 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
           </button>
         )}
       </div>
+      <fieldset>
+        <legend>{en ? 'Brand styles' : '品牌风格'}</legend>
+        <div className="brand-looks">
+          {brandLooks.map(({ name, look: brand }) => {
+            const on = (Object.keys(brand) as (keyof typeof brand)[]).every((k) => look[k] === brand[k])
+            return (
+              <button type="button" key={name} aria-pressed={on} onClick={() => setLook(brand)}>
+                <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: brand.accent }} />{name}
+              </button>
+            )
+          })}
+        </div>
+        <p className="mt-2 text-xs text-[var(--fu-ink-3)]">{en ? 'Based on public brand colors. Not official themes.' : '参考公开的品牌配色，不是官方主题。'}</p>
+      </fieldset>
       <fieldset>
         <legend>{en ? 'Accent' : '主色'}</legend>
         <div className="flex items-center justify-between gap-2">
