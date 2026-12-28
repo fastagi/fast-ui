@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/fastui/button'
 import { MergeStatus, type MergeState } from '@/components/fastui/merge-status'
 import { attrs, defineDoc } from '../doc'
@@ -10,6 +10,13 @@ function Demo({ status: initial, reason, resolver, kind }: { status: MergeState;
   const [status, setStatus] = useState(initial)
   const [left, setLeft] = useState(2)
   const [merging, setMerging] = useState(false)
+  const result = useRef<HTMLDivElement>(null)
+  const requested = useRef(false)
+  useEffect(() => {
+    if (!requested.current) return
+    requested.current = false
+    if (document.activeElement === document.body) result.current?.focus()
+  }, [status, merging])
 
   useEffect(() => {
     if (status !== 'checking') return
@@ -24,14 +31,16 @@ function Demo({ status: initial, reason, resolver, kind }: { status: MergeState;
 
   return (
     <MergeStatus
+      ref={result}
+      tabIndex={-1}
       className="max-w-[520px]"
       status={status}
       reason={reason}
       meta={status === 'checking' ? `还剩 ${left} 项` : metas[status]}
       resolver={isStuck(status) && resolver ? { name: resolver, kind } : undefined}
       action={
-        status === 'mergeable' ? <Button loading={merging} onClick={() => setMerging(true)}>合并</Button>
-        : isStuck(status) ? <Button variant="secondary" onClick={() => { setLeft(2); setStatus('checking') }}>重新检查</Button>
+        status === 'mergeable' ? <Button loading={merging} onClick={() => { requested.current = true; setMerging(true) }}>合并</Button>
+        : isStuck(status) ? <Button variant="secondary" onClick={() => { requested.current = true; setLeft(2); setStatus('checking') }}>重新检查</Button>
         : undefined
       }
     />
@@ -40,6 +49,7 @@ function Demo({ status: initial, reason, resolver, kind }: { status: MergeState;
 
 export default defineDoc({
   slug: 'merge-status',
+  restartOn: ['status'],
   source: 'merge-status',
   summary: '能不能合并，一眼就知道。不能合并时，说清谁来解决。',
   controls: {

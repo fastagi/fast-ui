@@ -1,0 +1,72 @@
+'use client'
+
+import { Bot, FileCode2, GitPullRequest } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { HoverCard } from '@/components/kit/hover-card-clean'
+
+const link = 'cursor-pointer font-medium underline decoration-dotted underline-offset-4'
+
+function Preview({ icon, name, note, children, facts }: { icon: ReactNode; name: string; note: string; children: ReactNode; facts: [string, string][] }) {
+  return (
+    <div className="grid gap-2.5">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 flex-none place-items-center rounded-lg bg-current/5 [&>svg]:size-4">{icon}</span>
+        <div className="min-w-0">
+          <div className="font-medium">{name}</div>
+          <div className="text-[12px] leading-4 opacity-60">{note}</div>
+        </div>
+      </div>
+      <div className="opacity-75">{children}</div>
+      <dl className="m-0 flex gap-5 text-[12px] leading-4">
+        {facts.map(([term, value]) => (
+          <div key={term} className="flex gap-1.5"><dt className="opacity-60">{term}</dt><dd className="m-0 font-medium tabular-nums">{value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
+export function HoverCardExample() {
+  const [selected, setSelected] = useState('')
+  return (
+    <div className="w-[420px] max-w-full text-[14px] leading-7">
+      <HoverCard
+        width={288}
+        content={
+          <Preview icon={<Bot />} name="审查助手" note="空闲，3 分钟前完成任务" facts={[['本周审查', '46'], ['发现问题', '18']]}>
+            检查每个合并请求的逻辑、测试和安全风险。
+          </Preview>
+        }
+      >
+        <button type="button" className={link} onClick={() => setSelected('本周审查 46 次，发现 18 个问题。')}>审查助手</button>
+      </HoverCard>
+      {' 看完了 '}
+      <HoverCard
+        side="top"
+        align="center"
+        width={300}
+        content={
+          <Preview icon={<GitPullRequest />} name="修复重复退款" note="#482，等待合并" facts={[['文件', '6'], ['新增', '+124'], ['删除', '-38']]}>
+            给退款请求加上幂等键，重试时不再重复扣款。
+          </Preview>
+        }
+      >
+        <button type="button" className={link} onClick={() => setSelected('修复重复退款 · 6 个文件 · 等待合并')}>合并请求 #482</button>
+      </HoverCard>
+      {'，建议先给 '}
+      <HoverCard
+        align="end"
+        openDelay={200}
+        content={
+          <Preview icon={<FileCode2 />} name="refund.ts" note="src/payments，218 行" facts={[['测试覆盖', '71%'], ['最近修改', '今天']]}>
+            处理退款的创建、重试和回调。
+          </Preview>
+        }
+      >
+        <button type="button" className={link} onClick={() => setSelected('src/payments/refund.ts · 测试覆盖 71%')}>refund.ts</button>
+      </HoverCard>
+      {' 补上超时的测试，再部署到预发环境。'}
+      <p role="status" className="mt-3 min-h-7 text-[var(--fu-ink-2)]">{selected}</p>
+    </div>
+  )
+}

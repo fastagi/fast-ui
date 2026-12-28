@@ -38,7 +38,7 @@ import { Toast } from '@/components/fastui/toast'
 import { ToolActivity, type ToolCall } from '@/components/fastui/tool-activity'
 import { VersionHistory } from '@/components/fastui/version-history'
 
-/** True while a library card is on screen. */
+/** True while the user is exploring a visible card. */
 export const Playing = createContext(false)
 
 /** Walks through the frames of a preview, one duration in ms per frame, then starts over. */
@@ -51,7 +51,8 @@ function useFrames(durations: readonly number[]) {
     const timer = setTimeout(() => setFrame((frame + 1) % durations.length), wait)
     return () => clearTimeout(timer)
   }, [playing, frame, wait, durations.length])
-  return frame
+  // The longest pause usually shows the completed example, including typed text.
+  return playing ? frame : durations.indexOf(Math.max(...durations))
 }
 const even = (count: number, ms = 1400) => Array<number>(count).fill(ms)
 /** Letter by letter, then a rest. */
@@ -283,7 +284,7 @@ function LiveTooltip() {
   const f = useFrames(appearFrames)
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="h-6">{f === 1 && <span className="fu-float block rounded-[6px] bg-[var(--fu-ink)] px-2 py-1 text-xs font-medium leading-4 text-[var(--fu-bg)]">重新运行 <span className="opacity-70">R</span></span>}</span>
+      <span className="h-6">{f === 1 && <span className="fu-float block rounded-[6px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-pop)] px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--fu-ink)]">重新运行 <span className="opacity-70">R</span></span>}</span>
       <Button size="icon" variant="secondary" aria-label="重新运行" icon={<RotateCcw aria-hidden className="size-4" />} />
     </div>
   )

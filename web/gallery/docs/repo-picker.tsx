@@ -40,6 +40,7 @@ export default defineDoc({
   slug: 'repo-picker',
   source: 'repo-picker',
   summary: '选在哪个仓库里改。没权限的也列出来，当场就能申请。',
+  restartOn: ['error'],
   controls: {
     label: { type: 'text', label: '标题', default: '在哪个仓库里改' },
     canRequest: { type: 'boolean', label: '可以申请权限', default: true },
@@ -98,12 +99,29 @@ ${canRequest ? `
       title: '仓库很多',
       note: '超过 8 个会自动出现搜索框，列表在自己的区域里滚动。',
       render: () => <RepoDemo list={many} />,
-      code: `<RepoPicker
-  repos={repos}
-  value={repoId}
-  onValueChange={setRepoId}
-  onRequestAccess={requestAccess}
-/>`,
+      code: `import { useState } from 'react'
+import { RepoPicker, type RepoOption } from '@/components/fastui/repo-picker'
+
+const initial: RepoOption[] = ${JSON.stringify(many, null, 2)}
+
+export function Example() {
+  const [repos, setRepos] = useState(initial)
+  const [repoId, setRepoId] = useState<string | null>('notes')
+  function setAccess(id: string, access: RepoOption['access']) {
+    setRepos((items) => items.map((repo) => repo.id === id ? { ...repo, access } : repo))
+  }
+  return (
+    <RepoPicker
+      repos={repos}
+      value={repoId}
+      onValueChange={setRepoId}
+      onRequestAccess={(id) => {
+        setAccess(id, 'requesting')
+        setTimeout(() => setAccess(id, 'requested'), 900)
+      }}
+    />
+  )
+}`,
     },
   ],
   api: [

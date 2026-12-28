@@ -1,7 +1,7 @@
 'use client'
 
 import * as Radix from '@radix-ui/react-dialog'
-import { useRef, useState, type ReactElement, type ReactNode } from 'react'
+import { useRef, useState, type ReactElement, type ReactNode, type RefObject } from 'react'
 import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
 
@@ -16,6 +16,10 @@ export interface DialogProps {
   description: ReactNode
   /** Names the action, never 确定. */
   confirmLabel: ReactNode
+  /** Permission requests use a primary action. Destructive confirmations default to danger. */
+  confirmVariant?: 'primary' | 'danger'
+  /** Focus destination when confirming removes the initiating row. */
+  fallbackFocus?: RefObject<HTMLElement | null>
   cancelLabel?: ReactNode
   /** Return a promise to show progress. The dialog closes when it resolves and stays open when it rejects. */
   onConfirm: () => void | Promise<unknown>
@@ -26,7 +30,7 @@ export interface DialogProps {
   className?: string
 }
 
-export function Dialog({ trigger, open, onOpenChange, title, description, confirmLabel, cancelLabel = '取消', onConfirm, errorText = '没有成功，什么都没改。可以再试一次。', children, className }: DialogProps) {
+export function Dialog({ trigger, open, onOpenChange, title, description, confirmLabel, confirmVariant = 'danger', fallbackFocus, cancelLabel = '取消', onConfirm, errorText = '没有成功，什么都没改。可以再试一次。', children, className }: DialogProps) {
   const [ownOpen, setOwnOpen] = useState(false)
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -71,9 +75,10 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
               // Radix only returns focus to its own trigger.
               if (trigger) return
               event.preventDefault()
-              opener.current?.focus()
+              const target = opener.current?.isConnected ? opener.current : fallbackFocus?.current
+              target?.focus({ preventScroll: true })
             }}
-            className={cn('fu-float w-full min-w-0 max-w-[440px] rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-[var(--fu-pad)] text-[var(--fu-ink)] outline-none', className)}
+            className={cn('fu-float fu-material w-full min-w-0 max-w-[440px] rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-[var(--fu-pad)] text-[var(--fu-ink)] outline-none', className)}
           >
             <Radix.Title className="m-0 break-words text-[length:var(--fu-text-title)] font-medium leading-5">{title}</Radix.Title>
             <Radix.Description className="m-0 mt-1.5 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>
@@ -83,7 +88,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
             </div>
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => setOpen(false)}>{cancelLabel}</Button>
-              <Button variant="danger" loading={pending} onClick={confirm}>{confirmLabel}</Button>
+              <Button variant={confirmVariant} loading={pending} onClick={confirm}>{confirmLabel}</Button>
             </div>
           </Radix.Content>
         </Radix.Overlay>

@@ -1,18 +1,16 @@
-import { RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { useEnglish } from '../locale'
 import { useMemo, useState, type ReactNode } from 'react'
-import { Button } from '@/components/fastui/button'
-import { cn } from '@/lib/utils'
 import { entries, sourceOf, type Entry } from '../catalog'
 import type { ComponentDoc, Controls, Values } from '../doc'
 import { componentMarkdown } from '../pages'
-import { defaultsOf } from '../site'
+import { defaultsOf, docItems } from '../site'
 import { Boundary } from './boundary'
-import { Code, LazyCode } from './code'
+import { Code } from './code'
 import { ControlPanel } from './controls'
-import { CopyButton } from './copy'
 import { ForAI } from './for-ai'
 import { Install } from './install'
 import { Mentions } from './mentions'
+import { PreviewStage } from './preview-stage'
 import { Neighbors } from './neighbors'
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -33,78 +31,30 @@ const ordered = entries.filter((entry) => entry.doc).map((entry) => ({ href: `/c
 export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc }) {
   const initial = useMemo(() => defaultsOf(doc.controls), [doc])
   const [values, setValues] = useState(initial)
-  const [tab, setTab] = useState<'preview' | 'usage' | 'source'>('preview')
-  const [run, setRun] = useState(0)
-  const code = doc.code(values)
+  const [reset, setReset] = useState(0)
+  const restart = doc.restartOn ?? Object.keys(doc.controls)
+  const instance = JSON.stringify([entry.slug, reset, ...restart.map((key) => values[key])])
+  const locale = useEnglish() ? 'en' : 'zh-CN'
+  const code = doc.code(values, locale)
   const hasControls = Object.keys(doc.controls).length > 0
   const changed = JSON.stringify(values) !== JSON.stringify(initial)
-  const tabs = [['preview', '预览'], ['usage', '用法代码'], ['source', '组件源码']] as const
 
   return (
     <article>
-      <p className="text-[13px] text-[var(--fu-ink-3)]">{entry.module.title}</p>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-        <h1 className="text-[20px] font-medium leading-7 tracking-[-0.01em]">{entry.title}</h1>
-        <span className="text-[13px] text-[var(--fu-ink-3)]">{entry.name}</span>
-      </div>
-      <p className="mt-0.5 max-w-[46em] text-[13px] leading-5 text-[var(--fu-ink-2)]">{doc.summary}</p>
+      <PreviewStage
+        settings={entry.module.id === 'glass' ? entry.name + ' · Liquid Glass · ' + values.tone : Object.entries(doc.controls).filter(([, control]) => control.type !== 'text')
+          .map(([key]) => key + '=' + values[key]).join(' · ')}
+        title={entry.title} name={entry.name} summary={doc.summary}
+        ai={<ForAI path={`/components/${entry.slug}`} markdown={() => componentMarkdown(entry, code)} />}
+        file={`components/fastui/${doc.source}.tsx`} source={() => sourceOf(doc)} copyExample={code}
+        example={<Code code={code} file="example.tsx" className="max-h-[520px]" />}
+        controls={hasControls && <ControlPanel controls={doc.controls} values={values} onChange={(key, value) => setValues((v) => ({ ...v, [key]: value }) as Values<Controls>)} />}
+        reset={changed ? () => { setValues(initial); setReset((n) => n + 1) } : undefined}
+      >
+        <Boundary key={instance}><div data-snapshot-example className="flex w-full justify-center">{doc.render(values, locale)}</div></Boundary>
+      </PreviewStage>
 
-
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label="查看方式" className="relative flex rounded-[8px] bg-[var(--fu-track)] p-0.5">
-          <span aria-hidden className="absolute inset-y-0.5 left-0.5 w-20 rounded-[6px] bg-[var(--fu-thumb)] [box-shadow:var(--fu-shadow)] transition-transform duration-[260ms] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ transform: `translateX(${tabs.findIndex(([id]) => id === tab) * 100}%)` }} />
-          {tabs.map(([id, label], i) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls="stage"
-              tabIndex={tab === id ? 0 : -1}
-              onClick={() => setTab(id)}
-              onKeyDown={(e) => {
-                const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-                if (!step) return
-                const next = tabs[(i + step + tabs.length) % tabs.length][0]
-                setTab(next)
-                document.getElementById(`tab-${next}`)?.focus()
-              }}
-              className={cn('relative h-7 w-20 cursor-pointer rounded-[6px] text-[13px] font-medium text-[var(--fu-ink-2)] transition-colors hover:text-[var(--fu-ink)] pointer-coarse:h-11', tab === id && 'text-[var(--fu-ink)]')}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="ml-auto flex flex-wrap gap-2">
-          <Button variant="ghost" icon={<RotateCcw aria-hidden className="size-3.5" />} onClick={() => { setRun(run + 1); setTab('preview') }}>重播</Button>
-          <ForAI path={`/components/${entry.slug}`} markdown={() => componentMarkdown(entry, code)} />
-          <CopyButton size="md" variant="primary" text={tab === 'source' ? () => sourceOf(doc) : code} label={tab === 'source' ? '复制源码' : '复制代码'} />
-        </div>
-      </div>
-
-      <div id="stage" role="tabpanel" aria-labelledby={`tab-${tab}`} className={cn('mt-3 grid grid-cols-[minmax(0,1fr)] gap-3', tab !== 'source' && hasControls && 'lg:grid-cols-[minmax(0,1fr)_248px]')}>
-        {/* Kept mounted so switching tabs does not lose the preview's state. */}
-        <div hidden={tab !== 'preview'} className="min-h-[420px] rounded-[14px] bg-[var(--fu-side)] shadow-[inset_0_0_0_0.5px_var(--fu-line)] p-4 sm:p-8">
-          <div className="flex min-h-full items-center justify-center">
-            <Boundary key={`${run}-${JSON.stringify(values)}`}><div className="flex w-full justify-center">{doc.render(values)}</div></Boundary>
-          </div>
-        </div>
-        {tab === 'usage' && <Code code={code} file="example.tsx" className="h-[480px]" />}
-        {tab === 'source' && <LazyCode load={() => sourceOf(doc)} file={`components/fastui/${doc.source}.tsx`} className="h-[600px]" />}
-        {tab !== 'source' && hasControls && (
-          <aside aria-label="参数" className="rounded-[14px] bg-[var(--fu-surface)] p-4 [box-shadow:var(--fu-shadow)]">
-            <div className="mb-3 flex h-6 items-center gap-2 text-[13px] font-medium">
-              <SlidersHorizontal aria-hidden className="size-3.5" />
-              参数
-              {changed && <Button variant="ghost" size="sm" className="-mr-2 ml-auto" onClick={() => setValues(initial)}>还原</Button>}
-            </div>
-            <ControlPanel controls={doc.controls} values={values} onChange={(key, value) => setValues((v) => ({ ...v, [key]: value }) as Values<Controls>)} />
-          </aside>
-        )}
-      </div>
-
-      <Section id="install" title="安装"><Install item={doc.source} /></Section>
+      <Section id="install" title="安装"><Install item={docItems(doc)} /></Section>
 
       <div id="when" className="grid scroll-mt-6 gap-x-12 md:grid-cols-2">
         <Section id="when-yes" title="什么时候用"><Bullets items={doc.whenToUse} slug={entry.slug} /></Section>
@@ -117,7 +67,7 @@ export function ComponentPage({ entry, doc }: { entry: Entry; doc: ComponentDoc 
             {doc.examples.map((example) => (
               <div key={example.title}>
                 <h3 className="text-[13px] font-medium">{example.title}</h3>
-                {example.note && <p className="mt-0.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{example.note}</p>}
+                {example.note && <p className="mt-1.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{example.note}</p>}
                 <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
                   <div className="flex min-h-[200px] items-center justify-center rounded-[14px] bg-[var(--fu-side)] shadow-[inset_0_0_0_0.5px_var(--fu-line)] p-4 sm:p-6"><Boundary><div className="flex w-full justify-center">{example.render()}</div></Boundary></div>
                   <Code code={example.code} file="example.tsx" className="max-h-[420px]" />

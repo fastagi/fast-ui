@@ -258,3 +258,45 @@ test('away summary never hides what waits for the person', async () => {
   await setup().click(button('还有 8 件'))
   expect(screen.getAllByRole('listitem')).toHaveLength(10)
 })
+
+test('tabbing through a custom answer preserves the choice until typing, even after selecting by arrows', async () => {
+  const user = setup()
+  render(<QuestionBlock question="决定" options={[{ value: 'ready', label: '默认答案' }]}
+    defaultValue="ready" undoSeconds={0} onCommit={vi.fn()} />)
+  const preset = screen.getByRole('radio', { name: '默认答案' }) as HTMLInputElement
+  const custom = screen.getByRole('radio', { name: '自己写' }) as HTMLInputElement
+  const text = screen.getByRole('textbox')
+  preset.focus()
+  await user.tab()
+  expect(document.activeElement).toBe(text)
+  expect(preset.checked).toBe(true)
+  expect(button('就这样定').hasAttribute('disabled')).toBe(false)
+  await user.tab({ shift: true })
+  await user.keyboard('{ArrowDown}')
+  expect(custom.checked).toBe(true)
+  expect(button('就这样定').hasAttribute('disabled')).toBe(true)
+  await user.tab()
+  expect(document.activeElement).toBe(text)
+  await user.keyboard('改成按日期排序')
+  await user.tab()
+  expect(document.activeElement).toBe(button('就这样定'))
+  await user.click(preset)
+  await user.tab()
+  expect(preset.checked).toBe(true)
+  expect((text as HTMLTextAreaElement).value).toBe('改成按日期排序')
+  await user.keyboard('{End}。')
+  expect(custom.checked).toBe(true)
+  expect((text as HTMLTextAreaElement).value).toBe('改成按日期排序。')
+})
+
+test('budget forecast does not solicit a top-up when covered and discloses a remaining shortfall', () => {
+  const onCommit = vi.fn()
+  const gate = (used: number) => <BudgetGate used={used} limit={1000} topUp={50} estimate={[140, 180]} onCommit={onCommit} />
+  const view = render(gate(820))
+  expect(screen.getByText('现有预算够用')).toBeTruthy()
+  expect(screen.queryByRole('button')).toBeNull()
+  view.rerender(gate(920))
+  expect(button('追加 50 元')).toBeTruthy()
+  expect(screen.getByText('追加后最多还差 50 元')).toBeTruthy()
+  expect(onCommit).not.toHaveBeenCalled()
+})

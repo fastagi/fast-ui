@@ -1,6 +1,6 @@
 import { GitMerge } from 'lucide-react'
 import { StatusBadge, type Tone } from '@/components/fastui/status'
-import { attrs, defineDoc } from '../doc'
+import { attrs, defineDoc, jsxText } from '../doc'
 
 const tones: { tone: Tone; label: string; note: string }[] = [
   { tone: 'neutral', label: '排队中', note: '排队、暂停、离线' },
@@ -12,13 +12,11 @@ const tones: { tone: Tone; label: string; note: string }[] = [
 ]
 const toneOptions = [{ value: 'attention', label: '等你' }, { value: 'neutral', label: '中性' }, { value: 'running', label: '运行' }, { value: 'success', label: '成功' }, { value: 'warning', label: '警告' }, { value: 'danger', label: '失败' }] as const
 
-/** Plain JSX text, or a string expression when it holds characters JSX would read as code. */
-const jsxText = (value: string) => (/^[^<>{}&]+$/.test(value) ? value : `{${JSON.stringify(value)}}`)
-
 export default defineDoc({
   slug: 'status-badge',
   source: 'status',
   summary: '一眼看出这件事是在跑、做完了，还是在等你。',
+  restartOn: [],
   controls: {
     tone: { type: 'select', label: '色调', default: 'attention', options: toneOptions },
     label: { type: 'text', label: '文字', default: '等你' },

@@ -39,12 +39,12 @@ const statuses: Record<PullRequestStatus, { tone: Tone; label: string }> = {
   merged: { tone: 'success', label: '已合并' },
   closed: { tone: 'neutral', label: '已关闭' },
 }
-const icon = 'size-3 stroke-[3]'
+const icon = 'size-3 stroke-[2.5]'
 const states: Record<PullRequestStopState, { label: string; surface: string; mark: ReactNode }> = {
   pending: { label: '未开始', surface: toneSurface.neutral, mark: <StatusDot size={6} /> },
   active: { label: '进行中', surface: toneSurface.running, mark: <LoaderCircle aria-hidden className={cn(icon, 'fu-spin')} /> },
   waiting: { label: '等人处理', surface: toneSurface.attention, mark: <Clock aria-hidden className={icon} /> },
-  done: { label: '已完成', surface: 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', mark: <Check aria-hidden className={icon} /> },
+  done: { label: '已完成', surface: toneSurface.success, mark: <Check aria-hidden className={icon} /> },
   failed: { label: '未通过', surface: toneSurface.danger, mark: <X aria-hidden className={icon} /> },
   skipped: { label: '不再进行', surface: toneSurface.neutral, mark: <Minus aria-hidden className={icon} /> },
 }

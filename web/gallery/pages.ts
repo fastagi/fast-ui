@@ -1,8 +1,10 @@
+import { kitCode } from './kit'
+import { descriptions } from './descriptions'
 import { themes } from './look'
 import { entries, modules, type Entry } from './catalog'
-import { loadKit, kit, kitSource, type KitInfo } from './kit-index'
+import { loadKit, kit, kitSource, kitItem, type KitInfo } from './kit-index'
 import { screens } from './screens'
-import { exampleOf, installCommand, origin } from './site'
+import { docItems, exampleItems, exampleOf, installCommand, origin } from './site'
 import { specMarkdown } from './spec'
 
 /** Every address on the site. The built pages, sitemap, llms.txt and Markdown all come from this list. */
@@ -28,7 +30,7 @@ export function componentMarkdown(entry: Entry, code?: string) {
   return join(
     `# ${entry.name}（${entry.title}）`,
     `> ${doc.summary}`,
-    `## 安装\n\n${fence(installCommand(doc.source), 'bash')}\n\n第一次用还要在根布局导入 \`styles/fastui.css\`，见 ${origin()}/start.md。`,
+    `## 安装\n\n${fence(installCommand(docItems(doc)), 'bash')}\n\n第一次用还要在根布局导入 \`styles/fastui.css\`，见 ${origin()}/start.md。`,
     `## 什么时候用\n\n${list(doc.whenToUse)}`,
     `## 什么时候不用\n\n${list(doc.whenNot)}`,
     `## 规则\n\n${list(doc.forAgents)}`,
@@ -41,14 +43,17 @@ export function componentMarkdown(entry: Entry, code?: string) {
   )
 }
 
-export const kitMarkdown = async (doc: KitInfo) => join(
-  `# ${doc.name}（${doc.title}）`,
-  `> ${doc.summary}`,
-  '来自开源项目，MIT 协议，文件没有改动。安装时会带上许可文件，请保留。',
-  `## 安装\n\n${fence(installCommand(`${doc.slug}-clean`), 'bash')}`,
-  `## 示例\n\n${fence((await loadKit(doc.slug)).code)}`,
-  `## 源码\n\n${fence(await kitSource(doc.slug))}`,
-)
+export async function kitMarkdown(doc: KitInfo, en = false) {
+  const code = kitCode(await loadKit(doc.slug), en)
+  return join(
+    en ? `# ${doc.name}` : `# ${doc.name}（${doc.title}）`,
+    `> ${en ? descriptions['/kit/' + doc.slug] ?? doc.summary : doc.summary}`,
+    en ? 'Unmodified affectUI source. Keep the included MIT license.' : '来自开源项目，MIT 协议，文件没有改动。安装时会带上许可文件，请保留。',
+    `## ${en ? 'Install' : '安装'}\n\n${fence(installCommand(exampleItems(kitItem(doc.slug), code)), 'bash')}`,
+    `## ${en ? 'Example' : '示例'}\n\n${fence(code)}`,
+    `## ${en ? 'Source' : '源码'}\n\n${fence(await kitSource(doc.slug))}`,
+  )
+}
 
 export const registryConfig = () => `{
   "registries": {
@@ -69,7 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 export const agentRule = () => `做界面前先读 ${origin()}/llms.txt，按任务找到最合适的 FastUI 组件。
 用之前读它的 Markdown 页面（组件地址后面加 .md），照里面的规则和参数写。
 尺寸、圆角、颜色和按钮照 ${origin()}/spec.md，用 --fu-* 变量，不写死数值。
-用 shadcn 命令安装，不要凭印象重写组件，也不要编造没列出的参数。`
+用 shadcn 命令安装，不要凭印象重写组件，也不要编造没列出的参数。
+先说清使用者的任务和决定，再选择按钮层级。验证等待、失败、撤销、空内容、窄屏、键盘与减少动效。
+若附有截图和主题参数，比较实测画面与目标，逐项说明差异。`
 
 const startMarkdown = () => join(
   '# 开始使用 FastUI',
@@ -77,10 +84,11 @@ const startMarkdown = () => join(
   `## 1. 安装一个组件\n\n${fence(installCommand('task-card'), 'bash')}\n\n它依赖的组件和主题文件会一起装好。`,
   `## 2. 导入主题\n\n在根布局导入一次 \`styles/fastui.css\`，在 \`<html>\` 上选主题。\n\n${fence(layoutExample)}\n\n深色模式给 \`<html>\` 加 \`dark\` 这个 class。`,
   `## 3. 让 AI 参考\n\n把这几句放进项目的 AGENTS.md 或 CLAUDE.md：\n\n${fence(agentRule(), 'md')}`,
-  `## 4. 用短名字安装\n\n在 \`components.json\` 里加上：\n\n${fence(registryConfig(), 'json')}\n\n之后可以写 \`pnpm dlx shadcn@latest add @fastui/task-card\`，shadcn 的 MCP 也能搜到这些组件。`,
+  '## 4. 把截图给 Agent\n\n在预览区或状态样本旁点击相机，检查图片，再分别复制图片和设计信息。默认只在本地生成，外部浮层与标记为私密的字段不导出。',
+  `## 5. 用短名字安装\n\n在 \`components.json\` 里加上：\n\n${fence(registryConfig(), 'json')}\n\n之后可以写 \`pnpm dlx shadcn@latest add @fastui/task-card\`，shadcn 的 MCP 也能搜到这些组件。`,
 )
 
-export const themesNote = `// clean 清爽，mist 雾蓝，sand 暖沙
+export const themesNote = `// clean 清爽，swiss 黑白灰，mist 雾蓝，sand 暖沙
 <html data-fu-theme="mist">
 
 // 深色
@@ -88,14 +96,24 @@ export const themesNote = `// clean 清爽，mist 雾蓝，sand 暖沙
 
 // 只换主色：pine 松绿，plum 梅紫
 <html data-fu-theme="clean" data-fu-accent="pine">`
-const themesMarkdown = () => join('# 主题', '清爽是标准风格，雾蓝是它的紧凑版，暖沙是暖色版。组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
+const themesMarkdown = () => join('# 主题设计器', '选择预设后调整主色、灰阶、圆角和尺寸。复制 CSS 后放在 fastui.css 之后。', '清爽是标准风格，黑白灰强调网格与明度，雾蓝是它的紧凑版，暖沙是暖色版。组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
 
 const ready = entries.filter((entry) => entry.doc)
 
+const glassMarkdown = () => join(
+  '# FastUI 液态玻璃组件',
+  '从 @/components/fastui/glass 按需引入。样式只作用于玻璃组件，GlassBackdrop 为可选的示例背景，不需要修改网站主题。',
+  fence(installCommand('glass'), 'bash'),
+  ...ready.filter((item) => item.module.id === 'glass').map((item) => `- [${item.title} · ${item.name}](${origin()}/components/${item.slug}.md) — ${item.doc!.summary}`),
+  'Web 组件参考 [Duoasa Liquid Glass Design Spec](https://github.com/Duoasa/Liquid-Glass-Design-Spec)，保留 MIT 许可。',
+)
+
 export const pages: Page[] = [
-  { path: '/', title: 'FastUI，看得懂 agent 在做什么的 React 组件', description: `${ready.length} 个给 AI agent 产品用的 React 组件，从派单、执行、审批到验收和交付。代码复制进你的项目，可以随便改。` },
+  { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass').length} 个 Agent 组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
-  { path: '/themes', title: '主题', description: '清爽是标准风格，雾蓝和暖沙是它的两个变体，三套并排对比，浅色和深色都有。', markdown: themesMarkdown },
+  { path: '/themes', title: '主题设计器', description: '选择预设后调整主色、灰阶、圆角、尺寸、浮层材质与明暗模式，实时预览并复制 CSS。', markdown: themesMarkdown },
+  { path: '/glass', title: '液态玻璃组件', description: '可单独引入的玻璃面板、按钮、开关、分段导航、搜索框、状态标签、工具栏和进度条。', markdown: glassMarkdown },
+  { path: '/icons', title: '图标库', description: '搜索 Lucide 图标，比较导航与团队角色，调整尺寸和线宽，复制 React 用法或下载 SVG。', markdown: async () => (await import('./icons')).iconMarkdown() },
   { path: '/spec', title: '设计规范', description: '按钮、高度、圆角、间距、文字、颜色、图标和动效的统一规则，每条都有数值和变量名。', markdown: specMarkdown },
   { path: '/kit', title: '通用组件', description: `${kit.length} 个按钮、表单、弹层、日期选择这类 React 组件，MIT 协议，附中文示例，可以直接复制。` },
   ...screens.map((screen) => ({ path: `/screens/${screen.slug}`, title: `${screen.title}页面`, description: screen.summary, group: '业务页面' })),
@@ -114,7 +132,7 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}\n${under('/themes')}\n${under('/spec')}`,
+    `## 开始\n\n${under('/start')}\n${under('/themes')}\n${under('/icons')}\n${under('/glass')}\n${under('/spec')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )

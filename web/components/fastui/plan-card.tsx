@@ -77,7 +77,7 @@ export function PlanCard({ title, steps, status = 'ready', error, currency = 'å…
       <ul className="mb-5 mt-3.5">
         {steps.map((step) => (
           <li key={step.id} className="fu-in border-t border-[var(--fu-line)]">
-            <label className={cn('flex min-h-10 items-start gap-3 py-2.5 text-[length:var(--fu-text)] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
+            <label className={cn('flex min-h-10 items-start gap-3 py-2.5 pointer-coarse:min-h-11 text-[length:var(--fu-text)] leading-5', status === 'starting' ? 'cursor-default' : 'cursor-pointer')}>
               <Checkbox
                 checked={isOn(step)}
                 disabled={status === 'starting'}

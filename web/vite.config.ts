@@ -23,6 +23,17 @@ const registry: Plugin = {
 /** The names and summaries from gallery/kit, without the components themselves. */
 const kitList: Plugin = {
   name: 'fastui-kit-list',
+  configureServer(server) {
+    const refresh = (path: string) => {
+      if (!/\/gallery\/kit\/[^/]+\.tsx$/.test(path)) return
+      const index = server.moduleGraph.getModuleById('\0virtual:kit')
+      if (index) {
+        server.moduleGraph.invalidateModule(index)
+        server.ws.send({ type: 'full-reload' })
+      }
+    }
+    server.watcher.on('add', refresh).on('unlink', refresh)
+  },
   resolveId: (id) => (id === 'virtual:kit' ? '\0virtual:kit' : undefined),
   load(id) {
     if (id !== '\0virtual:kit') return
@@ -62,10 +73,22 @@ const textPages: Plugin = {
 
 export default defineConfig({
   root: fileURLToPath(new URL('./gallery', import.meta.url)),
+  base: process.env.SITE_URL ? new URL(process.env.SITE_URL).pathname.replace(/\/?$/, '/') : '/',
   plugins: [react(), tailwindcss(), registry, kitList, textPages],
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '') } },
   server: { port: 5180, strictPort: true, fs: { allow: ['..'] } },
-  build: { outDir: '../dist', emptyOutDir: true },
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+    // Coalesce shared icon modules without pulling every lazy example into the shell.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'shared-icons', test: /[/\\]lucide-react[/\\]/, minShareCount: 2, includeDependenciesRecursively: false }],
+        },
+      },
+    },
+  },
   test: {
     root: fileURLToPath(new URL('.', import.meta.url)),
     environment: 'jsdom',

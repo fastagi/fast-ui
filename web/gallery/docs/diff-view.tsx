@@ -52,6 +52,7 @@ function Demo({ long, wrap, commentable, submitLabel }: { long: boolean; wrap: b
 
 export default defineDoc({
   slug: 'diff-view',
+  restartOn: ['long'],
   source: 'diff-view',
   summary: '看清改了哪几行，觉得哪行不对，就在那一行旁边直接说。',
   controls: {
@@ -104,7 +105,13 @@ export function ChangedFiles() {
     {
       title: '没有改动',
       render: () => <DiffView patch="" />,
-      code: `<DiffView patch="" />`,
+      code: `import { DiffView } from '@/components/fastui/diff-view'
+
+export function Example() {
+  return (
+    <DiffView patch="" />
+  )
+}`,
     },
   ],
   api: [

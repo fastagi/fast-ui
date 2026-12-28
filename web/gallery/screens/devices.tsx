@@ -1,19 +1,14 @@
 import { useState } from 'react'
 import { DevicesPage, type PageAgent, type PageDevice } from '@/components/blocks/devices-page'
 import { PairDevice } from '@/components/fastui/pair-device'
-import type { ScheduleItem } from '@/components/fastui/schedule-list'
-import { navigate } from '../router'
-import type { Screen } from './index'
-import { pageState, useDemo } from './parts/demo'
+import { openScreen } from '../router'
+import { changeSchedule, pageState, useDemo } from './parts/demo'
 import { Stage } from './parts/stage'
 
-const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
-const tomorrow = (hour: number) => { const day = new Date(); day.setDate(day.getDate() + 1); day.setHours(hour, 0, 0, 0); return day }
-
-const startDevices = (): PageDevice[] => [
+const startDevices = (lastSeen: number): PageDevice[] => [
   { id: 'mbp', name: 'studio-mbp', status: 'busy', task: '正在补刷新后的测试', used: 2, capacity: 4 },
   { id: 'mini', name: 'studio-mini', status: 'online', used: 0, capacity: 4 },
-  { id: 'build', name: 'build-mac-02', status: 'stale', lastSeen: Date.now() - 6 * 60_000, affectedTasks: 1, used: 1, capacity: 4 },
+  { id: 'build', name: 'build-mac-02', status: 'stale', lastSeen, affectedTasks: 1, used: 1, capacity: 4 },
 ]
 const agents: PageAgent[] = [
   { id: 'fe', name: '前端员工', role: '改界面', status: 'waiting', task: '空内容不能提交', used: 2, capacity: 4 },
@@ -21,12 +16,6 @@ const agents: PageAgent[] = [
   { id: 'qa', name: '测试员工', role: '写测试、跑验收', status: 'working', task: '补刷新后的测试', used: 2, capacity: 4 },
   { id: 'pm', name: '产品员工', role: '理需求', status: 'waiting', task: '完成后的样子', used: 1, capacity: 4 },
 ]
-const startSchedules = (): ScheduleItem[] => [
-  { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: tomorrow(6) },
-  { id: 'deps', title: '每日依赖检查', schedule: '每天 02:00', lastResult: 'missed', nextRunAt: tomorrow(2) },
-  { id: 'branch', title: '清理旧分支', schedule: '每周五 18:00', lastResult: 'none', paused: true, pausedBy: '王磊' },
-]
-
 const code = () => Array.from(crypto.getRandomValues(new Uint32Array(6)), (n) => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n % 31]).join('').replace(/^(...)/, '$1-')
 function Pairing() {
   const [pair, setPair] = useState(() => ({ code: code(), expiresAt: Date.now() + 5 * 60_000 }))
@@ -34,24 +23,48 @@ function Pairing() {
 }
 
 function Content() {
-  const { mode, decisions } = useDemo()
-  const [devices, setDevices] = useState(startDevices)
-  const [schedules, setSchedules] = useState(startSchedules)
-  const change = (id: string, next: Partial<ScheduleItem>) => setSchedules((list) => list.map((item) => (item.id === id ? { ...item, ...next } : item)))
-  // The stuck task moves to the free device, and the silent one keeps its warning.
-  const fix = () => setDevices((list) => list.map((item) => (item.id === 'build' ? { ...item, affectedTasks: 0, used: 0 } : item.id === 'mini' ? { ...item, status: 'busy', task: '接手了每日依赖检查', used: 1 } : item)))
+  const { mode, decisions, tasks, schedules } = useDemo()
+  const [lastSeen] = useState(() => Date.now() - 6 * 60_000)
+  const [moving, setMoving] = useState(false)
+  const [problem, setProblem] = useState('')
+  const complete = schedules.some((item) => item.id === 'deps' && item.lastResult === 'succeeded')
+  const devices = startDevices(lastSeen).map((device) => {
+    if (device.id === 'build') {
+      if (complete) return { ...device, affectedTasks: 0, used: 0 }
+      if (moving) return { ...device, affectedTasks: 0, detail: '正在转交给 studio-mini' }
+      if (problem) return { ...device, detail: problem }
+    }
+    if (device.id === 'mini' && complete) return { ...device, detail: '已完成每日依赖检查，可接 4 个任务' }
+    return device
+  })
+  const fix = async () => {
+    if (moving || complete) return
+    setMoving(true)
+    setProblem('')
+    try { await changeSchedule('deps', 'run') }
+    catch { setProblem('任务未转交，重新连接后再试') }
+    finally { setMoving(false) }
+  }
   return (
     <DevicesPage
       devices={mode === 'empty' ? [] : devices}
-      agents={mode === 'empty' ? [] : agents.map((agent) => (agent.status !== 'waiting' || decisions.some((item) => item.agent === agent.name) ? agent : { ...agent, status: 'idle', task: undefined, used: 0 }))}
+      agents={mode === 'empty' ? [] : agents.map((agent) => {
+        if (agent.status !== 'waiting') return agent
+        const pending = decisions.find((item) => item.agent === agent.name)
+        return pending ? { ...agent, task: pending.task } : { ...agent, status: 'idle' as const, task: undefined, used: 0 }
+      })}
       schedules={mode === 'empty' ? [] : schedules}
       scheduleActions={{
-        onRunNow: async (id) => { await wait(1200); change(id, { lastResult: 'succeeded', lastDetail: '刚刚补跑完' }) },
-        onPause: async (id) => { await wait(400); change(id, { paused: true, pausedBy: '你' }) },
-        onResume: async (id) => { await wait(400); change(id, { paused: false, pausedBy: undefined, nextRunAt: tomorrow(18) }) },
+        onRunNow: moving ? undefined : (id) => changeSchedule(id, 'run'),
+        onPause: moving ? undefined : (id) => changeSchedule(id, 'pause'),
+        onResume: (id) => changeSchedule(id, 'resume'),
       }}
-      onFixDevice={fix}
-      onOpenAgent={() => navigate('/screens/workbench')}
+      onFixDevice={schedules.some((row) => row.id === 'deps' && row.paused) ? undefined : fix}
+      onOpenAgent={(agent) => {
+        const decision = decisions.find((item) => item.task === agent.task && item.agent === agent.name)
+        if (decision) openScreen('inbox', decision.id)
+        else openScreen('workbench', tasks.find((item) => item.title === agent.task && item.agent === agent.name)?.id)
+      }}
       renderPairing={() => <Pairing />}
       {...pageState(mode)}
     />
@@ -60,4 +73,4 @@ function Content() {
 
 const Devices = () => <Stage slug="devices" block="devices-page"><Content /></Stage>
 
-export default { slug: 'devices', title: '设备', order: 4, summary: '机器能不能干活，坏了影响谁，怎么修。', Component: Devices } satisfies Screen
+export default { Component: Devices }

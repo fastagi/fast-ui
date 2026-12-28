@@ -1,6 +1,7 @@
+import type { Locale } from './locale'
 import type { ReactNode } from 'react'
 
-export type ModuleId = 'brief' | 'run' | 'decision' | 'review' | 'ship' | 'chat' | 'fleet' | 'base'
+export type ModuleId = 'brief' | 'run' | 'decision' | 'review' | 'ship' | 'chat' | 'fleet' | 'base' | 'glass'
 
 export type Control =
   | { type: 'text'; label: string; default: string }
@@ -30,12 +31,14 @@ export interface ComponentDoc<C extends Controls = Controls> {
   summary: string
   /** Parameters people can change on the page. Every one must change both the preview and the copied code. */
   controls: C
+  /** Controls that initialize a new scenario. An empty list means all changes are live. */
+  restartOn?: readonly (keyof C & string)[]
   /** Live preview. Must be fully interactive and use local sample data only. */
-  render: (values: Values<C>) => ReactNode
+  render: (values: Values<C>, locale?: Locale) => ReactNode
   /** Complete, pasteable example including imports, matching the current values. */
-  code: (values: Values<C>) => string
+  code: (values: Values<C>, locale?: Locale) => string
   /** Still preview for the library grid, about 280px wide. Leave out when gallery/live.tsx has a moving one. */
-  thumb?: () => ReactNode
+  thumb?: (locale?: Locale) => ReactNode
   examples?: { title: string; note?: string; render: () => ReactNode; code: string }[]
   api: { component: string; props: PropRow[] }[]
   whenToUse: string[]
@@ -49,13 +52,18 @@ export function defineDoc<const C extends Controls>(doc: ComponentDoc<C>): Compo
   return doc as unknown as ComponentDoc
 }
 
+/** Use an expression for JSX syntax, entities or whitespace a parser would collapse. */
+export function jsxText(value: string) {
+  return value && value === value.trim() && !/[<>{}&\r\n]/.test(value) ? value : `{${JSON.stringify(value)}}`
+}
+
 /** Serialises props for copied code. Values equal to their default are left out. */
 export function attrs(values: Record<string, unknown>, defaults: Record<string, unknown> = {}, indent = 2): string {
   const list = Object.entries(values)
     .filter(([key, value]) => value !== undefined && value !== '' && value !== defaults[key])
     .map(([key, value]) => {
       if (value === true) return key
-      if (typeof value === 'string' && !/["\n\\{}]/.test(value)) return `${key}="${value}"`
+      if (typeof value === 'string' && !/["&<>\r\n\\{}]/.test(value)) return `${key}="${value}"`
       return `${key}={${JSON.stringify(value)}}`
     })
   if (!list.length) return ''

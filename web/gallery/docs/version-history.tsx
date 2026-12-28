@@ -86,18 +86,40 @@ export default defineDoc({
       title: '退回失败',
       note: '第一次会失败，线上版本不变，点重试就能成功。',
       render: () => <Demo currentId="v3" visible={3} fails />,
-      code: `<VersionHistory
-  versions={versions}
-  currentId="v3"
-  rollback={{ versionId: 'v2', status: 'failed', message: '部署服务没有响应，线上还是 v0.3' }}
-  onRollback={startRollback}
-/>`,
+      code: `import { useState } from 'react'
+import { VersionHistory, type VersionRollback } from '@/components/fastui/version-history'
+
+const versions = ${JSON.stringify(versions, null, 2)}
+
+export function Example() {
+  const [current, setCurrent] = useState('v3')
+  const [rollback, setRollback] = useState<VersionRollback>()
+  const [fail, setFail] = useState(true)
+  async function startRollback(versionId: string) {
+    setRollback({ versionId, status: 'running' })
+    await new Promise((resolve) => setTimeout(resolve, 1800))
+    if (fail) {
+      setFail(false)
+      setRollback({ versionId, status: 'failed' })
+    } else {
+      setCurrent(versionId)
+      setRollback({ versionId, status: 'done' })
+    }
+  }
+  return <VersionHistory versions={versions} currentId={current} visible={3} rollback={rollback} onRollback={startRollback} />
+}`,
     },
     {
       title: '只看不退',
       note: '没有权限退回的人，不传 onRollback 就行。',
       render: () => <VersionHistory versions={versions.slice(0, 3)} currentId="v3" />,
-      code: `<VersionHistory versions={versions} currentId="v3" />`,
+      code: `import { VersionHistory } from '@/components/fastui/version-history'
+
+const versions = ${JSON.stringify(versions.slice(0, 3), null, 2)}
+
+export function Example() {
+  return <VersionHistory versions={versions} currentId="v3" />
+}`,
     },
   ],
   api: [

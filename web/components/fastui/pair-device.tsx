@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, LoaderCircle, RotateCcw } from 'lucide-react'
-import { useEffect, useState, type ComponentProps } from 'react'
+import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/fastui/button'
 import { CopyMark, copyText } from '@/components/fastui/motion'
 import { toneSurface } from '@/components/fastui/status'
@@ -23,10 +23,18 @@ export interface PairDeviceProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh, className, ...props }: PairDeviceProps) {
+  const refreshButton = useRef<HTMLButtonElement>(null)
+  const refreshing = useRef(false)
+  useEffect(() => {
+    if (status === 'loading' || !refreshing.current) return
+    refreshing.current = false
+    if (document.activeElement === document.body) refreshButton.current?.focus()
+  })
   const [now, setNow] = useState(() => Date.now())
   const [copied, setCopied] = useState<{ code: string; ok: boolean }>()
   const deadline = expiresAt === undefined ? undefined : new Date(expiresAt).getTime()
-  const counting = status === 'waiting' && deadline !== undefined
+  const invalid = status === 'waiting' && (!code.trim() || (deadline !== undefined && !Number.isFinite(deadline)))
+  const counting = status === 'waiting' && !invalid && deadline !== undefined && deadline > now
 
   useEffect(() => {
     if (!counting) return
@@ -42,12 +50,16 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
     return () => clearTimeout(timer)
   }, [copied])
 
-  const left = counting ? Math.max(0, Math.ceil((deadline - now) / 1000)) : undefined
+  const left = status === 'waiting' && !invalid && deadline !== undefined ? Math.max(0, Math.ceil((deadline - now) / 1000)) : undefined
   const expired = left === 0
-  const usable = status === 'waiting' && !expired
+  const usable = status === 'waiting' && !invalid && !expired
   const result = copied?.code === code ? copied : undefined
 
   const copy = async () => {
+    if (deadline !== undefined && Date.now() >= deadline) {
+      setNow(Date.now())
+      return
+    }
     try {
       await copyText(code)
       setCopied({ code, ok: true })
@@ -72,26 +84,26 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
 
   const message =
     status === 'loading' ? '正在生成配对码'
-    : status === 'failed' ? '没拿到配对码，请再试一次'
+    : status === 'failed' || invalid ? '没拿到配对码，请再试一次'
     : expired ? '这组码过期了，换一组再试'
     : result && !result.ok ? '没复制成，请照着上面手动输入'
     : '等待设备连接'
 
   return (
     <div className={root} {...props}>
-      {status === 'failed' ? null : status === 'loading' ? (
+      {status === 'failed' || invalid ? null : status === 'loading' ? (
         <div aria-hidden className="fu-shimmer flex justify-center gap-1.5 sm:gap-2">
           {Array.from({ length: 6 }, (_, i) => <span key={i} className="h-10 w-8 min-w-0 rounded-[var(--fu-r-control)] bg-[var(--fu-fill)]" />)}
         </div>
       ) : (
         <>
-          {!expired && <span className="sr-only">配对码 {Array.from(code).join(' ')}</span>}
+          {!expired && <span data-snapshot-omit className="sr-only">配对码 {Array.from(code).join(' ')}</span>}
           <div aria-hidden className={cn('flex items-center justify-center gap-1.5 sm:gap-2', expired && 'text-[var(--fu-ink-3)] line-through')}>
             {Array.from(code).map((char, i) =>
               char === '-' || char === ' ' ? (
                 <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
               ) : (
-                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-page)] font-medium">{char}</span>
+                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-page)] font-medium"><span data-snapshot-omit>{char}</span></span>
               ),
             )}
           </div>
@@ -101,17 +113,18 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
         {(usable || status === 'loading') && <LoaderCircle aria-hidden className="fu-spin size-3.5 shrink-0" />}
         {/* The countdown stays outside the live region so it is not read out every second. */}
         <span role="status">{message}</span>
-        {usable && left !== undefined && <span suppressHydrationWarning className="tabular-nums">{left > 60 ? `${Math.ceil(left / 60)} 分钟内有效` : `还剩 ${left} 秒`}</span>}
+        {usable && left !== undefined && <span suppressHydrationWarning className="whitespace-nowrap tabular-nums">{left > 60 ? `${Math.ceil(left / 60)} 分钟内有效` : `还剩 ${left} 秒`}</span>}
       </p>
       {/* One button across states, so keyboard focus survives the code expiring. */}
       <Button
+        ref={refreshButton}
         variant={usable ? 'secondary' : 'primary'}
         className="mt-4"
         loading={status === 'loading'}
         icon={usable ? <CopyMark done={!!result?.ok} /> : <RotateCcw aria-hidden className="size-4" />}
-        onClick={usable ? copy : onRefresh}
+        onClick={usable ? copy : () => { refreshing.current = document.activeElement === refreshButton.current; onRefresh() }}
       >
-        {usable ? (result?.ok ? '已复制' : '复制配对码') : status === 'failed' ? '再试一次' : '换一组'}
+        {usable ? (result?.ok ? '已复制' : '复制配对码') : status === 'failed' || invalid ? '再试一次' : '换一组'}
       </Button>
     </div>
   )

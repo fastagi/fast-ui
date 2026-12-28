@@ -10,7 +10,7 @@ import { RunStatusBadge, type RunStatus } from '@/components/fastui/run-controls
 import { StatusDot } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
-export type StepStatus = 'pending' | 'active' | 'waiting' | 'done' | 'skipped' | 'failed'
+export type StepStatus = 'paused' | 'cancelled' | 'pending' | 'active' | 'waiting' | 'done' | 'skipped' | 'failed'
 
 export interface RunStep {
   id: string
@@ -46,24 +46,26 @@ export interface RunTimelineProps extends Omit<ComponentProps<'div'>, 'title' | 
 }
 
 const marker: Record<StepStatus, { className: string; icon: ReactNode }> = {
+  paused: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Pause aria-hidden className="size-3" /> },
+  cancelled: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <X aria-hidden className="size-3" /> },
   pending: { className: 'shadow-[inset_0_0_0_1px_var(--fu-line)]', icon: <span className="size-1 rounded-full bg-[var(--fu-ink-3)] opacity-40" /> },
   active: { className: 'bg-[var(--fu-running-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-running-dot)_45%,transparent)]', icon: <StatusDot tone="running" size={6} /> },
   waiting: { className: 'bg-[var(--fu-attention-bg)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fu-attention-dot)_60%,transparent)]', icon: <StatusDot tone="attention" size={6} className="fu-pop" /> },
-  done: { className: 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]', icon: <Check aria-hidden strokeWidth={2.5} className="fu-draw size-3" /> },
+  done: { className: 'bg-[var(--fu-success-bg)] text-[var(--fu-success-fg)]', icon: <Check aria-hidden strokeWidth={2.5} className="fu-draw size-3" /> },
   skipped: { className: 'bg-[var(--fu-neutral-bg)] text-[var(--fu-neutral-fg)]', icon: <Minus aria-hidden strokeWidth={2.5} className="size-3" /> },
   failed: { className: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]', icon: <X aria-hidden strokeWidth={2.5} className="fu-pop size-3" /> },
 }
-const words: Record<StepStatus, string> = { pending: '未开始', active: '进行中', waiting: '等你', done: '已完成', skipped: '已跳过', failed: '失败' }
+const words: Record<StepStatus, string> = { paused: '已暂停', cancelled: '已终止', pending: '未开始', active: '进行中', waiting: '等你', done: '已完成', skipped: '已跳过', failed: '失败' }
 
 function Step({ step, last }: { step: RunStep; last: boolean }) {
   const { status, durationMs } = step
   const current = status === 'active' || status === 'waiting'
-  const over = status === 'done' || status === 'skipped' || status === 'failed'
+  const over = status === 'cancelled' || status === 'done' || status === 'skipped' || status === 'failed'
   // A plain finished or untouched step is already told by its icon, so the word is only read out.
   const quiet = status === 'done' || status === 'pending'
   return (
-    <li aria-current={current ? 'step' : undefined} className={cn('relative flex gap-3', !last && 'pb-4')}>
-      {!last && <span aria-hidden className={cn('absolute bottom-[3px] left-[9.5px] top-[23px] w-px bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:transition-transform after:duration-[var(--fu-slow)] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
+    <li aria-current={current || status === 'paused' ? 'step' : undefined} className={cn('relative flex gap-3', !last && 'pb-4')}>
+      {!last && <span aria-hidden className={cn('absolute bottom-[3px] left-2.5 top-[23px] w-px bg-[var(--fu-line)] after:absolute after:inset-0 after:origin-top after:bg-[var(--fu-meter)] after:transition-transform after:duration-[var(--fu-slow)] after:ease-[var(--fu-ease)] motion-reduce:after:transition-none', !over && 'after:scale-y-0')} />}
       <span className={cn('relative grid size-5 shrink-0 place-items-center rounded-full transition-[color,background-color,box-shadow] duration-[var(--fu-base)] motion-reduce:transition-none', marker[status].className)}>{marker[status].icon}</span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2.5 text-[length:var(--fu-text)] leading-5">
@@ -71,7 +73,7 @@ function Step({ step, last }: { step: RunStep; last: boolean }) {
           <span className={cn('ml-auto shrink-0 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]', status === 'waiting' && 'text-[var(--fu-attention-fg)]', status === 'failed' && 'text-[var(--fu-danger-fg)]')}>
             <span className={quiet ? 'sr-only' : undefined}>{words[status]}</span>
             {current && step.startedAt !== undefined && <> <Elapsed since={step.startedAt} /></>}
-            {over && durationMs !== undefined && <> {formatDuration(durationMs)}</>}
+            {(over || status === 'paused') && durationMs !== undefined && <> {formatDuration(durationMs)}</>}
           </span>
         </div>
         {step.note && <div className="break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{step.note}</div>}

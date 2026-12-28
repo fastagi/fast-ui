@@ -127,7 +127,7 @@ export function MessageList({ label = '对话', jumpKey, jumpLabel = '回到最�
 
   return (
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)} {...props}>
-      <div ref={box} role="log" aria-label={label} tabIndex={0} onScroll={onScroll} className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 rounded-[var(--fu-r-control)] focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]">
+      <div ref={box} role="log" aria-label={label} tabIndex={0} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 rounded-[var(--fu-r-control)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)]">
         <div ref={content} className="flex flex-col gap-5">{children}</div>
       </div>
       {away && (

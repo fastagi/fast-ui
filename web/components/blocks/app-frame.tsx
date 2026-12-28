@@ -1,4 +1,4 @@
-import { CloudOff, RotateCw } from 'lucide-react'
+import { CloudOff, PanelLeftClose, PanelLeftOpen, RotateCw } from 'lucide-react'
 import type { ComponentProps, MouseEvent, ReactNode } from 'react'
 import { AgentAvatar } from '@/components/fastui/agent-avatar'
 import { Button } from '@/components/fastui/button'
@@ -26,6 +26,9 @@ export interface AppFrameProps extends ComponentProps<'div'> {
   brand: ReactNode
   nav: readonly FrameNavItem[]
   current: string
+  /** Optional controlled desktop rail. Mobile navigation always keeps the labels. */
+  compactNav?: boolean
+  onCompactNavChange?: (compact: boolean) => void
   /** For a client router. Without it the links navigate normally. */
   onNavigate?: (item: FrameNavItem) => void
   team?: readonly FrameTeamMember[]
@@ -34,39 +37,45 @@ export interface AppFrameProps extends ComponentProps<'div'> {
 }
 
 /** Fills its parent. Give the parent a height, usually 100dvh. */
-export function AppFrame({ brand, nav, current, onNavigate, team, offline, className, children, ...props }: AppFrameProps) {
+export function AppFrame({ brand, nav, current, compactNav = false, onCompactNavChange, onNavigate, team, offline, className, children, ...props }: AppFrameProps) {
   const go = (item: FrameNavItem) => (event: MouseEvent) => {
     if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     event.preventDefault()
     onNavigate(item)
   }
   return (
-    <div className={cn('flex h-full min-h-0 flex-col bg-[var(--fu-bg)] text-[var(--fu-ink)] md:flex-row', className)} {...props}>
-      <div className="hidden w-[208px] shrink-0 flex-col gap-1 overflow-y-auto bg-[var(--fu-side)] px-2.5 py-4 md:flex">
-        <div className="px-3 pb-3.5 text-[length:var(--fu-text)] font-medium leading-5">{brand}</div>
-        <nav aria-label="主导航" className="flex flex-col gap-px">
+    <div className={cn('fu-app-frame flex h-full min-h-0 flex-col bg-[var(--fu-nav)] text-[var(--fu-ink)] md:flex-row', className)} {...props}>
+      <div className="fu-app-rail hidden shrink-0 flex-col gap-2 overflow-y-auto md:flex" data-compact={compactNav}>
+        <div className="flex min-h-9 items-center justify-between gap-2 px-1 pb-1">
+          {!compactNav && <div className="min-w-0 truncate pl-1 text-[length:var(--fu-text)] font-medium leading-5">{brand}</div>}
+          {onCompactNavChange && <Button size="icon" variant="ghost" className={compactNav ? 'mx-auto' : 'ml-auto'}
+            aria-label={compactNav ? '展开侧栏' : '收起侧栏'} aria-expanded={!compactNav}
+            title={compactNav ? '展开侧栏' : '收起侧栏'} onClick={() => onCompactNavChange(!compactNav)}
+            icon={compactNav ? <PanelLeftOpen /> : <PanelLeftClose />} />}
+        </div>
+        <nav aria-label="主导航" className="flex flex-col gap-0.5">
           {nav.map((item) => (
-            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('flex min-h-[calc(var(--fu-h)+4px)] items-center gap-2.5 rounded-[var(--fu-r-control)] px-3 text-[length:var(--fu-text)] transition-colors motion-reduce:transition-none hover:bg-[var(--fu-fill)] pointer-coarse:min-h-11 [&_svg]:size-4', item.id === current && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
+            <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className="fu-nav-item" title={compactNav ? item.label : undefined}>
               {item.icon}
-              {item.label}
-              {!!item.count && <Count n={item.count} className="ml-auto" />}
+              <span className={compactNav ? 'sr-only' : 'truncate'}>{item.label}</span>
+              {!!item.count && <Count n={item.count} className={compactNav ? 'sr-only' : 'ml-auto'} />}
             </a>
           ))}
         </nav>
-        {!!team?.length && (
-          <section aria-label="团队" className="pt-4">
-            <h2 className="m-0 px-3 pb-1 text-[length:var(--fu-text-2)] font-normal leading-5 text-[var(--fu-ink-2)]">团队</h2>
+        {!compactNav && !!team?.length && (
+          <section aria-label="团队" className="mt-3">
+            <h2 className="m-0 px-2.5 pb-2 text-[length:var(--fu-text-2)] font-medium leading-5 text-[var(--fu-ink-3)]">团队</h2>
             {team.map((member) => (
-              <div key={member.name} className="flex min-h-8 items-center gap-2 px-3 text-[length:var(--fu-text)]">
-                <AgentAvatar name={member.name} size={20} />
+              <div key={member.name} className="flex min-h-8 items-center gap-2 px-2.5 text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]">
+                <AgentAvatar aria-hidden name={member.name} size={16} />
                 <span className="min-w-0 truncate">{member.name}</span>
-                <StatusDot tone={member.tone} label={member.status} className="ml-auto" />
+                <StatusDot tone={member.tone} label={member.status} size={6} pulse={false} className="ml-auto" />
               </div>
             ))}
           </section>
         )}
       </div>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="fu-app-page flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--fu-surface)]">
         {offline && (
           <div role="status" className="flex shrink-0 items-center gap-2 bg-[var(--fu-warning-bg)] px-4 py-2.5 text-[length:var(--fu-text)] leading-5 text-[var(--fu-warning-fg)] md:px-8">
             <CloudOff aria-hidden className="size-4 shrink-0" />
@@ -75,9 +84,9 @@ export function AppFrame({ brand, nav, current, onNavigate, team, offline, class
         )}
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
       </div>
-      <nav aria-label="主导航" className="grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--fu-line)] bg-[var(--fu-surface)] pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="主导航" className="grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--fu-line)] bg-[var(--fu-nav)] pb-[env(safe-area-inset-bottom)] md:hidden">
         {nav.map((item) => (
-          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--fu-text)] leading-[18px] text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-ink)]')}>
+          <a key={item.id} href={item.href} onClick={go(item)} aria-current={item.id === current ? 'page' : undefined} className={cn('relative flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--fu-text)] leading-[18px] text-[var(--fu-ink-2)] [&_svg]:size-5', item.id === current && 'font-medium text-[var(--fu-on-soft)]')}>
             {item.icon}
             {item.label}
             {!!item.count && <Count n={item.count} className="absolute left-1/2 top-1 ml-1.5" />}
@@ -112,8 +121,8 @@ export interface PageProps extends PageStateProps {
 export function Page({ title, action, loading, error, onRetry, className, children }: PageProps) {
   return (
     <div className={cn('mx-auto max-w-[920px] px-4 pb-12 pt-6 md:px-8 md:pt-8', className)}>
-      <div className="mb-5 flex min-h-8 items-center gap-3">
-        <h1 className="m-0 text-[length:var(--fu-text-page)] font-medium leading-7 tracking-[-0.01em]">{title}</h1>
+      <div className="mb-6 flex min-h-8 items-center gap-3">
+        <h1 className="m-0 text-[length:var(--fu-text-page)] font-medium leading-7 tracking-[-0.02em]">{title}</h1>
         {!loading && !error && action && <div className="ml-auto">{action}</div>}
       </div>
       {loading ? (

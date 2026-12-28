@@ -33,3 +33,16 @@ test.each([...docs.values()].map((doc) => [doc.slug, doc] as const))('%s renders
     render(<>{doc.render(next)}</>).unmount()
   }
 })
+
+test('editable labels survive JSX characters and markup-like values as literal text', async () => {
+  const { jsxText, attrs } = await import('../gallery/doc')
+  const literal = ' 任务 <检查> &amp; {todo} "确认"\n下一行 '
+  const expression = jsxText(literal)
+  expect(JSON.parse(expression.slice(1, -1))).toBe(literal)
+  expect(jsxText('保存')).toBe('保存')
+  expect(attrs({ label: '&amp;' })).toContain('label={"&amp;"}')
+  for (const slug of ['button', 'checkbox', 'status-badge']) {
+    const doc = docs.get(slug)!
+    expect(doc.code({ ...Object.fromEntries(Object.entries(doc.controls).map(([k, c]) => [k, c.default])), label: literal } as never)).toContain(expression)
+  }
+})

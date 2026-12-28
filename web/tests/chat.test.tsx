@@ -163,7 +163,8 @@ test('the message demo streams, stops midway and can go again', () => {
   fireEvent.keyDown(box(), { key: 'Enter' })
   act(() => { vi.advanceTimersByTime(350) })
   const reply = () => within(screen.getAllByRole('article').at(-1)!)
-  expect(reply().getByText(/找到了：完成状态/)).toBeTruthy()
+  expect(reply().getByText(/收到补充要求/)).toBeTruthy()
+  expect(reply().queryByText(/找到了：完成状态/)).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '停止回复' }))
   const partial = screen.getAllByRole('article').at(-1)!.textContent
   act(() => { vi.advanceTimersByTime(20000) })

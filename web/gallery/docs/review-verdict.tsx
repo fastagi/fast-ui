@@ -8,28 +8,31 @@ const next: Record<Verdict, string> = {
   accepted: '1 条已转为问题 #14',
   rejected: '2 条没过，已发给前端员工',
 }
-const actions: Record<Verdict, [string, string]> = {
-  passed: ['查看证据', '证据已打开'],
-  accepted: ['查看问题', '问题已打开'],
-  rejected: ['催一下', '已提醒前端员工'],
+const actions: Record<Verdict, [string, string, string[]]> = {
+  passed: ['查看证据', '收起证据', ['新建 · 列表多出一条便签', '勾选 · 已完成数量加一', '刷新 · 勾选状态保留', '键盘 · 空格可切换状态', '窄屏 · 375px 下可提交']],
+  accepted: ['查看问题', '收起问题', ['#14 · 窄屏下按钮换行，仍可操作', '前端员工将在下个版本修复并复测。']],
+  rejected: ['查看原因', '收起原因', ['刷新后丢失勾选状态', '按 Tab 无法进入自填区']],
 }
 
 function Demo({ verdict, note, label, action }: { verdict: Verdict; note: string; label: string; action: boolean }) {
-  const [done, setDone] = useState(false)
-  const [before, after] = actions[verdict]
+  const [open, setOpen] = useState(false)
+  const [before, after, details] = actions[verdict]
   return (
     <ReviewVerdict
       className="w-full max-w-[380px]"
       verdict={verdict}
       label={label || undefined}
-      next={note || next[verdict]}
-      action={action && <Button variant="secondary" disabled={done} onClick={() => setDone(true)}>{done ? after : before}</Button>}
+      next={<>{note || next[verdict]}
+        {open && <ul className="mt-2 list-disc pl-5">{details.map((item) => <li key={item}>{item}</li>)}</ul>}
+      </>}
+      action={action && <Button variant="secondary" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? after : before}</Button>}
     />
   )
 }
 
 export default defineDoc({
   slug: 'review-verdict',
+  restartOn: ['verdict', 'action'],
   source: 'review-verdict',
   summary: '一眼看到过没过，也知道接下来会发生什么。',
   controls: {
@@ -38,24 +41,24 @@ export default defineDoc({
     label: { type: 'text', label: '换个说法', default: '' },
     action: { type: 'boolean', label: '带一个按钮', default: false },
   },
-  render: (v) => <Demo key={v.verdict} {...v} />,
+  render: (v) => <Demo {...v} />,
   code: ({ verdict, note, label, action }) => `${action ? `import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
 ` : ''}import { ReviewVerdict } from '@/components/fastui/review-verdict'
 
 export function Example() {
-${action ? `  const [done, setDone] = useState(false)
-
-  function handleAction() {
-    // 换成你的跳转或请求
-    setDone(true)
-  }
+${action ? `  const [open, setOpen] = useState(false)
+  const details = ${JSON.stringify(actions[verdict][2])}
 
 ` : ''}  return (
-    <ReviewVerdict${attrs({ verdict, label, next: note || next[verdict] }, {}, 4)}${action ? `
+    <ReviewVerdict${attrs({ verdict, label, next: action ? undefined : note || next[verdict] }, {}, 4)}${action ? `
+      next={<>
+        {${JSON.stringify(note || next[verdict])}}
+        {open && <ul className="mt-2 list-disc pl-5">{details.map((item) => <li key={item}>{item}</li>)}</ul>}
+      </>}
       action={
-        <Button variant="secondary" disabled={done} onClick={handleAction}>
-          {done ? '${actions[verdict][1]}' : '${actions[verdict][0]}'}
+        <Button variant="secondary" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? '${actions[verdict][1]}' : '${actions[verdict][0]}'}
         </Button>
       }
    ` : ''} />
@@ -65,11 +68,17 @@ ${action ? `  const [done, setDone] = useState(false)
     {
       title: '三种结论',
       render: () => <div className="flex w-full flex-col gap-3">{(['passed', 'accepted', 'rejected'] as const).map((v) => <ReviewVerdict key={v} verdict={v} next={next[v]} />)}</div>,
-      code: `<div className="flex flex-col gap-3">
-  <ReviewVerdict verdict="passed" next="${next.passed}" />
-  <ReviewVerdict verdict="accepted" next="${next.accepted}" />
-  <ReviewVerdict verdict="rejected" next="${next.rejected}" />
-</div>`,
+      code: `import { ReviewVerdict } from '@/components/fastui/review-verdict'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <ReviewVerdict verdict="passed" next="${next.passed}" />
+      <ReviewVerdict verdict="accepted" next="${next.accepted}" />
+      <ReviewVerdict verdict="rejected" next="${next.rejected}" />
+    </div>
+  )
+}`,
     },
   ],
   api: [{ component: 'ReviewVerdict', props: [

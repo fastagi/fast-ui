@@ -1,7 +1,7 @@
 'use client'
 
 import { Laptop } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { CapacitySlots } from '@/components/fastui/capacity-bar'
 import { StatusBadge, type Tone } from '@/components/fastui/status'
@@ -71,6 +71,13 @@ function clock(date: Date, now: number) {
 
 export function DeviceStatus({ name, status, lastSeen, task, used, capacity, freeSlots = used !== undefined && capacity !== undefined ? capacity - used : undefined, affectedTasks = 0, detail, statusLabel, onAction, actionLabel, className, ...props }: DeviceStatusProps) {
   const state = states[status]
+  const summary = useRef<HTMLDivElement>(null)
+  const acted = useRef(false)
+  useEffect(() => {
+    if (!acted.current) return
+    acted.current = false
+    if (document.activeElement === document.body && !(onAction && state.action)) summary.current?.focus()
+  })
   const lost = status === 'stale' || status === 'offline'
   const now = useNow(15_000, lost && lastSeen !== undefined)
   const parsed = lastSeen === undefined ? undefined : new Date(lastSeen)
@@ -88,12 +95,14 @@ export function DeviceStatus({ name, status, lastSeen, task, used, capacity, fre
   }
 
   return (
-    <div className={cn('flex min-h-10 w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 px-[var(--fu-pad)] py-[var(--fu-row)] text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)]', className)} {...props}>
-      <Laptop aria-hidden className="size-5 shrink-0 text-[var(--fu-ink-2)]" />
-      <div className="min-w-0 flex-1 basis-40">
+    <div className={cn('flex min-h-10 w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-[var(--fu-pad)] py-[calc(var(--fu-row)+0.25rem)] text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)]', className)} {...props}>
+      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-fill)] text-[var(--fu-ink-2)]">
+        <Laptop className="size-5" />
+      </span>
+      <div className="min-w-0 flex-1 basis-28">
         <div className="truncate font-medium" title={name}>{name}</div>
         {/* Relative time depends on when it renders, so server and client text may differ. */}
-        <div suppressHydrationWarning className="break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{detail ?? line()}</div>
+        <div ref={summary} tabIndex={-1} suppressHydrationWarning className="mt-0.5 break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{detail ?? line()}</div>
       </div>
       {!!capacity && used !== undefined && (status === 'online' || status === 'busy') && (
         <span className="mr-2 flex shrink-0 items-center gap-2.5 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-2)]">
@@ -102,9 +111,9 @@ export function DeviceStatus({ name, status, lastSeen, task, used, capacity, fre
           <span className="sr-only">在跑 {used} 个任务，最多 {capacity} 个</span>
         </span>
       )}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex items-center gap-2">
         {state.action && onAction && (
-          <Button variant="ghost" size="sm" aria-label={`${actionLabel ?? state.action}：${name}`} onClick={onAction} className="px-2 text-[var(--fu-ink)] underline decoration-[var(--fu-ink-3)] underline-offset-4">
+          <Button variant="secondary" size="sm" aria-label={`${actionLabel ?? state.action}：${name}`} onClick={() => { acted.current = true; onAction() }} className="px-2.5">
             {actionLabel ?? state.action}
           </Button>
         )}

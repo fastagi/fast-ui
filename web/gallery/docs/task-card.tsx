@@ -22,6 +22,7 @@ export default defineDoc({
   slug: 'task-card',
   source: 'task-card',
   summary: '一眼看出这件事是什么、谁在做、要不要你管。看板和列表用同一个组件。',
+  restartOn: [],
   controls: {
     title: { type: 'text', label: '标题', default: '刷新后丢状态' },
     status: { type: 'select', label: '状态', default: 'running', options: [{ value: 'running', label: '运行中' }, { value: 'waiting', label: '等你处理' }, { value: 'queued', label: '排队中' }, { value: 'succeeded', label: '已完成' }, { value: 'failed', label: '失败' }, { value: 'paused', label: '已暂停' }, { value: 'cancelled', label: '已取消' }] },

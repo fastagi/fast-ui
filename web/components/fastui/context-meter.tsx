@@ -29,7 +29,7 @@ export function formatTokens(n: number): string {
   return `${Number((n / 1_000_000).toFixed(1))}M`
 }
 
-const fills = ['bg-[var(--fu-ink-2)]', 'bg-[var(--fu-meter)]', 'bg-[var(--fu-meter)] opacity-60', 'bg-[var(--fu-meter)] opacity-30']
+const fills = ['bg-[var(--fu-primary)]', 'bg-[var(--fu-meter)]', 'bg-[var(--fu-meter)] opacity-75', 'bg-[var(--fu-meter)] opacity-50']
 const fillAt = (i: number) => fills[Math.min(i, fills.length - 1)]
 
 export function ContextMeter({ segments, limit, compactAt, note, label = '上下文用量', className, ...props }: ContextMeterProps) {
@@ -60,7 +60,7 @@ export function ContextMeter({ segments, limit, compactAt, note, label = '上下
         className="relative mb-3.5 mt-3 flex h-1.5 gap-0.5"
       >
         {segments.map((s, i) => s.tokens > 0 && <span key={s.label} className={cn('min-w-0.5 basis-0 rounded-full transition-[flex-grow] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none', fillAt(i))} style={{ flexGrow: s.tokens }} />)}
-        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-fill)] transition-[flex-grow] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
+        {used < limit && <span className="basis-0 rounded-full bg-[var(--fu-rail)] transition-[flex-grow] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none" style={{ flexGrow: limit - used }} />}
         {threshold !== undefined && <span aria-hidden className="absolute -inset-y-1 w-px rounded-full bg-[var(--fu-ink-3)]" style={{ left: `${threshold}%` }} />}
       </div>
       {segments.length > 0 && (

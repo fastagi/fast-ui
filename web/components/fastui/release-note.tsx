@@ -36,6 +36,10 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
   const [error, setError] = useState('')
   const editor = useRef<HTMLTextAreaElement>(null)
   const editButton = useRef<HTMLButtonElement>(null)
+  const saveButton = useRef<HTMLButtonElement>(null)
+  const publishButton = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const publishing = useRef(false)
   const wasEditing = useRef(false)
   const editing = edit !== null
   const dirty = edit !== null && edit.text !== edit.base
@@ -43,9 +47,18 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
 
   useEffect(() => {
     if (editing) editor.current?.focus()
-    else if (wasEditing.current) editButton.current?.focus()
+    else if (wasEditing.current && document.activeElement === document.body) editButton.current?.focus()
     wasEditing.current = editing
   }, [editing])
+
+  useEffect(() => {
+    // A native disabled button can drop focus during an async request.
+    if (busy === 'publish') publishing.current = true
+    if (busy || document.activeElement !== document.body) return
+    if (error) (editing ? saveButton : publishButton).current?.focus()
+    else if (publishing.current && status === 'published') heading.current?.focus()
+    publishing.current = false
+  }, [busy, editing, error, status])
 
   useEffect(() => {
     onDirtyChange?.(dirty)
@@ -99,13 +112,13 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
   return (
     <Card className={cn('w-full px-[var(--fu-pad)] py-[var(--fu-pad)]', className)} {...props}>
       <div className="flex min-h-8 flex-wrap items-center gap-2">
-        <h3 className="m-0 min-w-0 text-[length:var(--fu-text-title)] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
+        <h3 tabIndex={-1} ref={heading} className="m-0 min-w-0 text-[length:var(--fu-text-title)] font-medium leading-7 [overflow-wrap:anywhere]">{version}</h3>
         <StatusBadge tone={status === 'published' ? 'success' : 'neutral'} icon={status === 'published' ? undefined : false}>{status === 'published' ? '已发布' : '草稿'}</StatusBadge>
         {meta && <span className="text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]">{meta}</span>}
         {status === 'draft' && !editing && (
           <div className="ml-auto flex gap-2">
             {onSave && <Button ref={editButton} variant="secondary" disabled={busy !== null} onClick={() => { setError(''); setEdit({ text: saved, base: saved }) }}>修改</Button>}
-            {onPublish && <Button loading={busy === 'publish'} disabled={items.length === 0} onClick={() => void attempt('publish', onPublish, '没发出去，草稿还在，可以再试一次。')}>发布</Button>}
+            {onPublish && <Button ref={publishButton} loading={busy === 'publish'} disabled={items.length === 0} onClick={() => void attempt('publish', onPublish, '没发出去，草稿还在，可以再试一次。')}>发布</Button>}
           </div>
         )}
       </div>
@@ -133,7 +146,7 @@ export function ReleaseNote({ version, status, items, meta, onSave, onPublish, o
             ) : (
               <>
                 <Button variant="secondary" disabled={busy !== null} onClick={cancel}>取消</Button>
-                <Button loading={busy === 'save'} disabled={!canSave} onClick={save}>保存</Button>
+                <Button ref={saveButton} loading={busy === 'save'} disabled={!canSave} onClick={save}>保存</Button>
               </>
             )}
           </div>

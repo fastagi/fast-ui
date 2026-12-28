@@ -28,6 +28,15 @@ for (const mode of ['light', 'dark']) {
     for (const text of ['ink', 'ink-2', 'ink-3'])
       for (const ground of ['bg', 'side', 'surface', 'fill'])
         check(`${id}/${mode} ${text} on ${ground}`, c[text], c[ground])
+    check(`${id}/${mode} navigation`, c['ink-2'], c.nav)
+    check(`${id}/${mode} section label`, c['ink-3'], c.nav)
+    for (const key of ['nav-hover', 'nav-current']) check(`${id}/${mode} ${key}`, c.ink, c[key])
+    // Code, validation messages and icons also use these colors outside badges.
+    for (const ground of ['bg', 'surface']) {
+      check(`${id}/${mode} on-soft on ${ground}`, c['on-soft'], c[ground])
+      for (const [tone, v] of Object.entries(tones[mode]))
+        check(`${id}/${mode} ${tone} on ${ground}`, v.fg, c[ground])
+    }
     check(`${id}/${mode} on-primary`, c['on-primary'], c.primary)
     check(`${id}/${mode} on-soft`, c['on-soft'], c.soft)
   }

@@ -12,6 +12,7 @@ export default defineDoc({
   slug: 'question-block',
   source: 'question-block',
   summary: '需求没写清时，agent 给出几个选项。你选一个，或者自己写。',
+  restartOn: ['question', 'recommend', 'allowCustom'],
   controls: {
     question: { type: 'text', label: '问题', default: '完成的事项，怎么显示？' },
     recommend: { type: 'boolean', label: '先选好建议的答案', default: true },
@@ -82,6 +83,6 @@ export function Example() {
   ],
   whenToUse: ['需求有几种合理做法，agent 不该自己猜', '答案会影响接下来怎么做'],
   whenNot: ['只有同意和拒绝，用 DecisionCard', '要连续填很多内容，用表单'],
-  keyboard: [{ keys: '↑ / ↓', action: '换选项' }, { keys: 'Tab', action: '走到输入框和提交按钮' }, { keys: 'Enter', action: '在选项上直接提交。输入框里是换行' }],
+  keyboard: [{ keys: '↑ / ↓', action: '换选项' }, { keys: 'Tab', action: '从单选组进入自填框，再到提交。只移动焦点时保留原答案。' }, { keys: 'Enter', action: '在选项上直接提交。输入框里是换行' }],
   forAgents: ['一个 QuestionBlock 只问一个问题', '选项给 2 到 4 个，写清各自的结果', '用 answer.value 判断选了哪项，没有 value 就把 answer.text 当成用户原话', '没有把握时不要传 defaultValue', '换成另一个问题时用 key={id}'],
 })

@@ -8,6 +8,11 @@ const at = (days: number, hour: number) => {
   date.setHours(hour, 0, 0, 0)
   return date
 }
+function nextWeekday(day: number, hour: number) {
+  const now = new Date()
+  const days = (day - now.getDay() + 7) % 7
+  return at(days || (now.getHours() < hour ? 0 : 7), hour)
+}
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 interface DemoProps { result: ScheduleResult; title: string; canPause: boolean; loading: boolean }
@@ -15,14 +20,14 @@ interface DemoProps { result: ScheduleResult; title: string; canPause: boolean; 
 function ScheduleDemo({ result, title, canPause, loading }: DemoProps) {
   const [items, setItems] = useState<ScheduleItem[]>(() => [
     { id: 'deps', title, schedule: '每天 02:00', lastResult: result, lastDetail: result === 'missed' ? '上次因设备离线没跑' : undefined, nextRunAt: at(1, 2) },
-    { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: at(3, 6) },
-    { id: 'branches', title: '清理旧分支', schedule: '每周五 20:00', lastResult: 'succeeded', nextRunAt: at(5, 20), paused: true, pausedBy: '王磊' },
+    { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: nextWeekday(1, 6) },
+    { id: 'branches', title: '清理旧分支', schedule: '每周五 20:00', lastResult: 'succeeded', nextRunAt: nextWeekday(5, 20), paused: true, pausedBy: '王磊' },
   ])
   const patch = (id: string, next: Partial<ScheduleItem>) => setItems((list) => list.map((item) => (item.id === id ? { ...item, ...next } : item)))
   return (
     <ScheduleList
       className="max-w-[720px]"
-      items={items}
+      items={items.map((item) => item.id === 'deps' ? { ...item, title } : item)}
       loading={loading}
       onRunNow={async (id) => {
         await wait(500)
@@ -38,6 +43,7 @@ function ScheduleDemo({ result, title, canPause, loading }: DemoProps) {
 
 export default defineDoc({
   slug: 'schedule-list',
+  restartOn: ['result'],
   source: 'schedule-list',
   summary: '定时任务上次跑得怎么样，下次什么时候跑。漏跑的可以马上补。',
   controls: {
@@ -54,6 +60,14 @@ const tomorrow = new Date()
 tomorrow.setDate(tomorrow.getDate() + 1)
 tomorrow.setHours(2, 0, 0, 0)
 
+function nextWeekday(day: number, hour: number) {
+  const date = new Date()
+  const days = (day - date.getDay() + 7) % 7
+  date.setDate(date.getDate() + (days || (date.getHours() < hour ? 0 : 7)))
+  date.setHours(hour, 0, 0, 0)
+  return date
+}
+
 const initialItems: ScheduleItem[] = [
   {
     id: 'deps',
@@ -63,12 +77,13 @@ const initialItems: ScheduleItem[] = [
     lastDetail: '上次因设备离线没跑',` : ''}
     nextRunAt: tomorrow,
   },
-  { id: 'branches', title: '清理旧分支', schedule: '每周五 20:00', lastResult: 'succeeded', paused: true, pausedBy: '王磊' },
+  { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: nextWeekday(1, 6) },
+  { id: 'branches', title: '清理旧分支', schedule: '每周五 20:00', lastResult: 'succeeded', paused: true, pausedBy: '王磊', nextRunAt: nextWeekday(5, 20) },
 ]
 
 // 换成你的接口，返回 Promise 时按钮会显示处理中
-async function startRun(id: string) {
-  console.log('补跑', id)
+async function startRun() {
+  await new Promise((resolve) => setTimeout(resolve, 500))
 }
 
 export function Example() {
@@ -79,8 +94,10 @@ export function Example() {
   }
 
   async function runNow(id: string) {
-    await startRun(id)
-    update(id, { lastResult: 'running', lastDetail: undefined })
+    await startRun()
+    update(id, { lastResult: 'running', lastDetail: '正在补跑' })
+    await new Promise((resolve) => setTimeout(resolve, 1800))
+    update(id, { lastResult: 'succeeded', lastDetail: '刚刚补跑完，用了 2 秒' })
   }
 
   return (

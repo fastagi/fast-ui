@@ -1,117 +1,373 @@
 /* Shared type and motion. Appended to fastui.css by scripts/build-tokens.mjs. */
 :root {
-  --fu-sans: 'Inter Variable', Inter, 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
-  --fu-mono: 'Geist Mono Variable', 'Geist Mono', 'Noto Sans SC Variable', 'PingFang SC', ui-monospace, monospace;
+  --fu-sans: 'Inter Variable', Inter, 'PingFang SC', 'Noto Sans SC Variable', 'Noto Sans SC', system-ui, sans-serif;
+  --fu-mono: 'Geist Mono Variable', 'Geist Mono', 'PingFang SC', 'Noto Sans SC Variable', ui-monospace, monospace;
   --fu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fu-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-  /* A press or a turning arrow, a changed state, a filling bar. */
-  --fu-fast: 140ms;
-  --fu-base: 240ms;
-  --fu-slow: 600ms;
+  /* Geometry uses CSS pixels. SVG strokes use the icon viewBox. */
+  --fu-stroke: 1px;
+  --fu-ring: 2px;
+  --fu-ring-gap: 2px;
+  --fu-touch: 44px;
+  --fu-button-gap: 6px;
+  --fu-icon-sm: 14px;
+  --fu-icon-md: 16px;
+  --fu-icon-stroke: 1.75;
+  --fu-fast: 120ms;
+  --fu-base: 200ms;
+  --fu-slow: 420ms;
 }
-:root, [data-fu-theme='clean'] {
-  /* Hairline shadows instead of borders: a control, a card, either on hover, the chosen one, anything that floats, and the main button's lit top edge. */
-  --fu-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --fu-shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.07), 0 1px 1px -0.5px rgb(0 0 0 / 0.06), 0 3px 6px -3px rgb(0 0 0 / 0.05), 0 10px 20px -12px rgb(0 0 0 / 0.07);
-  --fu-shadow-hover: 0 0 0 0.5px rgb(0 0 0 / 0.13), 0 1px 1px -1px rgb(0 0 0 / 0.12), 0 1px 3px 0 rgb(0 0 0 / 0.07);
-  --fu-shadow-on: 0 0 0 1px rgb(0 0 0 / 0.42), 0 0 0 4px rgb(0 0 0 / 0.045);
-  --fu-shadow-pop: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 4px 10px -4px rgb(0 0 0 / 0.08), 0 16px 36px -10px rgb(0 0 0 / 0.18);
-  --fu-shadow-main: inset 0 0.5px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(0 0 0 / 0.18);
-  --fu-focus: rgb(0 96 226 / 0.7);
+/* The same navigation treatment is used in the docs and the exported app frame. */
+:where([data-fu-theme]) {
+  font-family: var(--fu-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.dark, .dark[data-fu-theme='clean'], .dark [data-fu-theme='clean'] {
-  --fu-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --fu-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.1), inset 0 0.5px 0 rgb(255 255 255 / 0.06), 0 4px 12px -4px rgb(0 0 0 / 0.5);
-  --fu-shadow-hover: 0 0 0 0.5px rgb(255 255 255 / 0.2), 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --fu-shadow-on: 0 0 0 1px rgb(255 255 255 / 0.5), 0 0 0 4px rgb(255 255 255 / 0.07);
-  --fu-shadow-pop: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 12px 32px -8px rgb(0 0 0 / 0.6);
-  --fu-shadow-main: 0 1px 2px rgb(0 0 0 / 0.4);
-  --fu-focus: rgb(77 141 255 / 0.8);
+:where([data-fu-theme] svg.lucide[stroke-width="2"]) { stroke-width: var(--fu-icon-stroke); }
+.fu-nav-item {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--fu-h) + 2px);
+  gap: 10px;
+  padding-inline: 10px;
+  border-radius: min(9px, var(--fu-r-control));
+  color: var(--fu-ink-2);
+  font-size: clamp(13px, var(--fu-text), 14px);
+  line-height: 20px;
+  text-decoration: none;
+  transition: color var(--fu-fast), background-color var(--fu-fast);
 }
+.fu-nav-item > svg { width: 16px; height: 16px; flex: none; color: var(--fu-ink-3); }
+.fu-nav-item:is(:hover, [data-fu-preview=hover]) { background-color: var(--fu-nav-hover); color: var(--fu-ink); }
+.fu-nav-item[aria-current=page] { background-color: var(--fu-nav-current); color: var(--fu-ink); font-weight: 500; }
+.fu-nav-item[aria-current=page] > svg { color: var(--fu-focus); }
+.fu-nav-item:is(:active, [data-fu-preview=down]) { background-color: var(--fu-nav-current); color: var(--fu-ink); }
+.fu-nav-item:is(:disabled, [aria-disabled=true]) { color: var(--fu-ink-3); background: transparent; opacity: .6; cursor: not-allowed; }
+.fu-nav-item:is(:focus-visible, [data-fu-preview=focus]) { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: -2px; }
+@media (pointer: coarse) { .fu-nav-item { min-height: 44px; } }
 
-/* Mist: solid lines, no depth. Only things that float get a shadow. */
+/* Keep edges local to each theme, including nested previews. */
+:root, [data-fu-theme] {
+  --fu-h-sm: calc(var(--fu-h) - 4px);
+  --fu-h-field: calc(var(--fu-h) + 4px);
+  --fu-px-sm: calc(var(--fu-px) - 2px);
+  --fu-edge: color-mix(in srgb, var(--fu-ink) 11%, transparent);
+  --fu-edge-hover: color-mix(in srgb, var(--fu-ink) 18%, transparent);
+  --fu-shade: rgb(23 24 38 / 0.055);
+  --fu-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-edge), 0 1px 2px var(--fu-shade);
+  --fu-shadow-card: 0 0 0 var(--fu-stroke) var(--fu-line), 0 1px 2px var(--fu-shade), 0 6px 16px -10px var(--fu-shade);
+  --fu-shadow-hover: inset 0 0 0 var(--fu-stroke) var(--fu-edge-hover), 0 2px 4px -1px var(--fu-shade);
+  --fu-shadow-card-hover: 0 0 0 var(--fu-stroke) var(--fu-edge-hover), 0 3px 8px -2px var(--fu-shade);
+  --fu-shadow-on: 0 0 0 1px color-mix(in srgb, var(--fu-focus) 75%, var(--fu-surface)), 0 0 0 3px color-mix(in srgb, var(--fu-focus) 6%, transparent);
+  --fu-shadow-pop: 0 0 0 var(--fu-stroke) var(--fu-edge), 0 4px 8px -3px var(--fu-shade), 0 12px 32px -5px color-mix(in srgb, var(--fu-shade) 85%, rgb(0 0 0 / 0.32));
+  --fu-shadow-main: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 var(--fu-stroke) rgb(0 0 0 / 0.1), 0 1px 2px var(--fu-shade);
+  --fu-focus: var(--fu-primary);
+  --fu-primary-hover: color-mix(in srgb, var(--fu-primary) 91%, light-dark(black, white));
+  --fu-primary-pressed: color-mix(in srgb, var(--fu-primary) 82%, light-dark(black, white));
+  --fu-soft-hover: color-mix(in srgb, var(--fu-soft) 95%, var(--fu-on-soft));
+  --fu-soft-pressed: color-mix(in srgb, var(--fu-soft) 90%, var(--fu-on-soft));
+  --fu-danger-hover: color-mix(in srgb, var(--fu-danger-bg) 95%, var(--fu-danger-fg));
+  --fu-danger-pressed: color-mix(in srgb, var(--fu-danger-bg) 90%, var(--fu-danger-fg));
+  --fu-scale: 1;
+  --fu-field-edge: color-mix(in srgb, var(--fu-ink) 19%, var(--fu-surface));
+  --fu-field: inset 0 0 0 var(--fu-stroke) var(--fu-field-edge);
+  --fu-field-hover: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-ink) 40%, var(--fu-surface));
+  --fu-field-error: inset 0 0 0 var(--fu-stroke) var(--fu-danger-fg);
+  --fu-selected: color-mix(in srgb, var(--fu-soft) 55%, var(--fu-surface));
+  --fu-rail: color-mix(in srgb, var(--fu-ink) 10%, var(--fu-surface));
+  --fu-knob: 0 0 0 2px var(--fu-focus), 0 2px 4px 1px var(--fu-shade);
+}
+.dark, .dark [data-fu-theme] {
+  --fu-shade: rgb(0 0 0 / 0.24);
+  --fu-shadow-main: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 1px 2px var(--fu-shade);
+}
+[data-fu-theme='swiss'] {
+  --fu-edge: color-mix(in srgb, var(--fu-ink) 10%, transparent);
+  --fu-edge-hover: color-mix(in srgb, var(--fu-ink) 21%, transparent);
+  --fu-shade: color-mix(in srgb, var(--fu-ink) 4%, transparent);
+  --fu-shadow-on: inset 0 0 0 1px color-mix(in srgb, var(--fu-focus) 38%, var(--fu-surface));
+  --fu-shadow-main: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px var(--fu-shade);
+}
+[data-fu-theme='swiss'] .fu-button[data-fu-variant=primary] {
+  --fu-btn-hover-edge: var(--fu-shadow-main), 0 2px 4px -2px var(--fu-edge-hover);
+}
 [data-fu-theme='mist'] {
-  --fu-shadow: 0 0 0 1px #b9c8d7;
-  --fu-shadow-card: 0 0 0 1px var(--fu-line);
-  --fu-shadow-hover: 0 0 0 1px #7f98b1;
-  --fu-shadow-on: 0 0 0 1.5px var(--fu-primary);
-  --fu-shadow-pop: 0 0 0 1px #b9c8d7, 0 8px 20px -6px rgb(20 45 75 / 0.22);
-  --fu-shadow-main: none;
+  --fu-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-edge);
+  --fu-shadow-card: 0 0 0 var(--fu-stroke) var(--fu-line);
+  --fu-shadow-card-hover: 0 0 0 var(--fu-stroke) var(--fu-edge-hover);
+  --fu-shadow-hover: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-primary) 45%, var(--fu-line));
 }
-.dark[data-fu-theme='mist'], .dark [data-fu-theme='mist'] {
-  --fu-shadow: 0 0 0 1px #45586b;
-  --fu-shadow-card: 0 0 0 1px var(--fu-line);
-  --fu-shadow-hover: 0 0 0 1px #7089a1;
-  --fu-shadow-on: 0 0 0 1.5px var(--fu-primary);
-  --fu-shadow-pop: 0 0 0 1px #45586b, 0 12px 28px -8px rgb(0 0 0 / 0.6);
-  --fu-shadow-main: none;
-}
-/* Sand: no lines, wide soft warm shadows. */
 [data-fu-theme='sand'] {
-  --fu-shadow: 0 0 0 1px rgb(90 70 45 / 0.09), 0 1px 3px rgb(90 70 45 / 0.07);
-  --fu-shadow-card: 0 1px 2px rgb(90 70 45 / 0.05), 0 6px 20px -6px rgb(90 70 45 / 0.13);
-  --fu-shadow-hover: 0 0 0 1px rgb(90 70 45 / 0.16), 0 4px 12px -2px rgb(90 70 45 / 0.12);
-  --fu-shadow-on: 0 0 0 1.5px var(--fu-primary), 0 0 0 5px rgb(90 70 45 / 0.08);
-  --fu-shadow-pop: 0 2px 8px rgb(90 70 45 / 0.08), 0 20px 48px -10px rgb(90 70 45 / 0.26);
-  --fu-shadow-main: 0 2px 6px -1px rgb(90 70 45 / 0.3);
+  --fu-shadow-card: 0 0 0 var(--fu-stroke) var(--fu-line), 0 2px 4px -2px var(--fu-shade), 0 10px 24px -8px var(--fu-shade);
+  --fu-shadow-card-hover: 0 0 0 var(--fu-stroke) var(--fu-edge-hover), 0 4px 10px -2px var(--fu-shade);
 }
-.dark[data-fu-theme='sand'], .dark [data-fu-theme='sand'] {
-  --fu-shadow: 0 0 0 1px rgb(255 235 205 / 0.12);
-  --fu-shadow-card: inset 0 1px 0 rgb(255 235 205 / 0.05), 0 8px 24px -8px rgb(0 0 0 / 0.5);
-  --fu-shadow-hover: 0 0 0 1px rgb(255 235 205 / 0.22);
-  --fu-shadow-on: 0 0 0 1.5px var(--fu-primary), 0 0 0 5px rgb(255 235 205 / 0.08);
-  --fu-shadow-pop: 0 0 0 1px rgb(255 235 205 / 0.1), 0 20px 48px -10px rgb(0 0 0 / 0.65);
-  --fu-shadow-main: none;
+[data-fu-theme='sand']:not(.dark):not(.dark *) {
+  --fu-shade: rgb(83 48 28 / 0.09);
 }
 
 /* The row behind tabs, the chosen tab on it, and the shade behind a dialog. In the dark the chosen tab is the lighter one. */
 :root, [data-fu-theme] {
-  --fu-track: var(--fu-soft);
+  --fu-track: var(--fu-fill);
   --fu-thumb: var(--fu-surface);
   --fu-veil: rgb(0 0 0 / 0.16);
 }
 .dark, .dark [data-fu-theme] {
   --fu-track: var(--fu-fill);
-  --fu-thumb: color-mix(in srgb, var(--fu-ink) 16%, var(--fu-fill));
+  --fu-thumb: color-mix(in srgb, var(--fu-ink) 10%, var(--fu-fill));
   --fu-veil: rgb(0 0 0 / 0.55);
 }
 
-/* Kit components take the main color of the theme, and the readable gray and status text colors, which are darker than their own. */
+/* Only use the Kit’s public theme variables. Rebind inside nested themes and portals. */
 :root, [data-fu-theme], .dark {
+  --aui-font: var(--fu-sans);
+  --aui-font-mono: var(--fu-mono);
+  --aui-ease: var(--fu-ease);
+  --aui-ink: var(--fu-ink);
+  --aui-surface: var(--fu-surface);
+  --aui-overlay: var(--fu-surface);
+  --aui-subtle: var(--fu-fill);
+  --aui-focus: var(--fu-focus);
+  --aui-border: var(--fu-edge);
+  --aui-border-strong: var(--fu-field-edge);
+  --aui-shadow-card: var(--fu-shadow-card);
+  --aui-shadow-popover: var(--fu-shadow-pop);
+  --aui-blue: var(--fu-running-dot);
+  --aui-green: var(--fu-success-dot);
+  --aui-amber: var(--fu-attention-dot);
+  --aui-orange: var(--fu-warning-dot);
+  --aui-red: var(--fu-danger-dot);
+  --aui-info-soft: var(--fu-running-bg);
+  --aui-warning-soft: var(--fu-warning-bg);
+  --aui-success-soft: var(--fu-success-bg);
+  --aui-danger-soft: var(--fu-danger-bg);
   --aui-muted: var(--fu-ink-2);
   --aui-placeholder: var(--fu-ink-3);
   --aui-info: var(--fu-running-fg);
   --aui-success: var(--fu-success-fg);
   --aui-warning: var(--fu-warning-fg);
   --aui-danger: var(--fu-danger-fg);
-  --aui-radius-sm: calc(var(--fu-r-control) - 2px);
+  --aui-radius-sm: max(0px, calc(var(--fu-r-control) - 2px));
   --aui-radius: var(--fu-r-control);
   --aui-radius-lg: var(--fu-r-card);
   --aui-primary: var(--fu-primary);
   --aui-on-primary: var(--fu-on-primary);
 }
 
+/* Match the kit controls to the same neutral surfaces and accent. */
+:root .ui-pgnc {
+  --ui-pgnc-text: var(--fu-ink-2);
+  --ui-pgnc-shadow: var(--fu-shadow);
+  --ui-pgnc-shadow-hover: var(--fu-shadow-hover);
+  --ui-pgnc-active: var(--fu-soft);
+  --ui-pgnc-wash: var(--fu-fill);
+}
+:root .ui-pgnc__num[aria-current=page] { color: var(--fu-on-soft); }
+:root .ui-buttonc, :root .ui-icbc {
+  --ui-btnc-shadow: var(--fu-shadow);
+  --ui-btnc-shadow-hover: var(--fu-shadow-hover);
+  --ui-icbc-shadow: var(--fu-shadow);
+  --ui-icbc-shadow-hover: var(--fu-shadow-hover);
+}
+
+/* Component-specific theme hooks for Kit surfaces that have their own palette. */
+:root .ui-estc {
+  --ui-estc-icon: var(--fu-on-soft);
+  --ui-estc-tile: var(--fu-soft);
+  --ui-estc-text: var(--fu-ink-2);
+}
+:root .ui-tipc {
+  --ui-tipc-bg: var(--fu-surface);
+  --ui-tipc-ink: var(--fu-ink);
+  --ui-tipc-muted: var(--fu-ink-2);
+  --ui-tipc-shadow: var(--fu-shadow-pop);
+}
+:root .ui-avtc {
+  --ui-avtc-fg-l: 29%;
+  --ui-avtc-text: var(--fu-ink-2);
+}
+:root .dark .ui-avtc, :root.dark .ui-avtc { --ui-avtc-fg-l: 80%; }
+:root .ui-codec {
+  --ui-codec-bg: var(--fu-bg);
+  --ui-codec-com: var(--fu-ink-3);
+  --ui-codec-key: var(--fu-ink);
+  --ui-codec-kw: var(--fu-on-soft);
+  --ui-codec-str: var(--fu-success-fg);
+  --ui-codec-num: var(--fu-warning-fg);
+  --ui-codec-lit: var(--fu-warning-fg);
+  --ui-codec-fn: var(--fu-running-fg);
+  --ui-codec-var: var(--fu-running-fg);
+  --ui-codec-mark: var(--fu-selected);
+  --ui-codec-mark-edge: var(--fu-primary);
+}
+:root .ui-tclc, :root .ui-tclc-group {
+  --ui-tclc-card: var(--fu-surface);
+  --ui-tclc-code: var(--fu-bg);
+  --ui-tclc-shadow: var(--fu-shadow-card);
+  --ui-tclc-key: var(--fu-ink);
+  --ui-tclc-str: var(--fu-success-fg);
+  --ui-tclc-lit: var(--fu-on-soft);
+  --ui-tclc-red: var(--fu-danger-fg);
+  --ui-tclc-accent: var(--fu-running-fg);
+}
+
+/* Action hierarchy and interaction states. The spec pins these same states on inert samples. */
+.fu-button {
+  --fu-btn-bg: var(--fu-surface);
+  --fu-btn-fg: var(--fu-ink);
+  --fu-btn-edge: var(--fu-shadow);
+  --fu-btn-hover: var(--fu-bg);
+  --fu-btn-hover-edge: var(--fu-shadow-hover);
+  --fu-btn-down: var(--fu-fill);
+  --fu-btn-down-edge: inset 0 0 0 var(--fu-stroke) var(--fu-edge-hover), inset 0 1px 2px var(--fu-shade);
+}
+.fu-button[data-fu-variant=primary] {
+  --fu-btn-bg: var(--fu-primary);
+  --fu-btn-fg: var(--fu-on-primary);
+  --fu-btn-edge: var(--fu-shadow-main);
+  --fu-btn-hover: var(--fu-primary-hover);
+  --fu-btn-hover-edge: var(--fu-shadow-main), 0 2px 6px -2px color-mix(in srgb, var(--fu-primary) 24%, transparent);
+  --fu-btn-down: var(--fu-primary-pressed);
+  --fu-btn-down-edge: inset 0 2px 3px rgb(0 0 0 / 0.14);
+}
+.fu-button:is([data-fu-variant=soft], [data-fu-variant=danger]) {
+  --fu-btn-bg: var(--fu-soft);
+  --fu-btn-fg: var(--fu-on-soft);
+  --fu-btn-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 10%, transparent);
+  --fu-btn-hover: var(--fu-soft-hover);
+  --fu-btn-hover-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 18%, transparent);
+  --fu-btn-down: var(--fu-soft-pressed);
+  --fu-btn-down-edge: var(--fu-btn-hover-edge), inset 0 1px 2px var(--fu-shade);
+}
+.fu-button[data-fu-variant=danger] {
+  --fu-btn-hover: var(--fu-danger-hover);
+  --fu-btn-down: var(--fu-danger-pressed);
+  --fu-btn-bg: var(--fu-danger-bg);
+  --fu-btn-fg: var(--fu-danger-fg);
+}
+.fu-button[data-fu-variant=ghost] {
+  --fu-btn-bg: transparent;
+  --fu-btn-fg: var(--fu-ink-2);
+  --fu-btn-hover: var(--fu-fill);
+  --fu-btn-down: var(--fu-nav-current);
+  --fu-btn-edge: none;
+  --fu-btn-hover-edge: none;
+  --fu-btn-down-edge: none;
+}
+.fu-button:is([aria-pressed=true], [aria-expanded=true]):is([data-fu-variant=ghost], [data-fu-variant=secondary]) {
+  --fu-btn-bg: var(--fu-soft);
+  --fu-btn-fg: var(--fu-on-soft);
+  --fu-btn-hover: var(--fu-soft-hover);
+  --fu-btn-down: var(--fu-soft-pressed);
+  --fu-btn-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-focus) 24%, transparent);
+}
+.fu-button[data-fu-variant]:not(:disabled, [aria-disabled=true], [aria-busy=true]):is(:hover, [data-fu-preview=hover]) {
+  --fu-btn-bg: var(--fu-btn-hover);
+  --fu-btn-edge: var(--fu-btn-hover-edge);
+}
+.fu-button[data-fu-variant]:not(:disabled, [aria-disabled=true], [aria-busy=true]):is(:active, [data-fu-preview=down]) {
+  --fu-btn-bg: var(--fu-btn-down);
+  --fu-btn-edge: var(--fu-btn-down-edge);
+  transition-duration: 0s;
+}
+.fu-button[data-fu-variant]:is(:disabled, [aria-disabled=true]):not([aria-busy=true]) {
+  --fu-btn-bg: var(--fu-fill);
+  --fu-btn-fg: var(--fu-ink-3);
+  --fu-btn-edge: none;
+}
+
+/* Icons and loading indicators share a box. A press never resizes the button. */
+.fu-button { --fu-button-icon: var(--fu-icon-md); }
+.fu-button[data-fu-size=sm] { --fu-button-icon: var(--fu-icon-sm); }
+.fu-button > .fu-label > svg.lucide,
+.fu-button > svg.lucide {
+  width: var(--fu-button-icon);
+  height: var(--fu-button-icon);
+  flex-shrink: 0;
+}
+.fu-button:is(:focus-visible, [data-fu-preview=focus]) {
+  outline: var(--fu-ring) solid var(--fu-focus);
+  outline-offset: var(--fu-ring-gap);
+}
+@media (pointer: coarse) {
+  .fu-button { min-width: var(--fu-touch); min-height: var(--fu-touch); }
+}
+
+/* Text fields and select triggers share the same focus and validation states. */
+.fu-field { box-shadow: var(--fu-field); }
+.fu-field:enabled:where(:not([readonly])):is(:hover, [data-fu-preview=hover]) { box-shadow: var(--fu-field-hover); }
+.fu-field[readonly] { background-color: var(--fu-bg); color: var(--fu-ink-2); }
+.fu-field:enabled:is([data-state=open], :focus-visible, [data-fu-preview=focus]) {
+  box-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-focus);
+}
+.fu-field:is(:focus-visible, [data-fu-preview=focus]) { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: var(--fu-ring-gap); }
+.fu-field[aria-invalid='true'] {
+  --fu-field: var(--fu-field-error);
+  --fu-field-hover: var(--fu-field-error);
+
+  --fu-focus: var(--fu-danger-fg);
+}
+
+/* Select and action menus share the same row geometry and highlight. */
+.fu-option {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  gap: 10px;
+  border-radius: var(--fu-r-control);
+  font-size: var(--fu-text);
+  line-height: 20px;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fu-option { transition: background-color var(--fu-fast), color var(--fu-fast); }
+  .fu-option[data-highlighted] { transition-duration: 60ms; }
+  .fu-nav-item > svg { transition: color var(--fu-fast); }
+}
+.fu-option[data-state=checked] { font-weight: 500; }
+.fu-option[data-highlighted] { background: var(--fu-soft); color: var(--fu-on-soft); }
+.fu-option[data-danger] { color: var(--fu-danger-fg); }
+.fu-option[data-danger][data-highlighted] { background: var(--fu-danger-bg); }
+.fu-option[data-disabled] { color: var(--fu-ink-3); background: transparent; cursor: not-allowed; }
+@media (pointer: coarse) { .fu-option { min-height: 44px; } }
+
+/* Keep text on opaque surfaces when backdrop filtering is unavailable. */
+.fu-material, .fu-float.fu-material { background-color: var(--fu-surface); }
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .fu-material, .fu-float.fu-material {
+      background-color: var(--fu-layer-bg, var(--fu-surface));
+      backdrop-filter: var(--fu-layer-filter, none);
+    }
+  }
+}
+
 /* One class per motion. fu-in: appears. fu-float: floats above, in and out. fu-roll: value changed. fu-pop: needs you. fu-draw: finished. fu-pulse: running. */
-.fu-in { animation: fu-rise 320ms var(--fu-ease); }
+.fu-in { animation: fu-rise var(--fu-base) var(--fu-ease); }
 .fu-out { animation: fu-leave 180ms ease-in forwards; }
-.fu-roll { animation: fu-roll 320ms var(--fu-ease); }
+.fu-roll { animation: fu-roll var(--fu-base) var(--fu-ease); }
 .fu-float {
   transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, var(--radix-tooltip-content-transform-origin, center)));
-  animation: fu-float 220ms var(--fu-ease);
+  animation: fu-float var(--fu-base) var(--fu-ease);
 }
-.fu-float[data-state='closed'] { animation: fu-sink 120ms ease-in forwards; }
-.fu-veil { animation: fu-fade 200ms ease-out; }
-.fu-veil[data-state='closed'] { animation: fu-unfade 140ms ease-in forwards; }
+.fu-float[data-state='closed'] { animation: fu-sink var(--fu-fast) ease-in forwards; }
+.fu-veil { animation: fu-fade var(--fu-base) ease-out; }
+.fu-veil[data-state='closed'] { animation: fu-unfade var(--fu-fast) ease-in forwards; }
 /* Two icons in one place. data-on picks the visible one. */
-.fu-swap { transition: opacity 160ms ease, transform 240ms var(--fu-ease), filter 160ms ease; }
-.fu-swap[data-on='false'] { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+.fu-swap { transition: opacity var(--fu-fast), transform var(--fu-base) var(--fu-ease); }
+.fu-swap[data-on='false'] { opacity: 0; transform: scale(0.85); }
 /* A light passes over the words while work is going on. */
 .fu-glint {
   color: transparent; background: linear-gradient(100deg, var(--fu-ink-2) 40%, color-mix(in srgb, var(--fu-ink-2) 35%, transparent) 50%, var(--fu-ink-2) 60%) 100% 0 / 250% 100%;
   -webkit-background-clip: text; background-clip: text; animation: fu-glint 2.2s linear infinite;
 }
-.fu-pop { animation: fu-pop 280ms cubic-bezier(0.2, 1.4, 0.4, 1); }
-.fu-draw path { stroke-dasharray: 24; animation: fu-draw 280ms ease-out; }
+.fu-pop { animation: fu-pop var(--fu-base) var(--fu-ease); }
+.fu-draw path { stroke-dasharray: 24; animation: fu-draw var(--fu-base) ease-out; }
 .fu-pulse { animation: fu-pulse 1.8s ease-out infinite; }
 .fu-spin { animation: fu-spin 800ms linear infinite; }
 .fu-shimmer { animation: fu-shimmer 1.6s ease-in-out infinite; }
@@ -119,39 +375,53 @@
 
 /* Checkbox and radio, drawn on the native input so keyboard and forms keep working. */
 .fu-check, .fu-radio {
-  appearance: none; box-sizing: border-box; flex: none; width: 16px; height: 16px; margin: 0; border-radius: 4.5px;
-  background: var(--fu-surface) center / 16px no-repeat; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 45%, transparent);
-  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms var(--fu-ease);
+  zoom: var(--fu-scale);
+  appearance: none; box-sizing: border-box; flex: none; width: 16px; height: 16px; margin: 0; border-radius: min(5px, calc(var(--fu-r-control) / 2));
+  background: var(--fu-surface) center / 16px no-repeat; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 52%, transparent);
+  transition: background-color var(--fu-fast), box-shadow var(--fu-fast), transform var(--fu-fast) var(--fu-ease);
 }
 .fu-radio { border-radius: 50%; }
-.fu-check:active:not(:disabled), .fu-radio:active:not(:disabled) { transform: scale(0.9); }
+.fu-check:is(:hover, [data-fu-preview=hover]):not(:disabled, :checked, :indeterminate), .fu-radio:hover:not(:disabled, :checked) {
+  background-color: var(--fu-selected);
+  box-shadow: inset 0 0 0 1px var(--fu-primary);
+}
+.fu-check:is(:active, [data-fu-preview=down]):not(:disabled), .fu-radio:active:not(:disabled) { transform: scale(0.9); }
 .fu-check { position: relative; }
-.fu-check:checked { background-color: var(--fu-primary); box-shadow: none; }
-.fu-check::after { content: ''; position: absolute; left: 5px; top: 2.5px; width: 6px; height: 9px; box-sizing: border-box; border: solid var(--fu-on-primary); border-width: 0 1.8px 1.8px 0; border-radius: 1px; opacity: 0; transform: rotate(45deg) scale(0.4); transition: opacity 120ms ease, transform 260ms var(--fu-ease); }
+.fu-check:is(:checked, :indeterminate, [data-fu-preview=mixed]) { background-color: var(--fu-primary); box-shadow: inset 0 0 0 1px var(--fu-focus); }
+.fu-check::after { content: ''; position: absolute; left: 5px; top: 2px; width: 6px; height: 10px; box-sizing: border-box; border: solid var(--fu-on-primary); border-width: 0 2px 2px 0; border-radius: 1px; opacity: 0; transform: rotate(45deg) scale(0.4); transition: opacity var(--fu-fast), transform var(--fu-base) var(--fu-ease); }
+.fu-check:is(:checked, :indeterminate):enabled:hover { background-color: var(--fu-primary-hover); }
+.fu-check:checked:enabled:is(:active, [data-fu-preview=down]) { background-color: var(--fu-primary-pressed); }
+.fu-check[aria-invalid=true], .fu-check[aria-invalid=true]:enabled:hover { box-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-danger-fg); --fu-focus: var(--fu-danger-fg); }
+.fu-check[data-fu-preview=focus] { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: var(--fu-ring-gap); }
 .fu-check:checked::after { opacity: 1; transform: rotate(45deg); }
-.fu-radio:checked { background: var(--fu-surface); box-shadow: inset 0 0 0 5px var(--fu-primary); }
+.fu-radio:checked { background: var(--fu-surface); box-shadow: inset 0 0 0 5px var(--fu-focus); }
+.fu-check:is(:indeterminate, [data-fu-preview=mixed])::after {
+  left: 3px; top: 7px; width: 10px; height: 2px; border: 0;
+  background: var(--fu-on-primary); opacity: 1; transform: none;
+}
 .fu-check:disabled, .fu-radio:disabled { opacity: 0.5; }
 /* Slider on the native range input. Set --fu-at to the filled share, for example 40%. */
-.fu-range { appearance: none; background: transparent; --fu-track: linear-gradient(to right, var(--fu-primary) var(--fu-at, 0%), color-mix(in srgb, var(--fu-ink) 12%, transparent) var(--fu-at, 0%)); }
+.fu-range { zoom: var(--fu-scale); appearance: none; background: transparent; --fu-track: linear-gradient(to right, var(--fu-focus) var(--fu-at, 0%), var(--fu-rail) var(--fu-at, 0%)); }
 .fu-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--fu-track); }
 .fu-range::-moz-range-track { height: 4px; border-radius: 4px; background: var(--fu-track); }
-.fu-range::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.2); transition: transform 180ms var(--fu-ease); }
-.fu-range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.2); transition: transform 180ms var(--fu-ease); }
+.fu-range::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--fu-surface); box-shadow: var(--fu-knob); transition: transform var(--fu-fast) var(--fu-ease); }
+.fu-range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--fu-surface); box-shadow: var(--fu-knob); transition: transform var(--fu-fast) var(--fu-ease); }
 .fu-range:hover:not(:disabled)::-webkit-slider-thumb { transform: scale(1.1); }
-.fu-range:active:not(:disabled)::-webkit-slider-thumb { transform: scale(1.2); }
-.fu-range:active:not(:disabled)::-moz-range-thumb { transform: scale(1.2); }
+.fu-range:hover:not(:disabled)::-moz-range-thumb { transform: scale(1.1); }
+.fu-range:active:not(:disabled)::-webkit-slider-thumb { transform: scale(1.12); }
+.fu-range:active:not(:disabled)::-moz-range-thumb { transform: scale(1.12); }
 .fu-range:disabled { opacity: 0.5; }
 @media (forced-colors: active) { .fu-check, .fu-radio, .fu-range { appearance: auto; } .fu-check::after { content: none; } }
 
 /* Height changes without measuring: data-open toggles the single grid row. */
-.fu-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 380ms var(--fu-ease), opacity 240ms ease; }
+.fu-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--fu-base) var(--fu-ease), opacity var(--fu-fast); }
 .fu-fold[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
 .fu-fold > * { min-height: 0; overflow: hidden; }
 
-@keyframes fu-rise { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+@keyframes fu-rise { from { opacity: 0; transform: translateY(3px); } }
 @keyframes fu-leave { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
-@keyframes fu-roll { from { opacity: 0; transform: translateY(0.5em); filter: blur(2px); } }
-@keyframes fu-float { from { opacity: 0; transform: scale(0.96) translateY(-2px); } }
+@keyframes fu-roll { from { opacity: 0; transform: translateY(0.2em); } }
+@keyframes fu-float { from { opacity: 0; transform: scale(0.985) translateY(-2px); } }
 @keyframes fu-sink { to { opacity: 0; transform: scale(0.98); } }
 @keyframes fu-fade { from { opacity: 0; } }
 @keyframes fu-unfade { to { opacity: 0; } }
@@ -165,6 +435,146 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fu-in, .fu-out, .fu-roll, .fu-float, .fu-float[data-state='closed'], .fu-veil, .fu-veil[data-state='closed'], .fu-glint, .fu-pop, .fu-draw path, .fu-pulse, .fu-spin, .fu-shimmer, .fu-caret { animation: none; }
-  .fu-fold, .fu-swap, .fu-check, .fu-check::after, .fu-radio { transition: none; }
+  .fu-nav-item, .fu-fold, .fu-swap, .fu-check, .fu-check::after, .fu-radio { transition: none; }
   .fu-glint { color: var(--fu-ink-2); }
+  .fu-range:not(:disabled)::-webkit-slider-thumb { transition: none; transform: none; }
+  .fu-range:not(:disabled)::-moz-range-thumb { transition: none; transform: none; }
+  .fu-check:is(:active, [data-fu-preview=down]):not(:disabled), .fu-radio:active:not(:disabled) { transform: none; }
 }
+
+/* Keep pointer feedback on the current accent in all three Kit controls. */
+:root .ui-buttonc { --ui-btnc-solid-hover: var(--fu-primary-hover); }
+:root .ui-icbc { --ui-icbc-solid-hover: var(--fu-primary-hover); }
+:root .ui-swc {
+  --ui-swc-off: color-mix(in srgb, var(--fu-ink) 32%, var(--fu-surface));
+  --ui-swc-off-hover: color-mix(in srgb, var(--fu-ink) 44%, var(--fu-surface));
+  --ui-swc-on: var(--fu-primary);
+  --ui-swc-on-hover: var(--fu-primary-hover);
+  --ui-swc-focus: var(--fu-focus);
+  --ui-swc-ease: var(--fu-ease);
+}
+:root .ui-swc__input:checked + .ui-swc__track .ui-swc__thumb { background: var(--fu-on-primary); }
+.ui-swc__input[data-fu-preview=hover]:not(:checked) + .ui-swc__track { background: var(--ui-swc-off-hover); }
+.ui-swc__input[data-fu-preview=hover]:checked + .ui-swc__track { background: var(--ui-swc-on-hover); }
+:root .ui-swc__row .ui-swc__input:enabled:checked:is(:active, [data-fu-preview=down]) + .ui-swc__track { background: var(--fu-primary-pressed); }
+.ui-swc__input[data-fu-preview=down]:checked + .ui-swc__track .ui-swc__thumb {
+  width: calc(var(--h) + 1px); transform: translateX(calc(var(--w) - var(--h) - 5px));
+}
+.ui-swc__input[data-fu-preview=focus] + .ui-swc__track { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: var(--fu-ring-gap); }
+
+
+/* Kit keeps its upstream pixel sizes. Scale its preview or consumer container once. */
+[data-kit] { zoom: var(--fu-scale); }
+
+/* Each digit has one fixed-width cell. Old glyphs never enter the reading order. */
+.fu-ticker { display: inline-flex; font-variant-numeric: tabular-nums; --fu-digit-shift: 100%; }
+.fu-ticker[data-down=true] { --fu-digit-shift: -100%; }
+.fu-digit { position: relative; display: inline-grid; overflow: clip; }
+.fu-digit-out { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fu-digit-in { animation: fu-digit-enter var(--fu-base) var(--fu-ease); }
+  .fu-digit-out { display: block; position: absolute; inset: 0; animation: fu-digit-exit var(--fu-base) var(--fu-ease) forwards; }
+  @keyframes fu-digit-enter { from { transform: translateY(var(--fu-digit-shift)); opacity: 0; } }
+  @keyframes fu-digit-exit { to { transform: translateY(calc(-1 * var(--fu-digit-shift))); opacity: 0; } }
+}
+:root .ui-buttonc {
+  --ui-btnc-shadow: var(--fu-shadow);
+  --ui-btnc-shadow-hover: var(--fu-shadow-hover);
+  --ui-btnc-danger-bg: var(--fu-danger-bg);
+  --ui-btnc-danger-bg-hover: var(--fu-danger-hover);
+}
+:root .ui-icbc {
+  --ui-icbc-shadow: var(--fu-shadow);
+  --ui-icbc-shadow-hover: var(--fu-shadow-hover);
+}
+
+/* Extend the smallest Kit targets while preserving the original component files. */
+:root .ui-cf__tick, :root .ui-mac__step, :root .ui-nmic__step, :root .ui-clpc__preset,
+:root .ui-fmc__chip-x { min-width: 24px; min-height: 24px; }
+:root .ui-bcrc__link, :root .ui-bcrc__more, :root .ui-tclc__more { min-height: 24px; }
+@media (pointer: fine) {
+  :root .ui-segc[data-size=sm] { --ui-segc-h: 28px; }
+}
+
+/* The navigation surface frames the document. Compact mode affects only the desktop rail. */
+.fu-app-rail {
+  width: clamp(204px, 19vw, 248px);
+  padding: 10px 12px;
+  scrollbar-width: thin;
+  transition: width var(--fu-base) var(--fu-ease);
+}
+.fu-app-rail[data-compact=true] { width: 68px; }
+.fu-app-rail[data-compact=true] .fu-nav-item { justify-content: center; padding-inline: 0; }
+.fu-app-rail .fu-nav-item { gap: 9px; border-radius: min(9px, calc(var(--fu-r-control) * 1.4)); }
+.fu-app-rail .fu-button[aria-expanded=true]:not(:hover, :active, :focus-visible) {
+  --fu-btn-bg: transparent;
+  --fu-btn-fg: var(--fu-ink-3);
+  --fu-btn-edge: none;
+}
+.fu-app-rail .fu-nav-item > svg { stroke-width: 1.65; }
+@media (min-width: 768px) {
+  .fu-app-page {
+    overflow: hidden;
+    margin: 8px 8px 8px 0;
+    border-radius: var(--fu-r-panel);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--fu-ink) 6%, transparent);
+  }
+  .fu-app-rail[data-compact=true] .fu-button { margin-inline: auto; }
+}
+@media (pointer: coarse) {
+  .fu-app-rail[data-compact=true] { padding-inline: 8px; }
+}
+.fu-integrations-head {
+  transition: box-shadow var(--fu-fast);
+}
+.fu-integrations-head[data-scrolled=true] {
+  box-shadow: 0 1px var(--fu-line), 0 5px 9px -6px var(--fu-shade);
+}
+.fu-directory-control.fu-field {
+  --fu-field: inset 0 0 0 var(--fu-stroke) var(--fu-edge), 0 1px 2px var(--fu-shade);
+  --fu-field-hover: inset 0 0 0 var(--fu-stroke) var(--fu-edge-hover);
+  font-size: max(13px, var(--fu-text-2));
+  border-radius: min(10px, calc(var(--fu-r-control) * 1.4));
+}
+.fu-scope {
+  font-size: max(13px, var(--fu-text-2));
+  border-radius: min(9px, calc(var(--fu-r-control) * 1.2));
+  box-shadow: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-ink) 6%, transparent);
+}
+.fu-scope[aria-pressed=true] { box-shadow: none; }
+.fu-scope:focus-visible { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: var(--fu-ring-gap); }
+.fu-integration-row { scroll-margin-block: 15rem 2rem; }
+.fu-connection { scroll-margin-block: 15rem 2rem; }
+.fu-connection.fu-button { border-radius: min(12px, calc(var(--fu-r-control) * 1.6)); }
+.fu-connection .fu-label { position: relative; }
+.fu-connection .fu-disconnect-mark { position: absolute; inset: 0; }
+.fu-connection :is(.fu-connected-mark, .fu-disconnect-mark) {
+  transition: opacity var(--fu-fast), transform var(--fu-base) var(--fu-ease);
+}
+.fu-connection .fu-disconnect-mark,
+.fu-connection:enabled:is(:hover, :focus-visible) .fu-connected-mark { opacity: 0; transform: scale(.8); }
+.fu-connection:enabled:is(:hover, :focus-visible) .fu-disconnect-mark { opacity: 1; transform: none; }
+[data-fu-theme='swiss'] .fu-connection[data-connected=true]:enabled {
+  color: var(--fu-on-primary);
+  background: var(--fu-primary);
+  box-shadow: var(--fu-shadow-main);
+}
+.fu-connection[data-connected=true]:enabled:is(:hover, :focus-visible),
+[data-fu-theme='swiss'] .fu-connection[data-connected=true]:enabled:is(:hover, :focus-visible) {
+  color: var(--fu-danger-fg);
+  background: var(--fu-danger-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-danger-fg) 16%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fu-app-rail, .fu-integrations-head, .fu-connection :is(.fu-connected-mark, .fu-disconnect-mark) { transition: none; }
+}
+
+/* Role symbols stay light enough to sit beside repeated task titles. */
+.fu-agent-avatar {
+  color: var(--fu-ink-2);
+  background: color-mix(in srgb, var(--fu-surface) 70%, var(--fu-fill));
+  box-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-edge);
+}
+.fu-agent-mark { width: 61%; height: 61%; stroke-width: 1.75; }
+.fu-agent-avatar[data-compact=true] { background: transparent; box-shadow: none; }
+.fu-agent-avatar[data-compact=true] .fu-agent-mark { width: 94%; height: 94%; }

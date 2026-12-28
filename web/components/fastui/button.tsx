@@ -2,24 +2,23 @@
 
 import { Slot } from '@radix-ui/react-slot'
 import { LoaderCircle } from 'lucide-react'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, MouseEvent, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const variants = {
-  primary: 'bg-[var(--fu-primary)] text-[var(--fu-on-primary)] [box-shadow:var(--fu-shadow-main)] hover:bg-[color-mix(in_srgb,var(--fu-primary)_86%,var(--fu-surface))]',
-  secondary: 'bg-[var(--fu-surface)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:[box-shadow:var(--fu-shadow-hover)]',
-  ghost: 'bg-transparent text-[var(--fu-ink-2)] hover:bg-[color-mix(in_srgb,var(--fu-ink)_4%,transparent)] hover:text-[var(--fu-ink)]',
-  danger: 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)] hover:brightness-95',
+function preventAction(event: MouseEvent) {
+  event.preventDefault()
+  event.stopPropagation()
 }
+
 const sizes = {
-  md: 'h-[var(--fu-h)] px-[var(--fu-px)] pointer-coarse:min-h-11',
-  sm: 'h-[calc(var(--fu-h)-4px)] px-[calc(var(--fu-px)-2px)] text-[length:var(--fu-text-2)] pointer-coarse:min-h-11',
+  md: 'min-h-[var(--fu-h)] max-w-full whitespace-normal text-center [overflow-wrap:anywhere] leading-5 py-[max(0px,calc((var(--fu-h)-20px)/2))] px-[var(--fu-px)] pointer-coarse:min-h-11',
+  sm: 'min-h-[var(--fu-h-sm)] max-w-full whitespace-normal text-center [overflow-wrap:anywhere] leading-[18px] py-[max(0px,calc((var(--fu-h-sm)-18px)/2))] px-[var(--fu-px-sm)] text-[length:var(--fu-text-2)] pointer-coarse:min-h-11',
   icon: 'size-[var(--fu-h)] pointer-coarse:size-11',
 }
 
 export interface ButtonProps extends ComponentProps<'button'> {
   /** primary is for the one decision on screen. Every other action next to it is secondary. */
-  variant?: keyof typeof variants
+  variant?: 'primary' | 'soft' | 'secondary' | 'ghost' | 'danger'
   size?: keyof typeof sizes
   icon?: ReactNode
   /** Keeps the width, shows a spinner and blocks repeat clicks. */
@@ -30,21 +29,31 @@ export interface ButtonProps extends ComponentProps<'button'> {
 
 export function Button({ variant = 'primary', size = 'md', icon, loading = false, asChild = false, disabled, type, className, children, ...props }: ButtonProps) {
   // aria-disabled keeps the button focusable so a Tooltip can explain why it is off.
-  const explained = props['aria-disabled'] === true
+  const explained = props['aria-disabled'] === true || props['aria-disabled'] === 'true'
+  const unavailable = !loading && (disabled || explained)
+  const appearance = { 'data-fu-size': size, 'data-fu-variant': variant }
   const classes = cn(
-    'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text)] font-medium leading-none',
-    'transition-[transform,color,background-color,box-shadow,opacity] duration-[var(--fu-fast)] active:scale-[0.97] motion-reduce:transition-none',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
-    'disabled:cursor-not-allowed disabled:active:scale-100',
-    variants[variant],
+    'fu-button relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-[var(--fu-button-gap)] whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text)] font-medium leading-none',
+    'transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] ease-[var(--fu-ease)] motion-reduce:transition-none',
+    'bg-[var(--fu-btn-bg)] text-[var(--fu-btn-fg)] [box-shadow:var(--fu-btn-edge)]',
     sizes[size],
-    ((disabled && !loading) || explained) && 'cursor-not-allowed bg-[var(--fu-fill)] text-[var(--fu-ink-3)] [box-shadow:none] hover:bg-[var(--fu-fill)] hover:text-[var(--fu-ink-3)] hover:opacity-100 hover:brightness-100 active:scale-100',
+    loading && 'cursor-progress',
+    unavailable && 'cursor-not-allowed',
     className,
   )
-  if (asChild) return <Slot className={classes} {...props}>{children}</Slot>
+  if (asChild) {
+    return (
+      <Slot {...appearance} className={classes} {...props}
+        aria-disabled={disabled || loading || props['aria-disabled']}
+        aria-busy={loading || undefined}
+        onClickCapture={disabled || loading || explained ? preventAction : props.onClickCapture}>
+        {children}
+      </Slot>
+    )
+  }
   return (
-    <button type={type ?? 'button'} disabled={disabled || loading} aria-busy={loading || undefined} className={classes} {...props}>
-      <span className={cn('inline-flex items-center gap-1.5', loading && 'opacity-0')}>
+    <button {...appearance} type={type ?? 'button'} disabled={disabled || loading} aria-busy={loading || undefined} className={classes} {...props} onClick={explained ? preventAction : props.onClick}>
+      <span className={cn('fu-label inline-flex min-w-0 max-w-full items-center gap-[var(--fu-button-gap)]', loading && 'opacity-0')}>
         {icon}
         {children}
       </span>

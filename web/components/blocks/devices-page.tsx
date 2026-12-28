@@ -47,7 +47,7 @@ export function DevicesPage({ devices, agents, schedules, scheduleActions, onFix
   const add = <Button variant="secondary" icon={pairing ? <X aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />} aria-expanded={pairing} onClick={() => setPairing(!pairing)}>{pairing ? '收起' : '接入设备'}</Button>
 
   return (
-    <Page title="设备" action={devices.length > 0 && add} {...state}>
+    <Page title="设备" action={(devices.length > 0 || pairing) && add} {...state}>
       {pairing && <Card className="fu-in mb-8 flex justify-center">{renderPairing()}</Card>}
       {devices.length === 0 ? (
         !pairing && <Card><EmptyState icon={<Laptop aria-hidden />} title="还没有设备" description="员工要在一台电脑上干活。接入一台，就能开始派任务。" action={add} /></Card>
@@ -55,7 +55,7 @@ export function DevicesPage({ devices, agents, schedules, scheduleActions, onFix
         <PageSection title="执行设备" count={devices.length}>
           <Card padded={false} className="divide-y divide-[var(--fu-line)]">
             {devices.map((device) => (
-              <DeviceStatus key={device.id} name={device.name} status={device.status} lastSeen={device.lastSeen} task={device.task} detail={device.detail} used={device.used} capacity={device.capacity} affectedTasks={device.affectedTasks} onAction={onFixDevice && (() => onFixDevice(device))} />
+              <DeviceStatus key={device.id} name={device.name} status={device.status} lastSeen={device.lastSeen} task={device.task} detail={device.detail} used={device.used} capacity={device.capacity} affectedTasks={device.affectedTasks} onAction={device.status === 'stale' && device.affectedTasks === 0 ? undefined : onFixDevice && (() => onFixDevice(device))} />
             ))}
           </Card>
         </PageSection>

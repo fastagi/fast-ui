@@ -44,7 +44,7 @@ export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'ca
     <article
       className={cn(
         'relative w-full min-w-0 rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)]',
-        (href || onOpen) && 'transition-[color,background-color,box-shadow] hover:[box-shadow:var(--fu-shadow-hover)] motion-reduce:transition-none',
+        (href || onOpen) && 'transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] hover:bg-[var(--fu-selected)] hover:[box-shadow:var(--fu-shadow-card-hover)] motion-reduce:transition-none',
         row ? 'flex flex-wrap items-center gap-x-4 gap-y-2 px-[var(--fu-pad)] py-3' : 'px-[var(--fu-pad)] py-3.5',
         className,
       )}

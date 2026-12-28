@@ -14,6 +14,7 @@ export default defineDoc({
   slug: 'progress',
   source: 'progress',
   summary: '一条线说清做了多少、用了多少。',
+  restartOn: [],
   controls: {
     value: { type: 'number', label: '当前值', default: 40, min: 0, max: 100, step: 10 },
     tone: { type: 'select', label: '色调', default: 'primary', options: tones },

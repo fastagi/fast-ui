@@ -1,19 +1,26 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { entries } from './catalog'
 import { kit } from './kit-index'
 import { pageAt, titleOf } from './pages'
 import { Link, usePath } from './router'
-import { screens } from './screens'
+import { screens, screenComponent } from './screens'
 import { Boundary } from './ui/boundary'
 import { ComponentPage } from './ui/component-page'
+import { GlassCollection } from './ui/glass'
 import { Home } from './ui/home'
 import { KitPage, KitHome } from './ui/kit-page'
 import { Shell } from './ui/shell'
-import { Spec } from './ui/spec'
 import { Start } from './ui/start'
-import { Themes } from './ui/themes'
+import { useEnglish } from './locale'
+
+// Static page generation renders synchronously. Keep the reference pages off the browser's entry path.
+const Themes = import.meta.env.SSR ? (await import('./ui/themes')).Themes : lazy(() => import('./ui/themes').then(({ Themes }) => ({ default: Themes })))
+const Icons = import.meta.env.SSR ? (await import('./ui/icons')).Icons : lazy(() => import('./ui/icons').then(({ Icons }) => ({ default: Icons })))
+const Spec = import.meta.env.SSR ? (await import('./ui/spec')).Spec : lazy(() => import('./ui/spec').then(({ Spec }) => ({ default: Spec })))
 
 export function App() {
+  const en = useEnglish()
+  const loading = <div role="status" className="p-4 text-sm text-[var(--fu-ink-2)]">{en ? 'Loading…' : '加载中…'}</div>
   const path = usePath().replace(/(.)\/$/, '$1')
   const [, kind, slug] = path.split('/')
   const entry = kind === 'components' ? entries.find((e) => e.slug === slug) : undefined
@@ -24,12 +31,17 @@ export function App() {
     document.title = titleOf(page)
     document.querySelector('meta[name="description"]')?.setAttribute('content', page?.description ?? '')
   }, [path])
-  if (screen) return <Shell bare><Boundary key={slug}><screen.Component /></Boundary></Shell>
+  if (screen) {
+    const Page = screenComponent(screen)
+    return <Shell bare><Boundary key={slug}><Suspense fallback={loading}><Page /></Suspense></Boundary></Shell>
+  }
   return (
     <Shell>
-      {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
-        <><h1 className="text-[20px] font-medium">这里还没有内容</h1><p className="mt-2 text-[var(--fu-ink-2)]">组件可能还在开发，或者地址写错了。</p><Link href="/" className="mt-4 inline-block underline">看全部组件</Link></>
-      )}
+      <Suspense fallback={loading}>
+        {path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/glass' ? <GlassCollection /> : path === '/icons' ? <Icons /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
+          <><h1 className="text-[20px] font-medium">这里还没有内容</h1><p className="mt-2 text-[var(--fu-ink-2)]">组件可能还在开发，或者地址写错了。</p><Link href="/" className="mt-4 inline-block underline">看全部组件</Link></>
+        )}
+      </Suspense>
     </Shell>
   )
 }

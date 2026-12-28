@@ -169,3 +169,16 @@ test('pause and resume act on the right job', async () => {
   expect(pause).toHaveBeenCalledExactlyOnceWith('ok')
   expect(resume).toHaveBeenCalledExactlyOnceWith('off')
 })
+
+test('pairing code is excluded from agent screenshots while its cell layout remains', () => {
+  const { container, rerender } = render(<PairDevice status="waiting" code="ZYX-623" onRefresh={() => {}} />)
+  const clone = container.cloneNode(true) as HTMLElement
+  clone.querySelectorAll('[data-snapshot-omit]').forEach((el) => el.remove())
+  expect(clone.textContent).not.toMatch(/Z|Y|X|6|2|3/)
+  expect(clone.querySelector('[aria-hidden]')?.children.length).toBe(7)
+  rerender(<PairDevice status="waiting" code="" onRefresh={() => {}} />)
+  expect(screen.getByRole('button', { name: '再试一次' })).toBeDefined()
+  rerender(<PairDevice status="waiting" code="TEST" expiresAt="invalid" onRefresh={() => {}} />)
+  expect(screen.queryByRole('button', { name: '复制配对码' })).toBeNull()
+  expect(container.textContent).not.toContain('NaN')
+})

@@ -1,57 +1,67 @@
+import { publicPath } from '../mount'
 import { useEffect, useState } from 'react'
 import { ArtifactCard, type ArtifactKind, type ArtifactStatus } from '@/components/fastui/artifact-card'
 import { attrs, defineDoc } from '../doc'
 
+// The package demo only delivers a manifest, never executable code.
+const samples = {
+  web: { href: publicPath('/screens/inbox?preview=1') },
+  file: { href: 'data:text/plain;charset=utf-8,' + encodeURIComponent('待处理工作台 · 验收报告\n键盘导航、列表筛选、审批、撤销、窄屏布局 · 5/5'), fileName: 'report.txt' },
+  package: { href: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ name: 'inbox-demo', version: '0.3.0', private: true }, null, 2)), fileName: 'package.json' },
+}
+
 function Demo({ status: initial, kind, name, description }: { kind: ArtifactKind; name: string; description: string; status: ArtifactStatus }) {
   const [status, setStatus] = useState(initial)
   const [progress, setProgress] = useState(20)
-  const [pressed, setPressed] = useState(false)
-
   useEffect(() => {
     if (status !== 'preparing') return
-    const timer = setTimeout(() => (progress >= 100 ? setStatus('ready') : setProgress(progress + 20)), 700)
+    const timer = setTimeout(() => progress >= 80 ? setStatus('ready') : setProgress(progress + 20), 700)
     return () => clearTimeout(timer)
   }, [status, progress])
 
   return (
     <div className="w-full max-w-[460px]">
-      <ArtifactCard kind={kind} name={name} description={description} status={status} progress={progress} onAction={() => setPressed(true)} onRetry={() => { setProgress(0); setStatus('preparing') }} />
-      <p role="status" className="m-0 mt-3 min-h-6 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{pressed && (kind === 'web' ? '这里会在新标签页打开产物。' : '这里会开始下载。')}</p>
+      <ArtifactCard kind={kind} name={name} description={description} status={status} progress={progress}
+        {...samples[kind]} onRetry={() => { setProgress(0); setStatus('preparing') }} />
+      {kind !== 'web' && <p className="m-0 mt-2 text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]">
+        {kind === 'package' ? '示例仅下载包清单 package.json' : '示例下载验收报告 report.txt'}
+      </p>}
     </div>
   )
 }
 
-const hrefs: Record<ArtifactKind, string> = { web: 'https://example.com/preview', file: '/files/report.pdf', package: '/files/handover-0.3.0.tgz' }
-
 export default defineDoc({
   slug: 'artifact-card',
+  restartOn: ['kind', 'status'],
   source: 'artifact-card',
   summary: '做出来的东西就在这里，能直接打开或下载。',
   controls: {
-    kind: { type: 'select', label: '类型', default: 'web', options: [{ value: 'web', label: '网页' }, { value: 'file', label: '文件' }, { value: 'package', label: '安装包' }] },
+    kind: { type: 'select', label: '类型', default: 'web', options: [{ value: 'web', label: '网页' }, { value: 'file', label: '文件' }, { value: 'package', label: '安装包清单' }] },
     status: { type: 'select', label: '状态', default: 'ready', options: [{ value: 'ready', label: '可以用了' }, { value: 'preparing', label: '准备中' }, { value: 'failed', label: '失败' }] },
-    name: { type: 'text', label: '名称', default: '交班便签 网页版' },
-    description: { type: 'text', label: '说明', default: 'v0.3，可以试用' },
+    name: { type: 'text', label: '名称', default: '待处理工作台' },
+    description: { type: 'text', label: '说明', default: 'v0.3 · 示例产物' },
   },
   render: (v) => <Demo {...v} />,
   code: ({ kind, status, name, description }) => {
-    const lines = [
-      ...Object.entries({ kind, name, description, status: status === 'ready' ? undefined : status }).map(([key, value]) => attrs({ [key]: value }).trim()),
-      status === 'ready' && `href="${hrefs[kind]}"`,
-      status === 'preparing' && 'progress={20}',
-      status === 'failed' && 'onRetry={rebuild}',
-    ].filter(Boolean)
-    return `import { ArtifactCard } from '@/components/fastui/artifact-card'
-${status === 'failed' ? `
-function rebuild() {
-  // 换成你的重新生成接口，然后把 status 改成 preparing
-  console.log('重新生成')
-}
-` : ''}
+    const pending = status !== 'ready'
+    return `${pending ? "import { useEffect, useState } from 'react'\n" : ''}import { ArtifactCard } from '@/components/fastui/artifact-card'
+
 export function Example() {
+${pending ? `  const [status, setStatus] = useState<'failed' | 'preparing' | 'ready'>('${status}')
+  const [progress, setProgress] = useState(20)
+
+  useEffect(() => {
+    if (status !== 'preparing') return
+    const timer = setTimeout(() => progress >= 80 ? setStatus('ready') : setProgress(progress + 20), 700)
+    return () => clearTimeout(timer)
+  }, [status, progress])
+
+` : ''}  // 换成实际的产物地址
   return (
-    <ArtifactCard
-${lines.map((line) => `      ${line}`).join('\n')}
+    <ArtifactCard${attrs({ kind, name, description, ...samples[kind] }, {}, 4)}${pending ? `
+      status={status}
+      progress={progress}
+      onRetry={() => { setProgress(0); setStatus('preparing') }}` : ''}
     />
   )
 }`
@@ -74,7 +84,7 @@ export function Example() {
         kind="file"
         name="验收报告"
         description="TXT，5 条证据"
-        href="/files/report.txt"
+        href="data:text/plain;charset=utf-8,%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A%EF%BC%9A5%2F5%20%E9%80%9A%E8%BF%87"
         fileName="验收报告.txt"
       />
       <ArtifactCard

@@ -140,7 +140,7 @@ export function AgentTree({ nodes, label = '子任务', defaultCollapsedIds = []
             <span title={node.title} className={cn('min-w-0 flex-1 truncate', level === 1 && 'font-medium')}>{node.title}</span>
             {waiting > 0 && <StatusBadge tone="attention">{waiting} 个等你</StatusBadge>}
             {failed > 0 && <StatusBadge tone="danger">{failed} 个失败</StatusBadge>}
-            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
+            {node.meta && <span className={cn('max-w-[45%] shrink-0 truncate text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]', onSelect && node.id === selectedId && 'text-[var(--fu-ink-2)]', node.status === 'waiting' && 'text-[var(--fu-attention-fg)]', node.status === 'failed' && 'text-[var(--fu-danger-fg)]')}>{node.meta}</span>}
           </li>
         )
       })}

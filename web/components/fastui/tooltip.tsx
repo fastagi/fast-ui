@@ -8,6 +8,7 @@ interface TriggerProps {
   disabled?: boolean
   'aria-disabled'?: boolean
   onClick?: (event: MouseEvent<HTMLElement>) => void
+  onClickCapture?: (event: MouseEvent<HTMLElement>) => void
 }
 
 export interface TooltipProps {
@@ -27,7 +28,8 @@ export function Tooltip({ label, shortcut, side = 'top', children, className }: 
     ? cloneElement(children, {
         disabled: undefined,
         'aria-disabled': true,
-        onClick: (event) => { event.preventDefault(); setOpen(true) },
+        onClick: undefined,
+        onClickCapture: (event) => { event.preventDefault(); setOpen(true) },
       })
     : children
   return (
@@ -39,7 +41,7 @@ export function Tooltip({ label, shortcut, side = 'top', children, className }: 
             side={side}
             sideOffset={8}
             collisionPadding={8}
-            className={cn('fu-float z-50 max-w-[min(240px,calc(100vw-16px))] break-words rounded-[calc(var(--fu-r-control)-1px)] bg-[var(--fu-ink)] px-2 py-1 text-[length:var(--fu-text-2)] font-medium leading-[18px] text-[var(--fu-bg)]', className)}
+            className={cn('fu-float fu-material z-50 max-w-[min(240px,calc(100vw-16px))] break-words rounded-[calc(var(--fu-r-control)-1px)] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow-pop)] px-2.5 py-1.5 text-[length:var(--fu-text-2)] font-medium leading-[18px] text-[var(--fu-ink)]', className)}
           >
             {label}
             {shortcut && <> <kbd className="ml-1 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] opacity-80">{shortcut}</kbd></>}

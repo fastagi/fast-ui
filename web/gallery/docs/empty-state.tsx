@@ -2,7 +2,7 @@ import { Laptop, SearchX } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
 import { EmptyState } from '@/components/fastui/empty-state'
-import { attrs, defineDoc } from '../doc'
+import { attrs, defineDoc, jsxText } from '../doc'
 
 function PairDemo({ icon, title, description, actionLabel }: { icon: boolean; title: string; description: string; actionLabel: string }) {
   const [paired, setPaired] = useState(false)
@@ -16,13 +16,11 @@ function SearchDemo() {
     : <p className="m-0 text-[13px]">共 12 个任务</p>
 }
 
-/** Plain JSX text, or a string expression when it holds characters JSX would read as code. */
-const jsxText = (value: string) => (/^[^<>{}&]+$/.test(value) ? value : `{${JSON.stringify(value)}}`)
-
 export default defineDoc({
   slug: 'empty-state',
   source: 'empty-state',
   summary: '没东西的时候，说清这里会出现什么、下一步做什么。',
+  restartOn: ['actionLabel'],
   controls: {
     title: { type: 'text', label: '标题', default: '还没有设备' },
     description: { type: 'text', label: '说明', default: '配对一台 Mac 后，员工才能开始干活。' },

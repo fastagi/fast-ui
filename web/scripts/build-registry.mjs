@@ -1,5 +1,5 @@
 // Writes shadcn registry items to gallery/public/r from the component source. Never edit the output.
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 
 const at = (p) => new URL(p, import.meta.url)
 const site = (process.env.SITE_URL ?? 'http://localhost:5180').replace(/\/$/, '')
@@ -14,23 +14,22 @@ for (const [folder, suffix, key] of [['docs', '', 'source'], ['kit', '-clean', '
   for (const file of readdirSync(at(`../gallery/${folder}/`))) {
     const text = readFileSync(at(`../gallery/${folder}/${file}`), 'utf8').split('defineKit({').at(-1)
     const read = (field) => text.match(new RegExp(`^  ${field}: '(.*)',$`, 'm'))?.[1]
-    const name = read(key) + suffix
+    const slug = read(key)
+    const name = slug + (folder === 'kit' && existsSync(at(`../components/kit/${slug}-kit.tsx`)) ? '-kit' : suffix)
     if (!read('summary') || !read(key)) throw new Error(`gallery/${folder}/${file} needs a one-line ${key} and summary`)
     summaries.set(name, summaries.has(name) ? `${summaries.get(name)} ${read('summary')}` : read('summary'))
   }
 }
 const index = []
+const output = new Map()
 const item = (name, given) => {
   const rest = { description: summaries.get(name), ...given }
   index.push({ name, ...rest, files: rest.files.map(({ content: _, ...file }) => file) })
-  writeFileSync(
-    new URL(`${name}.json`, out),
+  output.set(
+    `${name}.json`,
     JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', name, ...rest }, null, 2),
   )
 }
-
-rmSync(out, { recursive: true, force: true })
-mkdirSync(out, { recursive: true })
 
 item('fastui-theme', {
   type: 'registry:item',
@@ -65,7 +64,13 @@ for (const [name, folder] of folderOf) {
     // shadcn projects already have lucide-react and lib/utils. Listing them would upgrade the icons and overwrite utils.
     dependencies: [...new Set(external)].filter((d) => d !== 'lucide-react').map((d) => `${d}@${pkg.dependencies[d]}`),
     registryDependencies: [`${base}/fastui-theme.json`, ...[...new Set(local)].map((l) => `${base}/${l}.json`)],
-    files: [{ path, type: 'registry:component', target: path, content }],
+    files: [
+      { path, type: 'registry:component', target: path, content },
+      ...(name === 'glass' ? [
+        { path: 'styles/glass.css', type: 'registry:file', target: 'styles/glass.css', content: readFileSync(at('../styles/glass.css'), 'utf8') },
+        { path: 'gallery/public/licenses/liquid-glass.txt', type: 'registry:file', target: 'styles/licenses/liquid-glass.txt', content: readFileSync(at('../gallery/public/licenses/liquid-glass.txt'), 'utf8') },
+      ] : []),
+    ],
   })
 }
 // MIT components from another project, shipped unchanged. The license travels with every file.
@@ -79,5 +84,23 @@ for (const file of kit) {
   })
 }
 // The catalog that shadcn's own search and MCP server read.
-writeFileSync(new URL('registry.json', out), JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'fastui', homepage: site, items: index }, null, 2))
-console.log(`registry: ${folderOf.size + kit.length} items written`)
+output.set('registry.json', JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'fastui', homepage: site, items: index }, null, 2))
+// Vite HMR and a production build may regenerate the directory at the same time.
+// Validate every item first, replace files atomically, and publish the index last.
+mkdirSync(out, { recursive: true })
+const stage = mkdtempSync(at('../gallery/.registry-'), { encoding: 'utf8' })
+try {
+  for (const [file, contents] of output) {
+    const target = new URL(file, out)
+    if (existsSync(target) && readFileSync(target, 'utf8') === contents) continue
+    const temporary = stage + '/' + file
+    writeFileSync(temporary, contents)
+    renameSync(temporary, target)
+  }
+  for (const file of readdirSync(out)) {
+    if (/^[\w-]+\.json$/.test(file) && !output.has(file)) rmSync(new URL(file, out), { force: true })
+  }
+} finally {
+  rmSync(stage, { recursive: true, force: true })
+}
+console.log(`registry: ${index.length} items including theme`)

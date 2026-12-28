@@ -15,6 +15,7 @@ const sample = { title: '窄屏下按钮会换行', impact: '375 宽度出现，
 
 export default defineDoc({
   slug: 'defect-note',
+  restartOn: ['recorded', 'destination'],
   source: 'defect-note',
   summary: '接受一个缺陷时，写清影响谁、去了哪，免得过两天没人记得。',
   controls: {
@@ -24,7 +25,7 @@ export default defineDoc({
     destination: { type: 'text', label: '去处', default: sample.destination },
     acceptedBy: { type: 'text', label: '谁接受的', default: '王磊' },
   },
-  render: (v) => <Demo key={`${v.recorded}${v.destination}`} {...v} title={v.title || sample.title} />,
+  render: (v) => <Demo {...v} title={v.title || sample.title} />,
   code: ({ title, impact, recorded, destination, acceptedBy }) => `import { useState } from 'react'
 import { DefectNote } from '@/components/fastui/defect-note'
 
@@ -50,14 +51,38 @@ export function Example() {
     {
       title: '链接到问题',
       note: '问题已经建好时，把地址传给 href，点去处就能过去。',
-      render: () => <DefectNote className="w-full" title="深色下图标偏暗" impact="只影响设置页，能看清。" destination="问题 #15，交给前端员工" href="#issue-15" acceptedBy="王磊" />,
-      code: `<DefectNote
-  title="深色下图标偏暗"
-  impact="只影响设置页，能看清。"
-  destination="问题 #15，交给前端员工"
-  href="/issues/15"
-  acceptedBy="王磊"
-/>`,
+      render: () => (
+        <div className="grid w-full gap-3">
+          <DefectNote
+            title="深色下图标偏暗"
+            impact="只影响设置页，能看清。"
+            destination="问题 #15，交给前端员工"
+            href="#issue-15"
+            acceptedBy="王磊"
+          />
+          <p id="issue-15" tabIndex={-1} className="m-0 scroll-mt-24 text-sm text-[var(--fu-ink-2)]">
+            #15 · 前端员工将在 v0.4 调整设置图标的对比度，并在深色下复测。
+          </p>
+        </div>
+      ),
+      code: `import { DefectNote } from '@/components/fastui/defect-note'
+
+export function Example() {
+  return (
+    <div className="grid w-full gap-3">
+      <DefectNote
+        title="深色下图标偏暗"
+        impact="只影响设置页，能看清。"
+        destination="问题 #15，交给前端员工"
+        href="#issue-15"
+        acceptedBy="王磊"
+      />
+      <p id="issue-15" tabIndex={-1} className="m-0 scroll-mt-24 text-sm text-[var(--fu-ink-2)]">
+        #15 · 前端员工将在 v0.4 调整设置图标的对比度，并在深色下复测。
+      </p>
+    </div>
+  )
+}`,
     },
   ],
   api: [{ component: 'DefectNote', props: [

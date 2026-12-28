@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Check, Inbox } from 'lucide-react'
 import { Page, PageSection, type PageStateProps } from '@/components/blocks/app-frame'
 import { InboxLayout } from '@/components/blocks/inbox-layout'
@@ -25,19 +26,27 @@ export interface InboxPageProps extends PageStateProps {
 }
 
 export function InboxPage({ decisions, handled = [], defaultSelected, onDecide, ...state }: InboxPageProps) {
+  const empty = useRef<HTMLDivElement>(null)
+  const previouslyPending = useRef(decisions.length)
+  useEffect(() => {
+    if (previouslyPending.current && !decisions.length && document.activeElement === document.body) {
+      empty.current?.focus()
+    }
+    previouslyPending.current = decisions.length
+  }, [decisions.length])
   return (
     <Page title="待处理" className="max-w-[1080px]" {...state}>
       {decisions.length === 0 ? (
-        <Card><EmptyState icon={<Inbox aria-hidden />} title="都处理完了" description="员工需要你决定时，会按等待时间排在这里。" /></Card>
+        <Card><EmptyState ref={empty} tabIndex={-1} role="status" icon={<Inbox aria-hidden />} title="都处理完了" description="员工需要你决定时，会按等待时间排在这里。" /></Card>
       ) : (
         <InboxLayout
           label="等你决定的事"
           defaultSelected={defaultSelected}
-          rows={decisions.map((item) => ({ id: item.id, title: item.title, meta: [item.agent, item.waited].filter(Boolean).join('，'), icon: <AgentAvatar name={item.agent} size={28} />, source: item }))}
+          rows={decisions.map((item) => ({ id: item.id, title: item.title, meta: item.agent, time: item.waited, icon: <AgentAvatar aria-hidden name={item.agent} size={28} />, source: item }))}
           renderDetail={({ source: item }) => (
-            <div className="flex min-w-0 flex-col gap-3">
+            <div className="flex min-w-0 flex-col gap-4">
               <DecisionCard
-                icon={<AgentAvatar name={item.agent} size={24} />}
+                icon={<AgentAvatar aria-hidden name={item.agent} size={24} />}
                 kind={`${item.agent}，${item.task}`}
                 title={item.title}
                 meta={item.waited}

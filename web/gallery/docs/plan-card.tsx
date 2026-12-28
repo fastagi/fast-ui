@@ -38,6 +38,7 @@ export default defineDoc({
   slug: 'plan-card',
   source: 'plan-card',
   summary: '开工前先看方案。不需要的步骤可以去掉，时间和花费马上跟着变。',
+  restartOn: ['status', 'error'],
   controls: {
     title: { type: 'text', label: '标题', default: '修好刷新后丢状态' },
     status: { type: 'select', label: '状态', default: 'ready', options: [{ value: 'ready', label: '可以开始' }, { value: 'planning', label: '正在拆步骤' }, { value: 'starting', label: '正在启动' }] },

@@ -2,8 +2,14 @@ import { useState } from 'react'
 import { Slider } from '@/components/fastui/slider'
 import { attrs, defineDoc } from '../doc'
 
+function aligned(value: number, { min, max, step }: { min: number; max: number; step: number }) {
+  const ticks = Math.min(Math.floor((max - min) / step), Math.max(0, Math.round((value - min) / step)))
+  return min + ticks * step
+}
+
 function Demo({ start = 60, ...v }: { min: number; max: number; step: number; disabled: boolean; start?: number }) {
-  const [value, setValue] = useState(Math.min(v.max, Math.max(v.min, start)))
+  const [requested, setValue] = useState(start)
+  const value = aligned(requested, v)
   return (
     <label className="block w-full max-w-[280px] text-[13px] text-[var(--fu-ink-2)]">
       用到多少提醒我 <span className="font-medium tabular-nums text-[var(--fu-ink)]">{value}%</span>
@@ -16,19 +22,20 @@ export default defineDoc({
   slug: 'slider',
   source: 'slider',
   summary: '拖一下定一个大概的数，比如预算、提醒比例、回看到第几步。',
+  restartOn: [],
   controls: {
     min: { type: 'number', label: '最小', default: 0, min: 0, max: 50, step: 10 },
     max: { type: 'number', label: '最大', default: 100, min: 60, max: 200, step: 20 },
     step: { type: 'number', label: '每格', default: 5, min: 1, max: 20 },
     disabled: { type: 'boolean', label: '禁用', default: false },
   },
-  render: (v) => <Demo key={`${v.min}-${v.max}`} {...v} />,
+  render: (v) => <Demo {...v} />,
   thumb: () => <Demo min={0} max={100} step={5} disabled={false} />,
   code: (v) => `import { useState } from 'react'
 import { Slider } from '@/components/fastui/slider'
 
 export function Example() {
-  const [value, setValue] = useState(60)
+  const [value, setValue] = useState(${aligned(60, v)})
   return (
     <label className="block w-full max-w-[280px]">
       用到多少提醒我 {value}%

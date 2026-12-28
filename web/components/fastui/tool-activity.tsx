@@ -9,7 +9,7 @@ import { StatusDot, type Tone } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
 
 export type ToolKind = 'read' | 'edit' | 'execute' | 'search' | 'other'
-export type ToolStatus = 'running' | 'done' | 'failed'
+export type ToolStatus = 'paused' | 'cancelled' | 'running' | 'done' | 'failed'
 export type ToolConnection = 'connecting' | 'live' | 'reconnecting' | 'failed'
 
 export interface ToolCall {
@@ -98,6 +98,8 @@ function CallRow({ call, open, offline, reserve, onToggle }: { call: ToolCall; o
       <span title={call.target} className="min-w-0 truncate font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)]">{call.target}</span>
       <span className={cn('ml-auto inline-flex shrink-0 items-center gap-1.5 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]', failed && 'text-[var(--fu-danger-fg)]')}>
         {call.status === 'running' && (offline ? '断开前进行中' : <><StatusDot tone="running" size={6} className="mr-0.5" />进行中{call.startedAt !== undefined && <Elapsed since={call.startedAt} />}</>)}
+        {call.status === 'paused' && '已暂停'}
+        {call.status === 'cancelled' && '已终止'}
         {failed && '失败'}
         {call.status === 'done' && <span className="sr-only">完成</span>}
         {call.status !== 'running' && call.durationMs !== undefined && <span>{formatDuration(call.durationMs)}</span>}

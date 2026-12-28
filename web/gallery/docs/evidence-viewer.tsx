@@ -22,6 +22,7 @@ const itemsFor = (passed: boolean): Evidence[] => [
 
 export default defineDoc({
   slug: 'evidence-viewer',
+  restartOn: ['open'],
   source: 'evidence-viewer',
   summary: '测试、截图、日志都在原地点开，不用跳去别的地方找。',
   controls: {
@@ -29,7 +30,7 @@ export default defineDoc({
     passed: { type: 'boolean', label: '测试通过', default: true },
     flush: { type: 'boolean', label: '去掉外框', default: false },
   },
-  render: ({ open, passed, flush }) => <EvidenceViewer key={open} className="max-w-[520px]" items={itemsFor(passed)} defaultOpenId={open === 'none' ? undefined : open} flush={flush} />,
+  render: ({ open, passed, flush }) => <EvidenceViewer className="max-w-[520px]" items={itemsFor(passed)} defaultOpenId={open === 'none' ? undefined : open} flush={flush} />,
   code: ({ open, passed, flush }) => `import { EvidenceViewer, type Evidence } from '@/components/fastui/evidence-viewer'
 
 const evidence: Evidence[] = ${JSON.stringify(itemsFor(passed), null, 2)}
@@ -43,7 +44,13 @@ export function Example() {
       title: '还没有证据',
       note: '空着也要说清楚，别让人以为已经验过了。',
       render: () => <EvidenceViewer items={[]} />,
-      code: `<EvidenceViewer items={[]} />`,
+      code: `import { EvidenceViewer } from '@/components/fastui/evidence-viewer'
+
+export function Example() {
+  return (
+    <EvidenceViewer items={[]} />
+  )
+}`,
     },
   ],
   api: [

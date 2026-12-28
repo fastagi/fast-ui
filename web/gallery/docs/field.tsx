@@ -32,6 +32,7 @@ export default defineDoc({
   slug: 'field',
   source: 'field',
   summary: '填错了，就在框下面告诉人怎么改。',
+  restartOn: [],
   controls: {
     label: { type: 'text', label: '标签', default: '分支' },
     hint: { type: 'text', label: '提示', default: '用英文和斜杠，例如 feat/reload。' },

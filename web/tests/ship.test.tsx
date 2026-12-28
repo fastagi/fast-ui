@@ -163,3 +163,21 @@ test('artifacts open or download by kind, and only when ready', async () => {
   await act(() => userEvent.click(screen.getByRole('button', { name: '重试 报告' })))
   expect(retry).toHaveBeenCalledOnce()
 })
+
+test('a failed save recovers a dropped keyboard focus and respects a move outside', async () => {
+  const user = userEvent.setup()
+  let reject!: () => void
+  render(<><Note onSave={() => new Promise<void>((_, fail) => { reject = fail })} /><button>其他操作</button></>)
+  await user.click(screen.getByText('修改'))
+  await user.type(screen.getByRole('textbox'), '补充')
+  const save = screen.getByRole('button', { name: '保存' })
+  await user.click(save)
+  save.blur()
+  await act(async () => reject())
+  expect(document.activeElement).toBe(save)
+  await user.click(save)
+  const outside = screen.getByText('其他操作')
+  await user.click(outside)
+  await act(async () => reject())
+  expect(document.activeElement).toBe(outside)
+})

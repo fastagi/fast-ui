@@ -20,6 +20,7 @@ export default defineDoc({
   slug: 'tooltip',
   source: 'tooltip',
   summary: '告诉人这个图标是干嘛的，或者这个按钮为什么点不了。',
+  restartOn: [],
   controls: {
     label: { type: 'text', label: '文字', default: '重新运行' },
     shortcut: { type: 'text', label: '快捷键提示', default: 'R' },

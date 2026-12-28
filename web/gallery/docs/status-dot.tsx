@@ -1,5 +1,5 @@
 import { StatusDot } from '@/components/fastui/status'
-import { attrs, defineDoc } from '../doc'
+import { attrs, defineDoc, jsxText } from '../doc'
 
 const tones = [{ value: 'running', label: '运行' }, { value: 'neutral', label: '中性' }, { value: 'attention', label: '等你' }, { value: 'success', label: '成功' }, { value: 'warning', label: '警告' }, { value: 'danger', label: '失败' }] as const
 const team = [
@@ -14,13 +14,11 @@ const Team = () => (
   </ul>
 )
 
-/** Plain JSX text, or a string expression when it holds characters JSX would read as code. */
-const jsxText = (value: string) => (/^[^<>{}&]+$/.test(value) ? value : `{${JSON.stringify(value)}}`)
-
 export default defineDoc({
   slug: 'status-dot',
   source: 'status',
   summary: '地方小的时候，用一个点提示状态，在跑的会动。',
+  restartOn: [],
   controls: {
     tone: { type: 'select', label: '色调', default: 'running', options: tones },
     size: { type: 'number', label: '直径', default: 8, min: 6, max: 16 },

@@ -1,3 +1,4 @@
+import { useEnglish } from '../locale'
 import { useEffect, useState } from 'react'
 import { Button, type ButtonProps } from '@/components/fastui/button'
 import { CopyMark, Roll, copyText } from '@/components/fastui/motion'
@@ -14,8 +15,9 @@ export function useCopy() {
 }
 
 export function CopyButton({ text, label = '复制', done = '已复制', ...props }: Omit<ButtonProps, 'onClick' | 'children'> & { text: string | (() => string | Promise<string>); label?: string; done?: string }) {
+  const en = useEnglish()
   const [state, copy] = useCopy()
-  const name = state === 'done' ? done : state === 'failed' ? '复制失败' : label
+  const name = en && state !== 'idle' ? state === 'done' ? 'Copied' : 'Copy failed' : state === 'done' ? done : state === 'failed' ? '复制失败' : en && label === '复制' ? 'Copy' : label
   return (
     <Button
       variant="secondary"

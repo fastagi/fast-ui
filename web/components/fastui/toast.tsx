@@ -29,14 +29,14 @@ export function Toast({ message, tone = 'neutral', action, onClose, closeLabel =
     <div
       className={cn(
         'fu-in flex min-h-10 w-full items-center gap-2 rounded-[var(--fu-r-card)] py-1.5 pl-4 pr-1.5 text-[length:var(--fu-text)] leading-5 [box-shadow:var(--fu-shadow-pop)]',
-        tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-ink)] text-[var(--fu-bg)]',
+        tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-surface)] text-[var(--fu-ink)]',
         className,
       )}
       {...props}
     >
       <span className="min-w-0 flex-1 break-words">{message}</span>
       {action && (
-        <button type="button" onClick={action.onClick} className={cn(control, 'px-2.5', tone === 'danger' ? 'bg-[var(--fu-surface)]' : 'bg-[color-mix(in_srgb,var(--fu-bg)_14%,transparent)]')}>
+        <button type="button" onClick={action.onClick} className={cn(control, 'px-2.5', tone === 'danger' ? 'bg-[var(--fu-surface)]' : 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)] hover:underline underline-offset-2')}>
           {action.label}
         </button>
       )}

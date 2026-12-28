@@ -26,7 +26,7 @@ export function Field({ label, hint, error, required = false, requiredLabel = 'å
   const describedBy = [children.props['aria-describedby'], error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ')
   return (
     <div className={cn('w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
-      <label htmlFor={id} className="mb-1.5 block break-words text-[length:var(--fu-text)] leading-5">
+      <label htmlFor={id} className="mb-1.5 block break-words font-medium text-[length:var(--fu-text)] leading-5">
         {label}
         {required && <span className="ml-1.5 text-[var(--fu-ink-3)]">{requiredLabel}</span>}
       </label>
@@ -52,9 +52,8 @@ export function Input({ type = 'text', className, ...props }: InputProps) {
     <input
       type={type}
       className={cn(
-        'h-[calc(var(--fu-h)+4px)] w-full min-w-0 rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
-        'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
-        'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot),0_0_0_4px_color-mix(in_srgb,var(--fu-danger-dot)_12%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
+        'h-[var(--fu-h-field)] w-full min-w-0 rounded-[var(--fu-r-control)] fu-field bg-[var(--fu-surface)] px-[var(--fu-px)] text-[length:var(--fu-text)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
+        'disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
         // 16px on touch screens stops iOS from zooming into the field.
         'pointer-coarse:h-11 pointer-coarse:text-base',
         className,
@@ -71,9 +70,8 @@ export function Textarea({ className, ...props }: TextareaProps) {
   return (
     <textarea
       className={cn(
-        'block min-h-20 w-full min-w-0 resize-y rounded-[var(--fu-r-control)] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-[var(--fu-px)] py-2 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink)] transition-[color,background-color,box-shadow] [field-sizing:content] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
-        'hover:[box-shadow:var(--fu-shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]',
-        'aria-[invalid=true]:[box-shadow:0_0_0_1px_var(--fu-danger-dot),0_0_0_4px_color-mix(in_srgb,var(--fu-danger-dot)_12%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
+        'block min-h-20 w-full min-w-0 resize-y rounded-[var(--fu-r-control)] fu-field bg-[var(--fu-surface)] px-[var(--fu-px)] py-2 text-[length:var(--fu-text)] leading-6 text-[var(--fu-ink)] transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] [field-sizing:content] placeholder:text-[var(--fu-ink-3)] motion-reduce:transition-none',
+        'disabled:cursor-not-allowed disabled:bg-[var(--fu-fill)] disabled:text-[var(--fu-ink-3)]',
         'pointer-coarse:text-base',
         className,
       )}

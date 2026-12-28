@@ -21,6 +21,7 @@ export default defineDoc({
   slug: 'tabs',
   source: 'tabs',
   summary: '同一件事的几个面，在原地切换着看。',
+  restartOn: ['defaultValue'],
   controls: {
     defaultValue: { type: 'select', label: '一开始打开', default: 'overview', options: [{ value: 'overview', label: '概览' }, { value: 'runs', label: '运行' }, { value: 'settings', label: '设置' }] },
     count: { type: 'number', label: '运行的数量', default: 12, min: 0, max: 120 },

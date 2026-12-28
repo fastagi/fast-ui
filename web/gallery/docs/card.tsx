@@ -6,10 +6,10 @@ import { attrs, defineDoc } from '../doc'
 
 function SettingsDemo({ footer, ...v }: { title: string; description: string; selected: boolean; footer: boolean }) {
   const [paused, setPaused] = useState(false)
-  const toggle = <Button variant="secondary" onClick={() => setPaused(!paused)}>{paused ? '继续' : '暂停'}</Button>
+  const toggle = <Button variant="secondary" size={footer ? 'md' : 'sm'} onClick={() => setPaused(!paused)}>{paused ? '继续' : '暂停'}</Button>
   return (
-    <Card {...v} className="w-full max-w-[420px]" action={<StatusBadge tone={paused ? 'neutral' : 'running'}>{paused ? '已暂停' : '运行中'}</StatusBadge>} footer={footer ? toggle : undefined}>
-      <p className="m-0 text-[13px] leading-5">3 个任务进行中，1 个在等你。</p>
+    <Card {...v} className="w-full max-w-[420px]" action={footer ? <StatusBadge tone={paused ? 'neutral' : 'running'}>{paused ? '已暂停' : '运行中'}</StatusBadge> : toggle} footer={footer ? toggle : undefined}>
+      <p className="m-0 text-[13px] leading-5">{paused ? '已暂停接收新任务，已有任务继续运行。' : '3 个任务进行中，1 个在等你。'}</p>
     </Card>
   )
 }
@@ -24,6 +24,7 @@ export default defineDoc({
   slug: 'card',
   source: 'card',
   summary: '把一件事的标题、状态和操作收在一起。',
+  restartOn: [],
   controls: {
     title: { type: 'text', label: '标题', default: '交班便签' },
     description: { type: 'text', label: '说明', default: '王磊的项目，2 位员工' },
@@ -44,7 +45,7 @@ export function ProjectCard() {
       action={${footer ? "<StatusBadge tone={paused ? 'neutral' : 'running'}>{paused ? '已暂停' : '运行中'}</StatusBadge>" : "<Button variant=\"secondary\" size=\"sm\" onClick={togglePause}>{paused ? '继续' : '暂停'}</Button>"}}${footer ? `
       footer={<Button variant="secondary" onClick={togglePause}>{paused ? '继续' : '暂停'}</Button>}` : ''}
     >
-      <p className="text-[13px]">3 个任务进行中，1 个在等你。</p>
+      <p className="text-[13px]">{paused ? '已暂停接收新任务，已有任务继续运行。' : '3 个任务进行中，1 个在等你。'}</p>
     </Card>
   )
 }`,

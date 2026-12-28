@@ -66,7 +66,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, fill = 
             className={cn(
               'relative inline-flex h-[var(--fu-h)] shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--fu-r-control)-2px)] px-2.5 text-[length:var(--fu-text)] font-medium text-[var(--fu-ink-2)] transition-colors hover:text-[var(--fu-ink)] motion-reduce:transition-none pointer-coarse:h-11',
               // Inset, because the scrolling row would clip an outer ring.
-              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] data-[state=active]:text-[var(--fu-ink)] disabled:cursor-not-allowed disabled:text-[var(--fu-ink-3)]',
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] data-[state=active]:text-[var(--fu-on-soft)] disabled:cursor-not-allowed disabled:text-[var(--fu-ink-3)]',
               fill && 'flex-1',
             )}
           >

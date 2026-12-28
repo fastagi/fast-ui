@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
 import { HandoffNote } from '@/components/fastui/handoff-note'
-import { StatusBadge } from '@/components/fastui/status'
 import { defineDoc } from '../doc'
 
 const gaps = ['窄屏和键盘操作没测', '旧数据还没迁移', '错误提示的文字没定']
@@ -16,13 +15,18 @@ function AcceptDemo({ from, to, left, note }: { from: string; to: string; left: 
       done={['状态改为本地保存']}
       remaining={gaps.slice(0, left)}
       notes={note ? [note] : []}
-      footer={accepted ? <StatusBadge tone="success" className="fu-pop">{to || '测试员工'}已接手</StatusBadge> : <Button variant="secondary" onClick={() => setAccepted(true)}>确认接手</Button>}
+      footer={
+        <Button variant="secondary" aria-live="polite" aria-disabled={accepted} onClick={() => setAccepted(true)}>
+          {accepted ? (to || '测试员工') + '已接手' : '确认接手'}
+        </Button>
+      }
     />
   )
 }
 
 export default defineDoc({
   slug: 'handoff-note',
+  restartOn: ['from', 'to'],
   source: 'handoff-note',
   summary: '换人接着做时，一眼看到做过什么、还差什么、要注意什么。',
   controls: {
@@ -51,8 +55,8 @@ export function Example() {
       remaining={${JSON.stringify(gaps.slice(0, left))}}
       notes={${JSON.stringify(note ? [note] : [])}}
       footer={
-        <Button variant="secondary" disabled={accepted} onClick={acceptHandoff}>
-          {accepted ? '已接手' : '确认接手'}
+        <Button variant="secondary" aria-live="polite" aria-disabled={accepted} onClick={acceptHandoff}>
+          {accepted ? ${JSON.stringify((to || '测试员工') + '已接手')} : '确认接手'}
         </Button>
       }
     />

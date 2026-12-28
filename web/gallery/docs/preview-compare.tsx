@@ -30,6 +30,7 @@ export default defineDoc({
   slug: 'preview-compare',
   source: 'preview-compare',
   summary: '拖一下就能看出改之前和改之后差在哪。',
+  restartOn: [],
   controls: {
     defaultPosition: { type: 'number', label: '分界位置', default: 50, min: 0, max: 100, step: 5 },
     beforeLabel: { type: 'text', label: '左边叫什么', default: '修复前，刷新后' },
@@ -68,10 +69,19 @@ export function Example() {
       title: '对比两张截图',
       note: '图片宽度撑满，两张用同样的尺寸。',
       render: () => <PreviewCompare before={<img src={oldShot} alt="标题是便签" className="block w-full" />} after={<img src={newShot} alt="标题是交班便签" className="block w-full" />} />,
-      code: `<PreviewCompare
-  before={<img src="/shots/before.png" alt="标题是便签" className="block w-full" />}
-  after={<img src="/shots/after.png" alt="标题是交班便签" className="block w-full" />}
-/>`,
+      code: `import { PreviewCompare } from '@/components/fastui/preview-compare'
+
+const before = ${JSON.stringify(oldShot)}
+const after = ${JSON.stringify(newShot)}
+
+export function Example() {
+  return (
+    <PreviewCompare
+      before={<img src={before} alt="标题是便签" className="block w-full" />}
+      after={<img src={after} alt="标题是交班便签" className="block w-full" />}
+    />
+  )
+}`,
     },
   ],
   api: [{ component: 'PreviewCompare', props: [

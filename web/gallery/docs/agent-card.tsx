@@ -25,6 +25,7 @@ export default defineDoc({
   slug: 'agent-card',
   source: 'agent-card',
   summary: '这个员工在做什么，还能接几个，是不是在等你。',
+  restartOn: ['status', 'name', 'task'],
   controls: {
     status: { type: 'select', label: '状态', default: 'working', options: [{ value: 'working', label: '工作中' }, { value: 'waiting', label: '等你处理' }, { value: 'idle', label: '空闲' }, { value: 'offline', label: '离线' }] },
     name: { type: 'text', label: '名字', default: '前端员工' },

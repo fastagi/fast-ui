@@ -2,6 +2,11 @@ import { ContextMeter } from '@/components/fastui/context-meter'
 import { defineDoc } from '../doc'
 
 const keep = '到 90% 会自动整理旧日志，代码保留。'
+function usageNote(note: string, total: number, limit: number) {
+  if (note !== keep) return note
+  if (total >= limit) return '上下文已满，请先归档旧日志或新建对话。'
+  return total >= limit * 0.9 ? '已到整理阈值，将整理旧日志并保留代码。' : note
+}
 
 export default defineDoc({
   slug: 'context-meter',
@@ -15,7 +20,7 @@ export default defineDoc({
     note: { type: 'text', label: '说明', default: keep },
   },
   render: ({ code, chat, logs, limit, note }) => (
-    <ContextMeter className="max-w-[400px]" limit={Number(limit) * 1000} compactAt={0.9} note={note || undefined} segments={[{ label: '代码', tokens: code * 1000 }, { label: '对话', tokens: chat * 1000 }, { label: '日志', tokens: logs * 1000 }]} />
+    <ContextMeter className="max-w-[400px]" limit={Number(limit) * 1000} compactAt={0.9} note={usageNote(note, code + chat + logs, Number(limit)) || undefined} segments={[{ label: '代码', tokens: code * 1000 }, { label: '对话', tokens: chat * 1000 }, { label: '日志', tokens: logs * 1000 }]} />
   ),
   code: ({ code, chat, logs, limit, note }) => `import { ContextMeter } from '@/components/fastui/context-meter'
 
@@ -23,7 +28,7 @@ export function Example() {
   return (
     <ContextMeter
       limit={${Number(limit) * 1000}}
-      compactAt={0.9}${note ? `\n      note={${JSON.stringify(note)}}` : ''}
+      compactAt={0.9}${note ? `\n      note={${JSON.stringify(usageNote(note, code + chat + logs, Number(limit)))}}` : ''}
       segments={[
         { label: '代码', tokens: ${code * 1000} },
         { label: '对话', tokens: ${chat * 1000} },

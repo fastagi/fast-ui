@@ -9,6 +9,8 @@ import { defineDoc } from '../doc'
 
 const REPLY = '找到了：完成状态只存在内存里，一刷新就没了。\n\n我会这样改：\n\n1. 把状态保存到本地\n2. 启动时先读回来\n3. 补一条刷新后的测试\n\n改完把结果发给你**验收**。'
 
+const FOLLOW_UP = '收到补充要求。我会把新增的检查项写进**验收**清单，完成后附上测试结果。'
+
 interface ChatItem { id: number; author: 'person' | 'agent'; text: string; status: MessageStatus }
 
 const PullRequest = () => (
@@ -34,12 +36,13 @@ function ChatDemo({ name, status, time, card }: { name: string; status: MessageS
 
   const streamReply = (id: number) => {
     clearInterval(timer.current)
+    const response = id === 2 ? REPLY : FOLLOW_UP
     let length = 0
     update(id, { text: '', status: 'streaming' })
     timer.current = setInterval(() => {
       length += 3
-      const done = length >= REPLY.length
-      update(id, { text: REPLY.slice(0, length), status: done ? 'done' : 'streaming' })
+      const done = length >= response.length
+      update(id, { text: response.slice(0, length), status: done ? 'done' : 'streaming' })
       if (done) clearInterval(timer.current)
     }, 70)
   }
@@ -57,7 +60,7 @@ function ChatDemo({ name, status, time, card }: { name: string; status: MessageS
     <div className="flex h-[520px] w-full max-w-[560px] flex-col gap-4">
       <MessageList jumpKey={items.length}>
         {items.map((item) => (
-          <Message key={item.id} author={item.author} name={item.author === 'agent' ? name || undefined : undefined} time={time ? '14:32' : undefined} text={item.text} status={item.status} onRetry={() => streamReply(item.id)}>
+          <Message key={item.id} author={item.author} name={item.author === 'agent' ? name || undefined : undefined} time={time ? '14:32' : undefined} text={item.text} status={item.status} onRetry={busy ? undefined : () => streamReply(item.id)}>
             {card && item.author === 'agent' && item.status === 'done' && <PullRequest />}
           </Message>
         ))}
@@ -87,6 +90,7 @@ const quote = (text: string) => JSON.stringify(text)
 
 export default defineDoc({
   slug: 'message',
+  restartOn: ['status'],
   source: 'message',
   summary: '看清是谁说的、说完了没有。交付和审批可以直接放在消息里，不用跳走。',
   controls: {
@@ -109,6 +113,7 @@ interface ChatItem {
 
 const agentName = ${quote(name || '员工')}
 const REPLY = ${quote(REPLY)}
+const FOLLOW_UP = ${quote(FOLLOW_UP)}
 
 export function Example() {
   const [items, setItems] = useState<ChatItem[]>([
@@ -126,12 +131,13 @@ export function Example() {
   // 模拟逐字返回。接真实接口时，收到一段就更新一次 text
   function streamReply(id: number) {
     clearInterval(timer.current)
+    const response = id === 2 ? REPLY : FOLLOW_UP
     let length = 0
     update(id, { text: '', status: 'streaming' })
     timer.current = setInterval(() => {
       length += 3
-      const done = length >= REPLY.length
-      update(id, { text: REPLY.slice(0, length), status: done ? 'done' : 'streaming' })
+      const done = length >= response.length
+      update(id, { text: response.slice(0, length), status: done ? 'done' : 'streaming' })
       if (done) clearInterval(timer.current)
     }, 70)
   }
@@ -164,7 +170,7 @@ export function Example() {
             name={item.author === 'agent' ? agentName : undefined}${time ? '\n            time="14:32"' : ''}
             text={item.text}
             status={item.status}
-            onRetry={() => streamReply(item.id)}
+            onRetry={busy ? undefined : () => streamReply(item.id)}
           ${card ? `>
             {item.author === 'agent' && item.status === 'done' && (
               <Card title="PR #12" description="+24 −6，4/4 通过" />

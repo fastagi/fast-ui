@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Input } from '@/components/fastui/field'
 import { filterOptions, menuOptionId, SlashMenu, useMenuKeys } from '@/components/fastui/composer-menu'
 import { defineDoc } from '../doc'
 
@@ -18,17 +19,18 @@ function PickDemo({ query: initial, label, emptyText }: { query: string; label: 
 
   return (
     <div className="flex w-full max-w-[380px] flex-col gap-2">
-      <input
+      <Input
+        role="combobox"
+        aria-expanded={open && found.length > 0}
         value={text}
         aria-label="找命令"
         placeholder="输入命令，或英文 plan"
         aria-autocomplete="list"
-        aria-controls={open ? 'commands-menu' : undefined}
+        aria-controls={open && found.length ? 'commands-menu' : undefined}
         aria-activedescendant={open && found.length ? menuOptionId('commands-menu', menu.active) : undefined}
-        onChange={(event) => { setText(event.target.value); setOpen(true) }}
+        onChange={(event) => { setPicked(''); setText(event.target.value); setOpen(true) }}
         onClick={() => setOpen(true)}
         onKeyDown={(event) => { if (open) menu.onKeyDown(event); else if (event.key === 'ArrowDown') setOpen(true) }}
-        className="h-8 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] outline-none placeholder:text-[var(--fu-ink-3)] focus-visible:border-[var(--fu-ink-2)] pointer-coarse:h-11 pointer-coarse:text-base"
       />
       {open && <SlashMenu id="commands-menu" commands={found} active={menu.active} onActiveChange={menu.setActive} onSelect={(command) => pick(command.name)} label={label} emptyText={emptyText} />}
       <p role="status" className="m-0 min-h-5 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{picked ? `选中了 /${picked}` : ''}</p>
@@ -38,6 +40,7 @@ function PickDemo({ query: initial, label, emptyText }: { query: string; label: 
 
 export default defineDoc({
   slug: 'slash-menu',
+  restartOn: ['query'],
   source: 'composer-menu',
   summary: '输入 / 看能用哪些命令，每条都写清会做什么。',
   controls: {
@@ -47,6 +50,7 @@ export default defineDoc({
   },
   render: (v) => <PickDemo {...v} />,
   code: ({ query, label, emptyText }) => `import { useState } from 'react'
+import { Input } from '@/components/fastui/field'
 import { filterOptions, menuOptionId, SlashMenu, useMenuKeys } from '@/components/fastui/composer-menu'
 
 const commands = [
@@ -58,10 +62,11 @@ const commands = [
 export function Example() {
   const [text, setText] = useState(${JSON.stringify(query)})
   const [open, setOpen] = useState(true)
-  const found = filterOptions(commands, text)
+  const [picked, setPicked] = useState('')
+  const found = filterOptions(commands, text.startsWith('/') ? text.slice(1) : text)
 
   function pickCommand(name: string) {
-    console.log('picked', name)
+    setPicked(name)
     setText('')
     setOpen(false)
   }
@@ -75,18 +80,24 @@ export function Example() {
 
   return (
     <div className="flex flex-col gap-2">
-      <input
+      <Input
+        role="combobox"
+        aria-expanded={open && found.length > 0}
         value={text}
         aria-label="找命令"
         aria-autocomplete="list"
-        aria-controls={open ? 'commands-menu' : undefined}
+        aria-controls={open && found.length ? 'commands-menu' : undefined}
         aria-activedescendant={open && found.length ? menuOptionId('commands-menu', menu.active) : undefined}
+        placeholder="输入命令，或英文 plan"
+        onClick={() => setOpen(true)}
         onChange={(event) => {
+          setPicked('')
           setText(event.target.value)
           setOpen(true)
         }}
         onKeyDown={(event) => {
           if (open) menu.onKeyDown(event)
+          else if (event.key === 'ArrowDown') setOpen(true)
         }}
       />
       {open && (
@@ -100,6 +111,7 @@ export function Example() {
           emptyText={${JSON.stringify(emptyText)}}
         />
       )}
+      <p role="status">{picked ? '选中了 /' + picked : ''}</p>
     </div>
   )
 }`,

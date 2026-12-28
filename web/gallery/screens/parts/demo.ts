@@ -1,4 +1,5 @@
 import { createElement, useSyncExternalStore } from 'react'
+import type { ScheduleItem } from '@/components/fastui/schedule-list'
 import type { HandledDecision } from '@/components/blocks/inbox-page'
 import type { PageTask, PendingDecision } from '@/components/blocks/tasks-page'
 import type { DecisionAction } from '@/components/fastui/decision-card'
@@ -36,28 +37,94 @@ const tasks: PageTask[] = [
   { id: 'export', title: '导出交班记录', status: 'failed', agent: '后端员工', meta: '今天 08:40' },
 ]
 
-interface Demo { mode: DemoState; decisions: PendingDecision[]; handled: HandledDecision[]; tasks: PageTask[]; opened?: string; version: number }
-const fresh = (version: number, mode: DemoState = 'ready'): Demo => ({ mode, decisions, handled: [], tasks, version })
+interface RunDemo {
+  phase: 'asking' | 'testing' | 'review' | 'merged' | 'denied'
+  since: number
+  checked: boolean
+  held?: 'paused' | 'cancelled'
+  pausedAt?: number
+}
+
+interface Demo {
+  mode: DemoState
+  decisions: PendingDecision[]
+  handled: HandledDecision[]
+  tasks: PageTask[]
+  schedules: ScheduleItem[]
+  notes: Record<string, string[]>
+  run: RunDemo
+  version: number
+}
+
+function nextSlot(id: string) {
+  const date = new Date()
+  const [day, hour] = id === 'index' ? [1, 6] : id === 'branch' ? [5, 18] : [-1, 2]
+  const days = day < 0 ? 1 : (day - date.getDay() + 7) % 7
+  date.setDate(date.getDate() + (days || (date.getHours() < hour ? 0 : 7)))
+  date.setHours(hour, 0, 0, 0)
+  return date
+}
+
+const fresh = (version: number, mode: DemoState = 'ready'): Demo => ({
+  mode, decisions, handled: [], tasks, notes: {}, version,
+  schedules: [
+    { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: nextSlot('index') },
+    { id: 'deps', title: '每日依赖检查', schedule: '每天 02:00', lastResult: 'missed', nextRunAt: nextSlot('deps') },
+    { id: 'branch', title: '清理旧分支', schedule: '每周五 18:00', lastResult: 'none', paused: true, pausedBy: '王磊' },
+  ],
+  run: { phase: 'asking', since: Date.now(), checked: false },
+})
 let demo = fresh(0)
 const listeners = new Set<() => void>()
 export function setDemo(next: Partial<Demo>) {
   demo = { ...demo, ...next }
   listeners.forEach((fn) => fn())
 }
-export const resetDemo = (mode: DemoState = 'ready') => setDemo({ ...fresh(demo.version + 1, mode), opened: undefined })
+export const resetDemo = (mode: DemoState = 'ready') => setDemo(fresh(demo.version + 1, mode))
 export const useDemo = () => useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn) }, () => demo, () => demo)
 
 const clock = () => new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false })
 
 export async function decide(decision: PendingDecision, action: DecisionAction) {
+  const version = demo.version
   await new Promise((done) => setTimeout(done, 500))
+  if (version !== demo.version || !demo.decisions.some((item) => item.id === decision.id)) return
   if (demo.mode === 'offline') throw new Error('现在没网，没有提交。连上后再点一次。')
   setDemo({
+    run: decision.id === 'install'
+      ? { phase: action.outcome === 'approved' ? 'testing' : 'denied', since: Date.now(), checked: false }
+      : demo.run,
     decisions: demo.decisions.filter((item) => item.id !== decision.id),
     handled: [{ id: decision.id, title: decision.title, result: action.result ?? action.label, time: clock() }, ...demo.handled],
   })
 }
-export const addTask = (title: string) => setDemo({ tasks: [{ id: `t${Date.now()}`, title, status: 'queued', agent: '前端员工', meta: '刚刚派出' }, ...demo.tasks] })
+export function updateRun(change: Partial<RunDemo>) {
+  setDemo({ run: { ...demo.run, ...change } })
+}
+
+export function stopRun() {
+  setDemo({
+    run: { ...demo.run, held: 'cancelled', pausedAt: demo.run.pausedAt ?? Date.now() },
+    decisions: demo.decisions.filter((item) => item.id !== 'install'),
+  })
+}
+
+export function addTask(text: string) {
+  const id = crypto.randomUUID()
+  const empty = demo.mode === 'empty'
+  const title = text.trim().split('\n')[0]
+  setDemo({
+    mode: 'ready',
+    tasks: [{ id, title, status: 'queued', agent: '前端员工', meta: '刚刚派出' }, ...(empty ? [] : demo.tasks)],
+    decisions: empty ? [] : demo.decisions,
+    notes: { ...demo.notes, [id]: [text] },
+  })
+  return id
+}
+
+export function addNote(taskId: string, text: string) {
+  setDemo({ notes: { ...demo.notes, [taskId]: [...(demo.notes[taskId] ?? []), text] } })
+}
 
 /** What the page gets in each demo state. */
 export const pageState = (mode: DemoState) => ({
@@ -65,3 +132,22 @@ export const pageState = (mode: DemoState) => ({
   error: mode === 'error' ? '服务器没有回应。已派出的任务不受影响，还在继续。' : undefined,
   onRetry: () => setDemo({ mode: 'ready' }),
 })
+
+// Keep the device, schedule, task list and conversation in the same local scenario.
+export async function changeSchedule(id: string, action: 'run' | 'pause' | 'resume') {
+  const { version } = demo
+  const item = demo.schedules.find((schedule) => schedule.id === id)
+  if (!item || (action === 'run' && (item.paused || !['failed', 'missed'].includes(item.lastResult)))) return
+  await new Promise((resolve) => setTimeout(resolve, action === 'run' ? 1200 : 400))
+  if (version !== demo.version || !demo.schedules.includes(item)) return
+  if (demo.mode === 'offline') throw new Error('重新连接后再试')
+  const change: Partial<ScheduleItem> = action === 'pause' ? { paused: true, pausedBy: '你' }
+    : action === 'resume' ? { paused: false, pausedBy: undefined, nextRunAt: nextSlot(id) }
+    : { lastResult: 'succeeded', lastDetail: '已在 studio-mini 补跑完成' }
+  setDemo({
+    schedules: demo.schedules.map((row) => row === item ? { ...row, ...change } : row),
+    tasks: action === 'run' ? demo.tasks.map((task) => task.id === id
+      ? { ...task, status: 'succeeded', statusLabel: undefined, meta: 'studio-mini · 补跑完成' }
+      : task) : demo.tasks,
+  })
+}

@@ -182,7 +182,7 @@ export function Composer({
   return (
     <div className={cn('relative w-full min-w-0 text-[var(--fu-ink)]', className)} {...props}>
       {open && (trigger.kind === 'mention' ? <MentionMenu {...menuProps} people={foundPeople} /> : <SlashMenu {...menuProps} commands={foundCommands} />)}
-      <div className="rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] pb-2.5 pl-4 pr-2.5 pt-3.5 transition-[color,background-color,box-shadow] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
+      <div className="rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] pb-2.5 pl-4 pr-2.5 pt-3.5 transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] focus-within:[box-shadow:var(--fu-shadow-on)] motion-reduce:transition-none">
         {attachments.length > 0 && (
           <ul aria-label="附件" className="m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
             {attachments.map((file) => (

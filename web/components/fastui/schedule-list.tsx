@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, Clock, LoaderCircle, Pause, X } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { toneSurface, type Tone } from '@/components/fastui/status'
 import { cn } from '@/lib/utils'
@@ -66,7 +66,20 @@ function ScheduleRow({ item, now, onRunNow, onPause, onResume }: { item: Schedul
   const canRun = !paused && (lastResult === 'missed' || lastResult === 'failed')
   const toggle = paused ? onResume : onPause
 
+  const summary = useRef<HTMLDivElement>(null)
+  const runButton = useRef<HTMLButtonElement>(null)
+  const toggleButton = useRef<HTMLButtonElement>(null)
+  const initiated = useRef<'run' | 'toggle' | null>(null)
+  useEffect(() => {
+    if (!initiated.current || busy) return
+    const action = initiated.current === 'run' ? runButton : toggleButton
+    initiated.current = null
+    if (document.activeElement === document.body) (action.current ?? summary.current)?.focus()
+  })
+
   const call = async (kind: 'run' | 'toggle', handler: Handler) => {
+    if (busy) return
+    initiated.current = kind
     setFailed(false)
     try {
       const result = handler(id)
@@ -88,21 +101,22 @@ function ScheduleRow({ item, now, onRunNow, onPause, onResume }: { item: Schedul
       </span>
       <div className="min-w-0 flex-1 basis-44">
         <div className="truncate font-medium" title={title}>{title}</div>
-        <div aria-live="polite" className="break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">
+        <div ref={summary} tabIndex={-1} aria-live="polite" className="break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">
           {paused ? (item.pausedBy ? `${item.pausedBy}暂停了它` : '已暂停') : `${item.schedule}，${item.lastDetail ?? marks[lastResult].detail}`}
           {failed && <span className="text-[var(--fu-danger-fg)]">，刚才没成功，再试一次</span>}
         </div>
       </div>
-      <div className="ml-auto flex items-center gap-1.5">
+      <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
         {!paused && item.nextRunAt !== undefined && <span suppressHydrationWarning className="whitespace-nowrap text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-3)]">下次：{when(item.nextRunAt, now)}</span>}
         {canRun && onRunNow && (
-          <Button variant="secondary" aria-label={`${lastResult === 'missed' ? '现在补跑' : '再跑一次'}：${title}`} loading={busy === 'run'} disabled={!!busy} onClick={() => call('run', onRunNow)}>
+          <Button ref={runButton} variant="secondary" aria-label={`${lastResult === 'missed' ? '现在补跑' : '再跑一次'}：${title}`} loading={busy === 'run'} disabled={!!busy} onClick={() => call('run', onRunNow)}>
             {lastResult === 'missed' ? '现在补跑' : '再跑一次'}
           </Button>
         )}
         {toggle && (
           <Button
             key="toggle"
+            ref={toggleButton}
             variant={paused ? 'secondary' : 'ghost'}
             size={paused ? 'md' : 'icon'}
             aria-label={`${paused ? '恢复' : '暂停'}：${title}`}

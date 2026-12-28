@@ -34,6 +34,7 @@ function Demo({ version, status: initial, meta, fails = false }: { version: stri
 
 export default defineDoc({
   slug: 'release-note',
+  restartOn: ['status'],
   source: 'release-note',
   summary: '员工起草，你改完再发。写使用者能感受到的变化。',
   controls: {
@@ -85,27 +86,46 @@ export function Example() {
       title: '没保存上',
       note: '改几个字再保存。第一次会失败，写的内容还在，再点一次就能保存。',
       render: () => <Demo version="v0.3" status="draft" fails />,
-      code: `<ReleaseNote
-  version="v0.3"
-  status="draft"
-  items={items}
-  onSave={async (next) => {
-    const response = await fetch('/api/release-note', { method: 'PUT', body: JSON.stringify(next) })
-    // 抛出错误，编辑框就不会关，内容也不会丢
-    if (!response.ok) throw new Error('save failed')
-    setItems(next)
-  }}
-/>`,
+      code: `import { useState } from 'react'
+import { ReleaseNote } from '@/components/fastui/release-note'
+
+export function Example() {
+  const [items, setItems] = useState(${JSON.stringify(draft)})
+  const [fail, setFail] = useState(true)
+  const [published, setPublished] = useState(false)
+  return (
+    <ReleaseNote
+      version="v0.3"
+      status={published ? 'published' : 'draft'}
+      items={items}
+      onSave={async (next) => {
+        await new Promise((resolve) => setTimeout(resolve, 700))
+        if (fail) {
+          setFail(false)
+          throw new Error('offline')
+        }
+        setItems(next)
+      }}
+      onPublish={async () => { setPublished(true) }}
+    />
+  )
+}`,
     },
     {
       title: '已经发布',
       render: () => <ReleaseNote version="v0.2" status="published" meta="9 月 4 日" items={['可以把交接事项标记为完成。', '完成的事项会排到最后。']} />,
-      code: `<ReleaseNote
-  version="v0.2"
-  status="published"
-  meta="9 月 4 日"
-  items={['可以把交接事项标记为完成。', '完成的事项会排到最后。']}
-/>`,
+      code: `import { ReleaseNote } from '@/components/fastui/release-note'
+
+export function Example() {
+  return (
+    <ReleaseNote
+      version="v0.2"
+      status="published"
+      meta="9 月 4 日"
+      items={['可以把交接事项标记为完成。', '完成的事项会排到最后。']}
+    />
+  )
+}`,
     },
   ],
   api: [{ component: 'ReleaseNote', props: [

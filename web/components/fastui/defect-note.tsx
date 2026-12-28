@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type ComponentProps } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/fastui/button'
 import { Input } from '@/components/fastui/field'
 import { Card } from '@/components/fastui/card'
@@ -26,6 +26,16 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
   const [state, setState] = useState<'idle' | 'saving' | 'failed'>('idle')
   const recorded = destination?.trim()
 
+  const result = useRef<HTMLParagraphElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const submitted = useRef(false)
+
+  useEffect(() => {
+    if (!submitted.current || (!recorded && state !== 'failed')) return
+    submitted.current = false
+    if (document.activeElement === document.body) (recorded ? result : input).current?.focus()
+  }, [recorded, state])
+
   return (
     <Card {...props}>
       {recorded ? <StatusBadge tone="warning">带缺陷接受</StatusBadge> : <StatusBadge tone="attention">还没写去处</StatusBadge>}
@@ -33,7 +43,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
       <div className="break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">
         {impact && <p className="m-0">{impact}</p>}
         {recorded && (
-          <p className="m-0">
+          <p ref={result} tabIndex={-1} role="status" className="m-0">
             {href ? <a href={href} className="text-[var(--fu-ink)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fu-focus)]">{recorded}</a> : recorded}
           </p>
         )}
@@ -46,6 +56,7 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
           onSubmit={async (event) => {
             event.preventDefault()
             if (!draft.trim() || state === 'saving') return
+            submitted.current = true
             setState('saving')
             try {
               await onSave(draft.trim())
@@ -59,6 +70,8 @@ export function DefectNote({ title, impact, destination, href, acceptedBy, onSav
           <div className="mt-1.5 flex flex-wrap gap-2">
             <Input
               id={id}
+              ref={input}
+              readOnly={state === 'saving'}
               autoComplete="off"
               value={draft}
               placeholder="例如：已建问题 #14，下个版本处理"

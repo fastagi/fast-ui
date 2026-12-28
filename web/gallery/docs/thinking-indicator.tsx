@@ -3,6 +3,17 @@ import { Button } from '@/components/fastui/button'
 import { ThinkingIndicator, type ThinkingState } from '@/components/fastui/thinking-indicator'
 import { attrs, defineDoc } from '../doc'
 
+const actionText = (state: ThinkingState, label: string) => {
+  const subject = label.trim() || '读取 notes.ts'
+  switch (state) {
+    case 'slow': return subject + '，耗时比平时长'
+    case 'waiting': return '等待确认后继续' + subject
+    case 'failed': return subject + '失败，请重试'
+    case 'done': return subject + '已完成'
+    default: return subject
+  }
+}
+
 const following = ['定位丢失原因', '修改保存逻辑', '运行 4 条测试']
 
 function RollingDemo({ state, label, showTime }: { state: ThinkingState; label: string; showTime: boolean }) {
@@ -13,7 +24,7 @@ function RollingDemo({ state, label, showTime }: { state: ThinkingState; label: 
     const timer = setInterval(() => setStep((n) => (n + 1) % (following.length + 1)), 2400)
     return () => clearInterval(timer)
   }, [state])
-  return <ThinkingIndicator state={state} label={step ? following[step - 1] : label} startedAt={showTime ? startedAt : undefined} durationMs={showTime ? 372_000 : undefined} />
+  return <ThinkingIndicator state={state} label={step ? following[step - 1] : actionText(state, label)} startedAt={showTime ? startedAt : undefined} durationMs={showTime ? 372_000 : undefined} />
 }
 
 function WaitingDemo() {
@@ -50,7 +61,7 @@ export function RunThinking({ run }: { run: Run }) {
 }
 
 export function Example() {
-  return <RunThinking run={{ action: ${JSON.stringify(label)}, startedAt: Date.now() - 12_000${over ? ', durationMs: 372_000' : ''} }} />
+  return <RunThinking run={{ action: ${JSON.stringify(actionText(state, label))}, startedAt: Date.now() - 12_000${over ? ', durationMs: 372_000' : ''} }} />
 }`
   },
   examples: [

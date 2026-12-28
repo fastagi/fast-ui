@@ -23,6 +23,12 @@ export function loadKit(slug: string) {
   return promise
 }
 /** Suspends until the component has loaded. */
-export const useKit = (slug: string) => ready.get(slug) ?? use(loadKit(slug))
+export function useKit(slug: string) {
+  // Static rendering preloads every example. In the browser, always read the same
+  // promise on a Suspense retry, including after the module has resolved.
+  if (import.meta.env.SSR && ready.has(slug)) return ready.get(slug)!
+  return use(loadKit(slug))
+}
 
-export const kitSource = (slug: string) => sources[`../components/kit/${slug}-clean.tsx`]()
+export const kitItem = (slug: string) => sources[`../components/kit/${slug}-kit.tsx`] ? slug + '-kit' : slug + '-clean'
+export const kitSource = (slug: string) => sources[`../components/kit/${kitItem(slug)}.tsx`]()

@@ -104,7 +104,7 @@ function OptionList({ id, rows, active, onActiveChange, onPick, label, emptyText
           onMouseDown={(event) => event.preventDefault()}
           onMouseMove={() => index !== active && onActiveChange?.(index)}
           onClick={() => onPick(index)}
-          className={cn('flex min-h-9 cursor-pointer items-center gap-2.5 rounded-[var(--fu-r-control)] px-2 py-1.5 pointer-coarse:min-h-11', index === active && 'bg-[var(--fu-fill)]')}
+          className={cn('flex min-h-9 cursor-pointer items-center gap-2.5 rounded-[var(--fu-r-control)] px-2 py-1.5 pointer-coarse:min-h-11', index === active && 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]')}
         >
           {row.content}
         </div>

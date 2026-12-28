@@ -1,0 +1,39 @@
+'use client'
+
+import { useState } from 'react'
+import { EmailDraft, type DraftContact, type DraftTone } from '@/components/kit/email-draft-clean'
+
+const contacts: DraftContact[] = [
+  { name: '支付业务组', email: 'payments@example.com' },
+  { name: '测试负责人', email: 'qa@example.com' },
+  { name: '值班工程师', email: 'oncall@example.com' },
+]
+
+const tones: DraftTone[] = [
+  { id: 'friendly', label: '亲切', body: (to) => `${to.name}，你好！退款接口的升级已经通过审查，准备在周四 20:00 上线。预计 15 分钟完成，期间退款会排队处理，不会丢单。上线前想再看一眼的话，改动都在这里：` },
+  { id: 'short', label: '简短', body: (to) => `${to.name}，退款接口周四 20:00 上线，约 15 分钟，期间退款排队处理。详情：` },
+  { id: 'formal', label: '正式', body: (to) => `致${to.name}：退款接口升级定于周四 20:00 发布，预计持续 15 分钟。发布期间退款请求将进入队列，发布完成后自动处理。请在周四 18:00 前确认以下发布计划：` },
+]
+
+export function EmailDraftExample() {
+  const [feedback, setFeedback] = useState('本地演示，不会向外发送邮件。')
+  return (
+    <div className="w-[480px] max-w-full">
+      <EmailDraft
+        reference="REL-208"
+        account="退款接口升级"
+        amount="12 个文件"
+        status="周四上线"
+        agent="发布助手"
+        contacts={contacts}
+        attachment="发布计划.pdf"
+        tones={tones}
+        link={{ label: '查看发布计划', href: '#release-208' }}
+        onSend={({ to }) => setFeedback('已模拟发送给' + to.name + '，没有发出真实邮件。')}
+        onDiscard={() => setFeedback('示例草稿已丢弃。')}
+      />
+      <p className="mt-3 text-center text-sm" role="status">{feedback}</p>
+      <p id="release-208" tabIndex={-1} className="mt-2 text-center text-xs text-[var(--fu-ink-2)]">REL-208 · 周四 20:00–20:15 升级，期间退款排队。</p>
+    </div>
+  )
+}

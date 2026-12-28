@@ -14,6 +14,7 @@ function StreamDemo({ title, connection: first, lastStatus }: { title: string; c
   const [connection, setConnection] = useState(first)
   const [last, setLast] = useState<ToolCall>(() => ({
     id: '5', kind: 'execute', target: 'pnpm test notes', status: lastStatus, startedAt: Date.now(), input: 'pnpm test notes',
+    ...((lastStatus === 'paused' || lastStatus === 'cancelled') && { durationMs: 2100 }),
     ...(lastStatus === 'done' && { durationMs: 3800, output: '4 条通过' }),
     ...(lastStatus === 'failed' && { durationMs: 5100, output: '1 条没通过：空内容不能提交' }),
   }))
@@ -32,6 +33,8 @@ function StreamDemo({ title, connection: first, lastStatus }: { title: string; c
 }
 
 const lastCode: Record<ToolStatus, string> = {
+  paused: `durationMs: 2100, input: 'pnpm test notes'`,
+  cancelled: `durationMs: 2100, input: 'pnpm test notes'`,
   running: `startedAt: Date.now(), input: 'pnpm test notes'`,
   done: `durationMs: 3800, input: 'pnpm test notes', output: '4 条通过'`,
   failed: `durationMs: 5100, input: 'pnpm test notes', output: '1 条没通过：空内容不能提交'`,
@@ -41,10 +44,11 @@ export default defineDoc({
   slug: 'tool-activity',
   source: 'tool-activity',
   summary: '成功的调用收成一行，失败的自己展开。',
+  restartOn: ['connection', 'lastStatus'],
   controls: {
     title: { type: 'text', label: '标题', default: '工具活动' },
     connection: { type: 'select', label: '连接状态', default: 'live', options: [{ value: 'connecting', label: '连接中' }, { value: 'live', label: '实时' }, { value: 'reconnecting', label: '重连中' }, { value: 'failed', label: '已断开' }] },
-    lastStatus: { type: 'select', label: '最后一次调用', default: 'running', options: [{ value: 'running', label: '进行中' }, { value: 'done', label: '成功' }, { value: 'failed', label: '失败' }] },
+    lastStatus: { type: 'select', label: '最后一次调用', default: 'running', options: [{ value: 'running', label: '进行中' }, { value: 'paused', label: '已暂停' }, { value: 'cancelled', label: '已终止' }, { value: 'done', label: '成功' }, { value: 'failed', label: '失败' }] },
   },
   render: (v) => <StreamDemo {...v} />,
   code: ({ title, connection, lastStatus }) => `import { useState } from 'react'
@@ -116,7 +120,7 @@ export function Connecting() {
       { name: 'id', type: 'string', description: '稳定的唯一标识。展开状态靠它记住。' },
       { name: 'kind', type: "'read' | 'edit' | 'execute' | 'search' | 'other'", description: '调用类型，决定行首的词。' },
       { name: 'target', type: 'string', description: '文件路径、命令或搜索词。太长会截断。' },
-      { name: 'status', type: "'running' | 'done' | 'failed'", description: '调用状态。failed 会自动展开。' },
+      { name: 'status', type: "'running' | 'paused' | 'cancelled' | 'done' | 'failed'", description: '调用状态。failed 会自动展开。' },
       { name: 'label', type: 'string', description: '换掉行首的词，比如“截图”。' },
       { name: 'startedAt', type: 'number', description: '开始时间，毫秒时间戳。进行中时用来计时。' },
       { name: 'durationMs', type: 'number', description: '最终用时，结束后显示。' },

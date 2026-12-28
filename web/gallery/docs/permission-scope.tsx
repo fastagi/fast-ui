@@ -22,6 +22,7 @@ export default defineDoc({
   slug: 'permission-scope',
   source: 'permission-scope',
   summary: '决定这次放开多大的权限，默认只给最小的。',
+  restartOn: ['wide'],
   controls: {
     legend: { type: 'text', label: '标题', default: '允许安装 zustand 5' },
     wide: { type: 'boolean', label: '提供“总是允许”', default: true },

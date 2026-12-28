@@ -8,7 +8,7 @@ const rules = [
   { value: 'never', label: '都不用问', description: '只在试验项目里用' },
 ]
 function RuleDemo({ descriptions, ...v }: { placeholder: string; descriptions: boolean; disabled: boolean }) {
-  const [rule, setRule] = useState<string>()
+  const [rule, setRule] = useState('')
   return <Select aria-label="什么时候问我" className="max-w-[300px]" value={rule} onValueChange={setRule} options={descriptions ? rules : rules.map(({ value, label }) => ({ value, label }))} {...v} />
 }
 const agents = [{ value: 'fe', label: '前端员工', description: '空闲' }, { value: 'be', label: '后端员工', description: '手上有 2 个任务' }, { value: 'qa', label: '测试员工', description: '设备离线，暂时不能派', disabled: true }]
@@ -17,6 +17,7 @@ export default defineDoc({
   slug: 'select',
   source: 'select',
   summary: '从几个选项里挑一个，每个选项可以带一行说明。',
+  restartOn: [],
   controls: {
     placeholder: { type: 'text', label: '没选时的文字', default: '什么时候问我' },
     descriptions: { type: 'boolean', label: '第二行说明', default: true },
@@ -31,7 +32,7 @@ ${rules.map((r) => `  { value: '${r.value}', label: '${r.label}'${descriptions ?
 ]
 
 export function AskRule() {
-  const [rule, setRule] = useState<string>()
+  const [rule, setRule] = useState('')
   return (
     <Select
       aria-label="什么时候问我"
@@ -45,8 +46,8 @@ export function AskRule() {
   thumb: () => (
     <div className="w-full max-w-[240px]">
       <Select aria-label="什么时候问我" options={rules} defaultValue="ask" />
-      <div className="mt-1.5 rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] leading-5">
-        {rules.slice(0, 2).map((r, i) => <div key={r.value} className={`rounded-[8px] px-2.5 py-1.5 ${i ? '' : 'bg-[var(--fu-fill)]'}`}>{r.label}<span className="block text-[13px] text-[var(--fu-ink-2)]">{r.description}</span></div>)}
+      <div className="mt-1.5 rounded-[calc(var(--fu-r-control)+4px)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] leading-5">
+        {rules.slice(0, 2).map((r, i) => <div key={r.value} className={`rounded-[var(--fu-r-control)] px-2.5 py-1.5 ${i ? '' : 'bg-[var(--fu-soft)] text-[var(--fu-on-soft)]'}`}>{r.label}<span className="block text-[13px] text-[var(--fu-ink-2)]">{r.description}</span></div>)}
       </div>
     </div>
   ),

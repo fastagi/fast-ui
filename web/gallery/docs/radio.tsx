@@ -25,7 +25,7 @@ function Plain() {
   return (
     <div role="radiogroup" aria-label="合并到哪" className="flex gap-5 text-[13px]">
       {['main', 'release'].map((branch) => (
-        <label key={branch} className="inline-flex cursor-pointer items-center gap-2"><Radio name="branch" checked={value === branch} onChange={() => setValue(branch)} />{branch}</label>
+        <label key={branch} className="inline-flex min-h-8 cursor-pointer items-center gap-2 pointer-coarse:min-h-11"><Radio name="branch" checked={value === branch} onChange={() => setValue(branch)} />{branch}</label>
       ))}
     </div>
   )
@@ -35,6 +35,7 @@ export default defineDoc({
   slug: 'radio',
   source: 'choice',
   summary: '几项里只选一个。选项要解释时，用整行都能点的选项行。',
+  restartOn: [],
   controls: {
     disabled: { type: 'boolean', label: '禁用', default: false },
   },
@@ -72,7 +73,7 @@ export function Branch() {
   return (
     <div role="radiogroup" aria-label="合并到哪" className="flex gap-5">
       {['main', 'release'].map((branch) => (
-        <label key={branch} className="inline-flex cursor-pointer items-center gap-2">
+        <label key={branch} className="inline-flex min-h-8 cursor-pointer items-center gap-2 pointer-coarse:min-h-11">
           <Radio name="branch" checked={value === branch} onChange={() => setValue(branch)} />
           {branch}
         </label>

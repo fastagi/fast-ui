@@ -34,8 +34,6 @@ export interface QuestionBlockProps extends Omit<ComponentProps<'article'>, 'chi
   undoSeconds?: number
 }
 
-const radio = 'cursor-[inherit] outline-none'
-
 export function QuestionBlock({ question, context, options, defaultValue, allowCustom = true, customPlaceholder = '都不合适，自己写', submitLabel = '就这样定', onCommit, undoSeconds, ...props }: QuestionBlockProps) {
   const id = useId()
   const [picked, setPicked] = useState(defaultValue)
@@ -79,18 +77,20 @@ export function QuestionBlock({ question, context, options, defaultValue, allowC
               </OptionRow>
             ))}
             {allowCustom && (
-              <div className={cn(optionRow, 'hover:[box-shadow:var(--fu-shadow-hover)]')}>
-                {/* Starting to write is choosing this option; no extra click on the radio. */}
+              <div className={cn(optionRow, 'gap-0 py-0 pr-0 hover:[box-shadow:var(--fu-shadow-card-hover)]')}>
+                {/* Keep the radio in its group before the input in the tab order. */}
+                <label className="order-last grid size-11 shrink-0 cursor-pointer place-items-center has-[:disabled]:cursor-not-allowed">
+                  <Radio name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className="focus-visible:outline-none" />
+                </label>
                 <textarea
                   rows={1}
                   value={draft}
                   aria-label="自己写的答案"
                   placeholder={customPlaceholder}
-                  onFocus={() => setWriting(true)}
-                  onChange={(event) => setDraft(event.target.value)}
-                  className="m-0 max-h-40 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
+                  onClick={() => setWriting(true)}
+                  onChange={(event) => { setWriting(true); setDraft(event.target.value) }}
+                  className="m-0 max-h-40 min-h-11 min-w-0 flex-1 resize-none border-0 bg-transparent px-0 py-3 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink)] outline-none [field-sizing:content] placeholder:text-[var(--fu-ink-3)]"
                 />
-                <Radio name={id} checked={writing} aria-label="自己写" onChange={() => setWriting(true)} className={radio} />
               </div>
             )}
           </div>

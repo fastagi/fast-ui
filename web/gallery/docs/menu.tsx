@@ -28,6 +28,7 @@ export default defineDoc({
   slug: 'menu',
   source: 'menu',
   summary: '把不常用的操作收起来，危险的放最后单独隔开。',
+  restartOn: [],
   controls: {
     shortcuts: { type: 'boolean', label: '快捷键提示', default: true },
     danger: { type: 'boolean', label: '危险操作', default: true },
@@ -57,8 +58,8 @@ export function TaskMenu({ onRename, onReassign, onPause${danger ? ', onStop' : 
   )
 }`,
   thumb: () => (
-    <div className="w-[210px] rounded-[10px] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] [&_svg]:size-4">
-      <div className="flex h-7 items-center gap-2.5 rounded-[8px] bg-[var(--fu-fill)] px-3"><Pencil aria-hidden />重命名<span className="ml-auto font-[family-name:var(--fu-mono)] text-[13px] text-[var(--fu-ink-3)]">F2</span></div>
+    <div className="w-[210px] rounded-[calc(var(--fu-r-control)+4px)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] p-1.5 text-[13px] [&_svg]:size-4">
+      <div className="flex h-7 items-center gap-2.5 rounded-[var(--fu-r-control)] bg-[var(--fu-soft)] text-[var(--fu-on-soft)] px-3"><Pencil aria-hidden />重命名<span className="ml-auto font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] text-[var(--fu-ink-2)]">F2</span></div>
       <div className="flex h-7 items-center gap-2.5 px-3"><UserRound aria-hidden />换个员工</div>
       <div className="my-1.5 h-px bg-[var(--fu-line)]" />
       <div className="flex h-7 items-center gap-2.5 px-3 text-[var(--fu-danger-fg)]"><X aria-hidden />终止</div>

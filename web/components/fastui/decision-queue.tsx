@@ -73,7 +73,7 @@ function Row<Item extends DecisionQueueItem>({ item, undoSeconds, onCommit, onOp
             <div className="fu-in flex flex-wrap items-center gap-x-3.5 gap-y-2 py-3">
               <div className="min-w-0 flex-[1_1_240px]">
                 {onOpen ? (
-                  <button type="button" onClick={() => onOpen(item)} className={cn('max-w-full cursor-pointer rounded-[var(--fu-r-tag)] text-left text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
+                  <button type="button" onClick={() => onOpen(item)} className={cn('min-h-6 max-w-full cursor-pointer rounded-[var(--fu-r-tag)] text-left text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere] hover:underline hover:underline-offset-4 pointer-coarse:min-h-11', focusRing)}>{item.title}</button>
                 ) : (
                   <div className="text-[length:var(--fu-text)] font-medium leading-5 [overflow-wrap:anywhere]">{item.title}</div>
                 )}

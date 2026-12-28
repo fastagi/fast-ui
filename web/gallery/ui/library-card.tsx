@@ -1,4 +1,7 @@
+import { useEnglish, displayName } from '../locale'
+import { descriptions } from '../descriptions'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { CopyMark } from '@/components/fastui/motion'
 import { cn } from '@/lib/utils'
 import { Playing } from '../live'
@@ -18,7 +21,7 @@ function Fit({ children, width }: { children: ReactNode; width?: number }) {
       tallest.current = Math.max(tallest.current, inner.current.offsetHeight)
       const scale = Math.min(1, (frame.current.clientHeight - 24) / tallest.current, (frame.current.clientWidth - 32) / inner.current.offsetWidth)
       // Below this the words stop being readable, so the rest fades out at the bottom instead.
-      const readable = Math.max(0.58, scale)
+      const readable = Math.min((frame.current.clientWidth - 24) / inner.current.offsetWidth, Math.max(0.86, scale))
       setFit((old) => (old.scale === readable && old.top === scale < readable ? old : { scale: readable, top: scale < readable }))
     }
     const observer = new ResizeObserver(measure)
@@ -49,38 +52,53 @@ export interface LibraryCardProps {
 
 export function LibraryCard({ href, title, name, summary, code, width, eager = false, children }: LibraryCardProps) {
   const root = useRef<HTMLLIElement>(null)
+  const en = useEnglish()
+  if (en) {
+    title = displayName(name)
+    summary = descriptions[href] ?? summary
+  }
   const [near, setNear] = useState(eager)
-  const [playing, setPlaying] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [state, copy] = useCopy()
 
   useEffect(() => {
-    // Mounted a little early, played only on screen, so a long page stays light.
-    const mount = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); mount.disconnect() } }, { rootMargin: '300px' })
-    const play = new IntersectionObserver(([entry]) => setPlaying(entry.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches), { threshold: 0.35 })
+    // Offscreen thumbnails are inert. Release their timers and SVG work after scrolling past.
+    const mount = new IntersectionObserver(([entry]) => { setNear(entry.isIntersecting) }, { rootMargin: '300px' })
+    const play = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
     mount.observe(root.current!)
     play.observe(root.current!)
     return () => { mount.disconnect(); play.disconnect() }
   }, [])
 
+  const playing = visible && (hovered || focused) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
-    <li ref={root} className="group relative flex flex-col rounded-[14px] bg-[var(--fu-surface)] p-1.5 [box-shadow:var(--fu-shadow)] transition-[box-shadow] duration-200 hover:[box-shadow:var(--fu-shadow-hover)]">
-      <div inert className="h-[208px] rounded-[9px] bg-[var(--fu-side)] shadow-[inset_0_0_0_0.5px_var(--fu-line)]">
+    <li
+      ref={root}
+      onPointerEnter={(event) => setHovered(event.pointerType !== 'touch')}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className="library-card group/library relative flex min-w-0 flex-col">
+      <div inert className="library-sample">
         {near && <Playing value={playing}><Boundary><div className={cn('h-full', !eager && 'fu-in')}><Fit width={width}>{children}</Fit></div></Boundary></Playing>}
       </div>
-      <div className="flex items-center gap-3 py-2.5 pl-2.5 pr-1.5">
+      <div className="flex items-start gap-2 px-2 pt-2.5 pb-1.5">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[13px] leading-5">
-            <Link href={href} className="font-medium after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[var(--fu-focus)]">{title}</Link>
-            <span className="ml-1.5 text-[var(--fu-ink-3)]">{name}</span>
+          <div className="flex items-center gap-2 text-[14px] leading-5">
+            <Link href={href} className="min-w-0 break-words font-medium group-hover/library:text-[var(--fu-on-soft)] after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[var(--fu-focus)]">{title}</Link>
+            {!en && <span className="min-w-0 truncate font-mono text-[11px] text-[var(--fu-ink-3)]">{name}</span>}
+            <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-on-soft)] opacity-0 transition-opacity group-hover/library:opacity-100 group-focus-within/library:opacity-100" />
           </div>
-          <p title={summary} className="line-clamp-2 min-h-9 text-[12px] leading-[18px] text-[var(--fu-ink-2)]">{summary}</p>
+          <p title={summary} className="mt-0.5 line-clamp-2 text-[13px] leading-5 text-[var(--fu-ink-3)]">{summary}</p>
         </div>
         <button
           type="button"
           onClick={() => copy(code())}
-          aria-label={`复制${title}的代码`}
-          title="复制代码"
-          className="relative z-10 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-[var(--fu-surface)] text-[var(--fu-ink-2)] [box-shadow:var(--fu-shadow)] transition-[color,box-shadow,transform] duration-150 hover:text-[var(--fu-ink)] hover:[box-shadow:var(--fu-shadow-hover)] active:scale-90 pointer-coarse:size-11"
+          aria-label={en ? `Copy ${title} code` : `复制${title}的代码`}
+          title={en ? 'Copy code' : '复制代码'}
+          className="relative z-10 mt-0.5 grid size-8 shrink-0 border border-[var(--fu-line)] cursor-pointer place-items-center rounded-full bg-[var(--fu-surface)] text-[var(--fu-ink-3)] transition-colors duration-[var(--fu-fast)] motion-reduce:transition-none hover:bg-[var(--fu-soft)] hover:text-[var(--fu-on-soft)] active:scale-[0.985] motion-reduce:active:scale-100 pointer-coarse:size-11"
         >
           <CopyMark done={state === 'done'} className={cn('size-3.5', state === 'done' && 'text-[var(--fu-success-fg)]', state === 'failed' && 'text-[var(--fu-danger-fg)]')} />
         </button>

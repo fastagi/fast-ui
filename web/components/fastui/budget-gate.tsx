@@ -31,6 +31,8 @@ export function BudgetGate({ used, limit, estimate, remaining = '剩下的工作
   const room = limit - used
   const short = estimate && ([Math.max(0, estimate[0] - room), Math.max(0, estimate[1] - room)] as const)
 
+  const sufficient = short?.[1] === 0
+  const gap = short && short[1] > topUp ? short[1] - topUp : 0
   const actions: DecisionActions = [
     { id: 'topup', label: `追加 ${formatAmount(topUp)}`, outcome: 'approved', result: `已追加 ${formatAmount(topUp)}` },
     { id: 'pause', label: '先暂停', outcome: 'rejected', result: '已选择先暂停' },
@@ -49,14 +51,15 @@ export function BudgetGate({ used, limit, estimate, remaining = '剩下的工作
           <span className="text-[length:var(--fu-text-figure)] font-medium leading-8 tracking-[-0.02em]"><span className="sr-only">已用 </span>{formatAmount(used)}</span>
           <span className="text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-3)]">上限 {formatAmount(limit)}</span>
         </div>
-        <Progress role="meter" label="预算用量" value={Math.round(percent)} valueText={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} tone={room < 0 ? 'danger' : 'attention'} className="my-3" />
+        <Progress role="meter" label="预算用量" value={Math.round(percent)} valueText={`已用 ${formatAmount(used)}，上限 ${formatAmount(limit)}`} tone={room < 0 ? 'danger' : sufficient ? 'primary' : 'attention'} className="my-3" />
         <div className="mb-4 text-[length:var(--fu-text-2)] leading-5 text-[var(--fu-ink-2)]">
           {room < 0 && <p className="m-0 font-medium text-[var(--fu-danger-fg)]">已经超出 {formatAmount(-room)}</p>}
           {estimate && <p className="m-0">{remaining}还要 {range(...estimate)}</p>}
           {short && <p className="m-0 font-medium text-[var(--fu-ink)]">{short[1] === 0 ? '现有预算够用' : short[0] === 0 ? `最多还差 ${formatAmount(short[1])}` : `还差 ${range(...short)}`}</p>}
+          {gap > 0 && <p className="m-0 text-[var(--fu-warning-fg)]">追加后最多还差 {formatAmount(gap)}</p>}
         </div>
         {error && <div className="mb-3"><DecisionError>{error}</DecisionError></div>}
-        <DecisionButtons actions={actions} sendingId={sending ? value?.id : undefined} onDecide={decide} />
+        {!sufficient && <DecisionButtons actions={actions} sendingId={sending ? value?.id : undefined} onDecide={decide} />}
       </div>
     </DecisionFrame>
   )

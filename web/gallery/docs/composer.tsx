@@ -22,7 +22,7 @@ interface DemoProps { placeholder: string; maxRows: number; queueWhileBusy: bool
 function DispatchDemo({ remind, files: withFiles, placeholder, ...rest }: DemoProps) {
   const [sent, setSent] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
-  const [files, setFiles] = useState(withFiles ? sampleFiles : [])
+  const [files, setFiles] = useState(sampleFiles)
   const picker = useRef<HTMLInputElement>(null)
 
   // A reply lasts four seconds here, long enough to try the stop button.
@@ -41,9 +41,9 @@ function DispatchDemo({ remind, files: withFiles, placeholder, ...rest }: DemoPr
         people={people}
         commands={commands}
         check={remind ? checkDetail : undefined}
-        attachments={files}
+        attachments={withFiles ? files : []}
         onRemoveAttachment={(id) => setFiles((list) => list.filter((file) => file.id !== id))}
-        onSend={(text) => { setSent((list) => [...list, text || '（只有附件）']); setFiles([]); setBusy(true) }}
+        onSend={(text) => { setSent((list) => [...list, text || '（只有附件）']); if (withFiles) setFiles([]); setBusy(true) }}
         onStop={() => setBusy(false)}
         tools={withFiles && (
           <>
@@ -79,6 +79,7 @@ export default defineDoc({
   slug: 'composer',
   source: 'composer',
   summary: '说一句话就能派活。发出去之前提醒缺什么，回复过程中随时能停。',
+  restartOn: [],
   controls: {
     placeholder: { type: 'text', label: '占位文字', default: '交代一件事，@ 指派员工，/ 用命令' },
     maxRows: { type: 'number', label: '最多几行后滚动', default: 8, min: 2, max: 12 },

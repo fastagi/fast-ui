@@ -1,3 +1,5 @@
+import { publicPath } from '../mount'
+import { useEnglish } from '../locale'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
 import { addCommand, installCommand, managers, type Manager } from '../site'
@@ -15,7 +17,7 @@ const choose = (next: Manager) => {
 export const useManager = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), read, () => 'pnpm' as const)
 
 interface Item { name: string; dependencies?: string[]; registryDependencies?: string[]; files: { path: string; content: string }[] }
-const load = (name: string) => fetch(`/r/${name}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Item> })
+const load = (name: string) => fetch(publicPath(`/r/${name}.json`)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Item> })
 const nameOf = (url: string) => url.split('/').at(-1)!.replace(/\.json$/, '')
 
 const tab = 'h-6 cursor-pointer rounded-[6px] px-2 text-[12px] text-[var(--fu-ink-3)] transition-colors hover:text-[var(--fu-ink)] pointer-coarse:h-11 pointer-coarse:px-3'
@@ -25,6 +27,7 @@ const mono = 'min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1 font-[family
 
 /** Every file the component needs, each with its own copy button, for projects that do not use the shadcn CLI. */
 function Manual({ item, manager }: { item: string; manager: Manager }) {
+  const en = useEnglish()
   const [data, setData] = useState<Item | 'failed'>()
   const [needs, setNeeds] = useState<Item[]>([])
   useEffect(() => {
@@ -38,14 +41,14 @@ function Manual({ item, manager }: { item: string; manager: Manager }) {
       seen.set(name, one)
       return one.then((d) => Promise.all((d.registryDependencies ?? []).map((url) => walk(nameOf(url)))))
     }
-    walk(item)
+    Promise.all(item.split(' ').map(walk))
       .then(() => Promise.all(seen.values()))
       .then(([first, ...rest]) => { if (live) { setNeeds(rest); setData(first) } })
       .catch(() => live && setData('failed'))
     return () => { live = false }
   }, [item])
-  if (!data) return <p className="px-3.5 py-3 text-[12px] text-[var(--fu-ink-3)]">正在读取文件清单</p>
-  if (data === 'failed') return <p role="alert" className="px-3.5 py-3 text-[12px] text-[var(--fu-danger-fg)]">文件清单没读到，刷新页面再试，或者先用上面的命令安装。</p>
+  if (!data) return <p className="px-3.5 py-3 text-[12px] text-[var(--fu-ink-3)]">{en ? 'Loading files…' : '正在读取文件清单'}</p>
+  if (data === 'failed') return <p role="alert" className="px-3.5 py-3 text-[12px] text-[var(--fu-danger-fg)]">{en ? 'Files unavailable. Retry or use the install command.' : '文件清单没读到，刷新页面再试，或者先用安装命令。'}</p>
   const packages = [...new Set([data, ...needs].flatMap((one) => one.dependencies ?? []))]
   const command = packages.length ? addCommand(packages, manager) : undefined
   const files = [data, ...needs].flatMap((one) => one.files).filter((file, i, all) => all.findIndex((other) => other.path === file.path) === i)
@@ -53,44 +56,50 @@ function Manual({ item, manager }: { item: string; manager: Manager }) {
     <ol className="m-0 flex list-none flex-col gap-3 px-3.5 pb-3.5 pt-2 text-[12px] leading-5 text-[var(--fu-ink-2)]">
       {command && (
         <li>
-          1. 装依赖
-          <div className={cn(line, 'mt-1 rounded-[8px] bg-[var(--fu-side)] pl-2.5')}><code tabIndex={0} className={mono}>{command}</code><CopyButton text={command} size="icon" variant="ghost" label="复制依赖安装命令" /></div>
+          1. {en ? 'Install dependencies' : '装依赖'}
+          <div className={cn(line, 'mt-1 rounded-[8px] bg-[var(--fu-side)] pl-2.5')}><code tabIndex={0} className={mono}>{command}</code><CopyButton text={command} size="icon" variant="ghost" label={en ? 'Copy dependency command' : '复制依赖安装命令'} /></div>
         </li>
       )}
       <li>
-        {command ? 2 : 1}. 把下面 {files.length} 个文件放到项目里同样的位置
+        {command ? 2 : 1}. {en ? `Place these ${files.length} files at the paths shown.` : `把下面 ${files.length} 个文件放到项目里同样的位置`}
         <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
           {files.map((file) => (
-            <li key={file.path} className={cn(line, 'rounded-[8px] bg-[var(--fu-side)] pl-2.5')}><code tabIndex={0} className={mono}>{file.path}</code><CopyButton text={file.content} size="icon" variant="ghost" label={`复制 ${file.path}`} /></li>
+            <li key={file.path} className={cn(line, 'rounded-[8px] bg-[var(--fu-side)] pl-2.5')}><code tabIndex={0} className={mono}>{file.path}</code><CopyButton text={file.content} size="icon" variant="ghost" label={(en ? 'Copy ' : '复制 ') + file.path} /></li>
           ))}
         </ul>
       </li>
-      <li>{command ? 3 : 2}. 在全局样式里引入一次 <code className="font-[family-name:var(--fu-mono)]">styles/fastui.css</code>。组件用到 <code className="font-[family-name:var(--fu-mono)]">@/lib/utils</code> 里的 <code className="font-[family-name:var(--fu-mono)]">cn</code>，用 shadcn 建的项目已经有了。</li>
+      <li>{command ? 3 : 2}. {files.some((file) => file.path === 'styles/fastui.css')
+        ? en ? 'Import styles/fastui.css once. Use the cn helper from your shadcn project.' : '在全局样式里引入一次 styles/fastui.css，使用 shadcn 项目的 cn 工具。'
+        : en ? 'Keep the included MIT license alongside the component.' : '请把随附的 MIT 许可保留在组件目录。'}</li>
     </ol>
   )
 }
 
 /** Install command with the reader's own package manager, remembered across pages. */
-export function Install({ item }: { item: string }) {
+export function Install({ item }: { item: string | string[] }) {
+  const en = useEnglish()
   const manager = useManager()
   const [manual, setManual] = useState(false)
   const command = installCommand(item, manager)
   return (
     <div className="w-full max-w-[620px] overflow-hidden rounded-[10px] bg-[var(--fu-surface)] [box-shadow:var(--fu-shadow)]">
-      <div className="flex items-center gap-0.5 px-1.5 pt-1.5">
-        <div role="group" aria-label="包管理器" className="flex gap-0.5">
+      <div className="flex flex-wrap items-center gap-0.5 px-1.5 pt-1.5">
+        <div role="group" aria-label={en ? 'Package manager' : '包管理器'} className="flex gap-0.5">
           {managers.map((name) => (
             <button key={name} type="button" aria-pressed={manager === name} onClick={() => choose(name)} className={cn(tab, manager === name && on)}>{name}</button>
           ))}
         </div>
-        <div role="group" aria-label="安装方式" className="ml-auto flex gap-0.5">
-          <button type="button" aria-pressed={manual} onClick={() => setManual(!manual)} className={cn(tab, manual && on)}>手动安装</button>
+        <div role="group" aria-label={en ? 'Install method' : '安装方式'} className="ml-auto flex gap-0.5">
+          <button type="button" aria-pressed={manual} onClick={() => setManual(!manual)} className={cn(tab, manual && on)}>{en ? 'Manual' : '手动安装'}</button>
         </div>
       </div>
-      {manual ? <Manual item={item} manager={manager} /> : (
+      {Array.isArray(item) && item.length > 1 && <p className="px-3.5 pt-2 text-xs leading-5 text-[var(--fu-ink-2)]">
+        {en ? 'Includes related components used in the examples.' : '含用法示例引用的其他组件。'} {item.slice(1).join(' · ')}
+      </p>}
+      {manual ? <Manual item={Array.isArray(item) ? item.join(' ') : item} manager={manager} /> : (
         <div className={line}>
           <code tabIndex={0} className={mono}><span aria-hidden className="select-none text-[var(--fu-ink-3)]">$ </span>{command}</code>
-          <CopyButton text={command} size="icon" variant="ghost" label="复制安装命令" />
+          <CopyButton text={command} size="icon" variant="ghost" label={en ? 'Copy install command' : '复制安装命令'} />
         </div>
       )}
     </div>

@@ -9,6 +9,15 @@ function PairDemo({ status: initial, code: firstCode, seconds, deviceName }: { s
   const [status, setStatus] = useState(initial)
   const [code, setCode] = useState(firstCode)
   const [expiresAt, setExpiresAt] = useState(() => Date.now() + seconds * 1000)
+  const [expired, setExpired] = useState(seconds <= 0)
+  useEffect(() => {
+    if (status !== 'waiting') return
+    const delay = expiresAt - Date.now()
+    setExpired(delay <= 0)
+    if (delay <= 0) return
+    const timeout = setTimeout(() => setExpired(true), delay)
+    return () => clearTimeout(timeout)
+  }, [expiresAt, status])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
   const refresh = () => {
@@ -22,7 +31,7 @@ function PairDemo({ status: initial, code: firstCode, seconds, deviceName }: { s
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <PairDevice status={status} code={code} expiresAt={expiresAt} deviceName={deviceName} onRefresh={refresh} />
-      {status === 'waiting' && <Button variant="ghost" size="sm" onClick={() => setStatus('connected')}>模拟设备连上</Button>}
+      {status === 'waiting' && code.trim() && !expired && <Button variant="ghost" size="sm" onClick={() => Date.now() < expiresAt && setStatus('connected')}>模拟设备连上</Button>}
       {status === 'connected' && <Button variant="ghost" size="sm" onClick={refresh}>再配一台</Button>}
     </div>
   )
@@ -30,6 +39,7 @@ function PairDemo({ status: initial, code: firstCode, seconds, deviceName }: { s
 
 export default defineDoc({
   slug: 'pair-device',
+  restartOn: ['status', 'code', 'seconds'],
   source: 'pair-device',
   summary: '在新设备上输入这组码就能连上。过期了可以换一组。',
   controls: {

@@ -206,7 +206,7 @@ export function DecisionButtons({ actions, onDecide, sendingId, quiet = false }:
               key={action.id}
               data-action={action.id}
               size={size}
-              variant={quiet ? (index ? 'ghost' : 'secondary') : index ? 'secondary' : 'primary'}
+              variant={quiet ? (index ? 'ghost' : 'secondary') : index ? 'secondary' : 'soft'}
               className="h-auto min-h-8 max-w-full whitespace-normal py-1.5 leading-5"
               loading={sendingId === action.id}
               disabled={sendingId !== undefined}
@@ -327,14 +327,14 @@ export function DecisionCard({ icon, kind, title, meta, context, evidence, evide
 
   return (
     <DecisionFrame label={title} data-state={state !== 'open' ? state : sending ? 'sending' : (value?.outcome ?? 'open')} outcome={outcome} {...props}>
-      <div className="fu-in flex flex-col gap-3.5 p-[var(--fu-pad)]">
+      <div className="fu-in flex flex-col gap-4 p-[calc(var(--fu-pad)+0.25rem)]">
         <div className="flex items-center gap-2.5 text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">
           <span aria-hidden className={cn('grid size-6 shrink-0 place-items-center rounded-[var(--fu-r-control)] [&_svg]:size-3.5', toneSurface.attention)}>{icon}</span>
           <span className="min-w-0 truncate">{kind}</span>
           {meta && <span className="ml-auto shrink-0 text-[length:var(--fu-text-2)] text-[var(--fu-ink-3)]">{meta}</span>}
         </div>
         <h3 className="m-0 text-[length:var(--fu-text-title)] font-medium leading-5 [overflow-wrap:anywhere]">{title}</h3>
-        {context && <div className="text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
+        {context && <div className="-mt-2 text-[length:var(--fu-text)] leading-[22px] text-[var(--fu-ink-2)] [overflow-wrap:anywhere]">{context}</div>}
         {children}
         {evidence && (
           <div>

@@ -19,6 +19,7 @@ export default defineDoc({
   slug: 'agent-picker',
   source: 'agent-picker',
   summary: '最适合的员工排在最前面，并告诉你为什么。不能选的也说清原因。',
+  restartOn: ['offline'],
   controls: {
     label: { type: 'text', label: '标题', default: '派给谁' },
     offline: { type: 'boolean', label: '前端员工掉线', default: false },
@@ -51,12 +52,13 @@ export function Example() {
       title: '还没有员工',
       note: '空的时候告诉人下一步做什么。',
       render: () => <PickDemo list={[]} initial={null} />,
-      code: `<AgentPicker
-  agents={[]}
-  value={null}
-  onValueChange={setAgentId}
-  emptyText="还没有员工，先去添加一个。"
-/>`,
+      code: `import { useState } from 'react'
+import { AgentPicker } from '@/components/fastui/agent-picker'
+
+export function Example() {
+  const [agentId, setAgentId] = useState<string | null>(null)
+  return <AgentPicker agents={[]} value={agentId} onValueChange={setAgentId} emptyText="还没有员工，先去添加一个。" />
+}`,
     },
   ],
   api: [

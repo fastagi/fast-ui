@@ -11,6 +11,7 @@ export default defineDoc({
   slug: 'budget-field',
   source: 'budget-field',
   summary: '拖动时直接告诉你这些钱大概能做几个任务，用完会怎样也写在下面。',
+  restartOn: ['max'],
   controls: {
     costPerTask: { type: 'number', label: '同类任务平均花费', default: 12, min: 1, max: 100 },
     max: { type: 'number', label: '最多能设到', default: 200, min: 100, max: 1000, step: 50 },

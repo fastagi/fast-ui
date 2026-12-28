@@ -12,6 +12,30 @@ cd web && pnpm install && pnpm dev
 Open <http://localhost:5180>. Every component page has a live preview, parameters that rewrite the
 example code, the component source, an install command, and a prompt to paste into a coding agent.
 
+## Application integrations
+
+Open [应用集成](http://localhost:5180/screens/integrations) under 业务页面. This demo stores only
+sample app IDs in session storage. 重来 restores the initial set. It never authenticates against
+a provider. [IntegrationsPage](components/blocks/integrations-page.tsx) takes app data and an
+async change callback. A consumer supplies its own authorization flow, updates the connected
+flags on success and rejects on failure. The [example](gallery/screens/integrations.tsx) uses
+local [product marks and their notices](gallery/public/integration-logos/NOTICE.md) and
+illustrative permissions. Webhook uses a generic mark. [Standalone preview](http://localhost:5180/screens/integrations?preview=1)
+hides the documentation navigation. Logos are example assets only and are not shipped with the block.
+
+## Design a theme
+
+Toggle the theme designer on the [home grid](http://localhost:5180/) or Kit grid. Use
+[/themes](http://localhost:5180/themes) for sample scenarios. Choose a preset
+first. Adjust the main color, neutral palette, corners, size and light or dark mode. Edits are
+saved in this browser when local storage is available and shared between tabs on the same origin.
+Selecting a preset discards adjustments. Reset restores the base preset and keeps the appearance.
+
+Copy CSS and load it after `fastui.css`. Use the root theme attribute in the exported comment.
+The stylesheet covers both appearances. Apply `data-kit` once to the enclosing element of a
+Kit example for proportional scaling of its fixed pixel sizes. FastUI uses design variables
+directly. Status colors and semantic shapes such as round indicators retain their meaning.
+
 ## Use it in a product
 
 Keep the gallery running, then run this in a project that already has shadcn set up:
@@ -21,7 +45,7 @@ pnpm dlx shadcn@latest add http://localhost:5180/r/decision-card.json
 ```
 
 1. Import `styles/fastui.css` once in the root layout.
-2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the standard style), `mist` for dense
+2. Choose a theme with `data-fu-theme` on `<html>`: `clean` (the standard style), `swiss` for neutral grids, `mist` for dense
    admin pages, or `sand` for roomy chat pages. `data-fu-accent="pine"` or `"plum"` next to it swaps
    only the main color. Add the class `dark` for dark mode. Menus and dialogs open at the end of
    `<body>`, so they follow the theme on `<html>`, not one set on a smaller block.
@@ -40,8 +64,8 @@ and installing a component leaves them alone. React 19 is required.
 | Path | Holds |
 | --- | --- |
 | `components/fastui` | Primitives and agent components. They take data and callbacks, never fetch |
-| `components/kit` | 51 general components from another project, unchanged, with their MIT license |
-| `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, their frame, and a list-and-detail layout that takes a product's own cards |
+| `components/kit` | 75 open-source affectUI items with their MIT license, including illustrations, motion and blocks |
+| `components/blocks` | Whole pages built from them: inbox, workbench, tasks, devices, integrations, their frame, and a list-and-detail layout that takes a product's own cards |
 | `gallery` | The local documentation site. Its data is invented. `live.tsx` holds the moving library previews |
 | `scripts` | Build `styles/fastui.css` from [tokens](../tokens/README.md), and install files from source |
 
@@ -83,3 +107,44 @@ data, the same content as Markdown (`/components/task-card.md`), `llms.txt`, `ll
 `robots.txt`, `sitemap.xml` and the shadcn registry under `/r`. `gallery/pages.ts` is the single list
 behind all of them. Without `SITE_URL` the install addresses point to localhost, and the sitemap and
 canonical links are left out.
+
+## Local design handoff
+
+The camera on the preview toolbar and the toolbar of a screen example generates a local
+PNG with [html-to-image](https://github.com/bubkoo/html-to-image)
+([MIT notice](gallery/public/licenses/html-to-image.txt)). Review it before sharing.
+Copy the image and the separate design context into an AI conversation, or download
+the PNG if clipboard access is unavailable. No account, upload service or MCP server
+is required. Detached popovers and video are excluded. Font fallback, overflow and
+in-progress animations can differ from a system screenshot.
+
+Both [the upstream file list](../docs/AFFECTUI-SOURCES.md) and
+[the design review](../docs/FASTUI-100.md) distinguish the free Kit from the separate
+FastUI implementations. The language switch covers navigation, library summaries, preview
+tools and handoff. Some documentation and interactive examples remain Chinese.
+
+## Icon library and Liquid Glass
+
+[Icons](http://localhost:5180/icons) provides grouped Lucide icons, search, stroke and size
+comparison, JSX and SVG export. The SVG metadata includes the [Lucide and Feather notice](gallery/licenses/lucide.txt).
+[Liquid Glass](http://localhost:5180/glass) is an opt-in Web interpretation of
+[Duoasa's design spec](https://github.com/Duoasa/Liquid-Glass-Design-Spec)
+([MIT notice](gallery/public/licenses/liquid-glass.txt)). It uses CSS surfaces and highlights,
+with opaque fallbacks and motion preferences. The macOS compositor and native refraction
+are outside this browser implementation. Import named components such as GlassButton, GlassPanel, GlassSwitch or GlassTabs from
+`@/components/fastui/glass`. The module imports [its own CSS](styles/glass.css).
+GlassBackdrop is optional. No document-level attribute, material or theme change is needed.
+
+## Verify gallery artifacts
+
+After `pnpm build`, run `node scripts/check-gallery.mjs` to check preview routes,
+published source, example imports, the local dependency graph and license files.
+Pass `--json` for the itemized report. `node scripts/check-examples.mjs` independently
+typechecks each default and supplementary TSX example from the production Markdown
+with the local compiler, without executing the sample code. [Overnight review](../docs/OVERNIGHT.md)
+keeps browser observations separate from these build checks.
+
+[Motion and illustration review](../docs/KIT-28.md) covers the 28 bilingual Kit examples.
+Open [the collection](http://localhost:5180/kit?collection=motion) to see them together.
+For an HTTPS production build, keep the same SITE_URL set when running
+`node scripts/check-release.mjs` to validate canonical URLs, the sitemap and registry links.

@@ -29,9 +29,9 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
   if (loading || error) return <Page title={loading ? '工作台' : title} loading={loading} error={error} onRetry={onRetry}>{null}</Page>
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--fu-line)] px-4 py-3 md:px-6">
-        <div className="min-w-0">
-          <h1 className="m-0 text-[length:var(--fu-text-title)] font-medium leading-6">{title}</h1>
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--fu-line)] px-4 py-4 md:px-6">
+        <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
+          <h1 className="m-0 text-[length:var(--fu-text-page)] font-medium leading-7 tracking-[-0.02em]">{title}</h1>
           {subtitle && <p className="m-0 text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{subtitle}</p>}
         </div>
         {run && <RunControls {...run} className={cn('ml-auto rounded-none bg-transparent p-0 [box-shadow:none]', run.className)} />}

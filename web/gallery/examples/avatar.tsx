@@ -1,0 +1,43 @@
+'use client'
+
+import { useState } from 'react'
+import { Avatar, AvatarGroup } from '@/components/kit/avatar-clean'
+import { Button } from '@/components/kit/button-clean'
+
+export const reviewers = ['小林', '阿青', '老周', '小满', '阿哲', '小北', '阿宁']
+
+export function AvatarExample() {
+  const [working, setWorking] = useState(true)
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <div className="flex items-center gap-4">
+        <Avatar name="小林" size={20} />
+        <Avatar name="阿青" size={24} />
+        <Avatar name="老周" />
+        <Avatar name="小满" size={40} />
+        <Avatar size={40} />
+      </div>
+      <div className="flex items-center gap-4">
+        <Avatar name="小林" size={40} status="online" aria-label="小林，在线" />
+        <Avatar name="阿青" size={40} status="away" aria-label="阿青，离开" />
+        <Avatar name="老周" size={40} status="busy" aria-label="老周，忙碌" />
+        <Avatar name="平台组" size={40} shape="square" />
+        <Avatar name="增长组" size={40} shape="square" />
+      </div>
+      <div className="flex items-center gap-4">
+        <Avatar kind="agent" seed="review" name="审查智能体" size={40} working={working} />
+        <Avatar kind="agent" seed="deploy" name="部署智能体" size={40} color="#13b3a0" working={working} />
+        <Avatar kind="agent" seed="triage" name="分诊智能体" size={40} color="#a651f0" working={working} />
+        <Button size="sm" variant="secondary" onClick={() => setWorking(!working)}>{working ? '暂停工作' : '开始工作'}</Button>
+      </div>
+      <div className="flex items-center gap-6">
+        <AvatarGroup size={24} max={4} aria-label={`${reviewers.length} 位审查人`}>
+          {reviewers.map((name) => <Avatar key={name} name={name} />)}
+        </AvatarGroup>
+        <AvatarGroup max={3} total={128} aria-label="128 位成员">
+          {reviewers.slice(0, 3).map((name) => <Avatar key={name} name={name} />)}
+        </AvatarGroup>
+      </div>
+    </div>
+  )
+}

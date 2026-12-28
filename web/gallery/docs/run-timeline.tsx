@@ -32,6 +32,7 @@ export default defineDoc({
   slug: 'run-timeline',
   source: 'run-timeline',
   summary: '让人一眼看出做到哪、卡在哪，还能回放每一步。',
+  restartOn: ['position'],
   controls: {
     title: { type: 'text', label: '标题', default: '修好刷新后丢状态' },
     meta: { type: 'text', label: '谁在做', default: '前端员工，studio-mbp' },
@@ -135,7 +136,7 @@ export function FailedRun() {
     { component: 'RunStep', props: [
       { name: 'id', type: 'string', description: '稳定的唯一标识。' },
       { name: 'title', type: 'string', description: '步骤名，用动词开头。' },
-      { name: 'status', type: "'pending' | 'active' | 'waiting' | 'done' | 'skipped' | 'failed'", description: '步骤状态。waiting 只表示在等人。' },
+      { name: 'status', type: "'pending' | 'active' | 'waiting' | 'paused' | 'cancelled' | 'done' | 'skipped' | 'failed'", description: '步骤状态。waiting 只表示在等人。' },
       { name: 'note', type: 'ReactNode', description: '一行说明，写结果或需要什么。' },
       { name: 'durationMs', type: 'number', description: '最终用时，步骤结束后显示。' },
       { name: 'startedAt', type: 'number', description: '开始时间，毫秒时间戳。进行中和等待时用来计时。' },
@@ -158,7 +159,7 @@ export function FailedRun() {
   whenNot: ['只想说它现在在干什么，用 ThinkingIndicator', '要看每一次工具调用，用 ToolActivity', '步骤之间没有先后，用清单'],
   keyboard: [{ keys: '← / →', action: '焦点在拖动条上时，前后移动一步' }, { keys: 'Home / End', action: '跳到开头或结尾' }, { keys: '空格', action: '焦点在播放按钮上时，播放或暂停' }],
   forAgents: [
-    '后端状态先映射到这六个：pending、active、waiting、done、skipped、failed',
+    '等待决定用 waiting。暂停和终止分别用 paused、cancelled，传入已用的 durationMs，计时停止。',
     'waiting 只给等人处理的步骤，排队或等别的任务用 pending',
     '实时运行不要传 playback，也不要用 useRunReplay，直接更新 steps',
     'useRunReplay 只回放记录，allow 不会真的批准任何事。真正的批准要自己调接口',

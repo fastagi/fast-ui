@@ -27,7 +27,8 @@ function DeviceDemo({ status, name, minutes, affectedTasks }: { status: DeviceSt
         freeSlots={4}
         affectedTasks={step === 'done' ? 0 : affectedTasks}
         detail={step === 'working' ? (status === 'offline' ? '正在唤醒' : '正在重新配对') : undefined}
-        onAction={step === 'start' ? act : undefined}
+        actionLabel={status === 'offline' ? '唤醒设备' : undefined}
+        onAction={step === 'start' && (status !== 'stale' || affectedTasks > 0) ? act : undefined}
       />
       <DeviceStatus name="studio-mini" status={moved ? 'busy' : 'online'} task={`接手了 ${affectedTasks} 个任务`} freeSlots={4} />
     </Card>
@@ -36,37 +37,39 @@ function DeviceDemo({ status, name, minutes, affectedTasks }: { status: DeviceSt
 
 export default defineDoc({
   slug: 'device-status',
+  restartOn: ['status', 'minutes', 'affectedTasks'],
   source: 'device-status',
-  summary: '这台机器能不能干活。出问题时先说影响，再给一个解决办法。',
+  summary: '查看设备在线状态与受影响的任务，连接异常时可将任务移到空闲设备。',
   controls: {
     status: { type: 'select', label: '状态', default: 'stale', options: [{ value: 'online', label: '在线' }, { value: 'busy', label: '繁忙' }, { value: 'stale', label: '失去连接' }, { value: 'offline', label: '离线' }, { value: 'revoked', label: '已撤销' }] },
     name: { type: 'text', label: '设备名', default: 'build-mac-02' },
-    minutes: { type: 'number', label: '几分钟没响应', default: 6, min: 0, max: 3000 },
-    affectedTasks: { type: 'number', label: '受影响的任务', default: 1, min: 0, max: 20 },
+    minutes: { type: 'number', label: '无响应时长（分钟）', default: 6, min: 0, max: 3000 },
+    affectedTasks: { type: 'number', label: '受影响任务数', default: 1, min: 0, max: 20 },
   },
   render: (v) => <DeviceDemo {...v} />,
-  code: ({ status, name, minutes, affectedTasks }) => `import { Card } from '@/components/fastui/card'
+  code: ({ status, name, minutes, affectedTasks }) => `import { useState } from 'react'
+import { Card } from '@/components/fastui/card'
 import { DeviceStatus } from '@/components/fastui/device-status'
 
-// 换成服务端记录的最后心跳时间
 const lastSeen = new Date(Date.now() - ${minutes} * 60_000)
 
-function fixDevice() {
-  // 失去连接：换设备。离线：说明怎么唤醒。已撤销：重新配对。
-}
-
 export function Example() {
+  const [done, setDone] = useState(false)
+  const moved = done && ${status === 'stale' && affectedTasks > 0}
+  const recovered = done && ${status !== 'stale'}
+
   return (
-    <Card padded={false}>
+    <Card padded={false} className="divide-y divide-[var(--fu-line)]">
       <DeviceStatus
         ${attrs({ name }).trim()}
-        status="${status}"
+        status={recovered ? 'online' : '${status}'}
         lastSeen={lastSeen}
         task="正在修丢状态的问题"
         freeSlots={4}
-        affectedTasks={${affectedTasks}}
-        onAction={fixDevice}
+        affectedTasks={done ? 0 : ${affectedTasks}}${status === 'offline' ? '\n        actionLabel="唤醒设备"' : ''}
+        onAction={done || ${status === 'stale' && affectedTasks === 0} ? undefined : () => setDone(true)}
       />
+      <DeviceStatus name="studio-mini" status={moved ? 'busy' : 'online'} task="接手了 ${affectedTasks} 个任务" freeSlots={4} />
     </Card>
   )
 }`,
@@ -77,8 +80,8 @@ export function Example() {
       render: () => (
         <Card padded={false} className="w-full divide-y divide-[var(--fu-line)]">
           <DeviceStatus name="studio-mbp" status="busy" task="正在修丢状态的问题" />
-          <DeviceStatus name="old-air" status="offline" lastSeen={minutesAgo(1500)} onAction={() => {}} />
-          <DeviceStatus name="temp-runner" status="revoked" onAction={() => {}} />
+          <DeviceStatus name="old-air" status="offline" lastSeen={minutesAgo(1500)} />
+          <DeviceStatus name="temp-runner" status="revoked" />
         </Card>
       ),
       code: `import { Card } from '@/components/fastui/card'
@@ -90,15 +93,11 @@ const devices: { name: string; status: DeviceState; task?: string; lastSeen?: st
   { name: 'temp-runner', status: 'revoked' },
 ]
 
-function fixDevice(name: string) {
-  console.log('处理', name)
-}
-
 export function Devices() {
   return (
     <Card padded={false} className="divide-y divide-[var(--fu-line)]">
       {devices.map((device) => (
-        <DeviceStatus key={device.name} {...device} onAction={() => fixDevice(device.name)} />
+        <DeviceStatus key={device.name} {...device} />
       ))}
     </Card>
   )

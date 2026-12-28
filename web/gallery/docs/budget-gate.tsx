@@ -5,10 +5,10 @@ import { attrs, defineDoc } from '../doc'
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function GateDemo({ used, limit, topUp, undoSeconds }: { used: number; limit: number; topUp: number; undoSeconds: number }) {
-  const [note, setNote] = useState('3 个任务停在这里等你')
+  const [note, setNote] = useState(limit - used >= 180 ? '无需追加，当前额度可以覆盖剩余任务。' : '3 个任务停在这里等你')
   return (
     <div className="w-full max-w-[400px]">
-      <BudgetGate used={used} limit={limit} topUp={topUp} undoSeconds={undoSeconds} estimate={[140, 180]} remaining="剩下 3 个任务" onCommit={async (choice) => { await wait(600); setNote(choice === 'topup' ? `新上限 ${limit + topUp} 元，任务继续` : '任务已暂停') }} />
+      <BudgetGate used={used} limit={limit} topUp={topUp} undoSeconds={undoSeconds} estimate={[140, 180]} remaining="剩下 3 个任务" onCommit={async (choice) => { await wait(600); setNote(choice === 'topup' ? `新上限 ${limit + topUp} 元${limit + topUp - used < 180 ? '，仍需核对剩余用量' : '，任务继续'}` : '任务已暂停') }} />
       <p role="status" className="mt-3 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{note}</p>
     </div>
   )
@@ -81,7 +81,7 @@ export function Example() {
       { name: 'limit', type: 'number', description: '现在的上限。' },
       { name: 'topUp', type: 'number', description: '主按钮一次追加多少。' },
       { name: 'onCommit', type: "(choice: 'topup' | 'pause') => void | Promise<unknown>", description: '撤销时间过了才执行，只执行一次。失败时抛出原因。' },
-      { name: 'estimate', type: 'readonly [low: number, high: number]', description: '剩下的工作预计要用多少。有它才会算出还差多少。' },
+      { name: 'estimate', type: 'readonly [low: number, high: number]', description: '剩下的工作预计要用多少。已覆盖最高估算时，只显示用量，不再请求追加。' },
       { name: 'remaining', type: 'string', default: "'剩下的工作'", description: '剩下什么，比如“剩下 3 个任务”。' },
       { name: 'formatAmount', type: '(value: number) => string', default: '1,000 元', description: '数字怎么写。' },
       { name: 'undoSeconds', type: 'number', default: '5', description: '能撤销多久。0 表示马上提交。' },

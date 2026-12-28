@@ -68,7 +68,7 @@ export function useSmoothHeight<E extends HTMLElement>(state: unknown) {
     if (!from || from === to || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     running.current = el.animate(
       [{ height: `${from}px`, overflow: 'clip' }, { height: `${to}px`, overflow: 'clip' }],
-      { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      { duration: parseFloat(getComputedStyle(el).getPropertyValue('--fu-base')) || 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     )
   }, [state])
 

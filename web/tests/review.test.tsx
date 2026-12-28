@@ -186,3 +186,14 @@ test('DefectNote asks for a destination until there is one', async () => {
   expect(screen.getByText('带缺陷接受')).toBeTruthy()
   expect(screen.queryByRole('textbox')).toBeNull()
 })
+
+test('keyboard submission of a defect lands on its recorded destination', async () => {
+  const user = userEvent.setup()
+  function Example() {
+    const [destination, setDestination] = useState('')
+    return <DefectNote title="模拟问题" destination={destination} onSave={setDestination} />
+  }
+  render(<Example />)
+  await user.type(screen.getByRole('textbox'), 'UI-42{Enter}')
+  expect(document.activeElement).toBe(await screen.findByText('UI-42'))
+})

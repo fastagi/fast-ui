@@ -155,7 +155,7 @@ function CodeBlock({ lang, text, caret }: { lang: string; text: string; caret: R
   }
   const message = result === 'copied' ? '已复制' : result === 'failed' ? '没复制成功，请手动选中' : ''
   return (
-    <div className="flex items-start rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_0.5px_var(--fu-line)]">
+    <div className="flex items-start rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_var(--fu-stroke)_var(--fu-line)]">
       <pre tabIndex={0} aria-label={lang ? `${lang} 代码` : '代码'} className="m-0 min-w-0 flex-1 overflow-x-auto rounded-[var(--fu-r-control)] px-3 py-2.5 font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-2)] leading-5 focus-visible:outline-2 focus-visible:outline-[var(--fu-focus)]"><code>{text}</code>{caret}</pre>
       {result === 'failed' && <span aria-hidden className="shrink-0 self-center px-1 text-[length:var(--fu-text)] text-[var(--fu-danger-fg)]">没复制成功</span>}
       <Button variant="ghost" size="icon" aria-label="复制代码" onClick={copy} className="m-0.5 hover:bg-[var(--fu-soft)]">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Checkbox } from '@/components/fastui/choice'
-import { attrs, defineDoc } from '../doc'
+import { attrs, defineDoc, jsxText } from '../doc'
 
 const steps = ['把状态保存到本地', '补一条刷新后的测试', '更新说明文档']
 
@@ -9,7 +9,7 @@ function Steps() {
   return (
     <div className="flex w-full max-w-[280px] flex-col gap-3 text-[13px]">
       {steps.map((step, i) => (
-        <label key={step} className="flex cursor-pointer items-center gap-2.5">
+        <label key={step} className="flex min-h-8 cursor-pointer items-center gap-2.5 pointer-coarse:min-h-11">
           <Checkbox checked={on[i]} onChange={(event) => setOn(on.map((v, j) => (j === i ? event.target.checked : v)))} />
           {step}
         </label>
@@ -20,13 +20,14 @@ function Steps() {
 
 function One({ label, ...v }: { label: string; disabled: boolean }) {
   const [checked, setChecked] = useState(true)
-  return <label className="inline-flex cursor-pointer items-center gap-2.5 text-[13px]"><Checkbox {...v} checked={checked} onChange={(event) => setChecked(event.target.checked)} />{label}</label>
+  return <label className="inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2.5 break-words has-[:disabled]:cursor-not-allowed pointer-coarse:min-h-11 text-[13px]"><Checkbox {...v} checked={checked} onChange={(event) => setChecked(event.target.checked)} />{label}</label>
 }
 
 export default defineDoc({
   slug: 'checkbox',
   source: 'choice',
   summary: '勾上或去掉一项，可以同时勾多项。',
+  restartOn: [],
   controls: {
     label: { type: 'text', label: '文字', default: '合并后删除分支' },
     disabled: { type: 'boolean', label: '禁用', default: false },
@@ -39,9 +40,9 @@ import { Checkbox } from '@/components/fastui/choice'
 export function Example() {
   const [checked, setChecked] = useState(true)
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2.5">
+    <label className="inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2.5 break-words has-[:disabled]:cursor-not-allowed pointer-coarse:min-h-11">
       <Checkbox${attrs({ disabled }, { disabled: false }, 6)} checked={checked} onChange={(event) => setChecked(event.target.checked)} />
-      ${JSON.stringify(label).slice(1, -1)}
+      ${jsxText(label)}
     </label>
   )
 }`,

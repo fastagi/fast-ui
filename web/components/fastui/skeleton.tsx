@@ -4,7 +4,7 @@ import { useEffect, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 export function SkeletonBlock({ className, ...props }: ComponentProps<'span'>) {
-  return <span className={cn('fu-shimmer block h-3 rounded-[var(--fu-r-control)] bg-[var(--fu-soft)]', className)} {...props} />
+  return <span className={cn('fu-shimmer block h-3 rounded-[var(--fu-r-control)] bg-[var(--fu-rail)]', className)} {...props} />
 }
 
 export interface SkeletonProps extends ComponentProps<'div'> {

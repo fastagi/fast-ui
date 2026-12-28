@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Input } from '@/components/fastui/field'
 import { filterOptions, menuOptionId, MentionMenu, useMenuKeys } from '@/components/fastui/composer-menu'
 import { defineDoc } from '../doc'
 
@@ -18,17 +19,18 @@ function PickDemo({ query: initial, label, emptyText }: { query: string; label: 
 
   return (
     <div className="flex w-full max-w-[380px] flex-col gap-2">
-      <input
+      <Input
+        role="combobox"
+        aria-expanded={open && found.length > 0}
         value={text}
         aria-label="找员工"
         placeholder="输入名字，或拼音 ceshi"
         aria-autocomplete="list"
-        aria-controls={open ? 'people-menu' : undefined}
+        aria-controls={open && found.length ? 'people-menu' : undefined}
         aria-activedescendant={open && found.length ? menuOptionId('people-menu', menu.active) : undefined}
-        onChange={(event) => { setText(event.target.value); setOpen(true) }}
+        onChange={(event) => { setPicked(''); setText(event.target.value); setOpen(true) }}
         onClick={() => setOpen(true)}
         onKeyDown={(event) => { if (open) menu.onKeyDown(event); else if (event.key === 'ArrowDown') setOpen(true) }}
-        className="h-8 rounded-[7px] [box-shadow:var(--fu-shadow)] bg-[var(--fu-surface)] px-2.5 text-[13px] text-[var(--fu-ink)] outline-none placeholder:text-[var(--fu-ink-3)] focus-visible:border-[var(--fu-ink-2)] pointer-coarse:h-11 pointer-coarse:text-base"
       />
       {open && <MentionMenu id="people-menu" people={found} active={menu.active} onActiveChange={menu.setActive} onSelect={(person) => pick(person.name)} label={label} emptyText={emptyText} />}
       <p role="status" className="m-0 min-h-5 px-1 text-[13px] leading-5 text-[var(--fu-ink-2)]">{picked ? `选中了 ${picked}` : ''}</p>
@@ -38,6 +40,7 @@ function PickDemo({ query: initial, label, emptyText }: { query: string; label: 
 
 export default defineDoc({
   slug: 'mention-menu',
+  restartOn: ['query'],
   source: 'composer-menu',
   summary: '输入 @ 就能选员工，顺便看到谁有空。忙的也能选。',
   controls: {
@@ -47,6 +50,7 @@ export default defineDoc({
   },
   render: (v) => <PickDemo {...v} />,
   code: ({ query, label, emptyText }) => `import { useState } from 'react'
+import { Input } from '@/components/fastui/field'
 import { filterOptions, menuOptionId, MentionMenu, useMenuKeys } from '@/components/fastui/composer-menu'
 
 const people = [
@@ -58,10 +62,11 @@ const people = [
 export function Example() {
   const [text, setText] = useState(${JSON.stringify(query)})
   const [open, setOpen] = useState(true)
-  const found = filterOptions(people, text)
+  const [picked, setPicked] = useState('')
+  const found = filterOptions(people, text.startsWith('@') ? text.slice(1) : text)
 
   function pickPerson(name: string) {
-    console.log('picked', name)
+    setPicked(name)
     setText('')
     setOpen(false)
   }
@@ -75,18 +80,24 @@ export function Example() {
 
   return (
     <div className="flex flex-col gap-2">
-      <input
+      <Input
+        role="combobox"
+        aria-expanded={open && found.length > 0}
         value={text}
         aria-label="找员工"
         aria-autocomplete="list"
-        aria-controls={open ? 'people-menu' : undefined}
+        aria-controls={open && found.length ? 'people-menu' : undefined}
         aria-activedescendant={open && found.length ? menuOptionId('people-menu', menu.active) : undefined}
+        placeholder="输入名字，或拼音 ceshi"
+        onClick={() => setOpen(true)}
         onChange={(event) => {
+          setPicked('')
           setText(event.target.value)
           setOpen(true)
         }}
         onKeyDown={(event) => {
           if (open) menu.onKeyDown(event)
+          else if (event.key === 'ArrowDown') setOpen(true)
         }}
       />
       {open && (
@@ -100,6 +111,7 @@ export function Example() {
           emptyText={${JSON.stringify(emptyText)}}
         />
       )}
+      <p role="status">{picked ? '选中了 ' + picked : ''}</p>
     </div>
   )
 }`,

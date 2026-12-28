@@ -1,12 +1,16 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { icons, motion, spacing } from '../gallery/spec'
+import { buttonDimensions, icons, lines, motion, spacing, touch } from '../gallery/spec'
+
+import tokens from '../../tokens/themes.json'
 
 const files = ['fastui', 'blocks'].flatMap((dir) => readdirSync(`components/${dir}`).map((file) => `components/${dir}/${file}`))
 const steps = spacing.map((s) => String(s.step))
 
 /** What a class may not say, and what to write instead. */
 const banned: [RegExp, string][] = [
+  [/\b(?:border|outline|ring|shadow|left|right|top|bottom|divide|w|h|size)(?:-[a-z]+)?-\[[^\]\s]*?\d+\.\d+px/g, 'whole CSS pixels for lines and fixed dimensions'],
+  [/\bstrokeWidth=\{(?!1\.75\}|2\.5\})[\d.]+\}|\bstroke-\[(?!1\.75\]|2\.5\])[\d.]+\]/g, 'the default icon stroke or a 2.5 status mark'],
   [/\brounded(?:-(?:[trbl]{1,2}))?(?:-(?:xs|sm|md|lg|[2-4]?xl|\[[\d.]+(?:px|rem)\])(?![\w-])|(?=['"` ]))/g, 'a --fu-r-* corner'],
   [/\btext-(?:xs|sm|lg|[2-9]?xl|\[[\d.]+(?:px|rem)\])(?![\w-])/g, 'a --fu-text* size'],
   [/\bfont-(?:semibold|bold|extrabold|black)\b/g, 'font-medium'],
@@ -28,4 +32,21 @@ test('the spec shows the motion times the components use', () => {
   const css = readFileSync('styles/base.css', 'utf8')
   for (const { variable, ms } of motion) expect(css).toContain(`${variable}: ${ms}ms;`)
   for (const { size, step } of icons) expect(size).toBe(step * 4)
+})
+
+test('the published web geometry matches the ruler, including inset control borders', () => {
+  const css = readFileSync('styles/base.css', 'utf8')
+  const md = buttonDimensions(tokens.themes.clean.shape, false)
+  const sm = buttonDimensions(tokens.themes.clean.shape, true)
+  const dimensions = {
+    'stroke': lines[0].width, 'ring': lines[3].width, 'ring-gap': 2, 'touch': touch,
+    'button-gap': md.gap, 'icon-sm': sm.icon, 'icon-md': md.icon,
+  }
+  for (const [key, px] of Object.entries(dimensions)) expect(css).toContain(`--fu-${key}: ${px}px;`)
+  const rules = css.match(/--fu-(?:shadow(?:-hover)?|field(?:-hover|-error)?): [^;]+;/g) ?? []
+  expect(rules.length).toBeGreaterThan(0)
+  for (const line of rules) {
+    if (line.includes('var(--fu-field-error)')) continue
+    expect(line).toContain('inset 0 0 0 var(--fu-stroke)')
+  }
 })

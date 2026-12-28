@@ -258,3 +258,14 @@ test('ContextMeter says full only when it is full, and survives a zero limit', (
 test('durations read naturally', () => {
   expect([0, 40, 4200, 48_000, 59_999, 123_000, 3_900_000].map(formatDuration)).toEqual(['0.0s', '40ms', '4.2s', '48s', '59s', '2m 03s', '1h 05m'])
 })
+
+test.each(['paused', 'cancelled'] as const)('a %s step and its tool show a frozen duration instead of live activity', (status) => {
+  render(<>
+    <RunTimeline steps={[{ id: 'test', title: '测试', status, startedAt: Date.now() - 10000, durationMs: 2100 }]} />
+    <ToolActivity calls={[{ id: 'test', kind: 'execute', target: 'test', status, startedAt: Date.now() - 10000, durationMs: 2100 }]} />
+  </>)
+  expect(screen.queryAllByRole('timer')).toHaveLength(0)
+  expect(screen.getAllByText(/2\.1s/)).toHaveLength(2)
+  expect(screen.getAllByText(status === 'paused' ? '已暂停' : '已终止')).toHaveLength(2)
+  expect(document.querySelectorAll('[aria-current=step]')).toHaveLength(status === 'paused' ? 1 : 0)
+})
