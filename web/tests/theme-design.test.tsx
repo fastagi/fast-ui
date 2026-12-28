@@ -14,7 +14,7 @@ afterEach(() => {
 it('preserves every unmodified preset and shape', () => {
   for (const { id } of themes) {
     for (const dark of [true, false]) {
-      const { shape, colors } = resolveLook({ ...defaults, theme: id, dark })
+      const { shape, colors } = resolveLook({ ...defaults, edge: 1, theme: id, dark })
       expect(shape).toEqual(tokens.themes[id].shape)
       expect(colors).toEqual(tokens.themes[id][dark ? 'dark' : 'light'])
     }
@@ -57,7 +57,7 @@ it('updates root variables without a reload, restores edits and resets them when
   expect(style.getPropertyValue('--fu-primary')).toBe('#00bb66')
   const saved = localStorage.getItem('fastui-look')!
   fireEvent.click(screen.getByRole('button', { name: '重置' }))
-  expect(style.getPropertyValue('--fu-r-card')).toBe('12px')
+  expect(style.getPropertyValue('--fu-r-card')).toBe('8px')
   localStorage.setItem('fastui-look', saved)
   syncLook(new StorageEvent('storage', { key: 'fastui-look' }))
   expect(style.getPropertyValue('--fu-primary')).toBe('#00bb66')
@@ -111,13 +111,13 @@ it('preserves the base preset and surface finish independently, including after 
   expect(surface()).toBe(resolveLook({ ...defaults, theme: 'mist', material: 1 }).vars['layer-bg'])
   render(<ThemePanel />)
   fireEvent.click(screen.getByRole('button', { name: '重置' }))
-  expect(surface()).toBe(tokens.themes.mist.light.surface)
+  expect(surface()).toBe(resolveLook(defaults).vars['layer-bg'])
 })
 
 it('applies each brand style as a valid, readable look', () => {
   render(<ThemePanel />)
   for (const { name, look } of brandLooks) {
-    expect(normalize(look)).toEqual({ ...look, material: 0 })
+    expect(normalize(look)).toEqual({ ...look, material: defaults.material })
     fireEvent.click(screen.getByRole('button', { name }))
     expect(screen.getByRole('button', { name }).getAttribute('aria-pressed')).toBe('true')
     expect(document.documentElement.style.getPropertyValue('--fu-primary')).toBe(look.accent)
@@ -150,4 +150,25 @@ it('gives a brand its own surfaces, corners and depth, and clears them with the 
   setLook({ theme: 'clean' })
   expect(style.getPropertyValue('--fu-shadow-card')).toBe('')
   expect(style.getPropertyValue('--fu-surface')).toBe(tokens.themes.clean.dark.surface)
+})
+
+it('starts with Swiss mist, respects saved choices and resets to the recommended combination', () => {
+  localStorage.removeItem('fastui-look')
+  restoreLook()
+  const root = document.documentElement
+  expect(root.dataset.fuTheme).toBe('swiss')
+  expect(root.style.getPropertyValue('--fu-layer-bg')).toBe('#f6f6f6')
+  expect(root.style.getPropertyValue('--fu-r-button')).toBe('5px')
+  expect(root.style.getPropertyValue('--fu-edge')).toBe('#e9e9e9')
+  localStorage.setItem('fastui-look', JSON.stringify({theme:'clean', material:0, edge:1, accent:'#008866'}))
+  restoreLook()
+  expect(root.dataset.fuTheme).toBe('clean')
+  expect(root.style.getPropertyValue('--fu-primary')).toBe('#008866')
+  expect(root.style.getPropertyValue('--fu-layer-bg')).toBe('#ffffff')
+  render(<ThemePanel />)
+  fireEvent.click(screen.getByRole('button', { name: '重置' }))
+  expect(root.dataset.fuTheme).toBe('swiss')
+  for (const name of ['柔雾','轻薄','轻投影','标准']) {
+    expect(screen.getByRole('button', { name }).getAttribute('aria-pressed')).toBe('true')
+  }
 })

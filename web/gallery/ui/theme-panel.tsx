@@ -3,16 +3,17 @@ import { AvatarStyle } from './product-avatars'
 import { Check, Moon, PanelRightClose, Pipette, RotateCcw, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { setLook, useLook } from '../look'
-import { brandLooks, contrast, corners, materials, designCss, grayOptions, resolveLook, scales, swatches } from '../theme-design'
+import { defaults, brandLooks, contrast, corners, materials, designCss, grayOptions, resolveLook, scales, swatches } from '../theme-design'
 import { CopyButton } from './copy'
 
 function HexInput({ color }: { color: string }) {
+  const en = useEnglish()
   const [draft, setDraft] = useState<string>()
   const invalid = draft !== undefined && !/^#?[\da-f]{6}$/i.test(draft)
   return (
     <label className="theme-hex">
-      <input aria-label="主色 HEX" spellCheck={false} value={draft ?? color.toUpperCase()} maxLength={7}
-        aria-invalid={invalid} title={invalid ? "请输入六位十六进制颜色" : "六位十六进制颜色"} onChange={(e) => {
+      <input aria-label={en ? "Accent HEX" : "主色 HEX"} spellCheck={false} value={draft ?? color.toUpperCase()} maxLength={7}
+        aria-invalid={invalid} title={en ? "Six-digit hex color" : invalid ? "请输入六位十六进制颜色" : "六位十六进制颜色"} onChange={(e) => {
           const value = e.target.value.trim()
           setDraft(value)
           if (/^#?[\da-f]{6}$/i.test(value)) setLook({ accent: '#' + value.replace('#', '') })
@@ -31,11 +32,11 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
     <div className="theme-panel">
       <div className="flex items-center justify-between">
         <h2 className="mr-auto text-[16px] font-medium">{en ? 'Theme' : '主题设置'}</h2>
-        <button type="button" className="flex cursor-pointer items-center gap-1.5 rounded px-1 py-1 text-[13px] text-[var(--fu-ink-2)] hover:text-[var(--fu-on-soft)]" onClick={() => setLook({ theme: look.theme, material: 0 })}>
+        <button type="button" className="flex cursor-pointer items-center gap-1.5 rounded px-1 py-1 text-[13px] text-[var(--fu-ink-2)] hover:text-[var(--fu-on-soft)]" onClick={() => setLook({ ...defaults, dark: look.dark })}>
           <RotateCcw aria-hidden size={14} />{en ? 'Reset' : '重置'}
         </button>
         {onCollapse && (
-          <button type="button" aria-label={en ? 'Collapse theme panel' : '收起主题面板'} title="收起主题面板" onClick={onCollapse}
+          <button type="button" aria-label={en ? 'Collapse theme panel' : '收起主题面板'} title={en ? "Collapse theme panel" : "收起主题面板"} onClick={onCollapse}
             className="ml-2 grid size-8 cursor-pointer place-items-center rounded-lg text-[var(--fu-ink-2)] hover:bg-[var(--fu-fill)]">
             <PanelRightClose size={16} aria-hidden />
           </button>
@@ -62,13 +63,13 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
           <label className="relative flex cursor-pointer items-center gap-2 text-[13px] text-[var(--fu-ink-2)]">
             <span className="grid size-7 place-items-center rounded-lg border border-[var(--fu-line)]" style={{ backgroundColor: colors.primary, color: colors['on-primary'] }}><Pipette aria-hidden size={15} /></span>
             {en ? 'Custom' : '自定义'}
-            <input aria-label="自定义主色" className="absolute inset-0 h-full w-full cursor-pointer opacity-0" type="color" value={colors.primary} onChange={(e) => setLook({ accent: e.target.value })} />
+            <input aria-label={en ? "Custom accent" : "自定义主色"} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" type="color" value={colors.primary} onChange={(e) => setLook({ accent: e.target.value })} />
           </label>
           <HexInput color={colors.primary} />
         </div>
         <div className="mt-3 grid grid-cols-9 gap-y-1">
           {swatches.map(([name, value]) => (
-            <button type="button" className="theme-swatch" key={value} aria-pressed={colors.primary === value} aria-label={name} title={`${name}  ${value}`} onClick={() => setLook({ accent: value })}>
+            <button type="button" className="theme-swatch" key={value} aria-pressed={colors.primary === value} aria-label={en ? translate(name) : name} title={`${en ? translate(name) : name}  ${value}`} onClick={() => setLook({ accent: value })}>
               <span style={{ background: value, color: contrast(value, '#ffffff') > 3 ? 'white' : 'black' }}>{colors.primary === value && <Check size={14} strokeWidth={3} />}</span>
             </button>
           ))}
@@ -98,6 +99,14 @@ export function ThemePanel({ onCollapse }: { onCollapse?: () => void } = {}) {
             onClick={() => setLook({ material: i })}>{en ? translate(name) : name}</button>)}
         </div>
       </fieldset>
+      {(['edge', 'depth'] as const).map(key => <fieldset key={key}>
+        <legend>{key === 'edge' ? (en ? 'Borders' : '描边') : (en ? 'Elevation' : '阴影')}</legend>
+        <div className="theme-choices single-line">
+          {(key === 'edge' ? (en ? ['Fine','Regular','Strong'] : ['轻薄','常规','清晰']) :
+            (en ? ['Flat','Subtle','Raised'] : ['平面','轻投影','悬浮'])).map((label, index) =>
+            <button type="button" key={label} aria-pressed={look[key] === index} onClick={() => setLook({ [key]: index })}>{label}</button>)}
+        </div>
+      </fieldset>)}
       <fieldset>
         <legend>{en ? 'Radius' : '圆角'}</legend>
         <div className="theme-choices">

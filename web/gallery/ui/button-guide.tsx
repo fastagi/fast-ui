@@ -117,8 +117,8 @@ function Paint({ row, state }: { row: number; state: number }) {
   const shades = {
     primary: [c['on-primary'], c.primary, vars['primary-hover'], vars['primary-pressed']],
     soft: [c['on-soft'], c.soft, vars['soft-hover'], vars['soft-pressed']],
-    secondary: [c.ink, c.surface, c.bg, c.fill],
-    ghost: [c['ink-2'], 'transparent', c.fill, c['nav-current']],
+    secondary: [c.ink, c.surface, vars['button-hover'], vars['button-down']],
+    ghost: [c['ink-2'], 'transparent', c.fill, vars['ghost-down']],
     danger: [danger.fg, danger.bg, vars['danger-hover'], vars['danger-pressed']],
   }
   const [text, base, hover, down] = shades[variant]

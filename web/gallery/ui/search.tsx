@@ -10,7 +10,12 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const en = useEnglish()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
-  const hits = findComponents(query)
+  const guides = [
+    { href: '/foundations', item: { title: '设计基础', name: 'Foundations' } },
+    { href: '/foundations/colors', item: { title: '颜色系统', name: 'Colors' } },
+  ].filter(({ item }) => query.trim() && (item.title + item.name).toLowerCase().includes(query.trim().toLowerCase()))
+    .map(item => ({ ...item, group: '设计基础', kind: 'guide' }))
+  const hits = [...guides, ...findComponents(query)]
   const close = (next: boolean) => {
     onOpenChange(next)
     if (!next) { setQuery(''); setActive(0) }

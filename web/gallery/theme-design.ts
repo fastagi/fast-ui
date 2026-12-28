@@ -15,8 +15,8 @@ export const swatches = [
 export const corners = ['直角', '小', '标准', '大', '全圆'] as const
 export const scales = [90, 95, 100, 105, 110] as const
 export const materials = ['实底', '柔雾', '玻璃'] as const
-export type Look = { material: number; theme: Theme; dark: boolean; accent: string; gray: number; radius: number; scale: number; brand: string }
-export const defaults: Look = { material: 0, theme: 'clean', dark: false, accent: '', gray: 0, radius: 2, scale: 100, brand: '' }
+export type Look = { edge: number; depth: number; material: number; theme: Theme; dark: boolean; accent: string; gray: number; radius: number; scale: number; brand: string }
+export const defaults: Look = { edge: 0, depth: 1, material: 1, theme: 'swiss', dark: false, accent: '', gray: 0, radius: 2, scale: 100, brand: '' }
 
 type Brand = {
   name: string
@@ -30,7 +30,7 @@ type Brand = {
 }
 const cjk = "'PingFang SC', 'Noto Sans SC Variable', 'Noto Sans SC', sans-serif"
 const hairline = '0 0 0 var(--fu-stroke) var(--fu-line)'
-const brand = (name: string, theme: Theme, dark: boolean, accent: string, scale = 100) => ({ name, look: { theme, dark, accent, gray: 0, radius: 2, scale, brand: name } })
+const brand = (name: string, theme: Theme, dark: boolean, accent: string, scale = 100) => ({ name, look: { edge: 1, depth: 1, theme, dark, accent, gray: 0, radius: 2, scale, brand: name } })
 const radii = (tag: number, button: number, control: number, card: number, panel: number) => ({ 'r-tag': tag, 'r-button': button, 'r-control': control, 'r-card': card, 'r-panel': panel })
 
 /**
@@ -76,8 +76,10 @@ export const brandLooks: readonly Brand[] = [
 
 export function normalize(input: Partial<Look>): Look {
   return {
-    theme: typeof input?.theme === 'string' && Object.hasOwn(tokens.themes, input.theme) ? input.theme : 'clean',
-    material: input?.material === 3 ? 1 : Number.isInteger(input?.material) && materials[input.material!] ? input.material! : 0,
+    edge: input?.edge === 1 || input?.edge === 2 ? input.edge : defaults.edge,
+    depth: input?.depth === 0 || input?.depth === 2 ? input.depth : 1,
+    theme: typeof input?.theme === 'string' && Object.hasOwn(tokens.themes, input.theme) ? input.theme : defaults.theme,
+    material: input?.material === 3 ? 1 : Number.isInteger(input?.material) && materials[input.material!] ? input.material! : defaults.material,
     dark: input?.dark === true,
     accent: typeof input?.accent === 'string' && /^#[0-9a-f]{6}$/i.test(input.accent) ? input.accent.toLowerCase() : '',
     gray: Number.isInteger(input?.gray) && grayOptions[input.gray!] ? input.gray! : 0,
@@ -176,8 +178,31 @@ export function resolveLook(look: Look) {
     const next = mix(bg, fg, amount)
     return contrast(next, fg) >= 4.5 ? next : bg
   }
+  // The accent changes actions, never the meaning of operational states.
+  const edge = (amount: number) => mix(colors.surface, colors.ink, amount * [0.74, 1, 1.48][look.edge])
+  if (look.edge !== 1) colors.line = edge(look.dark ? .16 : .105)
+  const elevation = look.depth === 1 ? {} : Object.fromEntries(
+    ['shadow', 'shadow-hover', 'shadow-main', 'shadow-card', 'shadow-card-hover', 'shadow-pop'].map(key => {
+      const isControl = ['shadow', 'shadow-hover', 'shadow-main'].includes(key)
+      const outline = (isControl ? 'inset ' : '') + '0 0 0 var(--fu-stroke) var(--fu-' +
+        (key.endsWith('hover') ? 'edge-hover' : key === 'shadow-card' ? 'line' : 'edge') + ')'
+      const lift = key === 'shadow-pop' ? '0 10px 28px -5px' : isControl ? '0 2px 5px -1px' : '0 5px 16px -4px'
+      return [key, look.depth === 0 ? outline : outline + ', ' + lift + ' rgb(0 0 0 / ' + (look.dark ? '.42' : '.13') + ')']
+    })
+  )
   const vars: Record<string, string> = {
     ...colors, focus,
+    'edge': edge(look.dark ? .185 : .135), 'edge-hover': edge(look.dark ? .31 : .225),
+    'field-edge': edge(look.dark ? .26 : .195),
+    'button-hover': mix(colors.surface, colors.ink, look.dark ? .065 : .032),
+    'button-down': mix(colors.surface, colors.ink, look.dark ? .11 : .072),
+    'ghost-down': mix(colors.surface, colors.ink, look.dark ? .13 : .095),
+    'nav-icon': readable(colors.primary, colors['nav-current'], ink, 3.5),
+    'nav-down': mix(colors['nav-current'], colors.ink, .045),
+    'control-active': readable(colors.primary, colors.surface, ink, 3),
+    'art-shade': ['transparent','var(--fu-shade)','rgb(0 0 0 / .17)'][look.depth],
+    'glass-rim': ['.09', '.15', '.25'][look.edge],
+    'glass-depth': ['0', '.26', '.42'][look.depth],
     'layer-bg': look.material === 0 ? colors.surface : look.material === 1 ? mix(colors.surface, colors.primary, look.dark ? .065 : .045) : 'color-mix(in srgb, var(--fu-surface) 85%, transparent)',
     'layer-filter': look.material === 2 ? 'blur(18px) saturate(135%)' : 'none',
     scale: String(look.scale / 100),
@@ -186,14 +211,15 @@ export function resolveLook(look: Look) {
     'soft-pressed': tinted(colors.soft, colors['on-soft'], 0.1),
     'danger-hover': tinted(danger.bg, danger.fg, 0.05),
     'danger-pressed': tinted(danger.bg, danger.fg, 0.1),
-    ...extra,
+    ...extra, ...elevation,
+    ...(look.depth === 0 ? { 'shadow-modal': 'var(--fu-shadow-pop)' } : {}),
   }
   for (const [k, v] of Object.entries(shape)) vars[k] = k === 'r-avatar' ? String(v) : v + 'px'
   return { colors, shape, vars }
 }
 
 export function isCustomized(look: Look) {
-  return !!look.brand || !!look.accent || look.gray !== defaults.gray || look.scale !== defaults.scale || look.radius !== defaults.radius
+  return look.depth !== defaults.depth || look.edge !== defaults.edge || !!look.brand || !!look.accent || look.gray !== defaults.gray || look.scale !== defaults.scale || look.radius !== defaults.radius
 }
 
 export function designCss(look: Look) {

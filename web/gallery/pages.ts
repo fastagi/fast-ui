@@ -5,6 +5,7 @@ import { entries, modules, type Entry } from './catalog'
 import { loadKit, kit, kitSource, kitItem, type KitInfo } from './kit-index'
 import { screens } from './screens'
 import { docItems, exampleItems, exampleOf, installCommand, origin } from './site'
+import { foundationMarkdown } from './foundations'
 import { specMarkdown } from './spec'
 
 /** Every address on the site. The built pages, sitemap, llms.txt and Markdown all come from this list. */
@@ -65,7 +66,7 @@ export const layoutExample = `import './styles/fastui.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" data-fu-theme="clean">
+    <html lang="zh-CN" data-fu-theme="swiss">
       <body>{children}</body>
     </html>
   )
@@ -96,7 +97,7 @@ export const themesNote = `// clean 清爽，swiss 黑白灰，mist 雾蓝，san
 
 // 只换主色：pine 松绿，plum 梅紫
 <html data-fu-theme="clean" data-fu-accent="pine">`
-const themesMarkdown = () => join('# 主题设计器', '选择预设后调整主色、灰阶、圆角和尺寸。复制 CSS 后放在 fastui.css 之后。', '清爽是标准风格，黑白灰强调网格与明度，雾蓝是它的紧凑版，暖沙是暖色版。组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
+const themesMarkdown = () => join('# 主题设计器', '选择预设后调整主色、灰阶、圆角和尺寸。复制 CSS 后放在 fastui.css 之后。', '默认使用黑白灰、柔雾、轻薄描边、轻投影与标准圆角。清爽使用柔蓝主色，黑白灰强调网格与明度，雾蓝是它的紧凑版，暖沙是暖色版。组件代码完全一样。', themes.map((theme) => `- \`${theme.id}\` ${theme.title}：${theme.description}`).join('\n'), `## 怎么用\n\n写在 html 标签上管整站，写在任意一块上只管那一块。菜单和弹窗始终跟随 html 上的主题。\n\n${fence(themesNote)}`)
 
 const ready = entries.filter((entry) => entry.doc)
 
@@ -111,6 +112,8 @@ const glassMarkdown = () => join(
 export const pages: Page[] = [
   { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass').length} 个 Agent 组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
+  { path: '/foundations', title: '设计基础', description: '在同一个工作区比较字体、间距、圆角、描边、阴影和交互状态。', markdown: () => foundationMarkdown(false) },
+  { path: '/foundations/colors', title: '颜色系统', description: '比较明暗语义颜色、检查对比度并复制 CSS 变量和主题配置。', markdown: () => foundationMarkdown(true) },
   { path: '/themes', title: '主题设计器', description: '选择预设后调整主色、灰阶、圆角、尺寸、浮层材质与明暗模式，实时预览并复制 CSS。', markdown: themesMarkdown },
   { path: '/glass', title: '液态玻璃组件', description: '可单独引入的玻璃面板、按钮、开关、分段导航、搜索框、状态标签、工具栏和进度条。', markdown: glassMarkdown },
   { path: '/sprites', title: '精灵', description: '100 个精灵，按分类浏览、收藏、下载 SVG 或在 Mac 上打开。', markdown: () => componentMarkdown(entries.find((entry) => entry.slug === 'agent-sprite')!) },
@@ -133,14 +136,14 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}\n${under('/themes')}\n${under('/icons')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
+    `## 开始\n\n${under('/start')}\n${under('/foundations')}\n${under('/foundations/colors')}\n${under('/themes')}\n${under('/icons')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )
 }
 
 /** Everything about our own components in one file. */
-export const llmsFull = () => [startMarkdown(), specMarkdown(), ...ready.map((entry) => componentMarkdown(entry))].join('\n---\n\n')
+export const llmsFull = () => [startMarkdown(), foundationMarkdown(false), foundationMarkdown(true), specMarkdown(), ...ready.map((entry) => componentMarkdown(entry))].join('\n---\n\n')
 
 export function structuredData(page: Page) {
   const url = origin() + page.path

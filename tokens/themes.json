@@ -1,7 +1,7 @@
 {
   "version": 1,
   "unit": "sRGB hex",
-  "default": "clean",
+  "default": "swiss",
   "minTextContrast": 4.5,
   "tones": {
     "light": {
@@ -75,22 +75,22 @@
       "title": "清爽",
       "description": "中性灰导航与柔蓝主色，适合日常工作台。",
       "light": {
-        "bg": "#fbfbfb",
-        "side": "#f5f5f6",
+        "bg": "#fcfcfd",
+        "side": "#f8f9fa",
         "surface": "#ffffff",
-        "line": "#e7e7e9",
-        "ink": "#202124",
-        "ink-2": "#51535a",
-        "ink-3": "#696b73",
-        "fill": "#f1f1f2",
+        "line": "#e5e7eb",
+        "ink": "#22272f",
+        "ink-2": "#454b55",
+        "ink-3": "#626975",
+        "fill": "#f3f4f6",
         "primary": "#3266d5",
         "on-primary": "#ffffff",
         "soft": "#edf4ff",
         "on-soft": "#244fa9",
         "meter": "#6885bc",
         "nav": "#f8f9fa",
-        "nav-hover": "#eff1f4",
-        "nav-current": "#e7ebf1"
+        "nav-hover": "#f0f2f5",
+        "nav-current": "#e9edf2"
       },
       "dark": {
         "bg": "#161617",

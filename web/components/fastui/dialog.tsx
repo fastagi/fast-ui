@@ -78,7 +78,7 @@ export function Dialog({ trigger, open, onOpenChange, title, description, confir
               const target = opener.current?.isConnected ? opener.current : fallbackFocus?.current
               target?.focus({ preventScroll: true })
             }}
-            className={cn('fu-float fu-material w-full min-w-0 max-w-[440px] rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-pop)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-[var(--fu-pad)] text-[var(--fu-ink)] outline-none', className)}
+            className={cn('fu-float fu-material w-full min-w-0 max-w-[440px] rounded-[var(--fu-r-panel)] [box-shadow:var(--fu-shadow-modal)] bg-[var(--fu-surface)] px-[var(--fu-pad)] py-[var(--fu-pad)] text-[var(--fu-ink)] outline-none', className)}
           >
             <Radix.Title className="m-0 break-words text-[length:var(--fu-text-title)] font-medium leading-5">{title}</Radix.Title>
             <Radix.Description className="m-0 mt-1.5 break-words text-[length:var(--fu-text)] leading-5 text-[var(--fu-ink-2)]">{description}</Radix.Description>

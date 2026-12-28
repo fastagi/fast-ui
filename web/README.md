@@ -3,6 +3,10 @@
 React and TypeScript components for products where people work with AI agents, styled with
 Tailwind CSS and built on Radix primitives. Public marketing pages do not live here.
 
+## Foundations
+
+See the [Foundations 2.0 checklist](../docs/FOUNDATIONS-2.md) for color inspection, theme controls and the local browser regression check.
+
 ## Optional agent sprites
 
 Choose a sprite in the gallery at `/sprites` and assign it to a role. Theme settings

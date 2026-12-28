@@ -13,21 +13,23 @@ type Shot = { blob: Blob; context: string; width: number; height: number }
 type Props = { settings?: string; target: RefObject<HTMLElement | null>; title: string; name: string }
 
 export function designContext(title: string, look: Look, width: number, height: number, path: string, en = false) {
+  const finish = en ? 'Border ' + ['light','regular','strong'][look.edge] + ' · Elevation ' + ['flat','subtle','raised'][look.depth]
+    : '描边 ' + ['轻薄','常规','清晰'][look.edge] + ' · 阴影 ' + ['平面','轻投影','悬浮'][look.depth]
   if (path === '/glass' || path.startsWith('/components/glass-')) {
-    return ['FastUI · ' + title, path, width + ' × ' + height + ' CSS px',
+    return ['FastUI · ' + title, path, width + ' × ' + height + ' CSS px', finish,
       en ? 'Liquid Glass components · local styles only' : '液态玻璃组件 · 仅局部样式',
       en ? 'Panel radius 22px · Buttons 36 / 44px' : '面板圆角 22px · 按钮高度 36 / 44px',
     ].join('\n')
   }
   const { colors, shape } = resolveLook(look)
   if (en) return [
-    'FastUI · ' + title, path, width + ' × ' + height + ' CSS px',
+    'FastUI · ' + title, path, width + ' × ' + height + ' CSS px', finish,
     [look.theme, look.dark ? 'dark' : 'light', look.scale + '%', ['solid', 'tint', 'glass'][look.material]].join(' · '),
     'Accent ' + colors.primary + ' · Surface ' + colors.surface + ' · Text ' + colors.ink + ' · Divider ' + colors.line,
     'Control radius ' + shape['r-control'] + 'px · Type ' + shape.text + 'px · Button height ' + shape.h + 'px',
   ].join('\n')
   return [
-    'FastUI · ' + title, path, width + ' × ' + height + ' CSS px',
+    'FastUI · ' + title, path, width + ' × ' + height + ' CSS px', finish,
     [look.theme, look.dark ? '深色' : '浅色', look.scale + '%', materials[look.material]].join(' · '),
     '主色 ' + colors.primary + ' · 表面 ' + colors.surface + ' · 文字 ' + colors.ink + ' · 分隔线 ' + colors.line,
     '控件圆角 ' + shape['r-control'] + 'px · 字号 ' + shape.text + 'px · 按钮高度 ' + shape.h + 'px',

@@ -14,7 +14,7 @@ const off = { 轨道: 'track', 滑块: 'white' }
 const on = { 轨道: 'primary', 滑块: 'on-primary' }
 const tick = { 填充: 'primary', 标记: 'on-primary', 描边: 'focus' }
 const nav = { 底色: 'nav', 文字: 'ink-2', 图标: 'ink-3' }
-const current = { 底色: 'nav-current', 文字: 'ink', 图标: 'focus' }
+const current = { 底色: 'nav-current', 文字: 'ink', 图标: 'nav-icon' }
 
 export const controlSpecs: ControlSpec[] = [
   {
@@ -83,7 +83,7 @@ export const controlSpecs: ControlSpec[] = [
     samples: [
       ['idle', '默认', '使用中性底色，图标比正文轻一级。', nav],
       ['hover', '悬停', '仅当前行加深背景，移出后恢复，不抢占当前页标记。', { ...nav, 底色: 'nav-hover', 文字: 'ink' }],
-      ['down', '按下', '加深底色，确认跳转后再点亮图标。', { ...nav, 底色: 'nav-current', 文字: 'ink' }],
+      ['down', '按下', '加深底色，确认跳转后再点亮图标。', { ...nav, 底色: 'nav-down', 文字: 'ink' }],
       ['current', '当前页', '保留持续底色，主色图标配中等字重。每组只标记一个当前页。', current],
       ['focus', '键盘聚焦', '焦点环向内收 2px，避免被侧栏滚动边缘裁切。回车进入目标页。', { ...nav, 焦点环: 'focus' }],
       ['disabled', '禁用', '不透明度降至 60%，禁用导航和悬停反馈。', nav],

@@ -192,7 +192,7 @@ const names = themeIds.map((id) => tokens.themes[id].title)
 
 export const specMarkdown = () => `# 设计规范
 
-> 标准风格是清爽（clean）：灰阶为主，蓝色主按钮，状态色标记进展，细线加轻阴影。黑白灰重视对齐，雾蓝偏紧凑，暖沙偏宽松。
+> 默认使用黑白灰（swiss）、柔雾、轻薄描边、轻投影和标准圆角。清爽使用柔蓝主色，雾蓝偏紧凑，暖沙偏宽松。
 > 尺寸单位都是像素。写组件时用变量，不写死数值。
 
 ## 按钮交互状态
@@ -203,7 +203,7 @@ ${table(['场景', '搭配规则'], actionCases)}
 
 ${controlSpecs.map((group) => [
   '## ' + group.title + '状态',
-  metricsFor(group, tokens.themes.clean.shape),
+  metricsFor(group, tokens.themes.swiss.shape),
   table(['状态', '颜色角色', '交互规则'], group.samples.map(([, title, rule, colors]) =>
     [title, Object.entries(colors).map(([role, token]) => role + ' ' + token).join(' · '), rule])),
 ].join('\n\n')).join('\n\n')}

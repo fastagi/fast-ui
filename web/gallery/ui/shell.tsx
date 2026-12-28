@@ -2,7 +2,7 @@ import { mount } from '../mount'
 import { setLanguage, useEnglish, translate, displayName } from '../locale'
 import { controlSpecs } from '../control-spec'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Layers, SwatchBook, Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
@@ -12,7 +12,7 @@ import { kitGroups } from '../kit-groups'
 import { pageAt } from '../pages'
 import { Link, usePath, useScreenPreview } from '../router'
 import { screens } from '../screens'
-import { isCustomized } from '../theme-design'
+import { defaults, isCustomized } from '../theme-design'
 import { ThemePanel } from './theme-panel'
 import { SearchDialog } from './search'
 import { Logo } from './logo'
@@ -123,6 +123,8 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
       <div>
         {row('/', '全部组件', Boxes)}
         {row('/kit', '通用组件', GalleryVerticalEnd)}
+        {row('/foundations', '设计基础', Layers)}
+        {row('/foundations/colors', '颜色系统', SwatchBook)}
         {row('/icons', '图标库', Shapes)}
         {row('/glass', '玻璃组件', Droplets)}
         {row('/sprites', '精灵', Smile)}
@@ -154,9 +156,9 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
 
 function LookSwitch({ dock, open, onToggle }: { dock: boolean; open: boolean; onToggle: () => void }) {
   const look = useLook()
-  const path = usePath()
+  const path = usePath().replace(/(.)\/$/, '$1')
   const en = useEnglish()
-  const customized = isCustomized(look) || look.material !== 0
+  const customized = isCustomized(look) || look.material !== defaults.material
   return (
     <div className="flex items-center gap-1">
       <div role="radiogroup" aria-label={en ? 'Presets' : '主题色'} className="preset-picker flex items-center rounded-[10px] bg-[var(--fu-fill)] p-1">
@@ -241,7 +243,7 @@ function LanguageButton() {
 }
 
 export function Shell({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
-  const path = usePath()
+  const path = usePath().replace(/(.)\/$/, '$1')
   const en = useEnglish()
   const preview = useScreenPreview()
   const currentPage = pageAt(path)
@@ -250,7 +252,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
   const breadcrumb = isComponent
     ? en ? displayName(pageTitle.split(' ').at(-1) ?? '') : pageTitle.split(' ')[0]
     : en ? translate(path === '/' ? '全部组件' : pageTitle.replace(/页面$/, '')) : path === '/' ? '全部组件' : pageTitle
-  const library = path === '/' || path === '/kit' || path === '/kit/'
+  const library = path === '/' || path === '/kit' || path.startsWith('/foundations')
   const dock = useThemeDock()
   const [search, setSearch] = useState(false)
   const [menu, setMenu] = useState(false)
