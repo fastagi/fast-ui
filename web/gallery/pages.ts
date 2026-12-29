@@ -116,6 +116,7 @@ export const pages: Page[] = [
   { path: '/foundations/colors', title: '颜色系统', description: '比较明暗语义颜色、检查对比度并复制 CSS 变量和主题配置。', markdown: () => foundationMarkdown(true) },
   { path: '/themes', title: '主题设计器', description: '选择预设后调整主色、灰阶、圆角、尺寸、浮层材质与明暗模式，实时预览并复制 CSS。', markdown: themesMarkdown },
   { path: '/glass', title: '液态玻璃组件', description: '可单独引入的玻璃面板、按钮、开关、分段导航、搜索框、状态标签、工具栏和进度条。', markdown: glassMarkdown },
+  { path: '/mobile', title: '移动端', description: '33 个移动 Web 界面和 10 条交互流程，涵盖智能体协作、授权、研究、创作和登录。', markdown: () => (import('./mobile')).then(m => m.mobileMarkdown()) },
   { path: '/sprites', title: '精灵', description: '100 个精灵，按分类浏览、收藏、下载 SVG 或在 Mac 上打开。', markdown: () => componentMarkdown(entries.find((entry) => entry.slug === 'agent-sprite')!) },
   { path: '/icons', title: '图标库', description: '搜索 Lucide 图标，比较导航与团队角色，调整尺寸和线宽，复制 React 用法或下载 SVG。', markdown: async () => (await import('./icons')).iconMarkdown() },
   { path: '/spec', title: '设计规范', description: '按钮、高度、圆角、间距、文字、颜色、图标和动效的统一规则，每条都有数值和变量名。', markdown: specMarkdown },
@@ -136,7 +137,7 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}\n${under('/foundations')}\n${under('/foundations/colors')}\n${under('/themes')}\n${under('/icons')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
+    `## 开始\n\n${under('/start')}\n${under('/foundations')}\n${under('/foundations/colors')}\n${under('/themes')}\n${under('/icons')}\n${under('/mobile')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )

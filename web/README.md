@@ -7,6 +7,16 @@ Tailwind CSS and built on Radix primitives. Public marketing pages do not live h
 
 See the [Foundations 2.0 checklist](../docs/FOUNDATIONS-2.md) for color inspection, theme controls and the local browser regression check.
 
+## Mobile gallery
+
+Open [Mobile](http://localhost:5180/mobile) for 33 interactive Web previews and 10 guided flows.
+Use the [approval](http://localhost:5180/mobile?flow=review),
+[task](http://localhost:5180/mobile?flow=track) and
+[permission](http://localhost:5180/mobile?flow=settings) walkthroughs to inspect
+state changes. Each phone uses isolated, transient sample data. No messages
+are sent and no commands run. These are browser previews, with no native
+iOS or Android runtime.
+
 ## Optional agent sprites
 
 Choose a sprite in the gallery at `/sprites` and assign it to a role. Theme settings

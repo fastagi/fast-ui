@@ -2,7 +2,7 @@ import { mount } from '../mount'
 import { setLanguage, useEnglish, translate, displayName } from '../locale'
 import { controlSpecs } from '../control-spec'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Layers, SwatchBook, Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Smartphone, Layers, SwatchBook, Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
@@ -123,6 +123,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
       <div>
         {row('/', '全部组件', Boxes)}
         {row('/kit', '通用组件', GalleryVerticalEnd)}
+        {row('/mobile', '移动端', Smartphone)}
         {row('/foundations', '设计基础', Layers)}
         {row('/foundations/colors', '颜色系统', SwatchBook)}
         {row('/icons', '图标库', Shapes)}
