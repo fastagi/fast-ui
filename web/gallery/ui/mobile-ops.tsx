@@ -23,6 +23,7 @@ function Bars({ values, unit, label }: { values: number[]; unit: string; label: 
         ))}
         <input
           aria-label={label}
+          aria-valuetext={label + ' ' + (j + 1) + ' · ' + values[j] + ' ' + unit}
           type="range"
           min="0"
           max={values.length - 1}
@@ -30,6 +31,11 @@ function Bars({ values, unit, label }: { values: number[]; unit: string; label: 
           onChange={(e) => set(+e.target.value)}
         />
       </div>
+      <footer>
+        <span>01</span>
+        <span>{Math.ceil(values.length / 2)}</span>
+        <span>{values.length}</span>
+      </footer>
     </div>
   )
 }
@@ -136,6 +142,7 @@ export function Operations(p: Props) {
     [name, write] = useState(''),
     [time, setTime] = useState('10:00')
   const [period, choose] = useState(0)
+  const [failedOnly, toggleFailures] = useState(false)
   const [point, setPoint] = useState(screen === 'time' ? 1 : 2)
   const [location, locate] = useState(0)
   const failed = !s.repaired
@@ -168,6 +175,20 @@ export function Operations(p: Props) {
                 '4 tasks done. One request and a question are waiting.',
               )}
             </p>
+          </div>
+          <div className="mx-summary-numbers">
+            <span>
+              <b>4</b>
+              {t('已完成', 'Done')}
+            </span>
+            <span>
+              <b>{s.briefAnswered ? 0 : 1}</b>
+              {t('待回复', 'Questions')}
+            </span>
+            <span>
+              <b>1</b>
+              {t('待授权', 'Requests')}
+            </span>
           </div>
           <div className="mb-card">
             <b>{t('周报需要包含图表吗？', 'Include charts in the report?')}</b>
@@ -212,6 +233,16 @@ export function Operations(p: Props) {
             </p>
             <Choices items={liveLabels} value={location} onChange={locate} />
           </div>
+          <div className="mx-steps" aria-hidden>
+            {liveLabels.map((a, j) => (
+              <i key={a} data-seen={j <= location} />
+            ))}
+          </div>
+          <small>
+            {s.manual
+              ? t('选择一页并填写备注。', 'Choose a page and leave a note.')
+              : t('正在查看', 'Viewing') + ' · ' + liveLabels[location]}
+          </small>
           <Button variant="secondary" onClick={() => patch({ manual: !s.manual })}>
             {s.manual ? t('交还控制', 'Hand back') : t('接管操作', 'Take control')}
           </Button>
@@ -293,15 +324,35 @@ export function Operations(p: Props) {
       )}
       {screen === 'runs' && (
         <>
-          <h4>{t('最近 24 小时', 'Last 24 hours')}</h4>
+          <small>{t('最近 24 小时', 'Last 24 hours')}</small>
+          <h4 className="mx-count">
+            {sum(daily)} <small>{t('次执行', 'runs')}</small>
+          </h4>
           <Bars values={daily} label={t('小时', 'Hour')} unit={t('次执行', 'runs')} />
-          <button className="mb-card mb-task" onClick={() => go('detail')}>
-            <b>RUN · 2048</b>
-            {t('同步工作区', 'Sync workspace')}
-            <StatusBadge tone={failed ? 'danger' : 'success'}>
-              {failed ? t('权限不足 · 查看', 'Access denied · View') : t('重试成功', 'Retry successful')}
-            </StatusBadge>
-          </button>
+          <Choices
+            items={[t('全部', 'All'), t('失败', 'Failed')]}
+            value={Number(failedOnly)}
+            onChange={(j) => toggleFailures(j === 1)}
+          />
+          {failedOnly && !failed ? (
+            <p>{t('暂无失败记录', 'No failures')}</p>
+          ) : (
+            <button className="mb-card mb-task" onClick={() => go('detail')}>
+              <b>RUN · 2048</b>
+              {t('同步工作区', 'Sync workspace')}
+              <StatusBadge tone={failed ? 'danger' : 'success'}>
+                {failed ? t('权限不足 · 查看', 'Access denied · View') : t('重试成功', 'Retry successful')}
+              </StatusBadge>
+            </button>
+          )}
+          {!failedOnly &&
+            [t('整理访谈', 'Index interviews'), t('发送周报', 'Weekly digest')].map((name, j) => (
+              <div key={j} className="mb-between">
+                <small>09:{28 - j * 5}</small>
+                {name}
+                <StatusBadge tone="success">{t('完成', 'Done')}</StatusBadge>
+              </div>
+            ))}
           <Button variant="secondary" onClick={() => go('health')}>
             {t('查看健康状态', 'Check health')}
           </Button>
@@ -311,6 +362,16 @@ export function Operations(p: Props) {
         <>
           <small>RUN · 2048　 /　09:32</small>
           <h4>{t('同步工作区', 'Sync workspace')}</h4>
+          <div className="mx-lanes" aria-hidden>
+            {[10, 20, 30, 40].map((width, j) => (
+              <i
+                key={j}
+                data-error={j === 2 && failed}
+                data-current={point === j}
+                style={{ width: width + '%', marginLeft: j * (j + 1) * 5 + '%' }}
+              />
+            ))}
+          </div>
           <input
             aria-label={t('执行步骤', 'Run step')}
             type="range"
@@ -360,13 +421,18 @@ export function Operations(p: Props) {
               onClick={() => patch({ selected: j })}
             >
               {a}
+              <span className="mx-vitals" aria-hidden>
+                {Array.from({ length: 24 }, (_, n) => (
+                  <i key={n} data-bad={failed && j === 0 && (n === 8 || n === 9)} />
+                ))}
+              </span>
               <StatusBadge tone={j === 0 && failed ? 'danger' : 'success'}>
                 {j === 0 && failed ? '92%' : '100%'}
               </StatusBadge>
             </button>
           ))}
           <Bars
-            values={daily.slice(0, 12).map((v, j) => (s.selected === 0 && failed && j === 8 ? 4 : 100 - (v % 3)))}
+            values={daily.map((_, j) => (s.selected === 0 && failed && (j === 8 || j === 9) ? 4 : 100))}
             label={t('小时', 'Hour')}
             unit="%"
           />
@@ -379,6 +445,32 @@ export function Operations(p: Props) {
             {failed ? 'HTTP 403' : t('已恢复', 'Recovered')}
           </StatusBadge>
           <h4>{t('写入权限被撤销', 'Write permission revoked')}</h4>
+          <div className="mx-incident" data-failed={failed}>
+            <div className="mb-between">
+              <b>{failed ? '8%' : '0%'}</b>
+              <small>{t('请求失败率', 'Failed requests')}</small>
+            </div>
+            <svg viewBox="0 0 280 72" aria-hidden="true">
+              <path
+                pathLength="1"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d={
+                  failed
+                    ? 'M2 66L30 66 40 63 48 66 97 66 110 64 126 67 140 65 146 42 152 46 167 20 180 22 197 8 214 18 235 12 249 16 267 6 278 9'
+                    : 'M2 8L36 16 42 9 94 13 114 22 140 28 151 52 172 64 199 65 225 66 278 66'
+                }
+              />
+            </svg>
+            <small className="mb-between">
+              <span>09:15</span>
+              <span>09:30</span>
+              <span>09:45</span>
+            </small>
+          </div>
           <div className="mb-card">
             <small>09:30 · policy.json</small>
             <code>
@@ -407,7 +499,9 @@ export function Operations(p: Props) {
           <Choices items={en ? ['Week', 'Month'] : ['本周', '本月']} value={period} onChange={choose} />
           <div className="mx-hero">
             <small>{t('累计用量', 'Usage')}</small>
-            <h4>{sum(period ? daily : daily.slice(-7))}k tokens</h4>
+            <h4 className="mx-count">
+              {sum(period ? daily : daily.slice(-7))}k <small>tokens</small>
+            </h4>
             <Progress value={sum(period ? daily : daily.slice(-7))} max={period ? 1000 : 500} label="Tokens" />
           </div>
           <Bars values={period ? daily : daily.slice(-7)} label={t('天', 'Day')} unit="k" />
@@ -425,9 +519,15 @@ export function Operations(p: Props) {
           <h4>
             {t('任务耗时', 'Task duration')} · {sum(parts)} min
           </h4>
-          <div className="mx-strip">
+          <div className="mx-strip" data-time="">
             {parts.map((n, j) => (
-              <button key={j} style={{ flex: n }} onClick={() => setPoint(j)} aria-label={String(n) + ' min'} />
+              <button
+                key={j}
+                style={{ flex: n }}
+                onClick={() => setPoint(j)}
+                aria-pressed={point === j}
+                aria-label={String(n) + ' min'}
+              />
             ))}
           </div>
           {(en ? ['Execution', 'Waiting for you', 'Review'] : ['执行', '等待确认', '检查']).map((a, j) => (
@@ -436,6 +536,14 @@ export function Operations(p: Props) {
               <b>{parts[j]} min</b>
             </button>
           ))}
+          <div className="mx-breakdown" aria-live="polite">
+            <b>{Math.round((parts[point] / sum(parts)) * 100)}%</b>{' '}
+            {
+              (en
+                ? ['Executing tasks', 'Waiting for approval', 'Checking output']
+                : ['用于执行任务', '用于等待确认', '用于检查结果'])[point]
+            }
+          </div>
           <p>
             {s.permission === 1
               ? t('预计减少 20 分钟等待。', 'Projected wait reduced by 20 min.')
@@ -461,6 +569,7 @@ export function Operations(p: Props) {
             <div key={a} className="mb-between">
               <AgentSprite kind={(['drift', 'spark', 'pixel'] as const)[j]} size={35} />
               {a}
+              <small>{Math.round((amounts[j] / sum(amounts)) * 100)}%</small>
               <b>{amounts[j]}</b>
             </div>
           ))}

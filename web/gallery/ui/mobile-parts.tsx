@@ -76,11 +76,16 @@ export function Choices({ items, value, onChange }: { items: string[]; value: nu
 export function Slide({ children, move, label }: { children: ReactNode; move: (dir: number) => void; label: string }) {
   const start = useRef<{ x: number; y: number } | undefined>(undefined)
   const [drag, set] = useState(0)
+  const [turn, rotate] = useState(0)
+  const shift = (d: number) => {
+    move(d)
+    rotate((v) => (Math.abs(v) + 1) * d)
+  }
   const end = (e: PointerEvent) => {
     if (!start.current) return
     const dx = e.clientX - start.current.x,
       dy = e.clientY - start.current.y
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1)
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) shift(dx < 0 ? 1 : -1)
     start.current = undefined
     set(0)
   }
@@ -92,15 +97,16 @@ export function Slide({ children, move, label }: { children: ReactNode; move: (d
       onKeyDown={(e) => {
         if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
           e.preventDefault()
-          move(e.key === 'ArrowRight' ? 1 : -1)
+          shift(e.key === 'ArrowRight' ? 1 : -1)
         }
       }}
     >
-      <button onClick={() => move(-1)} aria-label={label + ' −'}>
+      <button onClick={() => shift(-1)} aria-label={label + ' −'}>
         <ChevronLeft size={18} />
       </button>
       <div
         tabIndex={0}
+        data-dragging={!!drag}
         style={{ transform: 'translateX(' + drag + 'px)' }}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return
@@ -116,9 +122,11 @@ export function Slide({ children, move, label }: { children: ReactNode; move: (d
         }}
         onPointerUp={end}
       >
-        {children}
+        <div key={turn} data-swipe={turn < 0 ? 'previous' : 'next'}>
+          {children}
+        </div>
       </div>
-      <button onClick={() => move(1)} aria-label={label + ' +'}>
+      <button onClick={() => shift(1)} aria-label={label + ' +'}>
         <ChevronRight size={18} />
       </button>
     </div>
@@ -142,6 +150,7 @@ export function Hold({ allow, disabled, en }: { allow: () => void; disabled: boo
   return (
     <Button
       className="mx-hold"
+      aria-live="polite"
       disabled={disabled}
       onPointerDown={(e) => {
         if (e.button !== 0 || disabled || !e.isPrimary) return

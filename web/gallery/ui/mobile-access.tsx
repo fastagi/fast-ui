@@ -140,7 +140,7 @@ export function Access({ s, t, en, go, screen, patch }: Props) {
             <b>FastUI / Studio</b>
             <LockKeyhole size={16} />
           </div>
-          {avatar}
+          <div className="mx-deck">{avatar}</div>
           <p>
             {t('模拟进阶方案，体验更多任务和更高额度。', 'Explore a simulated plan for more tasks and higher limits.')}
           </p>
@@ -153,7 +153,11 @@ export function Access({ s, t, en, go, screen, patch }: Props) {
       {screen === 'upgrade' && (
         <>
           <div className="mx-hero">
-            <AgentSprite kind="spark" size={86} />
+            <div className="mx-trio">
+              <AgentSprite kind="pixel" size={48} />
+              <AgentSprite kind="spark" size={86} />
+              <AgentSprite kind="drift" size={48} />
+            </div>
             <h4>{t('选择演示方案', 'Demo plan')}</h4>
             <p>{t('仅模拟升级，FastUI 免费使用。', 'No charge. FastUI remains free.')}</p>
           </div>
@@ -176,6 +180,7 @@ export function Access({ s, t, en, go, screen, patch }: Props) {
               value={s.plan}
               onChange={(plan) => patch({ plan })}
             />
+            {s.plan === 1 && <small>{t('相当于每月 $8，按年结算', 'Equivalent to $8 a month, billed annually')}</small>}
             <h4>{s.plan ? '$96 / yr' : '$12 / mo'}</h4>
             {step === 1 ? (
               <>
@@ -201,6 +206,11 @@ export function Access({ s, t, en, go, screen, patch }: Props) {
         <>
           <div className="mx-hero">
             <AgentSprite kind={roles[s.role]} size={72} />
+            <div className="mx-dots" aria-hidden>
+              {apps.map((a) => (
+                <i key={a} data-on={s.connected.includes(a)} />
+              ))}
+            </div>
             <h4>{s.name || t('连接工作区', 'Connect workspace')}</h4>
             <small>{t('仅读取示例数据，不访问外部账户。', 'Sample data only. No account access.')}</small>
           </div>

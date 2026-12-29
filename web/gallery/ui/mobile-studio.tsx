@@ -78,7 +78,18 @@ function History({ s, patch, go, t }: Props) {
               }}
             >
               {pinned.includes(j) && <Pin size={14} />}
-              {text}
+              <span>
+                {text}
+                <small>
+                  {j === 0
+                    ? t('减少确认步骤 · 今天', 'Fewer confirmations · Today')
+                    : j === 1
+                      ? t('版本更新 · 昨天', 'Release · Yesterday')
+                      : j === 2
+                        ? t('尺寸和边距 · 周一', 'Spacing · Mon')
+                        : t('项目笔记', 'Project note')}
+                </small>
+              </span>
               {checked.includes(j) && <Check size={16} />}
             </button>
             <button aria-label={t('更多操作', 'Actions') + ' ' + (j + 1)} onClick={() => show(action === j ? -1 : j)}>
@@ -269,6 +280,17 @@ export function Studio(p: Props) {
           </div>
           {!s.research ? (
             <>
+              <p>{t('从一个问题开始，比较访谈与使用记录。', 'Compare interviews with usage notes.')}</p>
+              {[
+                study,
+                t('哪些步骤最费时间？', 'Which step takes longest?'),
+                t('用户为什么放弃支付？', 'Why do users leave checkout?'),
+              ].map((question) => (
+                <button className="mx-suggestion" key={question} onClick={() => patch({ request: question })}>
+                  {question}
+                  <ArrowUp size={14} />
+                </button>
+              ))}
               <Input
                 aria-label={t('研究问题', 'Research question')}
                 placeholder={study}
@@ -327,7 +349,9 @@ export function Studio(p: Props) {
         <>
           <Choices items={voices} value={s.voice} onChange={(voice) => patch({ voice })} />
           <div className="mx-voice" data-record={s.record} style={{ filter: 'hue-rotate(' + s.voice * 54 + 'deg)' }}>
-            <Mic size={34} />
+            <Mic size={28} />
+            <i aria-hidden />
+            <i aria-hidden />
           </div>
           <strong aria-live="polite">
             {
@@ -362,6 +386,7 @@ export function Studio(p: Props) {
       )}
       {screen === 'images' && (
         <>
+          <h4>{t('选择风格', 'Choose a style')}</h4>
           <div className="mx-art-grid">
             {topics.map((name, j) => (
               <button key={name} aria-pressed={s.style === j} onClick={() => patch({ style: j })}>
@@ -391,6 +416,7 @@ export function Studio(p: Props) {
       )}
       {screen === 'results' && (
         <>
+          <h4>{t('选择一张保留', 'Pick a favorite')}</h4>
           <Slide label={t('切换图片', 'Change artwork')} move={(d) => patch({ image: (s.image + d + 4) % 4 })}>
             <div key={imageId}>
               <Artwork id={imageId} />
@@ -401,6 +427,18 @@ export function Studio(p: Props) {
             <small>
               {s.image + 1} / 4 · V{s.version + 1}
             </small>
+          </div>
+          <div className="mx-film">
+            {[0, 1, 2, 3].map((image) => (
+              <button
+                key={image}
+                aria-label={t('图片', 'Image') + ' ' + (image + 1)}
+                aria-pressed={s.image === image}
+                onClick={() => patch({ image })}
+              >
+                <Artwork id={s.style + image * 4 + 16 * s.version} />
+              </button>
+            ))}
           </div>
           <Button variant="secondary" onClick={() => patch({ version: s.version + 1 })}>
             {t('生成相似款', 'Remix')}
@@ -422,14 +460,15 @@ export function Studio(p: Props) {
       )}
       {screen === 'folders' && (
         <>
-          <div className="mx-hero">
-            <Folder size={44} />
-            <h4>{t('我的收藏', 'My library')}</h4>
-            <small>
-              {notes.length + s.saved.length} {t('项', 'items')}
-            </small>
+          <div className="mx-folders">
+            {choices.map((item, mode) => (
+              <button key={mode} aria-pressed={s.mode === mode} onClick={() => patch({ mode })}>
+                <Folder size={40} strokeWidth={1.4} />
+                <b>{item}</b>
+                <small>{mode ? s.saved.length : notes.length}</small>
+              </button>
+            ))}
           </div>
-          <Choices items={choices} value={s.mode} onChange={(mode) => patch({ mode })} />
           <Input
             type="search"
             aria-label={t('搜索收藏', 'Search saved')}
@@ -492,6 +531,9 @@ export function Studio(p: Props) {
             <AgentSprite kind="puff" size={64} />
             <h4>{t('结算体验优化', 'Checkout study')}</h4>
           </div>
+          <small>
+            {s.files.length} {t('份资料已加入上下文', 'sources selected')}
+          </small>
           <Choices items={[t('资料', 'Sources'), t('对话', 'Chats')]} value={tab} onChange={set} />
           {tab === 0 ? (
             ['Interviews.pdf', 'Session.mp3', 'Checkout.png'].map((f) => (

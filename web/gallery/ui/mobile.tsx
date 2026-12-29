@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   Activity,
+  Plus,
+  Search,
+  X,
   ArrowUp,
   ArrowUpRight,
   BatteryFull,
@@ -80,12 +83,15 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
   const t = (a: string, b: string) => (en ? b : a)
   const [s, setDemo] = useState(initialDemo)
   const patch = (change: Partial<Demo>) => setDemo((prev) => ({ ...prev, ...change }))
+  const [backward, setBackward] = useState(false)
   const [screen, show] = useState(start)
   const [who, select] = useState(0)
   const [decision, decide] = useState<'allow' | 'deny'>()
   const [prefs, setPrefs] = useState(() => agents.map(() => ({ mode: flow?.id === 'settings' ? 0 : 1, notify: true })))
   const [draft, write] = useState(() => agents.map(() => '' as string))
   const [messages, send] = useState<string[][]>(() => agents.map(() => []))
+  const [find, setFind] = useState(false)
+  const [term, setTerm] = useState('')
   const [pending, filter] = useState(false)
   const target = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -117,6 +123,7 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
       <StatusBadge tone="running">{t('进行中', 'Active')}</StatusBadge>
     )
   const open = (id: Screen, index = who) => {
+    setBackward(false)
     if (id !== screen) setDemo((prev) => ({ ...prev, history: [...prev.history, screen].slice(-30) }))
     select(index)
     show(id)
@@ -136,6 +143,7 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
     const prev = s.history.at(-1)
     if (prev) {
       patch({ history: s.history.slice(0, -1) })
+      setBackward(true)
       show(prev)
     } else open('team')
   }
@@ -176,17 +184,30 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
   const resetAll = () => {
     expand(-1)
     setDemo(initialDemo())
+    setBackward(false)
     show(start)
     select(0)
     decide(undefined)
+    setFind(false)
+    setTerm('')
     filter(false)
     setPrefs(agents.map(() => ({ mode: autonomic ? 0 : 1, notify: true })))
     write(agents.map(() => ''))
     send(agents.map(() => []))
     reset(epoch + 1)
   }
+  const team = agentsHere
+    .map((a, j) => ({ a, j }))
+    .filter(({ a }) => [...a.name, ...a.role, ...a.task].join(' ').toLowerCase().includes(term.trim().toLowerCase()))
   const frame = (
-    <div className="mb-device" data-accent={s.accent} data-screen={screen} ref={target} key={epoch}>
+    <div
+      className="mb-device"
+      data-accent={s.accent}
+      data-screen={screen}
+      data-back={backward}
+      ref={target}
+      key={epoch}
+    >
       <div className="mb-system" aria-hidden>
         <b>9:41</b>
         <span>
@@ -213,7 +234,26 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
           )}
         </div>
       ) : (
-        <h3>{screen === 'team' ? t('我的智能体', 'My agents') : screens[screen][i]}</h3>
+        <div className="mb-title">
+          <h3>{screen === 'team' ? t('智能体', 'Agents') : screens[screen][i]}</h3>
+          {screen === 'team' && (
+            <>
+              <button
+                aria-label={t('搜索智能体', 'Search agents')}
+                aria-expanded={find}
+                onClick={() => {
+                  setFind(!find)
+                  setTerm('')
+                }}
+              >
+                {find ? <X size={17} /> : <Search size={17} />}
+              </button>
+              <button aria-label={t('新增智能体', 'New agent')} onClick={() => open('create')}>
+                <Plus size={19} />
+              </button>
+            </>
+          )}
+        </div>
       )}
       <div className="mb-body" key={screen} ref={body}>
         {extra &&
@@ -226,41 +266,80 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
           ))}
         {screen === 'team' && (
           <>
-            <div className="mb-summary">
-              {s.logged ? t('欢迎，', 'Welcome, ') + s.nickname : t('团队概览', 'Team overview')}
-              <strong>
-                {decision ? t('所有请求已处理', 'All caught up') : t('1 项操作需要你确认', '1 request for you')}
-              </strong>
-              <AgentSprite kind="puff" size={65} animated />
-            </div>
-            <div className="mb-sub">
-              {t('全部智能体', 'All agents')} · {agents.length}
-            </div>
-            {!decision && (
-              <button className="mb-setting" onClick={() => open('approval', 0)}>
-                <ShieldCheck size={16} />
-                {t('直接处理授权', 'Review now')}
-                <ChevronRight size={16} />
-              </button>
+            {s.logged && <p>{t('欢迎，', 'Welcome, ') + s.nickname}</p>}
+            {find && (
+              <Input
+                type="search"
+                autoFocus
+                aria-label={t('筛选智能体', 'Filter agents')}
+                placeholder={t('名字或任务', 'Name or task')}
+                value={term}
+                onChange={(e) => setTerm(e.target.value)}
+              />
             )}
-            <Button size="sm" variant="secondary" onClick={() => open('create')}>
-              {t('新增智能体', 'New agent')}
-            </Button>
-            {agentsHere.map((a, j) => (
-              <div className="mb-line" key={a.kind}>
-                <button className="mb-person" onClick={() => open('chat', j)}>
-                  {sprite(j)}
-                  <span>
-                    <b>{a.name[i]}</b>
-                    <small>{a.role[i]}</small>
-                  </span>
-                  {status(j)}
-                </button>
-                <button aria-label={a.name[i] + ' ' + t('设置', 'settings')} onClick={() => open('profile', j)}>
-                  <Settings2 size={16} />
-                </button>
-              </div>
-            ))}
+            {!team.length && <p role="status">{t('没有匹配的智能体', 'No matching agents')}</p>}
+            {['pending', 'running', 'done'].map((state, k) => {
+              const members = team.filter(
+                ({ j }) =>
+                  (j === 0 && !decision ? 0 : progress(j) < 100 && !(j === 0 && decision === 'deny') ? 1 : 2) === k,
+              )
+              return !members.length ? null : (
+                <div className="mb-team-group" key={state}>
+                  <div className="mb-sub">
+                    {(en ? ['Needs you', 'Working', 'Recent'] : ['待处理', '进行中', '最近结束'])[k]}{' '}
+                    <span>{members.length}</span>
+                  </div>
+                  {members.map(({ a, j }) => (
+                    <div key={j} className="mb-team-item">
+                      <div className="mb-line">
+                        <button
+                          className="mb-person"
+                          title={a.role[i]}
+                          aria-label={[
+                            a.name[i],
+                            a.role[i],
+                            k === 0
+                              ? t('待授权', 'Review')
+                              : j === 0 && decision === 'deny'
+                                ? t('已拒绝', 'Denied')
+                                : k === 1
+                                  ? t('进行中', 'Active')
+                                  : t('已完成', 'Done'),
+                          ].join(' ')}
+                          onClick={() => open('chat', j)}
+                        >
+                          {sprite(j, 36)}
+                          <span>
+                            <b>{a.name[i]}</b>
+                            <small>
+                              {k === 0
+                                ? t('更新结算页需要安装 zustand。', 'Checkout needs the zustand package.')
+                                : j === 0 && decision === 'deny'
+                                  ? t('已拒绝安装', 'Installation denied')
+                                  : a.task[i]}
+                            </small>
+                          </span>
+                          <time>{['09:36', '09:34', '09:28', '09:12', '08:56'][j]}</time>
+                        </button>
+                        <button aria-label={a.name[i] + ' ' + t('设置', 'settings')} onClick={() => open('profile', j)}>
+                          <Settings2 size={15} />
+                        </button>
+                      </div>
+                      {k === 0 && (
+                        <div className="mb-inline">
+                          <Button size="sm" variant="secondary" onClick={() => open('approval', 0)}>
+                            {t('查看授权请求', 'Review request')}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => open('chat', 0)}>
+                            {t('追问', 'Ask')}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )
+            })}
           </>
         )}
         {screen === 'chat' && (
@@ -290,6 +369,14 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
                   {who === 0 ? <ShieldCheck size={17} /> : <ListChecks size={17} />}
                   {who === 0 ? t('安装依赖', 'Install dependency') : agent.task[i]}
                 </strong>
+                {who === 0 && !decision && (
+                  <p>
+                    {t(
+                      '用于保留结算草稿，仅修改当前项目的依赖文件。',
+                      'Keeps checkout drafts. Changes project dependencies only.',
+                    )}
+                  </p>
+                )}
                 {who === 0 && <code>{s.editing ? 'pnpm add -D zustand' : 'pnpm add zustand'}</code>}
                 {who === 0 && !decision ? (
                   <Button variant="secondary" onClick={() => open('approval')}>
@@ -319,6 +406,10 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
         {screen === 'approval' && (
           <div className="mb-approval">
             <div className="mb-orbit">
+              <div className="mb-context">
+                <small>{incident ? 'RUN 2048' : agent.name[i]}</small>
+                <b>{incident ? t('同步中断', 'Sync interrupted') : agent.task[i]}</b>
+              </div>
               <AgentSprite kind={incident ? 'ember' : agent.kind} size={76} animated />
             </div>
             <div className="mb-card">
@@ -337,11 +428,17 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
               <code>
                 {incident ? 'workspace: read → write' : s.editing ? 'pnpm add -D zustand' : 'pnpm add zustand'}
               </code>
-              {!incident && <small>package.json · pnpm-lock.yaml</small>}
+
               {!incident && (
                 <button aria-pressed={s.editing} onClick={() => patch({ editing: !s.editing })}>
                   {s.editing ? t('仅开发依赖 ✓', 'Dev only ✓') : t('改为开发依赖', 'Use dev dependency')}
                 </button>
+              )}
+              {!incident && (
+                <div className="mb-files">
+                  <span>package.json</span>
+                  <span>pnpm-lock.yaml</span>
+                </div>
               )}
               <small>{t('长按允许，或轻触两次确认', 'Hold to allow or tap twice')}</small>
               {decision && !incident ? (
@@ -402,7 +499,18 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
                     aria-label={t('子任务', 'Subtasks') + ' ' + (j + 1)}
                     aria-expanded={expanded === j}
                   >
-                    <progress max="100" value={progress(j)} aria-label={a.task[i]} />
+                    <span className="mb-segments" aria-hidden>
+                      {[0, 1, 2].map((n) => (
+                        <i
+                          key={n}
+                          style={
+                            {
+                              '--done': Math.max(0, Math.min(100, progress(j) * 3 - n * 100)) + '%',
+                            } as React.CSSProperties
+                          }
+                        />
+                      ))}
+                    </span>
                   </button>
                   {expanded === j && (
                     <div className="mx-stack">
@@ -488,6 +596,15 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
               <small>{agent.role[i]}</small>
             </div>
             <div className="mb-sub">{t('操作权限', 'Permissions')}</div>
+            <p className="mb-scope">
+              {
+                [
+                  t('每次执行前询问。', 'Ask before each action.'),
+                  t('自动读取，写入时确认。', 'Read automatically. Ask before writes.'),
+                  t('禁止写入和安装依赖。', 'Block writes and installs.'),
+                ][pref.mode]
+              }
+            </p>
             <input
               type="range"
               min="0"
@@ -638,8 +755,8 @@ export function Mobile() {
           <h1 className="gallery-title">{en ? 'Mobile' : '移动端'}</h1>
           <p>
             {en
-              ? 'Interactive mobile web demos. Tap a title to open one screen. Actions are simulated.'
-              : '点击标题单独体验移动 Web 界面。每台设备的数据独立，所有操作均为本地模拟。'}
+              ? 'Open a screen or follow a flow. All interactions are simulated locally.'
+              : '点击标题体验单屏，或选择连续流程。操作仅在本地模拟。'}
           </p>
         </div>
         <Button variant="secondary" asChild>
