@@ -84,7 +84,11 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: 'shared-icons', test: /[/\\]lucide-react[/\\]/, minShareCount: 2, includeDependenciesRecursively: false }],
+          groups: [
+            { name: 'example-code', test: /[/\\]extensions[/\\].+\.tsx\?raw/, priority: 12, includeDependenciesRecursively: false },
+            { name: 'extension-previews', test: /[/\\]extensions[/\\].+\.tsx$/, priority: 10, includeDependenciesRecursively: false },
+            { name: 'extension-catalog', test: /[/\\]extensions\.json$/, includeDependenciesRecursively: false },
+            { name: 'shared-icons', test: /[/\\]lucide-react[/\\]/, minShareCount: 2, includeDependenciesRecursively: false }],
         },
       },
     },

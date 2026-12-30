@@ -54,7 +54,7 @@ for (const [name, item] of graph) {
 const glass = closure('glass').map((file) => file.target)
 check(glass.includes('styles/glass.css') && glass.includes('styles/licenses/liquid-glass.txt'), 'glass', 'style or notice missing')
 const rows = []
-for (const [section, dir] of [['components', 'docs'], ['kit', 'kit'], ['screens', 'screens']]) {
+for (const [section, dir] of [['components', 'docs'], ['components', 'extensions'], ['kit', 'kit'], ['screens', 'screens']]) {
   const slugs = readdirSync(resolve(root, 'gallery', dir)).filter((file) => file.endsWith('.tsx')).map((file) => file.slice(0,-4))
   for (const slug of slugs) {
     const route = '/' + section + '/' + slug

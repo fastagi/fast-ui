@@ -110,7 +110,7 @@ const glassMarkdown = () => join(
 )
 
 export const pages: Page[] = [
-  { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass').length} 个 Agent 组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
+  { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass' && !item.module.extended).length} 个 Agent 组件、${ready.filter(item => item.module.extended).length} 个扩展组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
   { path: '/foundations', title: '设计基础', description: '在同一个工作区比较字体、间距、圆角、描边、阴影和交互状态。', markdown: () => foundationMarkdown(false) },
   { path: '/foundations/colors', title: '颜色系统', description: '比较明暗语义颜色、检查对比度并复制 CSS 变量和主题配置。', markdown: () => foundationMarkdown(true) },

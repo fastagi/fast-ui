@@ -9,13 +9,13 @@ import { KitLibraryCard } from './kit-page'
 import { live } from '../live'
 import { exampleItems, exampleOf, installCommand, type Manager } from '../site'
 import { agentRule, llms } from '../pages'
-import { Link } from '../router'
+import { Link, navigate, useKitCollection } from '../router'
 import { ForAI } from './for-ai'
 import { useManager } from './install'
 import { LibraryCard } from './library-card'
 
 const matches = (kind: string, entry: typeof library[number]) => kind === 'all' || entry.kind === kind
-const scopes = [['all', '全部'], ['agent', 'Agent'], ['kit', '通用'], ['glass', '玻璃']] as const
+const scopes = [['all', '全部'], ['agent', 'Agent'], ['extensions', '扩展'], ['kit', '通用'], ['glass', '玻璃']] as const
 
 /** Ready to paste: how to install it, then a working example. */
 const usage = ({ doc }: Entry, manager: Manager, locale: Locale) => {
@@ -26,7 +26,9 @@ const usage = ({ doc }: Entry, manager: Manager, locale: Locale) => {
 export function Home() {
   const en = useEnglish()
   const locale = en ? 'en' : 'zh-CN'
-  const [pick, setPick] = useState('all')
+  const collection = useKitCollection()
+  const pick = scopes.find(([id]) => id === collection)?.[0] ?? 'all'
+  const setPick = (id: string) => navigate(id === 'all' ? '/' : '/?collection=' + id)
   const manager = useManager()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
@@ -48,8 +50,8 @@ export function Home() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="gallery-title">{en ? 'Component library' : '组件库'}</h1>
-          <p className="mt-1.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{en ? 'Explore agent workflows and UI controls. Open a preview to try it or copy the code.' : '试用组件、调整主题，复制代码或截图发给 Agent。'}</p>
+          <h1 className="gallery-title">{pick === 'extensions' ? (en ? 'FastUI extensions' : '扩展组件') : en ? 'Component library' : '组件库'}</h1>
+          <p className="mt-1.5 text-[13px] leading-5 text-[var(--fu-ink-2)]">{pick === 'extensions' ? (en ? 'Adjust the theme, then open a component to try it or copy its source.' : '用主题设计器对比样式，打开组件试用交互、复制源码。') : en ? 'Explore agent workflows and UI controls. Open a preview to try it or copy the code.' : '试用组件、调整主题，复制代码或截图发给 Agent。'}</p>
         </div>
         <div className="flex gap-2">
           <Button asChild variant="primary"><Link href="/start">{en ? 'Get started' : '开始使用'}</Link></Button>

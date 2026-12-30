@@ -44,6 +44,7 @@ export function Example() {
   ],
   api: [{ component: 'Button', props: [
     { name: 'variant', type: "'primary' | 'soft' | 'secondary' | 'ghost' | 'danger'", default: "'primary'", description: '视觉分量。primary 只留给这一屏最重要的决定。' },
+    { name: 'tone', type: "'success' | 'warning' | 'danger'", description: '动作含义。配合四种层级使用，原有 danger 样式固定为危险操作。' },
     { name: 'size', type: "'md' | 'sm' | 'icon'", default: "'md'", description: 'md 是标准高度，sm 矮 4 像素，数值随主题变。触屏上点击高度不低于 44。' },
     { name: 'icon', type: 'ReactNode', description: '放在文字前面。只有图标时要写 aria-label。' },
     { name: 'loading', type: 'boolean', default: 'false', description: '显示转圈，宽度不变，同时防止连点。' },

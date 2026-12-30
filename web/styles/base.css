@@ -31,8 +31,8 @@
   display: flex;
   align-items: center;
   min-height: calc(var(--fu-h) + 2px);
-  gap: 10px;
-  padding-inline: 10px;
+  gap: calc(var(--fu-button-gap) + 3px);
+  padding-inline: max(8px, calc(var(--fu-px) - 2px));
   border-radius: min(9px, var(--fu-r-control));
   color: var(--fu-ink-2);
   font-size: clamp(13px, var(--fu-text), 14px);
@@ -67,12 +67,12 @@
   --fu-edge-hover: color-mix(in srgb, var(--fu-ink) 18%, transparent);
   --fu-shade: rgb(23 24 38 / 0.055);
   --fu-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-edge), 0 1px 2px var(--fu-shade);
-  --fu-shadow-card: 0 0 0 var(--fu-stroke) var(--fu-line), 0 2px 3px -1px var(--fu-shade), 0 6px 14px -8px var(--fu-shade);
+  --fu-shadow-card: 0 0 0 var(--fu-stroke) var(--fu-line), 0 2px 3px -1px var(--fu-shade), 0 5px 12px -8px var(--fu-shade);
   --fu-shadow-hover: inset 0 0 0 var(--fu-stroke) var(--fu-edge-hover), 0 2px 4px -1px var(--fu-shade);
   --fu-shadow-card-hover: 0 0 0 var(--fu-stroke) var(--fu-edge-hover), 0 3px 8px -2px var(--fu-shade);
   --fu-shadow-on: 0 0 0 1px color-mix(in srgb, var(--fu-focus) 75%, var(--fu-surface)), 0 0 0 3px color-mix(in srgb, var(--fu-focus) 6%, transparent);
-  --fu-shadow-pop: 0 0 0 var(--fu-stroke) var(--fu-edge), 0 2px 4px -1px var(--fu-shade), 0 12px 28px -6px color-mix(in srgb, var(--fu-shade) 76%, rgb(0 0 0 / .32));
-  --fu-shadow-main: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 var(--fu-stroke) rgb(0 0 0 / 0.1), 0 1px 2px var(--fu-shade);
+  --fu-shadow-pop: 0 0 0 var(--fu-stroke) var(--fu-edge), 0 2px 4px -1px var(--fu-shade), 0 10px 24px -8px color-mix(in srgb, var(--fu-shade) 78%, rgb(0 0 0 / .32));
+  --fu-shadow-main: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 var(--fu-stroke) rgb(0 0 0 / 0.08), 0 1px 2px var(--fu-shade);
   --fu-focus: var(--fu-primary);
   --fu-primary-hover: color-mix(in srgb, var(--fu-primary) 91%, light-dark(black, white));
   --fu-primary-pressed: color-mix(in srgb, var(--fu-primary) 82%, light-dark(black, white));
@@ -83,7 +83,7 @@
   --fu-scale: 1;
   --fu-field-edge: color-mix(in srgb, var(--fu-ink) 19%, var(--fu-surface));
   --fu-field: inset 0 0 0 var(--fu-stroke) var(--fu-field-edge);
-  --fu-field-hover: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-ink) 40%, var(--fu-surface));
+  --fu-field-hover: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-ink) 18%, var(--fu-field-edge));
   --fu-field-error: inset 0 0 0 var(--fu-stroke) var(--fu-danger-fg);
   --fu-selected: color-mix(in srgb, var(--fu-soft) 55%, var(--fu-surface));
   --fu-rail: color-mix(in srgb, var(--fu-ink) 10%, var(--fu-surface));
@@ -275,6 +275,31 @@
   --fu-btn-hover-edge: none;
   --fu-btn-down-edge: none;
 }
+/* Tone is independent of hierarchy. Legacy danger remains a tinted action. */
+.fu-button[data-fu-tone=success] { --fu-semantic: var(--fu-success-fg); --fu-wash: var(--fu-success-bg); }
+.fu-button[data-fu-tone=warning] { --fu-semantic: var(--fu-warning-fg); --fu-wash: var(--fu-warning-bg); }
+.fu-button[data-fu-tone=danger] { --fu-semantic: var(--fu-danger-fg); --fu-wash: var(--fu-danger-bg); }
+.fu-button[data-fu-tone] {
+  --fu-focus: var(--fu-semantic);
+  --fu-btn-fg: var(--fu-semantic);
+  --fu-btn-hover: var(--fu-wash);
+  --fu-btn-down: color-mix(in srgb, var(--fu-wash) 91%, var(--fu-semantic));
+}
+.fu-button[data-fu-tone][data-fu-variant=primary] {
+  --fu-btn-bg: var(--fu-semantic);
+  --fu-btn-fg: var(--fu-wash);
+  --fu-btn-hover: color-mix(in srgb, var(--fu-semantic) 91%, var(--fu-ink));
+  --fu-btn-down: color-mix(in srgb, var(--fu-semantic) 80%, var(--fu-ink));
+  --fu-btn-hover-edge: var(--fu-shadow-main);
+}
+.fu-button[data-fu-tone][data-fu-variant=soft] {
+  --fu-btn-bg: var(--fu-wash);
+  --fu-btn-hover: color-mix(in srgb, var(--fu-wash) 95%, var(--fu-semantic));
+}
+.fu-button[data-fu-tone][data-fu-variant=secondary] {
+  --fu-btn-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-semantic) 27%, transparent);
+  --fu-btn-hover-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, var(--fu-semantic) 42%, transparent);
+}
 .fu-button:is([aria-pressed=true], [aria-expanded=true]):is([data-fu-variant=ghost], [data-fu-variant=secondary]) {
   --fu-btn-bg: var(--fu-soft);
   --fu-btn-fg: var(--fu-on-soft);
@@ -289,7 +314,7 @@
 .fu-button[data-fu-variant]:not(:disabled, [aria-disabled=true], [aria-busy=true]):is(:active, [data-fu-preview=down]) {
   --fu-btn-bg: var(--fu-btn-down);
   --fu-btn-edge: var(--fu-btn-down-edge);
-  transition-duration: 0s;
+  transition-duration: calc(var(--fu-fast) / 2);
 }
 .fu-button[data-fu-variant]:is(:disabled, [aria-disabled=true]):not([aria-busy=true]) {
   --fu-btn-bg: var(--fu-fill);
@@ -299,6 +324,10 @@
 
 /* Icons and loading indicators share a box. A press never resizes the button. */
 .fu-button { --fu-button-icon: var(--fu-icon-md); }
+@media (prefers-reduced-motion:no-preference) {
+  .fu-button .fu-label { transition: translate var(--fu-fast) var(--fu-ease); }
+  .fu-button:enabled:not([aria-disabled=true]):active .fu-label { translate: 0 1px; }
+}
 .fu-button[data-fu-size=sm] { --fu-button-icon: var(--fu-icon-sm); }
 .fu-button > .fu-label > svg.lucide,
 .fu-button > svg.lucide {
@@ -333,9 +362,9 @@
 .fu-option {
   display: flex;
   align-items: center;
-  min-height: 32px;
-  padding: 6px 10px;
-  gap: 10px;
+  min-height: var(--fu-h);
+  padding: 5px max(8px, calc(var(--fu-px) - 2px));
+  gap: calc(var(--fu-button-gap) + 2px);
   border-radius: var(--fu-r-control);
   font-size: var(--fu-text);
   line-height: 20px;
@@ -345,7 +374,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .fu-option { transition: background-color var(--fu-fast), color var(--fu-fast); }
-  .fu-option[data-highlighted] { transition-duration: 60ms; }
+  .fu-option[data-highlighted] { transition-duration: calc(var(--fu-fast) / 2); }
   .fu-nav-item > svg { transition: color var(--fu-fast); }
 }
 .fu-option[data-state=checked] { font-weight: 500; }
@@ -404,7 +433,7 @@
   background-color: var(--fu-selected);
   box-shadow: inset 0 0 0 1px var(--fu-primary);
 }
-.fu-check:is(:active, [data-fu-preview=down]):not(:disabled), .fu-radio:active:not(:disabled) { transform: scale(0.9); }
+.fu-check:is(:active, [data-fu-preview=down]):not(:disabled), .fu-radio:active:not(:disabled) { transform: scale(0.94); }
 .fu-check { position: relative; }
 .fu-check:is(:checked, :indeterminate, [data-fu-preview=mixed]) { background-color: var(--fu-primary); box-shadow: inset 0 0 0 1px var(--fu-control-active); }
 .fu-check::after { content: ''; position: absolute; left: 5px; top: 2px; width: 6px; height: 10px; box-sizing: border-box; border: solid var(--fu-on-primary); border-width: 0 2px 2px 0; border-radius: 1px; opacity: 0; transform: rotate(45deg) scale(0.4); transition: opacity var(--fu-fast), transform var(--fu-base) var(--fu-ease); }
@@ -413,6 +442,7 @@
 .fu-check[aria-invalid=true], .fu-check[aria-invalid=true]:enabled:hover { box-shadow: inset 0 0 0 var(--fu-stroke) var(--fu-danger-fg); --fu-focus: var(--fu-danger-fg); }
 .fu-check[data-fu-preview=focus] { outline: var(--fu-ring) solid var(--fu-focus); outline-offset: var(--fu-ring-gap); }
 .fu-check:checked::after { opacity: 1; transform: rotate(45deg); }
+.fu-radio[aria-invalid=true] { --fu-control-active: var(--fu-danger-fg); --fu-focus: var(--fu-danger-fg); }
 .fu-radio:checked { background: var(--fu-surface); box-shadow: inset 0 0 0 5px var(--fu-control-active); }
 .fu-check:is(:indeterminate, [data-fu-preview=mixed])::after {
   left: 3px; top: 7px; width: 10px; height: 2px; border: 0;

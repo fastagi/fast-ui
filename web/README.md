@@ -7,6 +7,18 @@ Tailwind CSS and built on Radix primitives. Public marketing pages do not live h
 
 See the [Foundations 2.0 checklist](../docs/FOUNDATIONS-2.md) for color inspection, theme controls and the local browser regression check.
 
+## FastUI extensions
+
+Use the [extension gallery](http://127.0.0.1:5180/?collection=extensions) to browse 82 original Web examples.
+Each preview shares its TSX file with the copy action and generated Markdown. Six installable modules
+cover records, selection, arrangement, layers, visuals and conversation. Import the generated
+FastUI stylesheet once. Component colors, density, corners and motion follow the existing theme.
+The existing third-party Kit is a separate collection.
+
+See [component review](../docs/WEB-COMPONENT-REVIEW.md) for per-control comparisons and limitations.
+Local upload previews use an abortable timer. Tool settings never connect to a server. Media
+controls read a file only after selection and release its object URL on replacement or unmount.
+
 ## Mobile gallery
 
 Open [Mobile](http://localhost:5180/mobile) for 33 interactive Web previews and 10 guided flows.

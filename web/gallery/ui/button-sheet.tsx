@@ -14,9 +14,30 @@ const enLabels = ['Create', 'Allow', 'Export', 'More', 'Delete']
 const zhLabels = ['新建', '允许', '导出', '更多', '删除']
 const states = ['Default', 'Hover', 'Pressed', 'Focus', 'Loading', 'Disabled']
 type Row = (typeof buttons)[number]
-type Section = 'variants' | 'states' | 'sizes'
+type Section = 'variants' | 'states' | 'sizes' | 'meaning'
+const meaning = [
+  ['success', '通过', 'Approve'],
+  ['warning', '暂停', 'Pause'],
+  ['danger', '删除', 'Delete'],
+] as const
+const weights = ['primary', 'soft', 'secondary', 'ghost'] as const
 
 export function buttonSheetCode(en: boolean, section?: Section, custom?: string) {
+  if (section === 'meaning') {
+    const rows = meaning.map(([tone, zh, english]) =>
+      weights
+        .map(
+          (variant) =>
+            '        <Button tone="' + tone + '" variant="' + variant + '">' + (en ? english : zh) + '</Button>',
+        )
+        .join('\n'),
+    )
+    return (
+      "import { Button } from '@/components/fastui/button'\n\nexport function Example() {\n  return (\n    <div className='grid gap-4'>\n" +
+      rows.map((row) => '      <div className="flex flex-wrap gap-2">\n' + row + '\n      </div>').join('\n') +
+      '\n    </div>\n  )\n}'
+    )
+  }
   const label = (index: number) => (index === 0 && custom !== undefined ? custom : (en ? enLabels : zhLabels)[index])
   const iconImports =
     section === 'states'
@@ -212,6 +233,29 @@ export function ButtonSheet({ en }: { en: boolean }) {
                     }
                   </small>
                   <Try row={row} index={j} en={en} small={k === 0} only={k === 3} icon={k === 2} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </SheetGroup>
+      <SheetGroup kind="meaning" en={en} title={en ? 'Action and emphasis' : '操作含义与强调程度'}>
+        <div className="bs-matrix bs-tones">
+          <div className="bs-line bs-legend">
+            <span />
+            {(en ? ['Solid', 'Tint', 'Outline', 'Quiet'] : ['实底', '浅底', '描边', '透明']).map((text) => (
+              <span key={text}>{text}</span>
+            ))}
+          </div>
+          {meaning.map(([tone, zh, english], index) => (
+            <div key={tone} className="bs-line">
+              <b>{en ? tone : ['成功', '警示', '危险'][index]}</b>
+              {weights.map((variant, i) => (
+                <div key={variant}>
+                  <small>{(en ? ['Solid', 'Tint', 'Outline', 'Quiet'] : ['实底', '浅底', '描边', '透明'])[i]}</small>
+                  <Button variant={variant} tone={tone}>
+                    {en ? english : zh}
+                  </Button>
                 </div>
               ))}
             </div>

@@ -26,7 +26,7 @@ export function Progress({ value, max = 100, tone = 'primary', label, valueText,
   const percent = Math.min(100, Math.max(0, (value / (max || 1)) * 100))
   return (
     <div role={role} aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(max, Math.max(0, value))} aria-valuetext={valueText} className={cn('h-[calc(0.375rem*var(--fu-scale))] w-full overflow-hidden rounded-full bg-[var(--fu-rail)]', className)} {...props}>
-      <div className={cn('h-full rounded-full transition-[width] duration-[var(--fu-base)] motion-reduce:transition-none', fills[tone])} style={{ width: `${percent}%` }} />
+      <div className={cn('h-full rounded-full transition-[width] duration-[var(--fu-slow)] ease-[var(--fu-ease)] motion-reduce:transition-none', fills[tone])} style={{ width: `${percent}%` }} />
     </div>
   )
 }

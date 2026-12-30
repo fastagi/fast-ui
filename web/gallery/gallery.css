@@ -873,3 +873,14 @@ body {
 .example-canvas{background-color:color-mix(in srgb,var(--fu-ink) 2.3%,var(--fu-surface))}
 @media(pointer:coarse){.library-toolbar>[role=group] button,.example-tab{min-height:44px}}
 @media(max-width:540px){.example-tab{padding-inline:7px;gap:4px}.library-toolbar>[role=group] button{padding-inline:6px}}
+
+/* Inert gallery thumbnails show the full month; live controls keep their targets. */
+.library-sample .fu-calendar { padding:8px; width: min(100%,240px); }
+.library-sample .fu-calendar .fu-action { min-height:23px; }
+.library-sample .fu-calendar>div{margin-top:3px;gap:1px;}
+.library-sample .fu-calendar small{padding-block:3px}
+.library-sample .fu-table :is(td,th){padding-inline:8px}
+.library-sample .fu-table th:has(input),.library-sample .fu-table td:has(input){width:32px}
+.library-sample .fu-table-wrap{width: min(100%,284px)}
+.example-canvas:has(.fu-lookup) [data-snapshot-example] { padding-block: 36px 208px; }
+.fu-placeholder { height:var(--fu-h); width:9rem; border-radius:var(--fu-r-control); background:var(--fu-fill); }

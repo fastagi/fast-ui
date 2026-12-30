@@ -1,5 +1,8 @@
+import extensions from './extensions.json'
+
 /** English catalogue copy, keyed by route so the two button libraries stay distinct. */
 export const descriptions: Record<string, string> = {
+  ...Object.fromEntries(extensions.flatMap(group => group.items.map(item => ['/components/' + item.slug, item.english]))),
   '/components/glass-panel': 'Inspect a file list in one translucent surface.',
   '/components/glass-button': 'Compare a primary action, a secondary action and an icon control.',
   '/components/glass-switch': 'Toggle a preference and inspect a dependent disabled switch.',

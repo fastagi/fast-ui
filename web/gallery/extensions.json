@@ -1,0 +1,1619 @@
+[
+  {
+    "id": "records",
+    "title": "数据展示",
+    "english": "Data display",
+    "items": [
+      {
+        "name": "Table",
+        "slug": "table",
+        "title": "数据表格",
+        "summary": "点击列头切换升序、降序和原顺序，勾选可跨排序保留。",
+        "english": "Sort rows without losing selection.",
+        "note": "服务端分页时由调用方维护排序和选中项。",
+        "props": [
+          {
+            "name": "columns",
+            "type": "Column<T>[]",
+            "description": "表头及对应字段"
+          },
+          {
+            "name": "rows",
+            "type": "T[]",
+            "description": "记录，id 必须稳定"
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "slug": "calendar",
+        "title": "月历",
+        "summary": "逐月浏览，选中一天并保留上次选择。",
+        "english": "Browse months and select a day.",
+        "note": "选择带时区的时间戳时应单独处理时区。",
+        "props": [
+          {
+            "name": "initial",
+            "type": "Date",
+            "description": "初始值"
+          },
+          {
+            "name": "onChange",
+            "type": "(date: Date) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Descriptions",
+        "slug": "descriptions",
+        "title": "描述列表",
+        "summary": "把版本元数据对齐为便于扫描的键值对。",
+        "english": "Align labels and values for a release.",
+        "note": "多条同类记录横向比较时用表格。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Record<string, ReactNode>",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "List",
+        "slug": "list",
+        "title": "信息列表",
+        "summary": "每行显示一个对象及其上下文。",
+        "english": "Read the latest changes in context.",
+        "note": "需要按列排序时使用 Table。",
+        "props": [
+          {
+            "name": "items",
+            "type": "{id: string, title: ReactNode, detail?: ReactNode, action?: ReactNode}[]",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "Timeline",
+        "slug": "timeline",
+        "title": "事件时间线",
+        "summary": "按发生顺序排列执行记录和阶段结果。",
+        "english": "Follow the history of a run.",
+        "note": "事件顺序未知时不要暗示因果关系。",
+        "props": [
+          {
+            "name": "items",
+            "type": "{time: string, title: ReactNode, detail?: ReactNode}[]",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "Steps",
+        "slug": "steps",
+        "title": "步骤条",
+        "summary": "点击步骤回看对应阶段，保留完成与当前状态。",
+        "english": "Review completed and current steps.",
+        "note": "步骤下标从零开始，切换视图不代表完成操作。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(index: number) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "JsonViewer",
+        "slug": "json-viewer",
+        "title": "对象查看器",
+        "summary": "展开嵌套字段，检查数组和对象的内容。",
+        "english": "Inspect nested fields and arrays.",
+        "note": "只传可序列化数据，排除循环引用和敏感字段。",
+        "props": [
+          {
+            "name": "value",
+            "type": "unknown",
+            "description": "当前值"
+          }
+        ]
+      },
+      {
+        "name": "Highlight",
+        "slug": "highlight",
+        "title": "关键词高亮",
+        "summary": "按字面值高亮多处匹配，保留原始大小写。",
+        "english": "Mark literal search results without parsing HTML.",
+        "note": "匹配字符串按普通文本处理，不执行正则表达式。",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "description": "完整文字"
+          },
+          {
+            "name": "query",
+            "type": "string",
+            "description": "需要匹配的文本"
+          }
+        ]
+      },
+      {
+        "name": "Typography",
+        "slug": "typography",
+        "title": "排版",
+        "summary": "把标题、正文和行距放在一起检查阅读层级。",
+        "english": "Compare heading and body styles.",
+        "note": "组件使用三级标题，按实际页面层级选择。",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "description": "标题"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "selection",
+    "title": "选择与录入",
+    "english": "Selection and input",
+    "items": [
+      {
+        "name": "Switch",
+        "slug": "switch",
+        "title": "开关",
+        "summary": "对比开启、关闭与不可编辑状态。",
+        "english": "Compare on, off and disabled states.",
+        "note": "需要再次确认的高风险操作用对话框。",
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "description": "可访问名称"
+          },
+          {
+            "name": "checked",
+            "type": "boolean",
+            "description": "当前开关状态"
+          }
+        ]
+      },
+      {
+        "name": "AutoComplete",
+        "slug": "auto-complete",
+        "title": "自动补全",
+        "summary": "输入关键词过滤候选，方向键定位，回车确认。",
+        "english": "Filter suggestions and confirm with Enter.",
+        "note": "允许自由输入，必须限定候选时使用 Select。",
+        "props": [
+          {
+            "name": "options",
+            "type": "string[]",
+            "description": "可选条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Cascader",
+        "slug": "cascader",
+        "title": "级联选择",
+        "summary": "逐层选择工作区与项目，切换上级时清除下级。",
+        "english": "Select a path and reset dependent choices.",
+        "note": "同一层内名称必须唯一。",
+        "props": [
+          {
+            "name": "options",
+            "type": "Branch[]",
+            "description": "可选条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(path: string[]) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "TreeSelect",
+        "slug": "tree-select",
+        "title": "树形选择",
+        "summary": "展开分支，在层级结构里选择一个叶节点。",
+        "english": "Expand a branch and select a leaf.",
+        "note": "父节点用于展开，选择结果是完整路径。",
+        "props": [
+          {
+            "name": "options",
+            "type": "Branch[]",
+            "description": "可选条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(path: string[]) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Transfer",
+        "slug": "transfer",
+        "title": "穿梭框",
+        "summary": "点击条目两侧的加减号，分配或移除工具权限。",
+        "english": "Move tools between available and enabled lists.",
+        "note": "保证每个条目有唯一名称，初始值必须来自可选项。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "labels",
+            "type": "[string, string]",
+            "description": "两栏名称"
+          },
+          {
+            "name": "initial",
+            "type": "string[]",
+            "description": "初始值"
+          }
+        ]
+      },
+      {
+        "name": "InputGroup",
+        "slug": "input-group",
+        "title": "输入框组合",
+        "summary": "用固定的前后缀标明输入值的范围。",
+        "english": "Keep prefixes and units outside editable text.",
+        "note": "固定的单位不计入输入值。",
+        "props": [
+          {
+            "name": "prefix",
+            "type": "string",
+            "description": "固定前缀"
+          },
+          {
+            "name": "suffix",
+            "type": "ReactNode",
+            "description": "后缀内容"
+          }
+        ]
+      },
+      {
+        "name": "CheckboxGroup",
+        "slug": "checkbox-group",
+        "title": "复选框组",
+        "summary": "选择多个独立选项，禁用项不参与更改。",
+        "english": "Pick multiple independent options.",
+        "note": "互斥选项请用单选组。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(values: string[]) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "RadioGroup",
+        "slug": "radio-group",
+        "title": "单选组",
+        "summary": "用方向键在互斥选项之间移动。",
+        "english": "Choose a single delivery schedule.",
+        "note": "第一项是初始值，确保其可用。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "ScrollList",
+        "slug": "scroll-list",
+        "title": "滚动选择",
+        "summary": "滚动浏览长选项，按键盘方向键调整。",
+        "english": "Navigate a scrolling list of choices.",
+        "note": "需要搜索时优先使用自动补全。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Upload",
+        "slug": "upload",
+        "title": "文件选择",
+        "summary": "选择本地文件，检查文件名并逐项移除。示例不发送数据。",
+        "english": "Stage local files without sending data.",
+        "note": "上传前由应用校验内容、类型和大小，组件只负责选取。",
+        "props": [
+          {
+            "name": "accept",
+            "type": "string",
+            "description": "允许选择的文件类型"
+          },
+          {
+            "name": "onChange",
+            "type": "(files: File[]) => void",
+            "description": "值改变时通知调用方"
+          },
+          {
+            "name": "transfer.run",
+            "type": "(files: File[], signal: AbortSignal) => Promise<void>",
+            "description": "传入异步操作和四项状态文案，配合信号取消。"
+          }
+        ]
+      },
+      {
+        "name": "Form",
+        "slug": "form",
+        "title": "表单",
+        "summary": "浏览器先验证输入，提交后只在本地展示结果。",
+        "english": "Validate required fields and preview form data locally.",
+        "note": "每个提交字段都需要 name，保存逻辑由调用方提供。",
+        "props": [
+          {
+            "name": "submit",
+            "type": "string",
+            "description": "提交按钮文字"
+          },
+          {
+            "name": "onSubmit",
+            "type": "(data: FormData) => void",
+            "description": "通过校验后收到表单数据"
+          }
+        ]
+      },
+      {
+        "name": "ArrayField",
+        "slug": "array-field",
+        "title": "动态字段",
+        "summary": "添加或移除同名字段，保留其他行的输入值。",
+        "english": "Add and remove repeated fields.",
+        "note": "提交时使用 FormData.getAll 读取同名字段。",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "名称"
+          },
+          {
+            "name": "add",
+            "type": "string",
+            "description": "添加按钮文字"
+          }
+        ]
+      },
+      {
+        "name": "DatePicker",
+        "slug": "date-picker",
+        "title": "日期选择",
+        "summary": "使用当前系统的原生日期选择器。",
+        "english": "Choose a date with native controls.",
+        "note": "使用 YYYY-MM-DD 本地日期，系统决定面板外观。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "description": "默认值"
+          }
+        ]
+      },
+      {
+        "name": "TimePicker",
+        "slug": "time-picker",
+        "title": "时间选择",
+        "summary": "用原生时间控件输入本地时间。",
+        "english": "Set a local time with native controls.",
+        "note": "使用本地时间，系统决定时间选择面板外观。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "description": "默认值"
+          }
+        ]
+      },
+      {
+        "name": "TextArea",
+        "slug": "text-area",
+        "title": "多行输入",
+        "summary": "保留换行并限制输入长度。",
+        "english": "Enter a note with a character limit.",
+        "note": "为多行内容预留空间，必须提供可访问名称。",
+        "props": [
+          {
+            "name": "maxLength",
+            "type": "number",
+            "description": "长度上限"
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "description": "初始行数"
+          }
+        ]
+      },
+      {
+        "name": "InputNumber",
+        "slug": "input-number",
+        "title": "数值输入",
+        "summary": "设置上下限和步长，按方向键递增或递减。",
+        "english": "Adjust a bounded numeric value.",
+        "note": "编号可能含前导零时使用文本输入。",
+        "props": [
+          {
+            "name": "min",
+            "type": "number",
+            "description": "最小值"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "description": "上限"
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "description": "步长"
+          }
+        ]
+      },
+      {
+        "name": "ColorPicker",
+        "slug": "color-picker",
+        "title": "选色器",
+        "summary": "用系统面板选色并检查十六进制值。",
+        "english": "Select and read a hexadecimal color.",
+        "note": "颜色字符串使用六位十六进制格式。",
+        "props": [
+          {
+            "name": "initial",
+            "type": "string",
+            "description": "初始值"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "PinCode",
+        "slug": "pin-code",
+        "title": "验证码",
+        "summary": "单个输入框支持粘贴、数字过滤与自动填充。",
+        "english": "Paste a one-time numeric code.",
+        "note": "不要记录、预填或在示例内保存真实验证码。",
+        "props": [
+          {
+            "name": "length",
+            "type": "number",
+            "description": "位数"
+          },
+          {
+            "name": "onComplete",
+            "type": "(value: string) => void",
+            "description": "填写完整时触发"
+          }
+        ]
+      },
+      {
+        "name": "Rating",
+        "slug": "rating",
+        "title": "评分",
+        "summary": "按一下更改当前分数。",
+        "english": "Rate a result on a five-point scale.",
+        "note": "初始评分为三分，不应自动提交。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "onChange",
+            "type": "(score: number) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "TagInput",
+        "slug": "tag-input",
+        "title": "标签输入",
+        "summary": "回车添加标签，点击已有项移除，自动忽略重复值。",
+        "english": "Press Enter to add a unique tag.",
+        "note": "标签只表示关键词，不解析 HTML。",
+        "props": [
+          {
+            "name": "initial",
+            "type": "string[]",
+            "description": "初始值"
+          },
+          {
+            "name": "onChange",
+            "type": "(items: string[]) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Tree",
+        "title": "文件树",
+        "slug": "tree",
+        "summary": "展开文件夹查看内部文件。",
+        "english": "Browse a nested folder outline.",
+        "note": "需要返回一个选中值时使用 TreeSelect。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Branch[]",
+            "description": "展开文件夹查看内部文件。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arrangement",
+    "title": "布局与导航",
+    "english": "Layout and navigation",
+    "items": [
+      {
+        "name": "Sidebar",
+        "slug": "sidebar",
+        "title": "侧边栏",
+        "summary": "折叠工作区，展开分组，切换当前菜单项。",
+        "english": "Collapse the workspace and navigate sections.",
+        "note": "页面地址与历史记录由宿主处理。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Sections['items']",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Nav",
+        "slug": "nav",
+        "title": "导航菜单",
+        "summary": "区分当前页面、展开的分组与悬停项。",
+        "english": "Navigate a grouped menu.",
+        "note": "各层菜单名称必须唯一。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Sections['items']",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Pagination",
+        "slug": "pagination",
+        "title": "分页",
+        "summary": "切换前后页，在首尾页禁用越界操作。",
+        "english": "Move through pages with boundary checks.",
+        "note": "total 表示总页数，页码从一开始。",
+        "props": [
+          {
+            "name": "total",
+            "type": "number",
+            "description": "总页数"
+          },
+          {
+            "name": "onChange",
+            "type": "(page: number) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Breadcrumb",
+        "slug": "breadcrumb",
+        "title": "面包屑",
+        "summary": "标明当前位置，上层路径可以返回。",
+        "english": "Navigate parent pages.",
+        "note": "最后一项是当前页，前面的链接应指向真实父级。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Links['items']",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "Anchor",
+        "slug": "anchor",
+        "title": "锚点导航",
+        "summary": "跳转到当前文档里的安装和使用说明。",
+        "english": "Jump to sections in this document.",
+        "note": "每个地址都要指向已存在的目标。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Links['items']",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "BackTop",
+        "slug": "back-top",
+        "title": "回到顶部",
+        "summary": "滚动到顶部并遵循系统减少动效偏好。",
+        "english": "Return to the top with reduced motion support.",
+        "note": "嵌套滚动区请显式指定目标元素。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "target",
+            "type": "() => HTMLElement 或 null",
+            "description": "滚动容器"
+          }
+        ]
+      },
+      {
+        "name": "Layout",
+        "slug": "layout",
+        "title": "页面布局",
+        "summary": "组合页头、侧栏、正文与页脚。",
+        "english": "Arrange a shell around page content.",
+        "note": "此处只定义布局，不接管路由。",
+        "props": [
+          {
+            "name": "aside",
+            "type": "ReactNode",
+            "description": "侧边内容"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Row",
+        "slug": "row",
+        "title": "栅格布局",
+        "summary": "用二十四列栅格分配内容宽度。",
+        "english": "Compose proportional columns on a 24-column grid.",
+        "note": "一行最多二十四格，用 Col 的 span 指定列宽。",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Space",
+        "slug": "space",
+        "title": "间距",
+        "summary": "横向排列内容，空间不足时自动换行。",
+        "english": "Space related actions and wrap on narrow screens.",
+        "note": "需要严格按列对齐时改用 Row。",
+        "props": [
+          {
+            "name": "vertical",
+            "type": "boolean",
+            "description": "是否纵向排列"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Divider",
+        "slug": "divider",
+        "title": "分隔线",
+        "summary": "用低对比细线分开相关内容。",
+        "english": "Separate related sections with a hairline.",
+        "note": "连续出现多个分隔线时优先调整留白。",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Resizable",
+        "slug": "resizable",
+        "title": "可调面板",
+        "summary": "拖动分隔条或使用左右键改变两栏比例。",
+        "english": "Resize adjacent panes by dragging or using arrow keys.",
+        "note": "面板比例限制在百分之二十到八十之间。",
+        "props": [
+          {
+            "name": "first",
+            "type": "ReactNode",
+            "description": "左侧区域"
+          },
+          {
+            "name": "second",
+            "type": "ReactNode",
+            "description": "右侧区域"
+          }
+        ]
+      },
+      {
+        "name": "Collapse",
+        "slug": "collapse",
+        "title": "折叠面板",
+        "summary": "同组只保留一个展开项。",
+        "english": "Keep one section open at a time.",
+        "note": "需要同时展开多个区块时用多个 Collapsible。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Record<string, ReactNode>",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "Collapsible",
+        "slug": "collapsible",
+        "title": "内容折叠",
+        "summary": "用原生展开操作查看补充信息。",
+        "english": "Reveal supporting detail on demand.",
+        "note": "关键错误信息应该始终可见。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "CardGroup",
+        "slug": "card-group",
+        "title": "卡片组",
+        "summary": "按容器宽度并排或堆叠相关卡片。",
+        "english": "Wrap related cards to fit the available width.",
+        "note": "用于并列内容，嵌套卡片时避免重复阴影。",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "ButtonGroup",
+        "slug": "button-group",
+        "title": "按钮组",
+        "summary": "并排呈现互斥视图，保留一个选中项。",
+        "english": "Group related view controls.",
+        "note": "按钮需要单独处理选中与禁用状态。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "SplitButtonGroup",
+        "slug": "split-button-group",
+        "title": "拆分按钮",
+        "summary": "主操作直接执行，替代操作放入右侧菜单。",
+        "english": "Keep the primary action next to a secondary menu.",
+        "note": "主动作执行频率应高于菜单项。",
+        "props": [
+          {
+            "name": "items",
+            "type": "MenuItem[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "onClick",
+            "type": "() => void",
+            "description": "主操作"
+          }
+        ]
+      },
+      {
+        "name": "IconButton",
+        "slug": "icon-button",
+        "title": "图标按钮",
+        "summary": "给紧凑操作提供可访问名称。",
+        "english": "Give an icon-only action a readable name.",
+        "note": "含义不明确的图标旁应显示文字。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Tag",
+        "slug": "tag",
+        "title": "标签",
+        "summary": "用轻量底色标记属性。",
+        "english": "Show a compact attribute.",
+        "note": "提供删除操作时补充 removeLabel。",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          },
+          {
+            "name": "onRemove",
+            "type": "() => void",
+            "description": "请求移除时触发"
+          }
+        ]
+      },
+      {
+        "name": "TagGroup",
+        "slug": "tag-group",
+        "title": "标签组",
+        "summary": "排列一组可以换行的短标签。",
+        "english": "Wrap a set of related tags.",
+        "note": "传入不重复的文本标签。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "SplitTagGroup",
+        "slug": "split-tag-group",
+        "title": "分隔标签",
+        "summary": "用分隔符串联同级信息。",
+        "english": "Separate inline metadata.",
+        "note": "有层级关系的链接使用面包屑。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          }
+        ]
+      },
+      {
+        "name": "OverflowList",
+        "slug": "overflow-list",
+        "title": "溢出列表",
+        "summary": "收起低优先级条目，展开后显示全部。",
+        "english": "Reveal overflow items on demand.",
+        "note": "不可把需要即时处理的内容藏在折叠项中。",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "description": "按显示顺序传入的条目"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "description": "默认显示上限"
+          }
+        ]
+      },
+      {
+        "name": "Avatar",
+        "slug": "avatar",
+        "title": "头像",
+        "summary": "名称的首字符作为头像。",
+        "english": "Show a name initial.",
+        "note": "显示名称首字符，非照片头像。",
+        "props": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "名称"
+          }
+        ]
+      },
+      {
+        "name": "AvatarGroup",
+        "slug": "avatar-group",
+        "title": "头像组",
+        "summary": "重叠展示团队成员，剩余人数单独标注。",
+        "english": "Stack member initials and show the remaining count.",
+        "note": "成员重名时提供可区分的显示名称。",
+        "props": [
+          {
+            "name": "names",
+            "type": "string[]",
+            "description": "成员名称"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "description": "上限"
+          }
+        ]
+      },
+      {
+        "name": "Badge",
+        "slug": "badge",
+        "title": "徽标",
+        "summary": "把未读数量放在标题旁。",
+        "english": "Attach a count to a label.",
+        "note": "零值隐藏，超过九十九显示 99+。",
+        "props": [
+          {
+            "name": "count",
+            "type": "number",
+            "description": "计数"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "ConfigProvider",
+        "slug": "config-provider",
+        "title": "局部配置",
+        "summary": "给同组原生输入共享禁用和语言设置。",
+        "english": "Scope language and disabled form controls.",
+        "note": "只作用于当前子树，原生表单通过 fieldset 继承禁用。",
+        "props": [
+          {
+            "name": "locale",
+            "type": "string",
+            "description": "语言标记"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "description": "是否禁用"
+          }
+        ]
+      },
+      {
+        "name": "LocaleProvider",
+        "slug": "locale-provider",
+        "title": "语言上下文",
+        "summary": "在局部语言环境里格式化数字。",
+        "english": "Format a value in the chosen locale.",
+        "note": "传递合法的语言标记，具体文案由调用方提供。",
+        "props": [
+          {
+            "name": "locale",
+            "type": "string",
+            "description": "语言标记"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Icon",
+        "title": "线性图标",
+        "slug": "icon",
+        "summary": "同一条图形路径适配多档尺寸。",
+        "english": "Scale a stroke icon around a shared view box.",
+        "note": "使用 24 格坐标，图形继承文字颜色。",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "同一条图形路径适配多档尺寸。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layers",
+    "title": "反馈与浮层",
+    "english": "Feedback and layers",
+    "items": [
+      {
+        "name": "SideSheet",
+        "slug": "side-sheet",
+        "title": "侧滑面板",
+        "summary": "从右侧打开详情，关闭后返回原来的操作位置。",
+        "english": "Open details in a focus-contained side sheet.",
+        "note": "保留明确关闭按钮，勿叠加多个模态层。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "标题"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Popover",
+        "slug": "popover",
+        "title": "气泡卡片",
+        "summary": "打开上下文信息，点外部或按 Escape 收起。",
+        "english": "Reveal context without leaving the page.",
+        "note": "使用支持原生 Popover 的浏览器，重要决策使用 Dialog。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "Popconfirm",
+        "slug": "popconfirm",
+        "title": "气泡确认",
+        "summary": "在操作附近二次确认，取消时保留原状态。",
+        "english": "Confirm a decision close to the trigger.",
+        "note": "异步失败需留在当前步骤时使用 Dialog。",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "description": "标题"
+          },
+          {
+            "name": "onConfirm",
+            "type": "() => void",
+            "description": "确认后触发"
+          }
+        ]
+      },
+      {
+        "name": "Banner",
+        "slug": "banner",
+        "title": "横幅提示",
+        "summary": "展示当前页面需要关注的信息。",
+        "english": "Draw attention to a page-level update.",
+        "note": "可恢复通知才允许关闭。",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "description": "标题"
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "description": "关闭按钮名称"
+          }
+        ]
+      },
+      {
+        "name": "Notification",
+        "slug": "notification",
+        "title": "消息通知",
+        "summary": "提示已完成的任务，可手动关闭。",
+        "english": "Dismiss a completed task notice.",
+        "note": "多条通知的排序和时限由应用管理。",
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "description": "标题"
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "description": "关闭时触发"
+          }
+        ]
+      },
+      {
+        "name": "Spin",
+        "slug": "spin",
+        "title": "加载指示",
+        "summary": "等待时保留可读的状态文字。",
+        "english": "Pair a loading indicator with a status message.",
+        "note": "知道完成比例时请使用 Progress。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          }
+        ]
+      },
+      {
+        "name": "UserGuide",
+        "slug": "user-guide",
+        "title": "操作引导",
+        "summary": "逐步查看入门提示，支持上一条和下一条。",
+        "english": "Walk through an introduction step by step.",
+        "note": "提供至少一条引导，勿用它阻止用户退出。",
+        "props": [
+          {
+            "name": "steps",
+            "type": "string[]",
+            "description": "引导文字"
+          },
+          {
+            "name": "done",
+            "type": "string",
+            "description": "完成按钮文字"
+          }
+        ]
+      },
+      {
+        "name": "FloatButton",
+        "slug": "float-button",
+        "title": "悬浮按钮",
+        "summary": "在应用指定的位置提供快捷操作。",
+        "english": "Place a raised shortcut in a positioned container.",
+        "note": "由应用放置在不遮挡正文的位置。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "FloatButtonGroup",
+        "slug": "float-button-group",
+        "title": "悬浮操作组",
+        "summary": "组合紧凑的缩放操作。",
+        "english": "Group compact zoom controls.",
+        "note": "控制组内动作数量，优先保留高频操作。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "HotKeys",
+        "slug": "hot-keys",
+        "title": "快捷键",
+        "summary": "聚焦此区域后按 K 键触发，离开后快捷键失效。",
+        "english": "Enable a shortcut only within the focused region.",
+        "note": "只绑定本区域的单键，避免影响全局输入。",
+        "props": [
+          {
+            "name": "shortcut",
+            "type": "string",
+            "description": "快捷键"
+          },
+          {
+            "name": "onTrigger",
+            "type": "() => void",
+            "description": "按键触发时调用"
+          }
+        ]
+      },
+      {
+        "name": "Feedback",
+        "slug": "feedback",
+        "title": "反馈选项",
+        "summary": "记录一项评价并显示当前选择。",
+        "english": "Collect a single feedback choice.",
+        "note": "评价提交与网络错误由宿主处理。",
+        "props": [
+          {
+            "name": "options",
+            "type": "string[]",
+            "description": "可选条目"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visuals",
+    "title": "图像与媒体",
+    "english": "Images and media",
+    "items": [
+      {
+        "name": "Carousel",
+        "slug": "carousel",
+        "title": "轮播",
+        "summary": "用方向键、按钮或横向滑动切换，保留用户所选项。",
+        "english": "Browse slides using arrows, buttons or swipes.",
+        "note": "用户主动切换，保留单独可操作的前后按钮。",
+        "props": [
+          {
+            "name": "slides",
+            "type": "ReactNode[]",
+            "description": "幻灯片内容"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          }
+        ]
+      },
+      {
+        "name": "Image",
+        "slug": "image",
+        "title": "图片",
+        "summary": "按比例展示图片并提供替代文字。",
+        "english": "Display an image with alternative text.",
+        "note": "为信息图片提供替代说明。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "alt",
+            "type": "string",
+            "description": "图片描述"
+          }
+        ]
+      },
+      {
+        "name": "ImagePreview",
+        "slug": "image-preview",
+        "title": "图片预览",
+        "summary": "打开大图，用加减按钮检查细节。",
+        "english": "Inspect details in a zoomable image.",
+        "note": "缩放只作用于弹层，关闭时重置。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "description": "关闭按钮名称"
+          }
+        ]
+      },
+      {
+        "name": "Annotation",
+        "slug": "annotation",
+        "title": "图片标注",
+        "summary": "点击添加编号点，撤回上一个标记。",
+        "english": "Mark locations and undo the last point.",
+        "note": "使用归一化坐标，标记点从一开始编号。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "onChange",
+            "type": "(points: {x: number, y: number}[]) => void",
+            "description": "值改变时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "Cropper",
+        "slug": "cropper",
+        "title": "图片裁剪",
+        "summary": "移动三个滑块调整比例与位置，生成本地预览。",
+        "english": "Set the square crop and preview a local PNG.",
+        "note": "使用本地图片或允许跨域读取的图片，输出正方形 PNG。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "onCrop",
+            "type": "(blob: Blob) => void",
+            "description": "裁剪结果"
+          }
+        ]
+      },
+      {
+        "name": "DragMove",
+        "slug": "drag-move",
+        "title": "拖动定位",
+        "summary": "在限定区域内拖动，或用方向键微调位置。",
+        "english": "Move an item inside a bounded area.",
+        "note": "只允许在面板内定位，不能用于列表排序。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "子内容"
+          }
+        ]
+      },
+      {
+        "name": "AudioPlayer",
+        "slug": "audio-player",
+        "title": "音频播放",
+        "summary": "选择本地音频，用系统控件控制播放。",
+        "english": "Play a local audio file using native controls.",
+        "note": "不自动播放，省略地址时可选择本地文件。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          }
+        ]
+      },
+      {
+        "name": "VideoPlayer",
+        "slug": "video-player",
+        "title": "视频播放",
+        "summary": "使用本地视频，支持系统播放和全屏操作。",
+        "english": "Play a local video inline or full screen.",
+        "note": "使用浏览器支持的编解码格式并提供字幕。",
+        "props": [
+          {
+            "name": "src",
+            "type": "string",
+            "description": "资源地址"
+          },
+          {
+            "name": "captions",
+            "type": "string",
+            "description": "字幕地址"
+          }
+        ]
+      },
+      {
+        "name": "MotionClip",
+        "slug": "motion-clip",
+        "title": "关键帧动效",
+        "summary": "点击播放浏览器原生关键帧，系统减少动效时保持静止。",
+        "english": "Replay a short native motion cue.",
+        "note": "支持浏览器关键帧及 Lottie 单轨缩放数据，不解析完整动画文件。",
+        "props": [
+          {
+            "name": "frames",
+            "type": "Keyframe[]",
+            "description": "动画关键帧"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conversation",
+    "title": "对话工具",
+    "english": "Chat tools",
+    "items": [
+      {
+        "name": "CodeHighlight",
+        "slug": "code-highlight",
+        "title": "代码高亮",
+        "summary": "对常用脚本关键字、字符串和注释进行轻量着色。",
+        "english": "Highlight simple JavaScript tokens as safe text.",
+        "note": "用于简短脚本片段，不执行代码。",
+        "props": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "源代码"
+          }
+        ]
+      },
+      {
+        "name": "ChatDialogue",
+        "slug": "chat-dialogue",
+        "title": "聊天记录",
+        "summary": "区分用户输入和助手回复。",
+        "english": "Separate user and assistant messages.",
+        "note": "消息按展示顺序传入，不渲染不可信 HTML。",
+        "props": [
+          {
+            "name": "messages",
+            "type": "Line[]",
+            "description": "消息列表"
+          }
+        ]
+      },
+      {
+        "name": "ChatInput",
+        "slug": "chat-input",
+        "title": "聊天输入",
+        "summary": "回车发送，Shift 加回车换行，保留输入法选词。",
+        "english": "Compose multiline messages and respect IME confirmation.",
+        "note": "空消息不发送，输入法组合期间不提交。",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "可访问名称"
+          },
+          {
+            "name": "onSend",
+            "type": "(value: string) => void",
+            "description": "提交消息时触发"
+          }
+        ]
+      },
+      {
+        "name": "Chat",
+        "slug": "chat",
+        "title": "聊天窗口",
+        "summary": "提交消息后追加到本地对话，不连接外部服务。",
+        "english": "Append a message locally without a network request.",
+        "note": "演示只追加本地输入，真实对话由应用连接模型。",
+        "props": [
+          {
+            "name": "initial",
+            "type": "Line[]",
+            "description": "初始值"
+          },
+          {
+            "name": "onSend",
+            "type": "(value: string) => void",
+            "description": "提交消息时触发"
+          }
+        ]
+      },
+      {
+        "name": "ToolSettings",
+        "slug": "tool-settings",
+        "title": "工具权限",
+        "summary": "本地校验 HTTPS 地址，选择允许使用的工具。",
+        "english": "Configure a local set of available tools.",
+        "note": "只编辑工具选择，不建立 MCP 连接或授予真实权限。",
+        "props": [
+          {
+            "name": "tools",
+            "type": "string[]",
+            "description": "允许配置的工具"
+          },
+          {
+            "name": "onChange",
+            "type": "(enabled: string[]) => void",
+            "description": "值改变时通知调用方"
+          },
+          {
+            "name": "onConfigure",
+            "type": "(config: {endpoint: string, enabled: string[]}) => void",
+            "description": "返回当前配置，不发送网络请求。"
+          }
+        ]
+      }
+    ]
+  }
+]

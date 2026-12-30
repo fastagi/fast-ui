@@ -18,10 +18,10 @@ import { SearchDialog } from './search'
 import { Logo } from './logo'
 import { screenIcons } from '../navigation-icons'
 
-function NavGroup({ title, children, active }: { title: string; children: ReactNode; active?: string }) {
+function NavGroup({ title, children, active, folded }: { folded?: boolean; title: string; children: ReactNode; active?: string }) {
   const en = useEnglish()
   const id = useId()
-  const [expanded, setExpanded] = useState(true)
+  const [expanded, setExpanded] = useState(!folded || !!active)
   useEffect(() => { if (active) setExpanded(true) }, [active])
   return (
     <div>
@@ -147,7 +147,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
           {group.items.map((item) => row(`/kit/${item.slug}`, en ? displayName(item.name) : item.title))}
         </NavGroup>
       )) : modules.map((module) => (
-        <NavGroup key={module.id} title={module.title} active={module.items.find((item) => path === `/components/${item.slug}`)?.slug}>
+        <NavGroup folded={module.extended} key={module.id} title={module.title} active={module.items.find((item) => path === `/components/${item.slug}`)?.slug}>
           {module.items.filter((item) => docs.has(item.slug)).map((item) => row(`/components/${item.slug}`, en ? displayName(item.name) : item.title))}
         </NavGroup>
       ))}

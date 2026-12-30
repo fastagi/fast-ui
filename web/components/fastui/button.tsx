@@ -19,6 +19,8 @@ const sizes = {
 export interface ButtonProps extends ComponentProps<'button'> {
   /** primary is for the one decision on screen. Every other action next to it is secondary. */
   variant?: 'primary' | 'soft' | 'secondary' | 'ghost' | 'danger'
+  /** Keep action meaning independent from visual weight. */
+  tone?: 'success' | 'warning' | 'danger'
   size?: keyof typeof sizes
   icon?: ReactNode
   /** Keeps the width, shows a spinner and blocks repeat clicks. */
@@ -27,11 +29,11 @@ export interface ButtonProps extends ComponentProps<'button'> {
   asChild?: boolean
 }
 
-export function Button({ variant = 'primary', size = 'md', icon, loading = false, asChild = false, disabled, type, className, children, ...props }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'md', tone, icon, loading = false, asChild = false, disabled, type, className, children, ...props }: ButtonProps) {
   // aria-disabled keeps the button focusable so a Tooltip can explain why it is off.
   const explained = props['aria-disabled'] === true || props['aria-disabled'] === 'true'
   const unavailable = !loading && (disabled || explained)
-  const appearance = { 'data-fu-size': size, 'data-fu-variant': variant }
+  const appearance = { 'data-fu-size': size, 'data-fu-variant': variant, 'data-fu-tone': variant === 'danger' ? undefined : tone }
   const classes = cn(
     'fu-button relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-[var(--fu-button-gap)] whitespace-nowrap rounded-[var(--fu-r-button)] text-[length:var(--fu-text)] font-medium leading-none',
     'transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] ease-[var(--fu-ease)] motion-reduce:transition-none',

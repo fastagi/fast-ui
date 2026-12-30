@@ -90,7 +90,7 @@ export function SaveButton({ saveSettings }: { saveSettings: () => Promise<void>
       { name: 'message', type: 'ReactNode', description: '必填。一句话说结果。' },
       { name: 'tone', type: "'neutral' | 'danger'", default: "'neutral'", description: 'danger 表示失败，不会自动消失。' },
       { name: 'action', type: '{ label: ReactNode; onClick: () => void }', description: '一个动作，点了就收起。做完的给撤销，失败的给重试。' },
-      { name: 'duration', type: 'number', default: '6000', description: '停留多少毫秒。鼠标放上去或键盘选中时暂停。danger 不看它。' },
+      { name: 'duration', type: 'number', default: '6000', description: '停留毫秒数，0 表示手动关闭。鼠标放上去或键盘选中时暂停。danger 不看它。' },
     ] },
     { component: 'Toast', props: [
       { name: 'message', type: 'ReactNode', description: '必填。只要这一条的样子、不要计时和播报时才单独用。' },
@@ -103,5 +103,5 @@ export function SaveButton({ saveSettings }: { saveSettings: () => Promise<void>
   whenToUse: ['归档、移动、改名这类能撤销的操作做完以后', '后台保存失败，人已经在看别处了'],
   whenNot: ['需要人拍板的事，用 DecisionCard', '表单填错，写在 Field 下面', '删了回不来的事，先用 Dialog 问'],
   keyboard: [{ keys: 'F8', action: '跳到通知，计时会停住' }, { keys: 'Tab', action: '在撤销和关闭之间切换，处理完回到原来的位置' }],
-  forAgents: ['ToastProvider 在根布局只放一个', '能撤销的操作必须给 action 撤销，而且真的能恢复', '失败用 tone="danger" 并给重试', '不要用它显示等你审批的事', '不要把 duration 调到 5000 以下，来不及点撤销'],
+  forAgents: ['ToastProvider 在根布局只放一个', '能撤销的操作必须给 action 撤销，而且真的能恢复', '失败用 tone="danger" 并给重试', '不要用它显示等你审批的事', '定时消失时不要把 duration 调到 5000 以下，来不及点撤销'],
 })

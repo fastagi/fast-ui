@@ -20,6 +20,9 @@ for (const [folder, suffix, key] of [['docs', '', 'source'], ['kit', '-clean', '
     summaries.set(name, summaries.has(name) ? `${summaries.get(name)} ${read('summary')}` : read('summary'))
   }
 }
+for (const group of JSON.parse(readFileSync(at('../gallery/extensions.json'), 'utf8'))) {
+  summaries.set(group.id, group.title + ' · ' + group.items.map(item => item.name).join(', '))
+}
 const index = []
 const output = new Map()
 const item = (name, given) => {

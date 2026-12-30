@@ -28,8 +28,8 @@ export function Toast({ message, tone = 'neutral', action, onClose, closeLabel =
   return (
     <div
       className={cn(
-        'fu-in flex min-h-10 w-full items-center gap-2 rounded-[var(--fu-r-card)] py-1.5 pl-4 pr-1.5 text-[length:var(--fu-text)] leading-5 [box-shadow:var(--fu-shadow-pop)]',
-        tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'bg-[var(--fu-surface)] text-[var(--fu-ink)]',
+        'fu-in flex min-h-[calc(var(--fu-h)+8px)] w-full items-center gap-2 rounded-[var(--fu-r-card)] py-1.5 pl-4 pr-1.5 text-[length:var(--fu-text)] leading-5 [box-shadow:var(--fu-shadow-pop)]',
+        tone === 'danger' ? 'bg-[var(--fu-danger-bg)] text-[var(--fu-danger-fg)]' : 'fu-material text-[var(--fu-ink)]',
         className,
       )}
       {...props}
@@ -54,7 +54,7 @@ export interface ToastOptions {
   /** danger never closes by itself. */
   tone?: ToastTone
   action?: ToastAction
-  /** Milliseconds before it closes. Ignored for danger. */
+  /** Milliseconds before it closes. Zero keeps it open. Ignored for danger. */
   duration?: number
 }
 
@@ -78,14 +78,14 @@ function TimedToast({ options, paused, closeLabel, onClose }: { options: ToastOp
   const close = useRef(onClose)
   useEffect(() => { close.current = onClose })
   useEffect(() => {
-    if (paused || tone === 'danger') return
+    if (paused || duration <= 0 || tone === 'danger') return
     const started = Date.now()
     const timer = setTimeout(() => close.current(), left.current)
     return () => {
       clearTimeout(timer)
       left.current -= Date.now() - started
     }
-  }, [paused, tone])
+  }, [duration, paused, tone])
   return <Toast message={message} tone={tone} action={action && { ...action, onClick: () => { onClose(); action.onClick() } }} onClose={onClose} closeLabel={closeLabel} className="pointer-events-auto" />
 }
 
@@ -162,7 +162,7 @@ export function ToastProvider({ children, label = '通知，按 F8 跳到这里'
           if (event.relatedTarget instanceof HTMLElement && !event.currentTarget.contains(event.relatedTarget)) cameFrom.current = event.relatedTarget
         }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
-        className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-[420px] flex-col gap-2 rounded-[var(--fu-r-card)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]"
+        className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-h-[45dvh] max-w-[420px] flex-col gap-2 overflow-y-auto overscroll-contain p-2 rounded-[var(--fu-r-card)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fu-focus)]"
       >
         {toasts.map(({ id, ...options }) => (
           // Inert on the way out, so a second click cannot run the action again.

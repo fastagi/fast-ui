@@ -24,7 +24,7 @@ export function Card({ title, description, action, footer, selected = false, onS
       data-selected={selected || undefined}
       className={cn(
         'rounded-[var(--fu-r-card)] [box-shadow:var(--fu-shadow-card)] bg-[var(--fu-surface)] text-[var(--fu-ink)] transition-[color,background-color,box-shadow] duration-[var(--fu-fast)] motion-reduce:transition-none',
-        onSelect && 'relative hover:[box-shadow:var(--fu-shadow-card-hover)]',
+        onSelect && 'relative has-[.fu-card-trigger:active]:bg-[var(--fu-button-down)] hover:[box-shadow:var(--fu-shadow-card-hover)]',
         selected && 'bg-[var(--fu-selected)] [box-shadow:var(--fu-shadow-on)] hover:[box-shadow:var(--fu-shadow-on)]',
         padded && 'p-[var(--fu-pad)]',
         className,
@@ -38,7 +38,7 @@ export function Card({ title, description, action, footer, selected = false, onS
               <div className="text-[length:var(--fu-text)] font-medium leading-5">
                 {onSelect ? (
                   // The ::after layer stretches the hit area over the card without nesting buttons.
-                  <button type="button" aria-pressed={selected} onClick={onSelect} className="max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[var(--fu-r-card)] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)] focus-visible:after:[outline-style:solid]">
+                  <button type="button" aria-pressed={selected} onClick={onSelect} className="fu-card-trigger max-w-full cursor-pointer break-words text-left outline-none after:absolute after:inset-0 after:rounded-[var(--fu-r-card)] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)] focus-visible:after:[outline-style:solid]">
                     {title}
                   </button>
                 ) : title}
