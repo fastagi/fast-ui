@@ -253,9 +253,9 @@
 .fu-button:is([data-fu-variant=soft], [data-fu-variant=danger]) {
   --fu-btn-bg: var(--fu-soft);
   --fu-btn-fg: var(--fu-on-soft);
-  --fu-btn-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 10%, transparent);
+  --fu-btn-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 4%, transparent);
   --fu-btn-hover: var(--fu-soft-hover);
-  --fu-btn-hover-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 18%, transparent);
+  --fu-btn-hover-edge: inset 0 0 0 var(--fu-stroke) color-mix(in srgb, currentColor 10%, transparent);
   --fu-btn-down: var(--fu-soft-pressed);
   --fu-btn-down-edge: var(--fu-btn-hover-edge), inset 0 1px 2px var(--fu-shade);
 }

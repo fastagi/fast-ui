@@ -386,24 +386,24 @@ body {
 
 
 .library-card {
-  padding: 6px;
+  padding: 6px 6px 0;
   border-radius: 14px;
   background: var(--fu-surface);
-  box-shadow: inset 0 0 0 1px var(--fu-edge), 0 1px 2px var(--fu-shade);
+  border: 1px solid color-mix(in srgb, var(--fu-ink) 5.5%, transparent);
   transition: box-shadow var(--fu-fast);
 }
 .library-sample {
-  height: 222px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--fu-side) 62%, var(--fu-surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 4%, transparent);
+  height: 230px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fu-ink) 2.3%, var(--fu-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 5.5%, transparent);
   transition: background-color var(--fu-fast);
 }
 .library-card:is(:hover, :focus-within) {
-  box-shadow: inset 0 0 0 1px var(--fu-edge-hover), 0 3px 8px -2px var(--fu-shade);
+  box-shadow: 0 0 0 1px var(--fu-line), 0 4px 12px -5px var(--fu-shade);
 }
 .library-card:is(:hover, :focus-within) > .library-sample { background: var(--fu-side); }
-.library-card > div:last-of-type { flex: 1; }
+.library-caption { flex: 1; padding: 10px 5px 10px 11px; }
 .library-card > [inert] { overflow: hidden; }
 .library-toolbar > [role=group] { column-gap: 4px; }
 .library-toolbar > [role=group] button {
@@ -698,7 +698,7 @@ body {
   padding-inline: 8px;
   gap: 8px;
   border-radius: 7px;
-  min-height: 31px;
+  min-height: 29px;
 }
 .gallery-links .fu-nav-item.nav-child { padding-left: 32px; }
 .gallery-links .fu-nav-item > svg { stroke-width: 1.6; }
@@ -845,3 +845,31 @@ body {
 @media (pointer: coarse) {
   .glass-background-options .fu-button { min-height: 44px; }
 }
+
+/* Keep the navigation quiet around the actual controls being demonstrated. */
+.gallery-links .fu-nav-item:not([aria-current]):not(:hover){color:var(--fu-ink-2)}
+.gallery-links .fu-nav-item[aria-current=page]{background:color-mix(in srgb,var(--fu-ink) 6%,var(--fu-nav))}
+.gallery-links .fu-nav-item>svg{width:15px;height:15px;stroke-width:1.55}
+.gallery-links .nav-heading{margin-bottom:3px;color:var(--fu-ink-2);font-weight:500;letter-spacing:.015em}
+.gallery-links .nav-heading svg{color:var(--fu-ink-3)}
+.gallery-nav .gallery-links{gap:15px}
+.gallery-links>div:first-child{padding-bottom:12px;border-bottom:1px solid var(--fu-line)}
+.library-layout>main>ul{gap:14px}
+.library-layout>main:has(>.library-toolbar){padding-top:38px}
+.library-heading{margin-bottom:0}
+.library-toolbar{margin-block:24px;padding-top:5px}
+.library-toolbar>[role=group]{border-radius:11px;padding:3px;background:var(--fu-fill);gap:2px}
+.library-toolbar>[role=group] button{height:28px;padding-inline:9px;border-radius:8px}
+.library-toolbar>[role=group] button[aria-pressed=true]{background:var(--fu-surface);box-shadow:0 1px 3px var(--fu-shade),inset 0 0 0 1px color-mix(in srgb,var(--fu-ink) 5%,transparent)}
+.library-caption button:hover{border-color:var(--fu-edge-hover)}
+.dark .library-card{border-color:var(--fu-line)}
+.dark .library-sample{background:color-mix(in srgb,var(--fu-bg) 60%,var(--fu-surface))}
+.example-frame{border-radius:16px;border-color:color-mix(in srgb,var(--fu-ink) 9%,transparent);box-shadow:none}
+.example-toolbar{padding-block:8px;gap:6px 14px}
+.example-toolbar>[role=tablist]{background:var(--fu-fill);border-radius:10px;padding:3px;gap:2px}
+.example-tab{height:29px;gap:6px;padding-inline:10px;border-radius:8px;font-size:13px}
+.example-tab[data-state=active]{box-shadow:var(--fu-shadow);background:var(--fu-surface);color:var(--fu-ink)}
+.example-tab[data-state=active]::after{display:none}
+.example-canvas{background-color:color-mix(in srgb,var(--fu-ink) 2.3%,var(--fu-surface))}
+@media(pointer:coarse){.library-toolbar>[role=group] button,.example-tab{min-height:44px}}
+@media(max-width:540px){.example-tab{padding-inline:7px;gap:4px}.library-toolbar>[role=group] button{padding-inline:6px}}

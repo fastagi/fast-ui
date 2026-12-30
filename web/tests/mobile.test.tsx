@@ -212,3 +212,58 @@ test('drilling into a chart and changing periods keeps the selection valid', asy
   await user.click(button('本周'))
   expect((slider as HTMLInputElement).value).toBe('6')
 })
+
+test('brief supports undo without leaving the request and its count stale', async () => {
+  const user = visit('review')
+  await user.click(button('加入'))
+  expect(screen.getByText('已加入图表')).toBeTruthy()
+  await user.click(button('撤销'))
+  expect(screen.getByText('周报需要包含图表吗？')).toBeTruthy()
+  expect(screen.queryByText('已加入图表')).toBeNull()
+})
+
+test('chat draft survives reviewing project sources and returning to the thread', async () => {
+  const user = visit('chat')
+  await user.click(button(/Interviews.pdf/))
+  await user.click(button('新建对话'))
+  await user.type(screen.getByLabelText('提出问题'), 'Keep this draft')
+  await user.click(button('返回'))
+  await user.click(button('新建对话'))
+  expect(screen.getByDisplayValue('Keep this draft')).toBeTruthy()
+})
+test('pull sheet drag toggles once and a cancelled pull keeps the current state', () => {
+  history.replaceState(null, '', '/mobile?screen=upgrade')
+  render(<Mobile />)
+  const grip = button('方案权益')
+  // jsdom synthetic events have no browser-owned active pointer to capture.
+  Object.defineProperty(grip, 'setPointerCapture', {value:vi.fn()})
+  const down = () => fireEvent.pointerDown(grip, { button: 0, isPrimary: true, clientY: 120 })
+  down()
+  fireEvent.pointerUp(grip, { clientY: 40 })
+  fireEvent.click(grip, { detail: 1 })
+  expect(grip.getAttribute('aria-expanded')).toBe('true')
+  down()
+  fireEvent.pointerMove(grip, { clientY: 190 })
+  fireEvent.pointerCancel(grip)
+  expect(grip.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.click(grip, { detail: 0 })
+  expect(grip.getAttribute('aria-expanded')).toBe('false')
+})
+test('horizontal flick changes artwork, vertical movement and pointer cancellation do not', () => {
+  history.replaceState(null, '', '/mobile?screen=results')
+  render(<Mobile />)
+  const target = screen.getByRole('group', { name: '切换图片' }).querySelector('[tabindex]')!
+  // jsdom synthetic events have no browser-owned active pointer to capture.
+  Object.defineProperty(target, 'setPointerCapture', {value:vi.fn()})
+  const start = () =>
+    fireEvent.pointerDown(target, { pointerId: 6, isPrimary: true, button: 0, clientX: 180, clientY: 40 })
+  start()
+  fireEvent.pointerCancel(target, { pointerId: 6 })
+  fireEvent.pointerUp(target, { pointerId: 6, clientX: 110, clientY: 40 })
+  start()
+  fireEvent.pointerUp(target, { pointerId: 6, clientX: 120, clientY: 155 })
+  expect(screen.getByText('1 / 4 · V1')).toBeTruthy()
+  start()
+  fireEvent.pointerUp(target, { pointerId: 6, clientX: 108, clientY: 43 })
+  expect(screen.getByText('2 / 4 · V1')).toBeTruthy()
+})

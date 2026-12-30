@@ -198,13 +198,22 @@ function useThemeDock() {
   useEffect(() => {
     const wide = matchMedia('(min-width: 900px)')
     const restore = () => {
-      let expanded = true
-      try { expanded = localStorage.getItem(dockKey) !== 'closed' } catch { /* use desktop default */ }
+      // Reserve room for three readable columns unless the visitor has chosen a layout.
+      let expanded = matchMedia('(min-width: 1440px)').matches
+      try {
+        const preference = localStorage.getItem(dockKey)
+        if (preference) expanded = preference === 'open'
+      } catch { /* use desktop default */ }
       setOpen(wide.matches && expanded)
     }
     restore()
+    const roomy = matchMedia('(min-width: 1440px)')
     wide.addEventListener('change', restore)
-    return () => wide.removeEventListener('change', restore)
+    roomy.addEventListener('change', restore)
+    return () => {
+      wide.removeEventListener('change', restore)
+      roomy.removeEventListener('change', restore)
+    }
   }, [])
   useLayoutEffect(() => {
     const saved = anchor.current

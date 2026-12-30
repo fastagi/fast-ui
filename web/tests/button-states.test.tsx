@@ -86,3 +86,17 @@ test('matrix selection exposes the same palette as the active theme', () => {
   fireEvent.click(within(matrix).getByRole('button', { name: '查看浅色强调的按下配色' }))
   expect(details.textContent).not.toContain(tokens.themes.swiss.light.soft.toUpperCase())
 })
+
+test('button page lays out every variant and state without configuration',async()=>{
+ const { default: doc }=await import('../gallery/docs/button')
+ const {container}=render(<>{doc.render({} as never,'zh-CN')}</>)
+ expect(Object.keys(doc.controls)).toEqual([])
+ expect(container.querySelectorAll('.bs-looks .fu-button')).toHaveLength(11)
+ expect(container.querySelectorAll('.bs-sizes .fu-button')).toHaveLength(20)
+ for(const variant of ['primary','secondary','soft','danger','ghost']){
+  expect(container.querySelectorAll('.bs-matrix [data-fu-preview][data-fu-variant="'+variant+'"]')).toHaveLength(6)
+ }
+ const toggle=within(screen.getByRole('region',{name:'按钮样式'})).getByRole('button',{name:'已选中'})
+ fireEvent.click(toggle)
+ expect(toggle.getAttribute('aria-pressed')).toBe('false')
+})

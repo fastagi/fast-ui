@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef } from 'react'
+import { Reveal } from './mobile-motion'
 import { Button } from '@/components/fastui/button'
 import { AgentSprite } from '@/components/fastui/agent-sprite'
 import { Input } from '@/components/fastui/field'
 import { Choices, Slide, Toggle, Stream, type Props } from './mobile-parts'
-import { Mic, Folder, Star, FileText, Check, Pin, ArrowUp, Trash2 } from 'lucide-react'
+import { Mic, Folder, Star, FileImage, FileAudio, FileText, Check, Pin, ArrowUp, Trash2 } from 'lucide-react'
 
 function Artwork({ id }: { id: number }) {
   return (
@@ -141,8 +142,10 @@ function History({ s, patch, go, t }: Props) {
 export function Studio(p: Props) {
   const { screen, s, patch, t, en, go, flow } = p
   const [tab, set] = useState(0),
-    [q, write] = useState(''),
+    [filterText, setFilterText] = useState(''),
     [sort, reverse] = useState(false)
+  const q = screen === 'answer' ? s.compose : filterText
+  const write = (value: string) => (screen === 'answer' ? patch({ compose: value }) : setFilterText(value))
   const [expanded, expand] = useState(-1)
   const [phase, advance] = useState(0)
   const voices = en ? ['Mist', 'Echo', 'Tide'] : ['薄雾', '回声', '潮汐']
@@ -183,17 +186,37 @@ export function Studio(p: Props) {
     <div className="mx-stack">
       {screen === 'answer' && (
         <>
-          <div className="mb-user">{s.summary ? voiceText : s.request || study}</div>
+          <div key={s.messages.length} className="mb-user">
+            {s.summary ? voiceText : s.request || study}
+          </div>
           <div className="mb-speaker">
             <AgentSprite kind="spark" size={30} />
             FastUI
           </div>
           {gated ? (
-            <div className="mb-card">
-              <b>{t('本月演示额度已用完', 'Demo quota reached')}</b>
-              <p>{t('保留当前问题，体验升级后继续。', 'Your question will be kept.')}</p>
-              <Button onClick={() => go('pro')}>{t('查看方案', 'View plans')}</Button>
-            </div>
+            <>
+              <div className="mf-limit-note">
+                <strong>{t('结算体验研究', 'Checkout research')}</strong>
+                <p>
+                  {t(
+                    '已整理 8 份访谈与 2 轮可用性测试。你的问题会保留，体验升级后继续生成。',
+                    'Eight interviews and two studies are ready. Keep your question and resume after the demo upgrade.',
+                  )}
+                </p>
+                <div>
+                  <FileText size={15} /> Interviews.pdf <small> · 3 / 8</small>
+                </div>
+              </div>
+              <div className="mb-card mf-quota">
+                <small>FastUI · {t('本月消息额度', 'Monthly messages')}</small>
+                <div className="mf-meter">
+                  <i />
+                </div>
+                <b>{t('本月演示额度已用完', 'Demo quota reached')}</b>
+                <p>{t('演示方案，不会产生费用。', 'Simulation only. No charges.')}</p>
+                <Button onClick={() => go('pro')}>{t('查看方案', 'View plans')}</Button>
+              </div>
+            </>
           ) : (
             <>
               <Stream key={s.request + s.messages.length} text={s.summary ? voiceReply : result} />
@@ -208,7 +231,7 @@ export function Studio(p: Props) {
                 <FileText size={16} />
                 {t('查看引用', 'View citation')} · {citation}
               </button>
-              {s.citation && (
+              <Reveal open={s.citation}>
                 <p>
                   {s.summary
                     ? voiceText
@@ -222,7 +245,7 @@ export function Studio(p: Props) {
                           'Excerpt: six people lost progress editing their address.',
                         )}
                 </p>
-              )}
+              </Reveal>
               <div className="mx-wrap">
                 {attachments.map((file) => (
                   <button key={file} aria-pressed={s.files.includes(file)} onClick={() => updateFile(file)}>
@@ -303,20 +326,33 @@ export function Studio(p: Props) {
             </>
           ) : (
             <>
-              <b>{s.request || study}</b>
+              <div className="mb-user">{s.request || study}</div>
+              <div className="mf-reading">
+                <div className="mb-between">
+                  <b>{s.source ? t('来源已确认', 'Verified') : t('查阅资料', 'Reviewing sources')}</b>
+                  <small>{s.source ? 2 : phase} / 2</small>
+                </div>
+                <div className="mf-meter">
+                  <i style={{ transform: 'scaleX(' + (s.source ? 2 : phase) / 2 + ')' }} />
+                </div>
+              </div>
               {sources.map((source, j) => (
                 <div key={j}>
-                  <button className="mb-setting" onClick={() => expand(expanded === j ? -1 : j)}>
+                  <button
+                    className="mb-setting"
+                    aria-expanded={expanded === j}
+                    onClick={() => expand(expanded === j ? -1 : j)}
+                  >
                     {source}
                     <small>{phase > j || s.source ? '✓' : '…'}</small>
                   </button>
-                  {expanded === j && (
+                  <Reveal open={expanded === j}>
                     <p>
                       {j
                         ? t('测试中平均耗时 84 秒。', 'Average time: 84 seconds.')
                         : t('6 人希望减少确认步骤。', 'Six people requested fewer steps.')}
                     </p>
-                  )}
+                  </Reveal>
                 </div>
               ))}
               {!s.source ? (
@@ -348,18 +384,35 @@ export function Studio(p: Props) {
       {screen === 'voice' && (
         <>
           <Choices items={voices} value={s.voice} onChange={(voice) => patch({ voice })} />
-          <div className="mx-voice" data-record={s.record} style={{ filter: 'hue-rotate(' + s.voice * 54 + 'deg)' }}>
+          <div
+            className="mx-voice"
+            data-record={s.record}
+            data-voice={s.voice}
+            style={{ filter: 'hue-rotate(' + s.voice * 54 + 'deg)' }}
+          >
             <Mic size={28} />
             <i aria-hidden />
             <i aria-hidden />
           </div>
-          <strong aria-live="polite">
+          <div className="mf-voice-meter" aria-hidden data-active={s.record >= 2}>
+            {Array.from({ length: 17 }, (_, j) => (
+              <i key={j} style={{ animationDelay: -j * 0.126 + 's' }} />
+            ))}
+          </div>
+          <strong key={s.record} className="mf-fade" aria-live="polite">
             {
               (en
                 ? ['Choose a voice', 'Simulate microphone access?', 'Listening…', 'Thinking…', 'Speaking']
                 : ['选择声音', '模拟麦克风授权？', '聆听中…', '思考中…', '正在回答'])[s.record]
             }
           </strong>
+          <div className="mf-voice-desc" key={'voice-'+s.voice}>
+            {
+              (en
+                ? ['Clear and calm', 'Warm and measured', 'Light and lively']
+                : ['清透 · 平静', '温和 · 舒缓', '轻盈 · 明快'])[s.voice]
+            }
+          </div>
           <p>{s.record >= 2 ? voiceText : t('本地演示，不使用麦克风。', 'Simulation only. No microphone access.')}</p>
           {s.record === 4 && <Stream text={voiceReply} />}
           <Button
@@ -417,7 +470,11 @@ export function Studio(p: Props) {
       {screen === 'results' && (
         <>
           <h4>{t('选择一张保留', 'Pick a favorite')}</h4>
-          <Slide label={t('切换图片', 'Change artwork')} move={(d) => patch({ image: (s.image + d + 4) % 4 })}>
+          <Slide
+            neighbor={(dir) => <Artwork id={s.style + 4 * ((s.image + dir + 4) % 4) + 16 * s.version} />}
+            label={t('切换图片', 'Change artwork')}
+            move={(d) => patch({ image: (s.image + d + 4) % 4 })}
+          >
             <div key={imageId}>
               <Artwork id={imageId} />
             </div>
@@ -537,10 +594,25 @@ export function Studio(p: Props) {
           <Choices items={[t('资料', 'Sources'), t('对话', 'Chats')]} value={tab} onChange={set} />
           {tab === 0 ? (
             ['Interviews.pdf', 'Session.mp3', 'Checkout.png'].map((f) => (
-              <button key={f} className="mb-setting" aria-pressed={s.files.includes(f)} onClick={() => updateFile(f)}>
-                <FileText size={16} />
+              <button
+                key={f}
+                className="mb-setting mf-file"
+                aria-pressed={s.files.includes(f)}
+                onClick={() => updateFile(f)}
+              >
+                <span className="mf-thumbnail" data-type={f.split('.').pop()}>
+                  {f.endsWith('.png') ? (
+                    <FileImage size={20} />
+                  ) : f.endsWith('.mp3') ? (
+                    <FileAudio size={20} />
+                  ) : (
+                    <FileText size={20} />
+                  )}
+                </span>
                 {f}
-                {s.files.includes(f) ? <Check size={16} /> : '＋'}
+                <span key={String(s.files.includes(f))} className="mf-file-mark">
+                  {s.files.includes(f) ? <Check size={15} /> : '＋'}
+                </span>
               </button>
             ))
           ) : (

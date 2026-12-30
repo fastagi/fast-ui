@@ -1,3 +1,4 @@
+import { useSmoothHeight, Roll } from '@/components/fastui/motion'
 import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
 import { AgentSprite } from '@/components/fastui/agent-sprite'
@@ -15,7 +16,7 @@ function Bars({ values, unit, label }: { values: number[]; unit: string; label: 
         {label} {String(j + 1).padStart(2, '0')}
       </small>
       <strong>
-        {values[j]} {unit}
+        <Roll>{values[j]}</Roll> {unit}
       </strong>
       <div>
         {values.map((v, k) => (
@@ -143,6 +144,7 @@ export function Operations(p: Props) {
     [time, setTime] = useState('10:00')
   const [period, choose] = useState(0)
   const [failedOnly, toggleFailures] = useState(false)
+  const briefHeight = useSmoothHeight<HTMLDivElement>(s.briefAnswered)
   const [point, setPoint] = useState(screen === 'time' ? 1 : 2)
   const [location, locate] = useState(0)
   const failed = !s.repaired
@@ -171,8 +173,10 @@ export function Operations(p: Props) {
             <h4>{t('欢迎回来', 'Welcome back')}</h4>
             <p>
               {t(
-                '离开期间完成了 4 项任务，还有一项授权和一个问题。',
-                '4 tasks done. One request and a question are waiting.',
+                s.briefAnswered ? '问题已回复，还剩一项授权。' : '离开期间完成了 4 项任务，还有一项授权和一个问题。',
+                s.briefAnswered
+                  ? 'Question resolved. One request remains.'
+                  : '4 tasks done. One request and a question are waiting.',
               )}
             </p>
           </div>
@@ -182,7 +186,9 @@ export function Operations(p: Props) {
               {t('已完成', 'Done')}
             </span>
             <span>
-              <b>{s.briefAnswered ? 0 : 1}</b>
+              <b>
+                <Roll>{s.briefAnswered ? 0 : 1}</Roll>
+              </b>
               {t('待回复', 'Questions')}
             </span>
             <span>
@@ -190,10 +196,15 @@ export function Operations(p: Props) {
               {t('待授权', 'Requests')}
             </span>
           </div>
-          <div className="mb-card">
+          <div className="mb-card mf-brief" ref={briefHeight} data-answered={s.briefAnswered}>
             <b>{t('周报需要包含图表吗？', 'Include charts in the report?')}</b>
             {s.briefAnswered ? (
-              <p>{s.priority ? t('已加入图表', 'Charts included') : t('仅文字', 'Text only')}</p>
+              <div className="mb-between mf-fade">
+                <p role="status">{s.priority ? t('已加入图表', 'Charts included') : t('仅文字', 'Text only')}</p>
+                <Button variant="ghost" size="sm" onClick={() => patch({ briefAnswered: false })}>
+                  {t('撤销', 'Undo')}
+                </Button>
+              </div>
             ) : (
               <div className="mb-actions">
                 {[false, true].map((priority, i) => (
@@ -208,6 +219,14 @@ export function Operations(p: Props) {
               </div>
             )}
           </div>
+          <div className="mf-request">
+            <AgentSprite kind="drift" size={32} />
+            <span>
+              <b>{t('结算页面', 'Checkout')}</b>
+              <small>{t('等待安装依赖授权', 'Waiting for approval')}</small>
+            </span>
+            <small>09:36</small>
+          </div>
           <Button onClick={() => go('team')}>{t('打开待办', 'Open inbox')}</Button>
           <Button variant="ghost" onClick={() => go('detail')}>
             {t('检查失败任务', 'Inspect failed run')}
@@ -220,7 +239,15 @@ export function Operations(p: Props) {
             {s.manual ? t('你正在控制', 'Your control') : t('智能体浏览中', 'Agent browsing')}
           </StatusBadge>
           <div className="mb-card mx-web">
-            <small>● ● ●　 workspace / {location + 1}</small>
+            <small className="mf-web-top">
+              <i />
+              workspace / {location + 1}
+            </small>
+            <div className="mf-document" key={location} aria-hidden>
+              {[40, 66, 33, 81, 62, 90, 70, 100].map((h, j) => (
+                <i key={j} style={{ height: ((h + location * 16) % 91) + 9 + '%' }} />
+              ))}
+            </div>
             <h4>{liveLabels[location]}</h4>
             <p>
               {
@@ -360,8 +387,12 @@ export function Operations(p: Props) {
       )}
       {screen === 'detail' && (
         <>
-          <small>RUN · 2048　 /　09:32</small>
+          <small>09:32 · Drift</small>
           <h4>{t('同步工作区', 'Sync workspace')}</h4>
+          <div className="mf-failure" data-failed={failed}>
+            <span>RUN 2048</span>
+            <strong>{failed ? 'HTTP 403' : t('已恢复', 'Recovered')}</strong>
+          </div>
           <div className="mx-lanes" aria-hidden>
             {[10, 20, 30, 40].map((width, j) => (
               <i
@@ -517,8 +548,9 @@ export function Operations(p: Props) {
       {screen === 'time' && (
         <>
           <h4>
-            {t('任务耗时', 'Task duration')} · {sum(parts)} min
+            {t('任务耗时', 'Task duration')} · <Roll>{sum(parts)}</Roll> min
           </h4>
+          <div className="mf-duration-caption">{t('执行、等待、检查', 'Execution, wait, review')}</div>
           <div className="mx-strip" data-time="">
             {parts.map((n, j) => (
               <button
@@ -556,7 +588,7 @@ export function Operations(p: Props) {
         <>
           <Slide label={t('指标', 'Metric')} move={(d) => patch({ series: (s.series + d + 4) % 4 })}>
             <h4>
-              {metric[s.series]} · {sum(amounts)}
+              {metric[s.series]} · <Roll>{sum(amounts)}</Roll>
             </h4>
           </Slide>
           <Choices items={metric} value={s.series} onChange={(series) => patch({ series })} />

@@ -1,41 +1,16 @@
 import { publicPath } from '../mount'
 import { Download } from 'lucide-react'
-import { useState } from 'react'
+import { ButtonSheet, buttonSheetCode } from '../ui/button-sheet'
 import { Button } from '@/components/fastui/button'
-import { attrs, defineDoc, jsxText } from '../doc'
-
-function SaveDemo(props: { variant: 'primary' | 'soft' | 'secondary' | 'ghost' | 'danger'; size: 'md' | 'sm'; label: string; loading: boolean; disabled: boolean }) {
-  const [busy, setBusy] = useState(false)
-  const { label, loading, ...rest } = props
-  return (
-    <Button {...rest} loading={loading || busy} onClick={() => { setBusy(true); setTimeout(() => setBusy(false), 1200) }}>
-      {label}
-    </Button>
-  )
-}
+import { defineDoc } from '../doc'
 
 export default defineDoc({
   slug: 'button',
   source: 'button',
-  summary: '一屏只有一个主操作，其余按钮都让开。',
-  restartOn: [],
-  controls: {
-    variant: { type: 'select', label: '样式', default: 'primary', options: [{ value: 'primary', label: '主操作' }, { value: 'soft', label: '浅色强调' }, { value: 'secondary', label: '次要' }, { value: 'ghost', label: '文字' }, { value: 'danger', label: '危险' }] },
-    size: { type: 'select', label: '大小', default: 'md', options: [{ value: 'md', label: '标准' }, { value: 'sm', label: '紧凑' }] },
-    label: { type: 'text', label: '文字', default: '保存设置' },
-    loading: { type: 'boolean', label: '加载中', default: false },
-    disabled: { type: 'boolean', label: '不可用', default: false },
-  },
-  render: (v) => <SaveDemo {...v} />,
-  code: ({ label, ...v }) => `import { Button } from '@/components/fastui/button'
-
-export function Example() {
-  return (
-    <Button${attrs(v, { variant: 'primary', size: 'md', loading: false, disabled: false }, 4)}>
-      ${jsxText(label)}
-    </Button>
-  )
-}`,
+  summary: '对照五种样式、六种交互状态，以及不同尺寸和图标组合。点击样式示例体验加载反馈。',
+  controls: {},
+  render: (_,locale) => <ButtonSheet en={locale==='en'} />,
+  code: (v,locale) => buttonSheetCode(locale==='en','variants','label' in v && typeof v.label==='string'?v.label:undefined),
   examples: [
     { title: '权限选择', note: '浅色强调保留操作顺序，让权限说明保持醒目。', render: () => <div className="flex gap-2"><Button variant="soft">允许</Button><Button variant="secondary">拒绝</Button></div>, code: `import { Button } from '@/components/fastui/button'
 

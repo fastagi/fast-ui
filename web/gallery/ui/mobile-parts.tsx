@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
+import { useLayoutEffect, useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, Check } from 'lucide-react'
 import { Button } from '@/components/fastui/button'
 import type { Screen } from '../mobile'
@@ -11,6 +11,7 @@ export function initialDemo() {
     answer: '',
     connected: [] as string[],
     question: '',
+    compose: '',
     permission: 0,
     editing: false,
     briefAnswered: false,
@@ -73,21 +74,51 @@ export function Choices({ items, value, onChange }: { items: string[]; value: nu
     </div>
   )
 }
-export function Slide({ children, move, label }: { children: ReactNode; move: (dir: number) => void; label: string }) {
-  const start = useRef<{ x: number; y: number } | undefined>(undefined)
+export function Slide({
+  children,
+  move,
+  label,
+  neighbor,
+}: {
+  children: ReactNode
+  move: (dir: number) => void
+  label: string
+  neighbor?: (dir: number) => ReactNode
+}) {
+  const start = useRef<{ x: number; y: number; at: number; width: number; id: number } | undefined>(undefined)
   const [drag, set] = useState(0)
   const [turn, rotate] = useState(0)
+  const track = useRef<HTMLDivElement>(null)
+  const offset = useRef(0)
+  const settle = useRef<Animation | undefined>(undefined)
   const shift = (d: number) => {
+    offset.current = drag + (track.current?.offsetWidth ?? 0) * (neighbor ? 1.04 : 0.4) * d
+    set(0)
     move(d)
     rotate((v) => (Math.abs(v) + 1) * d)
   }
-  const end = (e: PointerEvent) => {
-    if (!start.current) return
-    const dx = e.clientX - start.current.x,
-      dy = e.clientY - start.current.y
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) shift(dx < 0 ? 1 : -1)
+  useLayoutEffect(() => {
+    const el = track.current
+    if (!el?.animate || !turn || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    settle.current = el.animate(
+      [{ transform: 'translateX(' + offset.current + 'px)' }, { transform: 'translateX(0)' }],
+      { duration: 320, easing: 'cubic-bezier(.19,.84,.21,1)' },
+    )
+    return () => settle.current?.cancel()
+  }, [turn])
+  const reset = () => {
     start.current = undefined
     set(0)
+  }
+  const end = (e: PointerEvent) => {
+    const origin = start.current
+    if (!origin || origin.id !== e.pointerId) return
+    const dx = e.clientX - origin.x,
+      dy = e.clientY - origin.y
+    const flick = Math.abs(dx) / Math.max(1, e.timeStamp - origin.at) > 0.5
+    if (Math.abs(dx) > Math.abs(dy) * 1.3 && Math.abs(dx) > (flick ? 18 : Math.min(56, origin.width * 0.24)))
+      shift(dx < 0 ? 1 : -1)
+    reset()
   }
   return (
     <div
@@ -107,23 +138,49 @@ export function Slide({ children, move, label }: { children: ReactNode; move: (d
       <div
         tabIndex={0}
         data-dragging={!!drag}
-        style={{ transform: 'translateX(' + drag + 'px)' }}
+        className={neighbor ? 'mf-track' : undefined}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return
-          e.currentTarget.setPointerCapture(e.pointerId)
-          start.current = { x: e.clientX, y: e.clientY }
+          settle.current?.cancel()
+          e.currentTarget.setPointerCapture?.(e.pointerId)
+          start.current = {
+            x: e.clientX,
+            y: e.clientY,
+            at: e.timeStamp,
+            width: e.currentTarget.clientWidth,
+            id: e.pointerId,
+          }
         }}
         onPointerMove={(e) => {
-          if (start.current) set(Math.min(24, Math.max(-24, (e.clientX - start.current.x) * 0.22)))
+          const origin = start.current
+          if (!origin || e.pointerId !== origin.id) return
+          const dx = e.clientX - origin.x,
+            dy = e.clientY - origin.y
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+            reset()
+            return
+          }
+          const limit = (track.current?.clientWidth || origin.width) * (neighbor ? 0.94 : 0.35)
+          set(Math.max(-limit, Math.min(limit, dx * (neighbor ? 0.93 : 0.67))))
         }}
-        onPointerCancel={() => {
-          set(0)
-          start.current = undefined
-        }}
+        onPointerCancel={reset}
+        onLostPointerCapture={reset}
         onPointerUp={end}
       >
-        <div key={turn} data-swipe={turn < 0 ? 'previous' : 'next'}>
-          {children}
+        <div ref={track} className="mf-drag" style={{ transform: 'translateX(' + drag + 'px)' }}>
+          {neighbor && (
+            <div aria-hidden className="mf-prev">
+              {neighbor(-1)}
+            </div>
+          )}
+          <div key={turn} data-swipe={turn < 0 ? 'previous' : 'next'}>
+            {children}
+          </div>
+          {neighbor && (
+            <div aria-hidden className="mf-next">
+              {neighbor(1)}
+            </div>
+          )}
         </div>
       </div>
       <button onClick={() => shift(1)} aria-label={label + ' +'}>

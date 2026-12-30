@@ -18,7 +18,7 @@ export const descriptions: Record<string, string> = {
   '/components/away-summary': 'Catch up on outcomes first, then review what still needs you.',
   '/components/budget-field': 'Adjust spending and see the estimated number of tasks it covers.',
   '/components/budget-gate': 'Compare spending with the amount needed to continue.',
-  '/components/button': 'Give the main action visual priority and keep alternatives easy to find.',
+  '/components/button': 'Compare five styles, six states, sizes and icon layouts. Try a button to preview loading feedback.',
   '/components/capacity-bar': 'Count free slots before assigning another task.',
   '/components/card': 'Group a title, status and actions around a single subject.',
   '/components/check-list': 'Review evidence for each check and flag items that need human judgment.',

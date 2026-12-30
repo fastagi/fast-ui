@@ -84,21 +84,21 @@ export function LibraryCard({ href, title, name, summary, code, width, eager = f
       <div inert className="library-sample">
         {near && <Playing value={playing}><Boundary><div className={cn('h-full', !eager && 'fu-in')}><Fit width={width}>{children}</Fit></div></Boundary></Playing>}
       </div>
-      <div className="flex items-start gap-2 px-2 pt-2.5 pb-1.5">
+      <div className="library-caption flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-[14px] leading-5">
-            <Link href={href} className="min-w-0 break-words font-medium group-hover/library:text-[var(--fu-on-soft)] after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[var(--fu-focus)]">{title}</Link>
+          <div className="flex items-center gap-2 text-[13px] leading-[19px]">
+            <Link href={href} className="min-w-0 truncate font-medium group-hover/library:text-[var(--fu-on-soft)] after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-[var(--fu-focus)]">{title}</Link>
             {!en && <span className="min-w-0 truncate font-mono text-[11px] text-[var(--fu-ink-3)]">{name}</span>}
             <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[var(--fu-on-soft)] opacity-0 transition-opacity group-hover/library:opacity-100 group-focus-within/library:opacity-100" />
           </div>
-          <p title={summary} className="mt-0.5 line-clamp-2 text-[13px] leading-5 text-[var(--fu-ink-3)]">{summary}</p>
+          <p title={summary} className="truncate text-[13px] leading-[19px] text-[var(--fu-ink-3)]">{summary}</p>
         </div>
         <button
           type="button"
           onClick={() => copy(code())}
           aria-label={en ? `Copy ${title} code` : `复制${title}的代码`}
           title={en ? 'Copy code' : '复制代码'}
-          className="relative z-10 mt-0.5 grid size-8 shrink-0 border border-[var(--fu-line)] cursor-pointer place-items-center rounded-full bg-[var(--fu-surface)] text-[var(--fu-ink-3)] transition-colors duration-[var(--fu-fast)] motion-reduce:transition-none hover:bg-[var(--fu-soft)] hover:text-[var(--fu-on-soft)] active:scale-[0.985] motion-reduce:active:scale-100 pointer-coarse:size-11"
+          className="relative z-10 grid size-7 shrink-0 border border-[var(--fu-line)] cursor-pointer place-items-center rounded-full bg-[var(--fu-surface)] text-[var(--fu-ink-3)] transition-colors duration-[var(--fu-fast)] motion-reduce:transition-none hover:bg-[var(--fu-soft)] hover:text-[var(--fu-on-soft)] active:scale-[0.985] motion-reduce:active:scale-100 pointer-coarse:size-11"
         >
           <CopyMark done={state === 'done'} className={cn('size-3.5', state === 'done' && 'text-[var(--fu-success-fg)]', state === 'failed' && 'text-[var(--fu-danger-fg)]')} />
         </button>
