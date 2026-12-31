@@ -77,7 +77,9 @@ export function PageTransition({
         >
           <ChevronLeft />
         </button>
-        <strong aria-live="polite">{pages[current].title}</strong>
+        <strong aria-live="polite">
+          <span key={pages[current].id}>{pages[current].title}</span>
+        </strong>
         <button
           type="button"
           className="mx-icon-button"
@@ -94,6 +96,7 @@ export function PageTransition({
             id={id + i}
             key={p.id}
             inert={current !== i}
+            data-position={Math.sign(i - current)}
             data-scene={current === i ? (state.from < 0 ? 'initial' : 'active') : i === state.from ? 'exit' : 'hidden'}
           >
             {p.content}

@@ -232,3 +232,17 @@ body:has(.motion-gallery[data-slow='true']) .mx-menu {
     display: none;
   }
 }
+
+/* Keep the disclosure trigger anchored when rows appear below it. */
+.motion-stage:has(.fu-trace) {
+  align-items: start;
+  padding-top: 40px;
+}
+.motion-stage:has(.mx-board) {
+  align-items: start;
+  padding-top: 40px;
+}
+.example-canvas:has(.fu-trace) [data-snapshot-example] {
+  align-self: flex-start;
+  padding-top: 6px;
+}

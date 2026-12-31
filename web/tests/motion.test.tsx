@@ -68,7 +68,7 @@ test('elastic endpoint feedback is bounded and does not change the reported valu
   const thumb = input.previousElementSibling as HTMLElement
   expect(thumb.style.transform).not.toContain(' + 0px')
   expect(input.getAttribute('aria-valuetext')).toBe('100%')
-  fireEvent.pointerCancel(input)
+  fireEvent.pointerCancel(input, { pointerId: 1 })
   expect(thumb.style.transform).toContain('0px')
 })
 test('wave simulation stops at the end, seeks and pauses', () => {

@@ -27,7 +27,9 @@ export function ThinkingOrb({
           <i />
           {mode === 'done' && <Check size={25} />}
         </span>
-        <span className="mx-orb-label">{label}</span>
+        <span key={mode} className="mx-orb-label">
+          {label}
+        </span>
       </button>
       <span role="status" className="sr-only">
         {label}
@@ -60,11 +62,12 @@ export function VoiceWave({
   return (
     <div className="fu-mx mx-voice" data-playing={playing}>
       <button className="mx-icon-button" type="button" onClick={onToggle} aria-label={toggleLabel}>
-        {playing ? <Pause /> : <Play />}
+        <span key={String(playing)}>{playing ? <Pause /> : <Play />}</span>
       </button>
       <div className="mx-wave">
         {samples.map((sample, i) => (
           <i
+            data-edge={Math.abs(i + 0.5 - at * samples.length) < 1.6}
             aria-hidden
             key={i}
             data-heard={(i + 0.5) / samples.length <= at}
@@ -76,6 +79,7 @@ export function VoiceWave({
             }
           />
         ))}
+        <span aria-hidden className="mx-cursor" style={{ left: at * 100 + '%' }} />
         <input
           type="range"
           min={0}
@@ -159,7 +163,9 @@ export function UploadProgress({
   return (
     <div className="fu-mx mx-transfer" data-phase={state}>
       <div>
-        <span className="mx-file">{state === 'complete' ? <Check /> : <FileText />}</span>
+        <span className="mx-file" key={state}>
+          {state === 'complete' ? <Check /> : <FileText />}
+        </span>
         <div>
           <strong>{name}</strong>
           <small role="status">{labels[state]}</small>
@@ -170,7 +176,7 @@ export function UploadProgress({
           aria-label={sending ? labels.cancel : state === 'ready' ? labels.start : labels.retry}
           onClick={sending ? onCancel : onStart}
         >
-          <Icon />
+          <Icon key={state} />
         </button>
       </div>
       <div>

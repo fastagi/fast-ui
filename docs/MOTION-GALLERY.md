@@ -27,3 +27,30 @@
 ## 边界
 
 交互逻辑和图标集为 FastUI 原创。使用已有的 React、Radix 菜单、Lucide 操作图标及 CSS 变量。未新增动效库。动效卡片只截取预览区域，脱离该区域的浮层不在截图内。浏览器测试不能代替真机触控或读屏器验证。
+
+## 第二轮手势和过渡复核
+
+对照 [Bencho](https://bencho.dev/)、[Transitions](https://transitions.dev/) 的公开预览及 [60fps](https://60fps.design/) 上的移动产品录像。只比较能观察到的运动。没有移植第三方代码、图形或付费资源。参考截图仅用于本次本地对照，不随站点分发。手机录像无法证明触摸延迟、刷新率或弹簧参数。
+
+| 示例 | 对照样本 | FastUI 的处理 |
+| --- | --- | --- |
+| 思考光球 | Bencho Thinking Orb、Claude Reflect | 让内部纹理表达活动，减小外轮廓起伏；状态文案轻移。 |
+| 语音波形 | Bencho Voice Note、Claude Voice Selection | 播放位置独立显示，拖动时暂停装饰起伏，松手后恢复。 |
+| 拖拽看板 | Transitions To-do Reorder、Family Tokens | 松手前记录卡片位置；移动项和让位项从各自的原位置归位。 |
+| 卡片堆叠 | Bencho Card Swap、Plasma Rewards | 后卡随横移提前抬起，前卡从松手点退场。纵向滚动不会换卡。 |
+| 动态图标 | Transitions Icon Swap、Threads Reactions | 收紧分段延迟，让按下和图形动作依次发生。 |
+| 弹性滑块 | Transitions Magnetic Slider、Bencho Wake Slider | 指针越界时只延展视觉轨道和手柄，真实值不超范围；键盘步进过渡独立。 |
+| 上传进度 | Transitions Progress Bar、Health Sleep Score | 百分比留固定宽度，进度衔接本地模拟更新节奏，结束时保留最后一段位移。 |
+| 动态数字 | Bencho Rolling Counter、Plasma Balance | 个位先动，十位与百位小幅错开，保持标点和未变化位静止。 |
+| 页面转场 | Transitions Page Side-by-side、Health Onboarding | 通过相对位置过渡，快速返回时从当前进度反向移动，不丢输入。 |
+| 动态菜单 | Transitions Menu Dropdown、Circle Menu | 按弹出方向设定起点，进入时间略长于关闭，焦点仍回到触发按钮。 |
+| 任务展开 | Transitions Accordion、Plasma Card Details | 固定演示中的触发位置，仅下方内容向下展开。 |
+| 滑动读数 | Bencho Stacked Bars、Health Vitals | 直接跟踪读数，高亮当前柱和相邻柱，拖动中不追加颜色延迟。 |
+| 滑动归档 | 60fps 的 X 横滑反应、Transitions Drawer | 只移动裁切边和按钮。横滑仅露出操作，执行后可撤销。 |
+| 异步按钮 | Transitions Button Loading、Runmo Fresh Start | 标签和图标独立过渡，前景与底色同步切换，等待时防重复提交。 |
+| 滑动分段器 | Transitions Tabs Sliding、X Tabs | 指示块轻微越过目标再归位，不移动文字和键盘焦点。 |
+| 收藏反馈 | Bencho Like、Eimi Favourite | 点击压缩，选中时一次性回弹，取消时柔和退色。 |
+
+同一 1280 × 720 浏览器视口里，旧版与新版分别用 145、118、138、146、96、88 CSS 像素的水平位移复测看板、卡堆、滑块、图表、归档和波形。设备调度与截图间隔不同，不据此比较绝对速度。
+
+横滑由 [方向判定和短时位移预测](../web/components/fastui/swipe.tsx) 处理。取最近 85 毫秒内的样本，移动不足 18 像素不附加惯性，预测距离最多 28 像素。这些是本库的取值。回归见 [手势测试](../web/tests/swipe.test.tsx)。

@@ -13,6 +13,7 @@ import {
   Undo2,
 } from 'lucide-react'
 import { Button } from '@/components/fastui/button'
+import { beginSwipe, projectedTravel } from '@/components/fastui/swipe'
 import { Roll } from '@/components/fastui/motion'
 
 type Stage = 'idle' | 'pending' | 'done' | 'retry'
@@ -123,7 +124,7 @@ export function SwipeArchive({
   const [open, setOpen] = useState(false),
     [archived, setArchived] = useState(false)
   const [drag, setDrag] = useState<number | null>(null)
-  const gesture = useRef<{ x: number; y: number; id: number; axis?: 'x' | 'y' } | null>(null)
+  const gesture = useRef<ReturnType<typeof beginSwipe> | null>(null)
   const undo = useRef<HTMLButtonElement>(null),
     toggle = useRef<HTMLButtonElement>(null)
   const id = useId()
@@ -135,12 +136,10 @@ export function SwipeArchive({
     requestAnimationFrame(() => (next ? undo : toggle).current?.focus({ preventScroll: true }))
   }
   function move(e: PointerEvent<HTMLDivElement>) {
-    const g = gesture.current
-    if (!g || g.id !== e.pointerId) return
-    const dx = e.clientX - g.x,
-      dy = e.clientY - g.y
-    if (!g.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 6) g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
-    if (g.axis === 'x') setDrag(Math.min(0, Math.max(-distance, (open ? -distance : 0) + dx)))
+    const movement = gesture.current?.sample(e)
+    if (!movement) return
+    const travel = (open ? distance : 0) - movement.dx
+    setDrag(Math.max(0, travel <= distance ? travel : distance + 8 * Math.tanh((travel - distance) / 30)))
   }
   function cancel() {
     gesture.current = null
@@ -150,7 +149,8 @@ export function SwipeArchive({
     <div
       className="fu-swipe"
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) {
+        if (e.key === 'Escape' && (open || gesture.current)) {
+          cancel()
           setOpen(false)
           toggle.current?.focus()
         }
@@ -168,14 +168,19 @@ export function SwipeArchive({
           <div
             className="fu-swipe-face"
             data-dragging={drag !== null}
-            style={{ marginRight: drag === null ? (open ? distance : 0) : -drag }}
+            style={
+              {
+                '--fu-reserved': distance + 'px',
+                '--fu-reveal': (drag ?? (open ? distance : 0)) + 'px',
+              } as React.CSSProperties
+            }
           >
             <div
               className="fu-swipe-handle"
               onPointerDown={(e) => {
                 if (e.button !== 0 || gesture.current) return
                 e.currentTarget.setPointerCapture(e.pointerId)
-                gesture.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
+                gesture.current = beginSwipe(e)
               }}
               onPointerMove={move}
               onLostPointerCapture={cancel}
@@ -183,8 +188,9 @@ export function SwipeArchive({
               onPointerUp={(e) => {
                 const g = gesture.current
                 if (g?.id !== e.pointerId) return
-                if (g.axis === 'x') {
-                  const dx = e.clientX - g.x
+                const movement = g.sample(e)
+                if (movement) {
+                  const dx = projectedTravel(movement)
                   setOpen(open ? dx < distance * 0.4 : dx < -distance * 0.4)
                 }
                 cancel()
@@ -210,7 +216,8 @@ export function SwipeArchive({
             type="button"
             className="fu-swipe-action"
             style={{ width: distance }}
-            inert={!open} aria-hidden={!open}
+            inert={!open}
+            aria-hidden={!open}
             onClick={() => change(true)}
           >
             <Archive size={16} />
