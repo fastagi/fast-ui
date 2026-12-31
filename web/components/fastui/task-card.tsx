@@ -7,7 +7,7 @@ import { StatusBadge, type Tone } from '@/components/fastui/status'
 
 export type TaskStatus = 'queued' | 'running' | 'waiting' | 'succeeded' | 'failed' | 'paused' | 'cancelled'
 
-const statuses: Record<TaskStatus, { tone: Tone; label: string }> = {
+export const taskStatuses: Record<TaskStatus, { tone: Tone; label: string }> = {
   queued: { tone: 'neutral', label: '排队中' },
   running: { tone: 'running', label: '运行中' },
   waiting: { tone: 'attention', label: '等你处理' },
@@ -38,7 +38,7 @@ export interface TaskCardProps extends Omit<ComponentProps<'article'>, 'title'> 
 const openClass = 'cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[var(--fu-r-card)] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--fu-focus)]'
 
 export function TaskCard({ title, status, statusLabel, agent, meta, layout = 'card', href, onOpen, className, ...props }: TaskCardProps) {
-  const { tone, label } = statuses[status]
+  const { tone, label } = taskStatuses[status]
   const row = layout === 'row'
   return (
     <article

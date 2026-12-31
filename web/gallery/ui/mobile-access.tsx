@@ -169,7 +169,7 @@ export function Access({ s, t, en, go, screen, patch }: Props) {
             <b>FastUI / Studio</b>
             <LockKeyhole size={16} />
           </div>
-          <div className="mx-deck">{avatar}</div>
+          <div className="mf-role-deck">{avatar}</div>
           <p>
             {t('模拟进阶方案，体验更多任务和更高额度。', 'Explore a simulated plan for more tasks and higher limits.')}
           </p>

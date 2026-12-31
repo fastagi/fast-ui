@@ -1,11 +1,12 @@
 'use client'
 
+import { useRangePull } from '@/components/fastui/slider'
 import { useLayoutEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, GripVertical, ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { beginSwipe, projectedTravel } from '@/components/fastui/swipe'
 
-type Task = { id: string; title: string; done: boolean }
+type Task = { id: string; title: string; done: boolean; detail?: string }
 type Drag = { id: string; pointer: number; x: number; y: number; dx: number; dy: number; target: number | null }
 
 /** Pointer and keyboard actions commit through the same controlled update. */
@@ -13,16 +14,19 @@ export function TaskBoard({
   tasks,
   columns,
   moveLabel,
+  onOpen,
   onChange,
 }: {
   tasks: Task[]
   columns: [string, string]
   moveLabel: string
+  onOpen?: (id: string) => void
   onChange: (tasks: Task[]) => void
 }) {
   const host = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState<Drag | null>(null)
   const [announcement, setAnnouncement] = useState('')
+  const moved = useRef(false)
   const previous = useRef(new Map<string, DOMRect>())
   function cards() {
     return Array.from(host.current?.querySelectorAll<HTMLElement>('.mx-task') ?? [])
@@ -109,15 +113,20 @@ export function TaskBoard({
               return (
                 <div
                   key={t.id}
-                  data-held={held}
+                  data-held={held && moved.current}
                   data-id={t.id}
                   className="mx-task"
                   style={
-                    held ? { transform: 'translate(' + drag.dx + 'px,' + drag.dy + 'px) rotate(-2deg)' } : undefined
+                    held && moved.current
+                      ? { transform: 'translate(' + drag.dx + 'px,' + drag.dy + 'px) rotate(-2deg)' }
+                      : undefined
                   }
                   onPointerDown={(e) => {
-                    if (drag || e.button !== 0 || !e.isPrimary || (e.target as Element).closest('button')) return
-                    e.currentTarget.setPointerCapture(e.pointerId)
+                    if (drag || e.button !== 0 || !e.isPrimary || (e.target as Element).closest('button[data-task]'))
+                      return
+                    moved.current = false
+                    const capture = (e.target as Element).closest('.mx-task-title') ?? e.currentTarget
+                    capture.setPointerCapture?.(e.pointerId)
                     e.currentTarget
                       .getAnimations?.()
                       .filter((a) => a.id === 'fu-drop')
@@ -125,14 +134,18 @@ export function TaskBoard({
                     setDrag({ id: t.id, pointer: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, target: index })
                   }}
                   onPointerMove={(e) => {
-                    if (held && drag.pointer === e.pointerId)
-                      setDrag({ ...drag, dx: e.clientX - drag.x, dy: e.clientY - drag.y, target: target(e) })
+                    if (!held || drag.pointer !== e.pointerId) return
+                    const dx = e.clientX - drag.x,
+                      dy = e.clientY - drag.y
+                    if (!moved.current && Math.hypot(dx, dy) < 4) return
+                    moved.current = true
+                    setDrag({ ...drag, dx, dy, target: target(e) })
                   }}
                   onPointerUp={(e) => {
                     if (!held || drag.pointer !== e.pointerId) return
                     const column = target(e)
                     cancelDrag()
-                    if (column !== null) commit(t, !!column)
+                    if (column !== null && moved.current) commit(t, !!column)
                   }}
                   onLostPointerCapture={() => {
                     if (held) cancelDrag()
@@ -140,7 +153,22 @@ export function TaskBoard({
                   onPointerCancel={cancelDrag}
                 >
                   <GripVertical size={12} />
-                  <span>{t.title}</span>
+                  <span>
+                    {onOpen ? (
+                      <button
+                        type="button"
+                        className="mx-task-title"
+                        onClick={(e) => {
+                          if (!e.detail || !moved.current) onOpen(t.id)
+                        }}
+                      >
+                        {t.title}
+                      </button>
+                    ) : (
+                      t.title
+                    )}
+                    {t.detail && <small>{t.detail}</small>}
+                  </span>
                   <button
                     type="button"
                     aria-describedby={hint}
@@ -172,22 +200,8 @@ export function ElasticSlider({
   label: string
   onChange: (value: number) => void
 }) {
-  const [pull, setPull] = useState(0)
-  const [held, setHeld] = useState(false)
-  const pointer = useRef<number | null>(null)
+  const { held, pull, move, start, end } = useRangePull()
   const at = Math.min(100, Math.max(0, value))
-  function move(e: PointerEvent<HTMLInputElement>) {
-    if (pointer.current !== e.pointerId) return
-    const r = e.currentTarget.getBoundingClientRect()
-    const outside = e.clientX - Math.max(r.left, Math.min(e.clientX, r.right))
-    setPull(10 * Math.tanh(outside / 32))
-  }
-  function end(e: PointerEvent<HTMLInputElement>) {
-    if (pointer.current !== e.pointerId) return
-    pointer.current = null
-    setPull(0)
-    setHeld(false)
-  }
   return (
     <label className="fu-mx mx-elastic" data-held={held}>
       <span>
@@ -212,13 +226,7 @@ export function ElasticSlider({
           aria-label={label}
           aria-valuetext={at + '%'}
           onChange={(e) => onChange(+e.target.value)}
-          onPointerDown={(e) => {
-            if (e.isPrimary && e.button === 0) {
-              e.currentTarget.setPointerCapture(e.pointerId)
-              pointer.current = e.pointerId
-              setHeld(true)
-            }
-          }}
+          onPointerDown={start}
           onPointerMove={move}
           onLostPointerCapture={end}
           onPointerUp={end}
@@ -231,11 +239,15 @@ export function ElasticSlider({
 
 export function CardDeck({
   cards,
+  index: controlledIndex,
+  onChange,
   label,
   previous,
   next,
 }: {
   cards: { id: string; content: ReactNode }[]
+  index?: number
+  onChange?: (index: number) => void
   label: string
   previous: string
   next: string
@@ -248,7 +260,7 @@ export function CardDeck({
   const [direction, setDirection] = useState(0)
   const count = cards.length
   if (!count) return null
-  const active = index % count
+  const active = Math.max(0, controlledIndex ?? index) % count
   function turn(dir: number) {
     if (count < 2) return
     const node = pile.current
@@ -258,7 +270,9 @@ export function CardDeck({
     }
     leave(active)
     setDirection(dir)
-    set((i) => (i + dir + count) % count)
+    const next = (active + dir + count) % count
+    set(next)
+    onChange?.(next)
     cancel()
   }
   function cancel() {
@@ -268,6 +282,7 @@ export function CardDeck({
   return (
     <section
       className="fu-mx mx-deck"
+      role="group"
       aria-label={label}
       data-direction={direction}
       onKeyDown={(e) => {

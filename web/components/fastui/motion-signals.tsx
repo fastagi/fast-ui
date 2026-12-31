@@ -6,6 +6,20 @@ import { NumberTicker } from '@/components/fastui/number-ticker'
 
 type Mode = 'idle' | 'thinking' | 'done'
 
+/** A non-interactive mark for an existing, labelled progress indicator. */
+export function OrbMark({ mode }: { mode: Mode }) {
+  return (
+    <span className="fu-mx mx-orb mx-orb-inline" data-phase={mode} aria-hidden>
+      <span className="mx-orbit">
+        <i />
+        <i />
+        <i />
+        {mode === 'done' && <Check size={25} />}
+      </span>
+    </span>
+  )
+}
+
 /** The state belongs to the calling agent. No polling, canvas, or model connection. */
 export function ThinkingOrb({
   mode,
@@ -21,12 +35,7 @@ export function ThinkingOrb({
   return (
     <div className="fu-mx mx-orb" data-phase={mode}>
       <button type="button" aria-label={action} onClick={onAction}>
-        <span className="mx-orbit" aria-hidden>
-          <i />
-          <i />
-          <i />
-          {mode === 'done' && <Check size={25} />}
-        </span>
+        <OrbMark mode={mode} />
         <span key={mode} className="mx-orb-label">
           {label}
         </span>
@@ -142,6 +151,15 @@ export function RollingAmount({
 }
 
 type TransferState = 'ready' | 'sending' | 'cancelled' | 'failed' | 'complete'
+export function TransferMeter({ label, value }: { label: string; value: number }) {
+  const at = Math.min(100, Math.max(0, Math.round(value)))
+  return (
+    <div role="progressbar" aria-label={label} aria-valuenow={at} aria-valuemin={0} aria-valuemax={100}>
+      <i style={{ transform: 'scaleX(' + at / 100 + ')' }} />
+    </div>
+  )
+}
+
 export function UploadProgress({
   name,
   progress,
@@ -180,9 +198,7 @@ export function UploadProgress({
         </button>
       </div>
       <div>
-        <div role="progressbar" aria-label={name} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-          <i style={{ transform: 'scaleX(' + value / 100 + ')' }} />
-        </div>
+        <TransferMeter label={name} value={value} />
         <small>{value}%</small>
       </div>
     </div>

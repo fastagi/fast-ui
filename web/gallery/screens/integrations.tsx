@@ -2,7 +2,7 @@ import { publicPath } from '../mount'
 import { useEffect, useRef, useState } from 'react'
 import { IntegrationsPage, type Integration } from '@/components/blocks/integrations-page'
 import { Info } from 'lucide-react'
-import { pageState, useDemo } from './parts/demo'
+import { pageState, setDemo, useDemo } from './parts/demo'
 import { Stage } from './parts/stage'
 
 // Product marks stay in the gallery. Sources and licenses are in public/integration-logos/NOTICE.md.
@@ -49,12 +49,12 @@ function readConnections(): string[] {
 }
 
 function Content() {
-  const { mode } = useDemo()
+  const { mode, favoriteApps } = useDemo()
   const [ids, setIds] = useState(readConnections)
   const generation = useRef(0)
   useEffect(() => () => { generation.current++ }, [])
   return (
-    <IntegrationsPage
+    <IntegrationsPage favoriteIds={favoriteApps} onFavoriteChange={favoriteApps=>setDemo({favoriteApps})}
       {...pageState(mode)}
       error={mode === 'error' ? '应用目录暂时不可用，请稍后重试。' : undefined}
       offline={mode === 'offline'}

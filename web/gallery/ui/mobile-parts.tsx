@@ -1,3 +1,5 @@
+import { SlidingChoice } from '@/components/fastui/interaction'
+import { beginSwipe, projectedTravel } from '@/components/fastui/swipe'
 import { useLayoutEffect, useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, Check } from 'lucide-react'
 import { Button } from '@/components/fastui/button'
@@ -14,6 +16,10 @@ export function initialDemo() {
     compose: '',
     permission: 0,
     editing: false,
+    board: false,
+    focusTasks: [0],
+    archivedRuns: [] as number[],
+    imported: false,
     briefAnswered: false,
     manual: false,
     source: false,
@@ -65,13 +71,13 @@ export type Props = {
 }
 export function Choices({ items, value, onChange }: { items: string[]; value: number; onChange: (n: number) => void }) {
   return (
-    <div className="mx-choice">
-      {items.map((name, j) => (
-        <button key={j} aria-pressed={value === j} onClick={() => onChange(j)}>
-          {name}
-        </button>
-      ))}
-    </div>
+    <SlidingChoice
+      buttons
+      label={items.join(' / ')}
+      items={items.map((name, j) => ({ id: String(j), label: name }))}
+      value={String(value)}
+      onChange={(v) => onChange(Number(v))}
+    />
   )
 }
 export function Slide({
@@ -85,14 +91,19 @@ export function Slide({
   label: string
   neighbor?: (dir: number) => ReactNode
 }) {
-  const start = useRef<{ x: number; y: number; at: number; width: number; id: number } | undefined>(undefined)
+  const start = useRef<{ swipe: ReturnType<typeof beginSwipe>; width: number; carry: number } | undefined>(undefined)
   const [drag, set] = useState(0)
   const [turn, rotate] = useState(0)
   const track = useRef<HTMLDivElement>(null)
   const offset = useRef(0)
   const settle = useRef<Animation | undefined>(undefined)
   const shift = (d: number) => {
-    offset.current = drag + (track.current?.offsetWidth ?? 0) * (neighbor ? 1.04 : 0.4) * d
+    const current = track.current
+    const startX =
+      current && settle.current?.playState === 'running'
+        ? new DOMMatrixReadOnly(getComputedStyle(current).transform).m41
+        : drag
+    offset.current = startX + (track.current?.offsetWidth ?? 0) * (neighbor ? 1.04 : 0.4) * d
     set(0)
     move(d)
     rotate((v) => (Math.abs(v) + 1) * d)
@@ -112,12 +123,10 @@ export function Slide({
   }
   const end = (e: PointerEvent) => {
     const origin = start.current
-    if (!origin || origin.id !== e.pointerId) return
-    const dx = e.clientX - origin.x,
-      dy = e.clientY - origin.y
-    const flick = Math.abs(dx) / Math.max(1, e.timeStamp - origin.at) > 0.5
-    if (Math.abs(dx) > Math.abs(dy) * 1.3 && Math.abs(dx) > (flick ? 18 : Math.min(56, origin.width * 0.24)))
-      shift(dx < 0 ? 1 : -1)
+    if (!origin || origin.swipe.id !== e.pointerId) return
+    const sample = origin.swipe.sample(e)
+    const travel = sample ? projectedTravel(sample) : 0
+    if (Math.abs(travel) >= Math.max(32, Math.min(56, origin.width * 0.2))) shift(travel < 0 ? 1 : -1)
     reset()
   }
   return (
@@ -141,27 +150,24 @@ export function Slide({
         className={neighbor ? 'mf-track' : undefined}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return
+          const el = track.current
+          const carry =
+            el && settle.current?.playState === 'running'
+              ? new DOMMatrixReadOnly(getComputedStyle(el).transform).m41
+              : 0
           settle.current?.cancel()
           e.currentTarget.setPointerCapture?.(e.pointerId)
-          start.current = {
-            x: e.clientX,
-            y: e.clientY,
-            at: e.timeStamp,
-            width: e.currentTarget.clientWidth,
-            id: e.pointerId,
-          }
+          start.current = { swipe: beginSwipe(e), width: e.currentTarget.clientWidth, carry }
+          set(carry)
         }}
         onPointerMove={(e) => {
           const origin = start.current
-          if (!origin || e.pointerId !== origin.id) return
-          const dx = e.clientX - origin.x,
-            dy = e.clientY - origin.y
-          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
-            reset()
-            return
-          }
-          const limit = (track.current?.clientWidth || origin.width) * (neighbor ? 0.94 : 0.35)
-          set(Math.max(-limit, Math.min(limit, dx * (neighbor ? 0.93 : 0.67))))
+          const sample = origin?.swipe.sample(e)
+          if (!origin || !sample) return
+          const width = track.current?.clientWidth || origin.width
+          const dx = origin.carry + sample.dx
+          const limit = width * (neighbor ? 0.82 : 0.35)
+          set(Math.abs(dx) <= limit ? dx : Math.sign(dx) * (limit + 22 * Math.tanh((Math.abs(dx) - limit) / 22)))
         }}
         onPointerCancel={reset}
         onLostPointerCapture={reset}

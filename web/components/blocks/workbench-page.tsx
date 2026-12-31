@@ -1,7 +1,7 @@
+import { SlidingChoice } from '@/components/fastui/interaction'
 import { MessagesSquare } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Page, type PageStateProps } from '@/components/blocks/app-frame'
-import { Button } from '@/components/fastui/button'
 import { Composer, type ComposerProps } from '@/components/fastui/composer'
 import { EmptyState } from '@/components/fastui/empty-state'
 import { Message, MessageList, type MessageProps } from '@/components/fastui/message'
@@ -36,15 +36,14 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
         </div>
         {run && <RunControls {...run} className={cn('ml-auto rounded-none bg-transparent p-0 [box-shadow:none]', run.className)} />}
         {!!panels?.length && (
-          <div role="group" aria-label="查看" className="flex w-full gap-1 rounded-[var(--fu-r-control)] bg-[var(--fu-track)] p-0.5 xl:hidden">
-            {[false, true].map((value) => (
-              <Button key={String(value)} variant="ghost" size="sm" aria-pressed={side === value} onClick={() => setSide(value)} className={cn('flex-1', side === value && 'bg-[var(--fu-thumb)] text-[var(--fu-ink)] [box-shadow:var(--fu-shadow)] hover:bg-[var(--fu-thumb)]')}>{value ? '进度和验收' : '对话'}</Button>
-            ))}
+          <div className="fu-work-switch w-full xl:hidden">
+            <SlidingChoice buttons label="查看" items={[{id:'messages',label:'对话'},{id:'details',label:'进度和验收'}]}
+              value={side?'details':'messages'} onChange={id=>setSide(id==='details')}/>
           </div>
         )}
       </div>
       <div className="flex min-h-0 flex-1">
-        <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', side && 'max-xl:hidden')}>
+        <div className={cn('fu-work-thread flex min-h-0 min-w-0 flex-1 flex-col', !!panels?.length && side && 'max-xl:hidden')}>
           {messages.length ? (
             <MessageList label={title} jumpKey={sent} className="min-h-0 flex-1 px-4 py-6 md:px-6">
               {messages.map(({ id, ...message }) => <Message key={id} {...message} />)}
@@ -58,7 +57,7 @@ export function WorkbenchPage({ title, subtitle, messages, activity, run, panels
           </div>
         </div>
         {!!panels?.length && (
-          <aside aria-label="进度和验收" className={cn('min-h-0 w-full overflow-y-auto border-[var(--fu-line)] bg-[var(--fu-side)] p-4 xl:w-[400px] xl:shrink-0 xl:border-l', !side && 'max-xl:hidden')}>
+          <aside aria-label="进度和验收" className={cn('fu-work-info min-h-0 w-full overflow-y-auto border-[var(--fu-line)] bg-[var(--fu-side)] p-4 xl:w-[400px] xl:shrink-0 xl:border-l', !side && 'max-xl:hidden')}>
             <Tabs label="任务详情" items={panels} fill />
           </aside>
         )}

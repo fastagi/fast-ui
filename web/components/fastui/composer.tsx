@@ -1,6 +1,7 @@
 'use client'
 
-import { ArrowUp, Paperclip, RotateCcw, Square, X } from 'lucide-react'
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { Paperclip, Square, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { filterOptions, isComposing, MentionMenu, menuOptionId, SlashMenu, useMenuKeys, type MentionPerson, type SlashCommand } from '@/components/fastui/composer-menu'
@@ -248,7 +249,7 @@ export function Composer({
             className={cn('rounded-full', failed && !busy && 'bg-[var(--fu-danger-fg)] text-[var(--fu-danger-bg)]')}
           >
             <span key={action} className="fu-pop grid">
-              {busy ? <Square aria-hidden className="size-3.5 fill-current" /> : failed ? <RotateCcw aria-hidden className="size-4" /> : <ArrowUp aria-hidden className="size-4" />}
+              {busy ? <Square aria-hidden className="size-3.5 fill-current" /> : failed ? <MotionIcon name="sync" className="size-4" /> : <MotionIcon name="send" className="size-4" />}
             </span>
           </Button>
         </div>

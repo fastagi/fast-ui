@@ -1,3 +1,4 @@
+import { TraceBody } from '@/components/fastui/interaction'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject, type PointerEvent } from 'react'
 import type { Screen } from '../mobile'
 
@@ -8,11 +9,25 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export function usePhoneTransition(target: RefObject<HTMLDivElement | null>, screen: Screen, epoch: number) {
   const outgoing = useRef<HTMLDivElement | null>(null)
   const cleanup = useRef<() => void>(() => {})
-  const pending = useRef<{ back: boolean; sheet: boolean; scroll: number } | undefined>(undefined)
+  const departing = useRef<{ screen: Screen; page: HTMLElement } | null>(null)
+  type Frame = { transform: string; opacity: string }
+  function capture(page: HTMLElement): Frame {
+    const { transform, opacity } = getComputedStyle(page)
+    return { transform, opacity }
+  }
+  const pending = useRef<
+    { back: boolean; sheet: boolean; scroll: number; exitFrom?: Frame; enterFrom?: Frame } | undefined
+  >(undefined)
   const prepare = (next: Screen, back = false) => {
     const el = target.current
+    if (!el || !el.animate || reduced() || screen === next) {
+      cleanup.current()
+      return
+    }
+    // Sample both layers before interruption so a quick Back reverses from the visible positions.
+    const exitFrom = departing.current ? capture(el.querySelector<HTMLElement>('.mf-page')!) : undefined
+    const enterFrom = departing.current?.screen === next ? capture(departing.current.page) : undefined
     cleanup.current()
-    if (!el || !el.animate || reduced() || screen === next) return
     const previous = el.cloneNode(true) as HTMLDivElement
     previous.inert = true
     previous.setAttribute('aria-hidden', 'true')
@@ -22,6 +37,8 @@ export function usePhoneTransition(target: RefObject<HTMLDivElement | null>, scr
     previous.querySelectorAll('input,textarea,button,select').forEach((n) => n.removeAttribute('name'))
     pending.current = {
       back,
+      exitFrom,
+      enterFrom,
       sheet: ['approval', 'upgrade', 'live'].includes(back ? screen : next),
       scroll: el.querySelector('.mb-body')?.scrollTop || 0,
     }
@@ -41,25 +58,29 @@ export function usePhoneTransition(target: RefObject<HTMLDivElement | null>, scr
     if (scroller) scroller.scrollTop = scroll
     const prior = old.querySelector<HTMLElement>('.mf-page')!,
       current = el.querySelector<HTMLElement>('.mf-page')!
-    const timing = { duration: sheet ? 320 : 285, easing, fill: 'both' as const }
+    departing.current = { screen: old.dataset.screen as Screen, page: prior }
+    const duration = opts.enterFrom
+      ? Math.max(100, Math.round(270 * (1 - Number(opts.enterFrom.opacity))))
+      : sheet
+        ? 310
+        : 270
+    const timing = { duration, easing, fill: 'both' as const }
     const incoming = sheet ? 'translateY(17%)' : 'translateX(64%)'
     const under = sheet ? 'translateY(-2%) scale(.97)' : 'translateX(-20%)'
     // The foreground page travels further. The system bar and home indicator stay fixed.
     const anim = current.animate(
       [
-        { transform: back ? under : incoming, opacity: back ? 0.7 : 0.32 },
+        opts.enterFrom ?? { transform: back ? under : incoming, opacity: back ? 0.7 : 0.32 },
         { transform: 'none', opacity: 1 },
       ],
       timing,
     )
     const exit = prior.animate(
-      [
-        { transform: 'none', opacity: 1 },
-        { transform: back ? incoming : under, opacity: 0 },
-      ],
+      [opts.exitFrom ?? { transform: 'none', opacity: 1 }, { transform: back ? incoming : under, opacity: 0 }],
       timing,
     )
     const done = () => {
+      departing.current = null
       old.remove()
       anim.cancel()
       exit.cancel()
@@ -78,9 +99,9 @@ export function usePhoneTransition(target: RefObject<HTMLDivElement | null>, scr
 /** Animate disclosure height even on close without fixed max-height guesses. */
 export function Reveal({ open, children }: { open: boolean; children: ReactNode }) {
   return (
-    <div className="mf-reveal" data-open={open} inert={!open} aria-hidden={!open}>
-      <div>{children}</div>
-    </div>
+    <TraceBody open={open} className="mf-reveal">
+      {children}
+    </TraceBody>
   )
 }
 
@@ -110,7 +131,7 @@ export function PullSheet({
     cancel()
   }
   return (
-    <div className="mb-card mx-sheet" data-pulling={!!y} style={{ transform: 'translateY(' + y + 'px)' }}>
+    <div className="mb-card mf-plan-sheet" data-pulling={!!y} style={{ transform: 'translateY(' + y + 'px)' }}>
       <button
         type="button"
         className="mb-setting mf-grip"

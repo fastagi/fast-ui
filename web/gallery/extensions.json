@@ -376,8 +376,8 @@
           },
           {
             "name": "transfer.run",
-            "type": "(files: File[], signal: AbortSignal) => Promise<void>",
-            "description": "传入异步操作和四项状态文案，配合信号取消。"
+            "type": "(files: File[], signal: AbortSignal, report: (percent: number) => void) => Promise<void>",
+            "description": "传入异步操作和四项状态文案。通过 report 回传真实百分比，未上报时只显示等待状态，支持取消。"
           }
         ]
       },

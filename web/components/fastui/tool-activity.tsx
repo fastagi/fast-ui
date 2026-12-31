@@ -1,5 +1,6 @@
 'use client'
 
+import { TraceBody } from '@/components/fastui/interaction'
 import { ChevronRight, RefreshCw } from 'lucide-react'
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
@@ -117,14 +118,12 @@ function CallRow({ call, open, offline, reserve, onToggle }: { call: ToolCall; o
       <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={onToggle} className={cn(row, 'cursor-pointer transition-colors hover:bg-[var(--fu-side)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--fu-focus)] motion-reduce:transition-none')}>
         {line}
       </button>
-      <div id={bodyId} className="fu-fold" data-open={open} inert={!open}>
-        <div>
+      <TraceBody open={open} id={bodyId}>
           <div className={cn('mx-1.5 mb-1.5 flex flex-col gap-1.5 rounded-[var(--fu-r-control)] bg-[var(--fu-side)] px-2.5 pb-2.5 pt-1 text-[var(--fu-ink-2)]', failed && 'bg-[color-mix(in_srgb,var(--fu-danger-bg)_55%,var(--fu-surface))]')}>
             {call.input && <Block name="输入" text={call.input} />}
             {call.output && <Block name="输出" text={call.output} failed={failed} />}
           </div>
-        </div>
-      </div>
+      </TraceBody>
     </li>
   )
 }

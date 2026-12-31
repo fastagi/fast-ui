@@ -1,3 +1,7 @@
+import { TaskBoard } from '@/components/fastui/motion-gestures'
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { SlidingChoice } from '@/components/fastui/interaction'
+import { Slider } from '@/components/fastui/slider'
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   Activity,
@@ -7,7 +11,6 @@ import {
   Plus,
   Search,
   X,
-  ArrowUp,
   ArrowUpRight,
   BatteryFull,
   Check,
@@ -509,64 +512,109 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
                   {s.answer} · {t('已完成', 'Done')}
                 </div>
               )}
+              <SlidingChoice
+                buttons
+                label={t('任务视图', 'Task view')}
+                value={s.board ? 'board' : 'list'}
+                onChange={(view) => patch({ board: view === 'board' })}
+                items={[
+                  { id: 'list', label: t('列表', 'List') },
+                  { id: 'board', label: t('关注看板', 'Focus board') },
+                ]}
+              />
               <button className="mb-filter" aria-pressed={pending} onClick={() => filter(!pending)}>
                 {pending && <Check size={14} />}
                 {t('仅未完成', 'Incomplete only')}
               </button>
-              {agentsHere.map((a, j) =>
-                pending && progress(j) === 100 ? null : (
-                  <div className="mb-card mb-task" key={a.kind}>
-                    <button onClick={() => open('activity', j)}>
-                      <strong>
-                        {sprite(j, 30)}
-                        {a.task[i]}
-                        <ChevronRight size={15} />
-                      </strong>
-                    </button>
-                    <button
-                      className="mx-progress"
-                      onClick={() => expand(expanded === j ? -1 : j)}
-                      aria-label={t('子任务', 'Subtasks') + ' ' + (j + 1)}
-                      aria-expanded={expanded === j}
-                    >
-                      <span className="mb-segments" aria-hidden>
-                        {[0, 1, 2].map((n) => (
-                          <i
-                            key={n}
-                            style={
-                              {
-                                '--done': Math.max(0, Math.min(100, progress(j) * 3 - n * 100)) + '%',
-                              } as React.CSSProperties
-                            }
-                          />
-                        ))}
+              {s.board ? (
+                <>
+                  <small>
+                    {t(
+                      '拖动或点箭头调整关注，不改变进度。',
+                      'Move tasks to prioritize them without changing progress.',
+                    )}
+                  </small>
+                  <TaskBoard
+                    columns={en ? ['Other', 'Focus'] : ['其他任务', '重点关注']}
+                    moveLabel={t('移至另一列', 'Move across')}
+                    onOpen={(id) => open('activity', Number(id))}
+                    tasks={agentsHere.flatMap((agent, j) =>
+                      pending && progress(j) === 100
+                        ? []
+                        : [
+                            {
+                              id: String(j),
+                              title: agent.task[i],
+                              detail: agent.name[i] + ' · ' + progress(j) + '%',
+                              done: s.focusTasks.includes(j),
+                            },
+                          ],
+                    )}
+                    onChange={(next) =>
+                      patch({
+                        focusTasks: agentsHere.flatMap((_, j) =>
+                          (next.find((item) => item.id === String(j))?.done ?? s.focusTasks.includes(j)) ? [j] : [],
+                        ),
+                      })
+                    }
+                  />
+                </>
+              ) : (
+                agentsHere.map((a, j) =>
+                  pending && progress(j) === 100 ? null : (
+                    <div className="mb-card mb-task" key={a.kind}>
+                      <button onClick={() => open('activity', j)}>
+                        <strong>
+                          {sprite(j, 30)}
+                          {a.task[i]}
+                          <ChevronRight size={15} />
+                        </strong>
+                      </button>
+                      <button
+                        className="mx-progress"
+                        onClick={() => expand(expanded === j ? -1 : j)}
+                        aria-label={t('子任务', 'Subtasks') + ' ' + (j + 1)}
+                        aria-expanded={expanded === j}
+                      >
+                        <span className="mb-segments" aria-hidden>
+                          {[0, 1, 2].map((n) => (
+                            <i
+                              key={n}
+                              style={
+                                {
+                                  '--done': Math.max(0, Math.min(100, progress(j) * 3 - n * 100)) + '%',
+                                } as React.CSSProperties
+                              }
+                            />
+                          ))}
+                        </span>
+                      </button>
+                      <Reveal open={expanded === j}>
+                        <div className="mx-stack">
+                          {(en ? ['Plan', 'Execute', 'Review'] : ['计划', '执行', '验收']).map((line, k) => (
+                            <small key={k}>
+                              {progress(j) >= ((k + 1) * 100) / 3 ? '✓' : '○'} {line}
+                            </small>
+                          ))}
+                          {j === 0 && decision === 'deny' && (
+                            <Button
+                              onClick={() => {
+                                decide(undefined)
+                                open('approval', 0)
+                              }}
+                            >
+                              {t('重试', 'Retry')}
+                            </Button>
+                          )}
+                        </div>
+                      </Reveal>
+                      <span className="mb-between">
+                        {status(j)}
+                        <small>{progress(j)}%</small>
                       </span>
-                    </button>
-                    <Reveal open={expanded === j}>
-                      <div className="mx-stack">
-                        {(en ? ['Plan', 'Execute', 'Review'] : ['计划', '执行', '验收']).map((line, k) => (
-                          <small key={k}>
-                            {progress(j) >= ((k + 1) * 100) / 3 ? '✓' : '○'} {line}
-                          </small>
-                        ))}
-                        {j === 0 && decision === 'deny' && (
-                          <Button
-                            onClick={() => {
-                              decide(undefined)
-                              open('approval', 0)
-                            }}
-                          >
-                            {t('重试', 'Retry')}
-                          </Button>
-                        )}
-                      </div>
-                    </Reveal>
-                    <span className="mb-between">
-                      {status(j)}
-                      <small>{progress(j)}%</small>
-                    </span>
-                  </div>
-                ),
+                    </div>
+                  ),
+                )
               )}
             </>
           )}
@@ -635,10 +683,9 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
                   ][pref.mode]
                 }
               </p>
-              <input
-                type="range"
-                min="0"
-                max="2"
+              <Slider
+                min={0}
+                max={2}
                 value={pref.mode}
                 aria-label={t('权限级别', 'Permission level')}
                 aria-valuetext={modes[pref.mode]}
@@ -694,7 +741,7 @@ function Device({ start, flow }: { start: Screen; flow?: Flow }) {
               onChange={(e) => write(draft.map((s, j) => (j === who ? e.target.value : s)))}
             />
             <button disabled={!draft[who].trim()} aria-label={t('发送', 'Send')}>
-              <ArrowUp size={18} />
+              <MotionIcon name="send" width={18} height={18} />
             </button>
           </form>
         ) : (

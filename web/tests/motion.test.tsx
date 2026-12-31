@@ -159,7 +159,12 @@ test('motion collection supports filtering, reset, source links and agent handof
   const { container } = render(<Motion />)
   expect(container.querySelectorAll('[data-demo]')).toHaveLength(16)
   const markdown = await pages.find((p) => p.path === '/motion')!.markdown!()
-  for (const a of container.querySelectorAll('li a')) expect(markdown).toContain(a.getAttribute('href') + '.md')
+  expect(container.querySelectorAll('li .motion-usage')).toHaveLength(16)
+  for (const a of container.querySelectorAll('li a')) {
+    const href = a.getAttribute('href')!
+    expect(markdown).toContain(href.startsWith('/components/') ? href + '.md' : href)
+    expect(pages.some((page) => page.path === href.split('?')[0])).toBe(true)
+  }
   fireEvent.click(await screen.findByLabelText('开始思考', {}, { timeout: 5000 }))
   fireEvent.click(screen.getByText('0.5×'))
   expect(screen.getByLabelText('结束思考')).toBeTruthy()

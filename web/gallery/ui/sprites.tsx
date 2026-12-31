@@ -1,5 +1,7 @@
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { NumberTicker } from '@/components/fastui/number-ticker'
 import { useRef, useState } from 'react'
-import { ArrowUpRight, CodeXml, Download, Heart, Monitor, Search, X } from 'lucide-react'
+import { ArrowUpRight, CodeXml, Heart, Monitor, Search, X } from 'lucide-react'
 import { AgentSprite, spriteKinds, type SpriteKind } from '@/components/fastui/agent-sprite'
 import { Button } from '@/components/fastui/button'
 import { families, familyOf, saveSprite, sprites } from '../sprites'
@@ -61,7 +63,7 @@ export function Sprites() {
           {query && <button type="button" aria-label={t('清空','Clear')} onClick={() => {setQuery(''); search.current?.focus()}}><X size={15}/></button>}
         </label>
         <Button variant="secondary" aria-pressed={onlySaved} icon={<Heart size={15} fill={onlySaved ? 'currentColor' : 'none'} />} onClick={() => setOnlySaved(!onlySaved)}>
-          {t('我的收藏','Favorites')} {saved.length}
+          {t('我的收藏','Favorites')} <NumberTicker value={saved.length}/>
         </Button>
       </div>
       <nav aria-label={t('精灵分类','Sprite categories')}>
@@ -91,7 +93,7 @@ export function Sprites() {
             <span>{families[familyOf(active)][en ? 1 : 0]} · {String(spriteKinds.indexOf(active)+1).padStart(3,'0')}</span>
             <Snapshot target={sample} name={'Sprite-' + active} title={name(active)} settings={'AgentSprite · ' + active}/>
             <Button variant="ghost" size="icon" aria-label={t('收藏精灵','Favorite sprite')} aria-pressed={favorite} onClick={toggle}
-              icon={<Heart size={16} fill={favorite ? 'currentColor' : 'none'} className={favorite ? 'text-rose-500' : undefined}/>}/>
+              icon={<MotionIcon name="heart" key={String(favorite)} play={favorite} width={16} height={16} fill={favorite ? 'currentColor' : 'none'} className={favorite ? 'text-rose-500' : undefined}/>}/>
           </div>
           <div className="sl-image" ref={sample}>
             <AgentSprite key={active} kind={active} size={152} animated aria-label={name(active)}/>
@@ -101,7 +103,7 @@ export function Sprites() {
             <p>{sprites[active][en ? 3 : 2]}</p>
           </div>
           <div className="sl-use">
-            <Button variant="secondary" icon={<Download size={15}/>} onClick={() => {
+            <Button variant="secondary" icon={<MotionIcon name="download" width={15} height={15}/>} onClick={() => {
               const svg = sample.current?.querySelector('svg')
               if (svg) saveSprite(svg,active)
             }}>SVG</Button>

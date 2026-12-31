@@ -1,5 +1,8 @@
 'use client'
 
+import { BookmarkAction, SlidingChoice } from '@/components/fastui/interaction'
+import { NumberTicker } from '@/components/fastui/number-ticker'
+import { MotionIcon } from '@/components/fastui/motion-icons'
 import { Blocks, Check, CloudOff, Link2Off, Plus, Search, SearchX, X } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { PageSection, type PageStateProps } from '@/components/blocks/app-frame'
@@ -30,15 +33,19 @@ export interface IntegrationsPageProps extends PageStateProps {
   onConnectionChange: (id: string, connected: boolean) => Promise<void> | void
   offline?: boolean
   notice?: ReactNode
+  /** Optional personal favorites. Independent of account authorization. */
+  favoriteIds?: readonly string[]
+  onFavoriteChange?: (ids:string[])=>void
 }
 
 const scopes = [['all', '全部'], ['connected', '已连接'], ['available', '可连接']] as const
 type Scope = typeof scopes[number][0]
 
-function Directory({ apps, loading, error, onRetry, offline, notice, onConnectionChange }: IntegrationsPageProps) {
+function Directory({ apps, loading, error, onRetry, offline, notice, favoriteIds=[], onFavoriteChange, onConnectionChange }: IntegrationsPageProps) {
   const [scrolled, setScrolled] = useState(false)
   const [scope, setScope] = useState<Scope>('all')
   const [category, setCategory] = useState('')
+  const [favoritesOnly,setFavoritesOnly]=useState(false)
   const [query, setQuery] = useState('')
   const [choice, setChoice] = useState<Integration>()
   const search = useRef<HTMLInputElement>(null)
@@ -48,6 +55,7 @@ function Directory({ apps, loading, error, onRetry, offline, notice, onConnectio
   const selected = categories.includes(category) ? category : ''
   const words = query.toLowerCase().trim().split(/\s+/)
   const matches = apps.filter((app) => {
+    if (onFavoriteChange && favoritesOnly && !favoriteIds.includes(app.id)) return false
     if (selected && selected !== app.category) return false
     const text = [app.name, app.category, app.description, ...(app.keywords ?? [])].join(' ').toLowerCase()
     return words.every((word) => text.includes(word))
@@ -63,7 +71,7 @@ function Directory({ apps, loading, error, onRetry, offline, notice, onConnectio
     show(next)
     search.current?.focus({ preventScroll: true })
   }
-  const clear = () => { setQuery(''); setCategory(''); show('all'); search.current?.focus() }
+  const clear = () => { setFavoritesOnly(false); setQuery(''); setCategory(''); show('all'); search.current?.focus() }
   const change = async (item: Integration) => {
     const next = !item.connected
     if (offline || !apps.some((app) => app.id === item.id && app.connected === item.connected)) throw new Error('状态已变化')
@@ -86,15 +94,12 @@ function Directory({ apps, loading, error, onRetry, offline, notice, onConnectio
           </div>
           <p className="mt-1.5 leading-5 text-[var(--fu-ink-2)]">{offline ? '当前离线，可以浏览应用。恢复网络后才能连接或断开。' : '连接团队工具，让助手读取资料、跟进任务。'}</p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 @2xl:mt-8">
-            <div role="group" aria-label="连接状态" className="flex max-w-full flex-wrap gap-1.5">
-              {scopes.map(([value, label]) => (
-                <button key={value} type="button" aria-label={loading || error ? label : `${label} ${lists[value].length}`} aria-pressed={scope === value} onClick={() => show(value)}
-                  className={cn('fu-scope inline-flex h-[var(--fu-h)] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[var(--fu-r-control)] px-2.5 text-[var(--fu-ink-2)] transition-colors duration-[var(--fu-fast)] hover:bg-[var(--fu-fill)] hover:text-[var(--fu-ink)] pointer-coarse:min-h-11',
-                    scope === value && 'bg-[var(--fu-soft)] font-medium text-[var(--fu-on-soft)] hover:bg-[var(--fu-soft)]')}>
-                  {label}
-                  {!loading && !error && <span className="text-[length:var(--fu-text-2)] tabular-nums">{lists[value].length}</span>}
-                </button>
-              ))}
+            <div className="fu-app-scopes">
+              <SlidingChoice buttons label="连接状态" value={scope} onChange={(v)=>show(v as Scope)} items={scopes.map(([id,label])=>({
+                id, accessibleName:loading||error?label:label+' '+lists[id].length,
+                label:<>{label}{!loading&&!error&&<NumberTicker value={lists[id].length}/>}</>
+              }))}/>
+              {onFavoriteChange && !loading && !error && <BookmarkAction label="只看收藏" compact saved={favoritesOnly} onChange={(v)=>{setFavoritesOnly(v);top()}}/>}
             </div>
             <div className="flex w-full min-w-0 items-center gap-2 @2xl:w-auto">
               <div className="relative min-w-0 flex-1 @2xl:w-48 @4xl:w-60">
@@ -142,6 +147,10 @@ function Directory({ apps, loading, error, onRetry, offline, notice, onConnectio
                           <h3 className="break-words font-medium leading-5">{app.name}</h3>
                           <p className="mt-0.5 break-words text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-3)]">{app.description}</p>
                         </div>
+                        {onFavoriteChange&&<BookmarkAction compact label={'收藏 '+app.name} saved={favoriteIds.includes(app.id)} onChange={saved=>{
+                          onFavoriteChange(saved?[...favoriteIds,app.id]:favoriteIds.filter(id=>id!==app.id))
+                          if(!saved&&favoritesOnly)search.current?.focus({preventScroll:true})
+                        }}/>}
                         <Button
                           size="icon"
                           variant={app.connected ? 'ghost' : 'secondary'}
@@ -158,7 +167,7 @@ function Directory({ apps, loading, error, onRetry, offline, notice, onConnectio
                           )}
                         >
                           {app.connected ? <>
-                            <Check aria-hidden className="size-4 fu-connected-mark" />
+                            <MotionIcon name="check" play className="size-4 fu-connected-mark" />
                             <Link2Off aria-hidden className="fu-disconnect-mark size-4" />
                           </> : <Plus className="size-4" aria-hidden />}
                         </Button>

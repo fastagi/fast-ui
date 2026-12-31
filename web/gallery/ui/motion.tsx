@@ -1,3 +1,4 @@
+import { motionContext } from '../motion-context'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, RotateCcw, Search, X } from 'lucide-react'
 import { Button } from '@/components/fastui/button'
@@ -54,6 +55,7 @@ function MotionTile({ entry }: { entry: Entry }) {
   const target = useRef<HTMLDivElement>(null)
   const manager = useManager()
   const doc = entry.doc!
+  const context = motionContext[entry.slug]
   const path = '/components/' + entry.slug
   const title = en ? displayName(entry.name) : entry.title
   const copy = () => {
@@ -91,6 +93,9 @@ function MotionTile({ entry }: { entry: Entry }) {
         </div>
       </div>
       <p>{en ? descriptions[path] : doc.summary}</p>
+      {context && <Link href={context.href} className="motion-usage">
+        <span>{en?'In use':'实际场景'}</span>{en?context.en:context.zh}<ArrowUpRight size={13} aria-hidden/>
+      </Link>}
     </li>
   )
 }
@@ -114,8 +119,8 @@ export function Motion() {
           <h1 className="gallery-title">{en ? 'Interactive motion' : '交互动效'}</h1>
           <p>
             {en
-              ? 'Try the controls here. Select a title to explore its code.'
-              : '直接操作卡片体验动效，点击标题查看源码。'}
+              ? 'Try an example, open its title for code or follow In use to see it in context.'
+              : '直接试用动效，点标题查看源码，点「实际场景」进入应用。'}
           </p>
         </div>
         <div className="motion-speed" role="group" aria-label={en ? 'Transition speed' : '过渡速度'}>

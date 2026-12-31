@@ -1,6 +1,7 @@
 'use client'
 
-import { Check, LoaderCircle, RotateCcw } from 'lucide-react'
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { Check, LoaderCircle } from 'lucide-react'
 import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/fastui/button'
 import { CopyMark, copyText } from '@/components/fastui/motion'
@@ -103,7 +104,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
               char === '-' || char === ' ' ? (
                 <span key={i} className="h-0.5 w-2 shrink-0 rounded-full bg-[var(--fu-ink-3)]" />
               ) : (
-                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-page)] font-medium"><span data-snapshot-omit>{char}</span></span>
+                <span key={i} className="grid h-10 w-8 min-w-0 place-items-center rounded-[var(--fu-r-control)] bg-[var(--fu-side)] shadow-[inset_0_0_0_1px_var(--fu-line)] font-[family-name:var(--fu-mono)] text-[length:var(--fu-text-page)] font-medium"><span key={char} className="fu-roll" data-snapshot-omit>{char}</span></span>
               ),
             )}
           </div>
@@ -121,7 +122,7 @@ export function PairDevice({ status, code = '', expiresAt, deviceName, onRefresh
         variant={usable ? 'secondary' : 'primary'}
         className="mt-4"
         loading={status === 'loading'}
-        icon={usable ? <CopyMark done={!!result?.ok} /> : <RotateCcw aria-hidden className="size-4" />}
+        icon={usable ? <CopyMark done={!!result?.ok} /> : <MotionIcon name="sync" className="size-4" />}
         onClick={usable ? copy : () => { refreshing.current = document.activeElement === refreshButton.current; onRefresh() }}
       >
         {usable ? (result?.ok ? '已复制' : '复制配对码') : status === 'failed' || invalid ? '再试一次' : '换一组'}

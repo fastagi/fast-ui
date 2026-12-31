@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode, type PointerEvent }
 import {
   Archive,
   ArrowUp,
+  Copy,
   Bookmark,
   Check,
   ChevronDown,
@@ -19,7 +20,15 @@ import { Roll } from '@/components/fastui/motion'
 type Stage = 'idle' | 'pending' | 'done' | 'retry'
 
 /** One request at a time. Only a fulfilled operation gets a check mark. */
-export function AsyncAction({ labels, run }: { labels: Record<Stage, string>; run: () => Promise<void> }) {
+export function AsyncAction({
+  labels,
+  run,
+  action = 'submit',
+}: {
+  labels: Record<Stage, string>
+  run: () => Promise<void>
+  action?: 'submit' | 'copy'
+}) {
   const [stage, set] = useState<Stage>('idle')
   const locked = useRef(false)
   useEffect(() => {
@@ -42,11 +51,12 @@ export function AsyncAction({ labels, run }: { labels: Record<Stage, string>; ru
       set('retry')
     }
   }
-  const Icon = { idle: ArrowUp, pending: LoaderCircle, done: Check, retry: RotateCcw }[stage]
+  const Icon = { idle: action === 'copy' ? Copy : ArrowUp, pending: LoaderCircle, done: Check, retry: RotateCcw }[stage]
   return (
     <div className="fu-async">
       <Button
-        variant={stage === 'done' || stage === 'retry' ? 'soft' : 'primary'}
+        variant={stage === 'done' || stage === 'retry' ? 'soft' : action === 'copy' ? 'ghost' : 'primary'}
+        size={action === 'copy' ? 'sm' : 'md'}
         tone={stage === 'done' ? 'success' : stage === 'retry' ? 'danger' : undefined}
         data-stage={stage}
         aria-disabled={stage === 'pending' || stage === 'done'}
@@ -67,6 +77,31 @@ export function AsyncAction({ labels, run }: { labels: Record<Stage, string>; ru
       <span role="status" className="sr-only">
         {stage === 'idle' ? '' : labels[stage]}
       </span>
+    </div>
+  )
+}
+
+/** Shared disclosure motion. Keep the child mounted so its state and measurements survive reversal. */
+export function TraceBody({
+  open,
+  id,
+  children,
+  className,
+}: {
+  open: boolean
+  id?: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      id={id}
+      aria-hidden={!open}
+      inert={!open}
+      data-open={open}
+      className={className ? 'fu-trace-body ' + className : 'fu-trace-body'}
+    >
+      <div>{children}</div>
     </div>
   )
 }
@@ -94,18 +129,16 @@ export function TraceDisclosure({
         </span>
         <ChevronDown size={16} />
       </button>
-      <div id={id} aria-hidden={!open} className="fu-trace-body">
-        <div>
-          <ol>
-            {steps.map((s, i) => (
-              <li key={i}>
-                <span>{s.label}</span>
-                <small>{s.time}</small>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      <TraceBody open={open} id={id}>
+        <ol>
+          {steps.map((s, i) => (
+            <li key={i}>
+              <span>{s.label}</span>
+              <small>{s.time}</small>
+            </li>
+          ))}
+        </ol>
+      </TraceBody>
     </div>
   )
 }
@@ -114,15 +147,18 @@ export function SwipeArchive({
   title,
   subtitle,
   labels,
+  archived: controlled,
   onChange,
 }: {
   title: string
   subtitle: string
   labels: { reveal: string; archive: string; undo: string; archived: string }
+  archived?: boolean
   onChange?: (archived: boolean) => void
 }) {
   const [open, setOpen] = useState(false),
-    [archived, setArchived] = useState(false)
+    [ownArchived, setArchived] = useState(false)
+  const archived = controlled ?? ownArchived
   const [drag, setDrag] = useState<number | null>(null)
   const gesture = useRef<ReturnType<typeof beginSwipe> | null>(null)
   const undo = useRef<HTMLButtonElement>(null),
@@ -148,6 +184,7 @@ export function SwipeArchive({
   return (
     <div
       className="fu-swipe"
+      data-archived={archived}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && (open || gesture.current)) {
           cancel()
@@ -295,9 +332,13 @@ export function MetricScrubber({
 export function BookmarkAction({
   label,
   saved,
+  compact,
+  disabled,
   onChange,
 }: {
   label: string
+  compact?: boolean
+  disabled?: boolean
   saved: boolean
   onChange: (next: boolean) => void
 }) {
@@ -305,12 +346,15 @@ export function BookmarkAction({
     <button
       type="button"
       className="fu-bookmark"
+      data-compact={compact || undefined}
+      disabled={disabled}
+      title={compact ? label : undefined}
       aria-label={label}
       aria-pressed={saved}
       onClick={() => onChange(!saved)}
     >
       <Bookmark size={20} aria-hidden />
-      <span aria-hidden>{label}</span>
+      {!compact && <span aria-hidden>{label}</span>}
     </button>
   )
 }
@@ -319,11 +363,13 @@ export function BookmarkAction({
 export function SlidingChoice({
   label,
   items,
+  buttons = false,
   value,
   onChange,
 }: {
   label: string
-  items: { id: string; label: ReactNode; disabled?: boolean }[]
+  items: { id: string; label: ReactNode; disabled?: boolean; accessibleName?: string }[]
+  buttons?: boolean
   value: string
   onChange: (id: string) => void
 }) {
@@ -331,7 +377,7 @@ export function SlidingChoice({
   const pos = items.findIndex((i) => i.id === value)
   if (!items.length) return null
   return (
-    <div className="fu-sliding" role="radiogroup" aria-label={label}>
+    <div className="fu-sliding" role={buttons ? 'group' : 'radiogroup'} aria-label={label}>
       {pos >= 0 && (
         <span
           aria-hidden
@@ -339,19 +385,32 @@ export function SlidingChoice({
           style={{ width: 100 / items.length + '%', transform: 'translateX(' + pos * 100 + '%)' }}
         />
       )}
-      {items.map((i) => (
-        <label key={i.id}>
-          <input
-            type="radio"
-            name={group}
-            value={i.id}
-            checked={value === i.id}
+      {items.map((i) =>
+        buttons ? (
+          <button
+            type="button"
+            key={i.id}
+            aria-label={i.accessibleName}
+            aria-pressed={i.id === value}
             disabled={i.disabled}
-            onChange={() => onChange(i.id)}
-          />
-          {i.label}
-        </label>
-      ))}
+            onClick={() => onChange(i.id)}
+          >
+            {i.label}
+          </button>
+        ) : (
+          <label key={i.id}>
+            <input
+              type="radio"
+              name={group}
+              value={i.id}
+              checked={value === i.id}
+              disabled={i.disabled}
+              onChange={() => onChange(i.id)}
+            />
+            {i.label}
+          </label>
+        ),
+      )}
     </div>
   )
 }

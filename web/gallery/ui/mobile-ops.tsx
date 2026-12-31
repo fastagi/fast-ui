@@ -1,3 +1,7 @@
+import { MetricScrubber, SwipeArchive } from '@/components/fastui/interaction'
+import { CardDeck } from '@/components/fastui/motion-gestures'
+import { NumberTicker } from '@/components/fastui/number-ticker'
+import { Slider } from '@/components/fastui/slider'
 import { useSmoothHeight, Roll } from '@/components/fastui/motion'
 import { useState } from 'react'
 import { Button } from '@/components/fastui/button'
@@ -8,36 +12,12 @@ import { StatusBadge } from '@/components/fastui/status'
 import { Choices, Slide, Toggle, type Props } from './mobile-parts'
 
 function Bars({ values, unit, label }: { values: number[]; unit: string; label: string }) {
-  const [x, set] = useState(values.length - 1)
-  const j = Math.min(x, values.length - 1)
   return (
-    <div className="mx-chart">
-      <small>
-        {label} {String(j + 1).padStart(2, '0')}
-      </small>
-      <strong>
-        <Roll>{values[j]}</Roll> {unit}
-      </strong>
-      <div>
-        {values.map((v, k) => (
-          <i key={k} data-on={j === k} style={{ height: Math.max(4, (v / Math.max(...values)) * 100) + '%' }} />
-        ))}
-        <input
-          aria-label={label}
-          aria-valuetext={label + ' ' + (j + 1) + ' · ' + values[j] + ' ' + unit}
-          type="range"
-          min="0"
-          max={values.length - 1}
-          value={j}
-          onChange={(e) => set(+e.target.value)}
-        />
-      </div>
-      <footer>
-        <span>01</span>
-        <span>{Math.ceil(values.length / 2)}</span>
-        <span>{values.length}</span>
-      </footer>
-    </div>
+    <MetricScrubber
+      label={label}
+      unit={' ' + unit}
+      points={values.map((value, i) => ({ label: String(i + 1).padStart(2, '0'), value }))}
+    />
   )
 }
 function Calendar({ s, t, en, go }: Props) {
@@ -243,27 +223,36 @@ export function Operations(p: Props) {
               <i />
               workspace / {location + 1}
             </small>
-            <div className="mf-document" key={location} aria-hidden>
-              {[40, 66, 33, 81, 62, 90, 70, 100].map((h, j) => (
-                <i key={j} style={{ height: ((h + location * 16) % 91) + 9 + '%' }} />
-              ))}
-            </div>
-            <h4>{liveLabels[location]}</h4>
-            <p>
-              {
-                [
-                  t('产品可用性研究 · 3 篇', 'Usability study · 3 notes'),
-                  t('8 位受访者中，6 位希望减少确认步骤。', '6 of 8 participants wanted fewer confirmations.'),
-                  t('建议对只读任务放宽确认要求。', 'Consider fewer checks for read-only work.'),
-                ][location]
-              }
-            </p>
+            <CardDeck
+              label={t('研究资料', 'Research sources')}
+              previous={t('上一份资料', 'Previous source')}
+              next={t('下一份资料', 'Next source')}
+              index={location}
+              onChange={locate}
+              cards={liveLabels.map((name, index) => ({
+                id: String(index),
+                content: (
+                  <>
+                    <div className="mf-document" aria-hidden>
+                      {[40, 66, 33, 81, 62, 90, 70, 100].map((h, j) => (
+                        <i key={j} style={{ height: ((h + index * 16) % 91) + 9 + '%' }} />
+                      ))}
+                    </div>
+                    <h4>{name}</h4>
+                    <p>
+                      {
+                        [
+                          t('产品可用性研究 · 3 篇', 'Usability study · 3 notes'),
+                          t('8 位受访者中，6 位希望减少确认步骤。', '6 of 8 participants wanted fewer confirmations.'),
+                          t('建议对只读任务放宽确认要求。', 'Consider fewer checks for read-only work.'),
+                        ][index]
+                      }
+                    </p>
+                  </>
+                ),
+              }))}
+            />
             <Choices items={liveLabels} value={location} onChange={locate} />
-          </div>
-          <div className="mx-steps" aria-hidden>
-            {liveLabels.map((a, j) => (
-              <i key={a} data-seen={j <= location} />
-            ))}
           </div>
           <small>
             {s.manual
@@ -374,11 +363,21 @@ export function Operations(p: Props) {
           )}
           {!failedOnly &&
             [t('整理访谈', 'Index interviews'), t('发送周报', 'Weekly digest')].map((name, j) => (
-              <div key={j} className="mb-between">
-                <small>09:{28 - j * 5}</small>
-                {name}
-                <StatusBadge tone="success">{t('完成', 'Done')}</StatusBadge>
-              </div>
+              <SwipeArchive
+                key={j}
+                title={name}
+                subtitle={'09:' + (28 - j * 5) + ' · ' + t('已完成', 'Done')}
+                archived={s.archivedRuns.includes(j)}
+                onChange={(archived) =>
+                  patch({ archivedRuns: archived ? [...s.archivedRuns, j] : s.archivedRuns.filter((id) => id !== j) })
+                }
+                labels={{
+                  reveal: t('归档操作', 'Archive actions') + ' · ' + name,
+                  archive: t('归档', 'Archive'),
+                  undo: t('撤销', 'Undo'),
+                  archived: t('已归档', 'Archived') + ' · ' + name,
+                }}
+              />
             ))}
           <Button variant="secondary" onClick={() => go('health')}>
             {t('查看健康状态', 'Check health')}
@@ -403,11 +402,10 @@ export function Operations(p: Props) {
               />
             ))}
           </div>
-          <input
+          <Slider
             aria-label={t('执行步骤', 'Run step')}
-            type="range"
-            min="0"
-            max="3"
+            min={0}
+            max={3}
             value={point}
             onChange={(e) => setPoint(+e.target.value)}
           />
@@ -531,7 +529,8 @@ export function Operations(p: Props) {
           <div className="mx-hero">
             <small>{t('累计用量', 'Usage')}</small>
             <h4 className="mx-count">
-              {sum(period ? daily : daily.slice(-7))}k <small>tokens</small>
+              <NumberTicker value={sum(period ? daily : daily.slice(-7))} locale={en ? 'en-US' : 'zh-CN'} />k{' '}
+              <small>tokens</small>
             </h4>
             <Progress value={sum(period ? daily : daily.slice(-7))} max={period ? 1000 : 500} label="Tokens" />
           </div>

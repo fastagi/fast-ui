@@ -1,3 +1,4 @@
+import { NumberTicker } from '@/components/fastui/number-ticker'
 import { CloudOff, PanelLeftClose, PanelLeftOpen, RotateCw } from 'lucide-react'
 import type { ComponentProps, MouseEvent, ReactNode } from 'react'
 import { AgentAvatar } from '@/components/fastui/agent-avatar'
@@ -98,7 +99,7 @@ export function AppFrame({ brand, nav, current, compactNav = false, onCompactNav
 }
 
 function Count({ n, className }: { n: number; className?: string }) {
-  return <span className={cn('grid h-5 min-w-5 place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1 text-[length:var(--fu-text-2)] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : n}</span>
+  return <span className={cn('grid h-5 min-w-5 place-items-center rounded-full bg-[var(--fu-attention-bg)] px-1 text-[length:var(--fu-text-2)] font-medium tabular-nums leading-none text-[var(--fu-attention-fg)]', className)}>{n > 99 ? '99+' : <NumberTicker value={n}/>}</span>
 }
 
 /** What every page needs besides its data. */
@@ -121,7 +122,7 @@ export interface PageProps extends PageStateProps {
 export function Page({ title, action, loading, error, onRetry, className, children }: PageProps) {
   return (
     <div className={cn('mx-auto max-w-[920px] px-4 pb-12 pt-6 md:px-8 md:pt-8', className)}>
-      <div className="mb-6 flex min-h-8 items-center gap-3">
+      <div className="mb-6 flex min-h-8 flex-wrap items-center gap-3">
         <h1 className="m-0 text-[length:var(--fu-text-page)] font-medium leading-7 tracking-[-0.02em]">{title}</h1>
         {!loading && !error && action && <div className="ml-auto">{action}</div>}
       </div>
@@ -145,7 +146,7 @@ export function PageSection({ title, count, tone, children, className }: { title
       <h2 className="m-0 mb-2.5 flex items-center gap-2 text-[length:var(--fu-text)] font-medium leading-5">
         {tone && <StatusDot tone={tone} pulse={false} />}
         {title}
-        {count !== undefined && <span className="font-normal tabular-nums text-[var(--fu-ink-3)]">{count}</span>}
+        {count !== undefined && <span className="font-normal tabular-nums text-[var(--fu-ink-3)]"><NumberTicker value={count}/></span>}
       </h2>
       {children}
     </section>

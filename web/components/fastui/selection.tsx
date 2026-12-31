@@ -1,5 +1,6 @@
 'use client'
 
+import { TransferMeter } from '@/components/fastui/motion-signals'
 import { useEffect, useRef, useId, useState, type ReactNode, type ComponentProps } from 'react'
 import { CloudUpload, Plus, Minus, X, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/fastui/button'
@@ -320,21 +321,26 @@ export function Upload({
     retry: string
     cancel: string
     done: string
-    run: (files: File[], signal: AbortSignal) => Promise<void>
+    run: (files: File[], signal: AbortSignal, report: (percent: number) => void) => Promise<void>
   }
   onChange?: (files: File[]) => void
 }) {
   const [files, set] = useState<File[]>([])
   const [phase, setPhase] = useState<'ready' | 'pending' | 'failed' | 'done'>('ready')
+  const [progress, report] = useState<number>()
   const request = useRef<AbortController | null>(null)
   useEffect(() => () => request.current?.abort(), [])
   async function send() {
     if (!transfer || !files.length || request.current) return
     const current = new AbortController()
     request.current = current
+    report(undefined)
     setPhase('pending')
     try {
-      await transfer.run([...files], current.signal)
+      await transfer.run([...files], current.signal, (value) => {
+        if (request.current === current && !current.signal.aborted && Number.isFinite(value))
+          report(Math.min(100, Math.max(0, value)))
+      })
       if (!current.signal.aborted) setPhase('done')
     } catch {
       if (!current.signal.aborted) setPhase('failed')
@@ -376,6 +382,12 @@ export function Upload({
           <X size={14} />
         </button>
       ))}
+      {transfer && progress !== undefined && (phase === 'pending' || phase === 'done') && (
+        <div className="fu-mx fu-upload-meter" data-phase={phase === 'done' ? 'complete' : 'sending'}>
+          <TransferMeter label={label} value={phase === 'done' ? 100 : progress} />
+          <small>{phase === 'done' ? 100 : Math.round(progress)}%</small>
+        </div>
+      )}
       {transfer && files.length > 0 && (
         <div className="fu-flow">
           {phase === 'done' ? (

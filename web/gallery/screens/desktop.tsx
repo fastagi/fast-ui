@@ -1,3 +1,5 @@
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { NumberTicker } from '@/components/fastui/number-ticker'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowUpRight, Check, Heart, Image as Picture, Inbox, ListChecks, Maximize2, Minimize2, Minus, Moon, Plus, Smile, Sun, X } from 'lucide-react'
 import { AgentSprite, spriteKinds, type SpriteKind, type SpriteMood } from '@/components/fastui/agent-sprite'
@@ -159,7 +161,7 @@ function Desktop() {
               </div>
               <nav ref={appNav} aria-label={t('桌面应用', 'Desktop apps')}>
                 {tabs.map(([id, Icon, text, count]) => <button key={id} aria-label={count ? text + ' ' + count : text} aria-pressed={tab === id} onClick={() => setTab(id)}>
-                  <Icon />{text}{count > 0 && <small>{count}</small>}
+                  <Icon />{text}{count > 0 && <small><NumberTicker value={count} /></small>}
                 </button>)}
               </nav>
               <Link className="sd-source" href="/components/agent-sprite">{t('组件', 'Source')}<ArrowUpRight /></Link>
@@ -202,7 +204,7 @@ function Desktop() {
                 <button className="sd-love" title={favorite ? t('取消收藏','Unfavorite') : t('收藏精灵','Favorite sprite')}
                   aria-label={t('收藏精灵', 'Favorite sprite')} aria-pressed={favorite}
                   onClick={() => update({ saved: favorite ? prefs.saved.filter(x => x !== choice) : [...prefs.saved, choice] })}>
-                  <Heart fill={favorite ? 'currentColor' : 'none'} />
+                  <MotionIcon key={String(favorite)} name="heart" play={favorite} fill={favorite ? 'currentColor' : 'none'} />
                 </button>
                 <div className="sd-portrait" key={choice}><AgentSprite kind={choice} size={152} mood={mood} animated /></div>
                 <h2>{name(choice)} <span>{sprites[choice][en ? 0 : 1]}</span></h2>

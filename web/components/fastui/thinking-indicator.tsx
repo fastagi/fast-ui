@@ -1,5 +1,6 @@
 'use client'
 
+import { OrbMark } from '@/components/fastui/motion-signals'
 import { Check, LoaderCircle, X } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Elapsed, formatDuration } from '@/components/fastui/elapsed'
@@ -21,7 +22,7 @@ export interface ThinkingIndicatorProps extends Omit<ComponentProps<'div'>, 'chi
 }
 
 const icons: Record<ThinkingState, ReactNode> = {
-  working: <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0 text-[var(--fu-running-dot)]" />,
+  working: <span className="fu-orb-small"><OrbMark mode="thinking" /></span>,
   slow: <LoaderCircle aria-hidden className="fu-spin size-4 shrink-0 text-[var(--fu-warning-fg)]" />,
   waiting: <StatusDot tone="attention" className="fu-pop mx-1" />,
   done: <Check aria-hidden className="fu-draw size-4 shrink-0 text-[var(--fu-success-fg)]" />,

@@ -50,6 +50,9 @@ interface Demo {
   decisions: PendingDecision[]
   handled: HandledDecision[]
   tasks: PageTask[]
+  focusIds: string[]
+  archivedIds: string[]
+  favoriteApps: string[]
   schedules: ScheduleItem[]
   notes: Record<string, string[]>
   run: RunDemo
@@ -66,7 +69,7 @@ function nextSlot(id: string) {
 }
 
 const fresh = (version: number, mode: DemoState = 'ready'): Demo => ({
-  mode, decisions, handled: [], tasks, notes: {}, version,
+  mode, decisions, handled: [], tasks, focusIds:['spec'], archivedIds:[], favoriteApps:[], notes: {}, version,
   schedules: [
     { id: 'index', title: '重建帮助中心索引', schedule: '每周一 06:00', lastResult: 'succeeded', lastDetail: '上次用了 12 分钟', nextRunAt: nextSlot('index') },
     { id: 'deps', title: '每日依赖检查', schedule: '每天 02:00', lastResult: 'missed', nextRunAt: nextSlot('deps') },

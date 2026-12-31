@@ -90,19 +90,7 @@ export function PageTransition({
           <ChevronRight />
         </button>
       </header>
-      <div className="mx-scenes">
-        {pages.map((p, i) => (
-          <div
-            id={id + i}
-            key={p.id}
-            inert={current !== i}
-            data-position={Math.sign(i - current)}
-            data-scene={current === i ? (state.from < 0 ? 'initial' : 'active') : i === state.from ? 'exit' : 'hidden'}
-          >
-            {p.content}
-          </div>
-        ))}
-      </div>
+      <PagePanels pages={pages} current={current} from={state.from} id={id} />
       <footer>
         {pages.map((p, i) => (
           <button
@@ -116,5 +104,33 @@ export function PageTransition({
         ))}
       </footer>
     </section>
+  )
+}
+
+export function PagePanels({
+  pages,
+  current,
+  from,
+  id,
+}: {
+  pages: { id: string; content: ReactNode }[]
+  current: number
+  from: number
+  id: string
+}) {
+  return (
+    <div className="mx-scenes">
+      {pages.map((p, i) => (
+        <div
+          id={id + i}
+          key={p.id}
+          inert={current !== i}
+          data-position={Math.sign(i - current)}
+          data-scene={current === i ? (from < 0 ? 'initial' : 'active') : i === from ? 'exit' : 'hidden'}
+        >
+          {p.content}
+        </div>
+      ))}
+    </div>
   )
 }

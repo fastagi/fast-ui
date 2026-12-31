@@ -30,7 +30,7 @@ export function useKitCollection() {
   return useSyncExternalStore(subscribe, () => new URLSearchParams(location.search).get('collection'), () => null)
 }
 
-export function useScreenSelection(key: 'task' | 'decision' | 'sprite' | 'mood' | 'flow' | 'screen') {
+export function useScreenSelection(key: 'task' | 'decision' | 'sprite' | 'mood' | 'flow' | 'screen' | 'view') {
   return useSyncExternalStore(subscribe, () => new URLSearchParams(location.search).get(key), () => null)
 }
 

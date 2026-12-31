@@ -1,5 +1,6 @@
+import { SwipeArchive } from '@/components/fastui/interaction'
 import { useEffect, useRef } from 'react'
-import { Check, Inbox } from 'lucide-react'
+import { Inbox } from 'lucide-react'
 import { Page, PageSection, type PageStateProps } from '@/components/blocks/app-frame'
 import { InboxLayout } from '@/components/blocks/inbox-layout'
 import type { PendingDecision } from '@/components/blocks/tasks-page'
@@ -20,12 +21,14 @@ export interface InboxPageProps extends PageStateProps {
   /** Oldest first. */
   decisions: readonly PendingDecision[]
   handled?: readonly HandledDecision[]
+  archivedIds?: readonly string[]
+  onArchiveChange?: (item: HandledDecision, archived:boolean)=>void
   /** Opens this one first. */
   defaultSelected?: string
   onDecide: (decision: PendingDecision, action: DecisionAction) => void | Promise<unknown>
 }
 
-export function InboxPage({ decisions, handled = [], defaultSelected, onDecide, ...state }: InboxPageProps) {
+export function InboxPage({ decisions, handled = [], archivedIds, onArchiveChange, defaultSelected, onDecide, ...state }: InboxPageProps) {
   const empty = useRef<HTMLDivElement>(null)
   const previouslyPending = useRef(decisions.length)
   useEffect(() => {
@@ -63,15 +66,11 @@ export function InboxPage({ decisions, handled = [], defaultSelected, onDecide, 
       )}
       {handled.length > 0 && (
         <PageSection title="今天处理过" count={handled.length} className="mt-8">
-          <Card padded={false} className="divide-y divide-[var(--fu-line)]">
-            {handled.map((item) => (
-              <div key={item.id} className="flex items-center gap-3 px-[var(--fu-pad)] py-[var(--fu-row)] text-[length:var(--fu-text)] leading-5">
-                <Check aria-hidden className="size-4 shrink-0 text-[var(--fu-ink-3)]" />
-                <span className="min-w-0 flex-1">{item.title}<span className="block text-[length:var(--fu-text-2)] leading-[18px] text-[var(--fu-ink-2)]">{item.result}</span></span>
-                <span className="shrink-0 text-[length:var(--fu-text-2)] tabular-nums text-[var(--fu-ink-2)]">{item.time}</span>
-              </div>
-            ))}
-          </Card>
+          <div className="fu-handled">
+            {handled.map(item=><SwipeArchive key={item.id} title={item.title} subtitle={item.result+' · '+item.time}
+              labels={{reveal:'归档操作 · '+item.title,archive:'归档',undo:'撤销',archived:'已归档 · '+item.title}}
+              archived={archivedIds?.includes(item.id)} onChange={value=>onArchiveChange?.(item,value)}/>)}
+          </div>
         </PageSection>
       )}
     </Page>

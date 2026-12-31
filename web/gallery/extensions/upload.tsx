@@ -10,13 +10,21 @@ export function Example({ en = false } = {}) {
         retry: en ? 'Retry' : '重试',
         cancel: en ? 'Cancel' : '取消',
         done: en ? 'Simulation complete' : '模拟完成，文件仍在本地',
-        run: (_, signal) =>
+        run: (_, signal, report) =>
           new Promise<void>((resolve, reject) => {
-            const timer = setTimeout(resolve, 1500)
+            let step = 0
+            report(0)
+            const timer = setInterval(() => {
+              report(++step * 10)
+              if (step === 10) {
+                clearInterval(timer)
+                resolve()
+              }
+            }, 150)
             signal.addEventListener(
               'abort',
               () => {
-                clearTimeout(timer)
+                clearInterval(timer)
                 reject(signal.reason)
               },
               { once: true },

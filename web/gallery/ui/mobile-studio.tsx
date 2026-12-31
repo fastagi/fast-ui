@@ -1,10 +1,17 @@
-import { useEffect, useState, useRef } from 'react'
+import { AsyncAction, BookmarkAction } from '@/components/fastui/interaction'
+import { MotionMenu, PagePanels } from '@/components/fastui/motion-navigation'
+import { MotionIcon } from '@/components/fastui/motion-icons'
+import { OrbMark, UploadProgress, VoiceWave } from '@/components/fastui/motion-signals'
+import { copyText } from '@/components/fastui/motion'
+import { NumberTicker } from '@/components/fastui/number-ticker'
+import { beginSwipe, projectedTravel } from '@/components/fastui/swipe'
+import { useEffect, useState, useRef, useId } from 'react'
 import { Reveal } from './mobile-motion'
 import { Button } from '@/components/fastui/button'
 import { AgentSprite } from '@/components/fastui/agent-sprite'
 import { Input } from '@/components/fastui/field'
 import { Choices, Slide, Toggle, Stream, type Props } from './mobile-parts'
-import { Mic, Folder, Star, FileImage, FileAudio, FileText, Check, Pin, ArrowUp, Trash2 } from 'lucide-react'
+import { Folder, FileImage, FileAudio, FileText, Check, Pin, ArrowUp, Trash2 } from 'lucide-react'
 
 function Artwork({ id }: { id: number }) {
   return (
@@ -33,7 +40,8 @@ function History({ s, patch, go, t }: Props) {
     t('访谈记录', 'Interview notes'),
     ...s.messages,
   ]
-  const start = useRef(0)
+  const start = useRef<ReturnType<typeof beginSwipe> | null>(null)
+  const swiped = useRef(false)
   const list = rows
     .map((text, j) => ({ text, j }))
     .filter(({ text, j }) => !removed.includes(j) && text.toLowerCase().includes(q.toLowerCase()))
@@ -63,14 +71,30 @@ function History({ s, patch, go, t }: Props) {
               className="mb-setting"
               style={{ touchAction: 'pan-y' }}
               onPointerDown={(e) => {
-                start.current = e.clientX
+                if (e.button !== 0 || !e.isPrimary) return
+                swiped.current = false
+                start.current = beginSwipe(e)
                 e.currentTarget.setPointerCapture?.(e.pointerId)
               }}
+              onPointerMove={(e) => {
+                if (start.current?.sample(e)) swiped.current = true
+              }}
+              onPointerCancel={() => {
+                start.current = null
+                swiped.current = true
+              }}
               onPointerUp={(e) => {
-                if (Math.abs(e.clientX - start.current) > 36) show(e.clientX < start.current ? j : -1)
+                const gesture = start.current
+                if (!gesture || gesture.id !== e.pointerId) return
+                const movement = gesture.sample(e)
+                start.current = null
+                if (!movement) return
+                swiped.current = true
+                const distance = projectedTravel(movement)
+                if (Math.abs(distance) > 36) show(distance < 0 ? j : -1)
               }}
               onClick={(e) => {
-                if (e.detail && Math.abs(e.clientX - start.current) > 36) return
+                if (e.detail && swiped.current) return
                 if (multi) check(checked.includes(j) ? checked.filter((k) => k !== j) : [...checked, j])
                 else {
                   patch({ request: text })
@@ -139,11 +163,58 @@ function History({ s, patch, go, t }: Props) {
     </div>
   )
 }
+function VoicePreview({ voice, t }: { voice: number; t: Props['t'] }) {
+  const [playing, toggle] = useState(false)
+  const [position, seek] = useState(0)
+  useEffect(() => {
+    if (!playing) return
+    if (position >= 60) {
+      toggle(false)
+      return
+    }
+    const timer = setTimeout(() => seek((n) => Math.min(60, n + 1)), 100)
+    return () => clearTimeout(timer)
+  }, [position, playing])
+  return (
+    <VoiceWave
+      label={t('语音模拟进度', 'Simulated voice progress')}
+      time={'0:0' + Math.floor(position / 10)}
+      samples={Array.from(
+        { length: 29 },
+        (_, i) => 0.12 + 0.78 * Math.abs(Math.sin(i * 0.72 + voice) * Math.cos(i * 0.28 - voice)),
+      )}
+      progress={position / 60}
+      playing={playing}
+      toggleLabel={playing ? t('暂停波形', 'Pause waveform') : t('模拟播放', 'Play simulation')}
+      onToggle={() => {
+        if (position === 60) seek(0)
+        toggle(!playing)
+      }}
+      onSeek={(n) => seek(Math.round(n * 60))}
+    />
+  )
+}
+
 export function Studio(p: Props) {
   const { screen, s, patch, t, en, go, flow } = p
   const [tab, set] = useState(0),
     [filterText, setFilterText] = useState(''),
     [sort, reverse] = useState(false)
+  const panelId = useId()
+  const [lastTab, from] = useState(-1)
+  const [transfer, upload] = useState<number | null>(null)
+  const [cancelled, cancel] = useState(false)
+  const importing = transfer !== null
+  useEffect(() => {
+    if (transfer === null) return
+    if (transfer >= 100) {
+      patch({ imported: true, files: [...new Set([...s.files, 'Notes.md'])] })
+      upload(null)
+      return
+    }
+    const timer = setTimeout(() => upload((n) => (n === null ? null : Math.min(100, n + 10))), 140)
+    return () => clearTimeout(timer)
+  }, [transfer, s.files])
   const q = screen === 'answer' ? s.compose : filterText
   const write = (value: string) => (screen === 'answer' ? patch({ compose: value }) : setFilterText(value))
   const [expanded, expand] = useState(-1)
@@ -192,6 +263,18 @@ export function Studio(p: Props) {
           <div className="mb-speaker">
             <AgentSprite kind="spark" size={30} />
             FastUI
+            {!gated && (
+              <AsyncAction
+                action="copy"
+                key={'copy-' + s.request + s.messages.length}
+                labels={
+                  en
+                    ? { idle: 'Copy answer', pending: 'Copying', done: 'Copied', retry: 'Retry' }
+                    : { idle: '复制回答', pending: '复制中', done: '已复制', retry: '重试复制' }
+                }
+                run={() => copyText(s.summary ? voiceReply : result)}
+              />
+            )}
           </div>
           {gated ? (
             <>
@@ -269,7 +352,7 @@ export function Studio(p: Props) {
                   onChange={(e) => write(e.target.value)}
                 />
                 <button aria-label={t('发送问题', 'Send question')} disabled={!q.trim()}>
-                  <ArrowUp size={16} />
+                  <MotionIcon name="send" width={16} height={16} />
                 </button>
               </form>
               <Button
@@ -384,21 +467,10 @@ export function Studio(p: Props) {
       {screen === 'voice' && (
         <>
           <Choices items={voices} value={s.voice} onChange={(voice) => patch({ voice })} />
-          <div
-            className="mx-voice"
-            data-record={s.record}
-            data-voice={s.voice}
-            style={{ filter: 'hue-rotate(' + s.voice * 54 + 'deg)' }}
-          >
-            <Mic size={28} />
-            <i aria-hidden />
-            <i aria-hidden />
+          <div className="mf-voice-art" style={{ filter: 'hue-rotate(' + s.voice * 45 + 'deg)' }}>
+            <OrbMark mode={s.record === 3 ? 'thinking' : s.record === 4 ? 'done' : 'idle'} />
           </div>
-          <div className="mf-voice-meter" aria-hidden data-active={s.record >= 2}>
-            {Array.from({ length: 17 }, (_, j) => (
-              <i key={j} style={{ animationDelay: -j * 0.126 + 's' }} />
-            ))}
-          </div>
+          {s.record !== 3 && <VoicePreview key={s.voice + '-' + s.record} voice={s.voice} t={t} />}
           <strong key={s.record} className="mf-fade" aria-live="polite">
             {
               (en
@@ -406,7 +478,7 @@ export function Studio(p: Props) {
                 : ['选择声音', '模拟麦克风授权？', '聆听中…', '思考中…', '正在回答'])[s.record]
             }
           </strong>
-          <div className="mf-voice-desc" key={'voice-'+s.voice}>
+          <div className="mf-voice-desc" key={'voice-' + s.voice}>
             {
               (en
                 ? ['Clear and calm', 'Warm and measured', 'Light and lively']
@@ -500,16 +572,21 @@ export function Studio(p: Props) {
           <Button variant="secondary" onClick={() => patch({ version: s.version + 1 })}>
             {t('生成相似款', 'Remix')}
           </Button>
-          <Button
-            icon={<Star size={16} />}
+          <BookmarkAction
+            label={
+              s.saved.includes(imageId) ? t('取消收藏', 'Remove from saved') : t('收藏到灵感', 'Save to inspiration')
+            }
+            saved={s.saved.includes(imageId)}
             disabled={flow === 'image' && !s.version}
-            onClick={() => {
+            onChange={(saved) => {
+              if (!saved) {
+                patch({ saved: s.saved.filter((id) => id !== imageId) })
+                return
+              }
               patch({ mode: 1, saved: [...new Set([...s.saved, imageId])] })
               go('folders')
             }}
-          >
-            {t('收藏到灵感', 'Save to inspiration')}
-          </Button>
+          />
           <Button variant="ghost" onClick={() => go('images')}>
             {t('调整提示词', 'Edit prompt')}
           </Button>
@@ -522,7 +599,9 @@ export function Studio(p: Props) {
               <button key={mode} aria-pressed={s.mode === mode} onClick={() => patch({ mode })}>
                 <Folder size={40} strokeWidth={1.4} />
                 <b>{item}</b>
-                <small>{mode ? s.saved.length : notes.length}</small>
+                <small>
+                  <NumberTicker value={mode ? s.saved.length : notes.length} />
+                </small>
               </button>
             ))}
           </div>
@@ -533,9 +612,15 @@ export function Studio(p: Props) {
             onChange={(e) => write(e.target.value)}
             placeholder={t('搜索收藏', 'Search saved')}
           />
-          <button onClick={() => reverse(!sort)}>
-            {sort ? t('最早在前', 'Oldest first') : t('最新在前', 'Newest first')}
-          </button>
+          <MotionMenu
+            label={t('排序', 'Sort')}
+            items={[
+              { id: 'new', label: t('最新在前', 'Newest first') },
+              { id: 'old', label: t('最早在前', 'Oldest first') },
+            ]}
+            value={sort ? 'old' : 'new'}
+            onChange={(id) => reverse(id === 'old')}
+          />
           {q &&
             !(s.mode === 0 ? notes : s.saved.map((id) => String(id + 1))).some((v) =>
               v.toLowerCase().includes(q.toLowerCase()),
@@ -589,38 +674,123 @@ export function Studio(p: Props) {
             <h4>{t('结算体验优化', 'Checkout study')}</h4>
           </div>
           <small>
-            {s.files.length} {t('份资料已加入上下文', 'sources selected')}
+            <NumberTicker value={s.files.length} /> {t('份资料已加入上下文', 'sources selected')}
           </small>
-          <Choices items={[t('资料', 'Sources'), t('对话', 'Chats')]} value={tab} onChange={set} />
-          {tab === 0 ? (
-            ['Interviews.pdf', 'Session.mp3', 'Checkout.png'].map((f) => (
-              <button
-                key={f}
-                className="mb-setting mf-file"
-                aria-pressed={s.files.includes(f)}
-                onClick={() => updateFile(f)}
-              >
-                <span className="mf-thumbnail" data-type={f.split('.').pop()}>
-                  {f.endsWith('.png') ? (
-                    <FileImage size={20} />
-                  ) : f.endsWith('.mp3') ? (
-                    <FileAudio size={20} />
-                  ) : (
-                    <FileText size={20} />
-                  )}
-                </span>
-                {f}
-                <span key={String(s.files.includes(f))} className="mf-file-mark">
-                  {s.files.includes(f) ? <Check size={15} /> : '＋'}
-                </span>
-              </button>
-            ))
-          ) : (
-            <button className="mb-setting" onClick={() => go('history')}>
-              {t('查看全部对话', 'Chat history')}
-            </button>
+          <Choices
+            items={[t('资料', 'Sources'), t('对话', 'Chats')]}
+            value={tab}
+            onChange={(index) => {
+              if (index !== tab) {
+                from(tab)
+                set(index)
+              }
+            }}
+          />
+          <PagePanels
+            id={panelId}
+            current={tab}
+            from={lastTab}
+            pages={[
+              {
+                id: 'sources',
+                content: (
+                  <div className="mf-sources">
+                    {['Interviews.pdf', 'Session.mp3', 'Checkout.png', ...(s.imported ? ['Notes.md'] : [])].map((f) => (
+                      <button
+                        key={f}
+                        className="mb-setting mf-file"
+                        aria-pressed={s.files.includes(f)}
+                        onClick={() => updateFile(f)}
+                      >
+                        <span className="mf-thumbnail" data-type={f.split('.').pop()}>
+                          {f.endsWith('.png') ? (
+                            <FileImage size={20} />
+                          ) : f.endsWith('.mp3') ? (
+                            <FileAudio size={20} />
+                          ) : (
+                            <FileText size={20} />
+                          )}
+                        </span>
+                        {f}
+                        <span key={String(s.files.includes(f))} className="mf-file-mark">
+                          {s.files.includes(f) ? <Check size={15} /> : '＋'}
+                        </span>
+                      </button>
+                    ))}
+                    {!s.imported && (
+                      <UploadProgress
+                        name="Notes.md"
+                        state={importing ? 'sending' : cancelled ? 'cancelled' : 'ready'}
+                        progress={transfer ?? 0}
+                        labels={
+                          en
+                            ? {
+                                ready: 'Simulated import',
+                                sending: 'Importing',
+                                cancelled: 'Cancelled',
+                                complete: 'Added',
+                                failed: 'Failed',
+                                start: 'Import sample',
+                                cancel: 'Cancel import',
+                                retry: 'Retry import',
+                              }
+                            : {
+                                ready: '模拟导入资料',
+                                sending: '正在导入',
+                                cancelled: '已取消',
+                                complete: '已加入',
+                                failed: '导入失败',
+                                start: '导入示例资料',
+                                cancel: '取消导入',
+                                retry: '重新导入',
+                              }
+                        }
+                        onStart={() => {
+                          cancel(false)
+                          upload(0)
+                        }}
+                        onCancel={() => {
+                          cancel(true)
+                          upload(null)
+                        }}
+                      />
+                    )}
+                  </div>
+                ),
+              },
+              {
+                id: 'chats',
+                content: (
+                  <div className="mf-chats">
+                    <small>{t('最近对话', 'Recent chats')}</small>
+                    {Array.from(new Set([...s.messages].reverse().concat(study)))
+                      .slice(0, 3)
+                      .map((text) => (
+                        <button
+                          key={text}
+                          className="mb-setting"
+                          onClick={() => {
+                            patch({ request: text, summary: false })
+                            go('answer')
+                          }}
+                        >
+                          <span>{text}</span>
+                        </button>
+                      ))}
+                    <Button variant="ghost" onClick={() => go('history')}>
+                      {t('查看全部对话', 'Chat history')}
+                    </Button>
+                  </div>
+                ),
+              },
+            ]}
+          />
+          {tab === 1 && importing && (
+            <small role="status">
+              {t('资料导入中', 'Importing')} · {transfer}%
+            </small>
           )}
-          <Button disabled={flow === 'chat' && !s.files.length} onClick={() => go('answer')}>
+          <Button disabled={importing || (flow === 'chat' && !s.files.length)} onClick={() => go('answer')}>
             {t('新建对话', 'Start chat')}
           </Button>
         </>

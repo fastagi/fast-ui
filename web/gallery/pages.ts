@@ -1,3 +1,4 @@
+import { motionContext } from './motion-context'
 import { kitCode } from './kit'
 import { descriptions } from './descriptions'
 import { themes } from './look'
@@ -118,7 +119,11 @@ export const pages: Page[] = [
   { path: '/motion', title: '交互动效', description: '直接试用 FastUI 的拖拽、图标、状态反馈与页面转场，调节主题并复制 React 示例。', markdown: () => join(
     '# FastUI 交互动效',
     '根据系统减少动效设置保留操作反馈。波形、上传和思考均为本地演示。',
-    ...ready.filter(item => item.module.motion).map(item => `- [${item.title} · ${item.name}](${origin()}/components/${item.slug}.md) — ${item.doc!.summary}`),
+    ...ready.filter(item => item.module.motion).map(item => {
+      const context=motionContext[item.slug]
+      const usage=context?` [实际场景 · ${context.zh}](${origin()}${context.href})`:''
+      return `- [${item.title} · ${item.name}](${origin()}/components/${item.slug}.md) — ${item.doc!.summary}${usage}`
+    }),
   ) },
   { path: '/glass', title: '液态玻璃组件', description: '可单独引入的玻璃面板、按钮、开关、分段导航、搜索框、状态标签、工具栏和进度条。', markdown: glassMarkdown },
   { path: '/mobile', title: '移动端', description: '33 个移动 Web 界面和 10 条交互流程，涵盖智能体协作、授权、研究、创作和登录。', markdown: () => (import('./mobile')).then(m => m.mobileMarkdown()) },

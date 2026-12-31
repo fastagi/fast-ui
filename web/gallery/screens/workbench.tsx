@@ -1,3 +1,5 @@
+import { AsyncAction } from '@/components/fastui/interaction'
+import { copyText } from '@/components/fastui/motion'
 import { useScreenSelection } from '../router'
 import { TaskConversation } from './parts/task-conversation'
 import { KeyRound } from 'lucide-react'
@@ -68,8 +70,8 @@ function Content() {
     { id: 'review', title: '你来验收', status: phase === 'merged' ? 'done' : stopped ? 'skipped' : phase === 'review' ? 'waiting' : 'pending' },
   ]
   const calls: ToolCall[] = [
-    { id: 'c1', kind: 'read', target: 'src/store/notes.ts', status: 'done', durationMs: 300 },
-    { id: 'c2', kind: 'edit', target: 'src/store/notes.ts', status: 'done', durationMs: 1800 },
+    { id: 'c1', kind: 'read', target: 'src/store/notes.ts', status: 'done', durationMs: 300, output: '完成状态只存在内存里' },
+    { id: 'c2', kind: 'edit', target: 'src/store/notes.ts', status: 'done', durationMs: 1800, output: '切换到本地存储，保留刷新前的状态' },
   ]
   if (phase === 'testing' || tested) {
     calls.push({
@@ -119,7 +121,7 @@ function Content() {
       }}
       panels={[
         { value: 'run', label: '进度', content: panel(<><RunTimeline title="执行过程" steps={steps} /><ToolActivity calls={calls} connection={phase === 'testing' && !held ? 'live' : undefined} /></>) },
-        { value: 'diff', label: '改动', count: 1, content: panel(<DiffView patch={patch} onComment={async (anchor, body) => { setExtra((list) => [...list, { id: crypto.randomUUID(), author: 'person', name: '你', text: `${anchor.file} 第 ${anchor.line} 行：${body}` }]) }} />) },
+        { value: 'diff', label: '改动', count: 1, content: panel(<><DiffView patch={patch} onComment={async (anchor, body) => { setExtra((list) => [...list, { id: crypto.randomUUID(), author: 'person', name: '你', text: `${anchor.file} 第 ${anchor.line} 行：${body}` }]) }} /><AsyncAction action="copy" labels={{idle:'复制补丁',pending:'复制中',done:'已复制',retry:'重新复制'}} run={()=>copyText(patch)}/></>) },
         { value: 'check', label: '验收', content: panel(
           <CheckList
             items={[

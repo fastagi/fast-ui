@@ -246,3 +246,29 @@ body:has(.motion-gallery[data-slow='true']) .mx-menu {
   align-self: flex-start;
   padding-top: 6px;
 }
+.motion-usage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px 4px;
+  border-top: 1px solid var(--fu-line);
+  padding: 9px 0 3px;
+  color: var(--fu-ink-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+.motion-usage span {
+  margin-right: auto;
+  color: var(--fu-ink-3);
+}
+.motion-usage:hover,
+.motion-usage:focus-visible {
+  color: var(--fu-on-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .motion-usage {
+    min-height: 44px;
+  }
+}
