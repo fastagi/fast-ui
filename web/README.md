@@ -7,6 +7,14 @@ Tailwind CSS and built on Radix primitives. Public marketing pages do not live h
 
 See the [Foundations 2.0 checklist](../docs/FOUNDATIONS-2.md) for color inspection, theme controls and the local browser regression check.
 
+## Interactive motion
+
+Open [Motion](http://127.0.0.1:5180/motion) for sixteen hands-on examples. Filter by task,
+preview at normal or half transition speed, adjust the theme, reset individual examples
+or copy their source and install command. The gallery respects reduced motion.
+Waveforms and transfers use simulated data only. See the [review checklist](../docs/MOTION-GALLERY.md)
+for behavior, test scope and limitations.
+
 ## FastUI extensions
 
 Use the [extension gallery](http://127.0.0.1:5180/?collection=extensions) to browse 82 original Web examples.

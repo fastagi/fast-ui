@@ -1,0 +1,234 @@
+.motion-gallery {
+  container: motion-grid/inline-size;
+}
+.motion-gallery > header,
+.motion-tools,
+.motion-tools > div,
+.motion-tools > label,
+.motion-caption,
+.motion-caption > div,
+.motion-caption a,
+.motion-speed {
+  display: flex;
+  align-items: center;
+}
+.motion-gallery > header,
+.motion-tools,
+.motion-caption {
+  justify-content: space-between;
+  gap: 12px;
+}
+.motion-gallery > header {
+  align-items: flex-start;
+}
+.motion-gallery > header p,
+.motion-tile p {
+  color: var(--fu-ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+.motion-gallery > header p {
+  margin-top: 6px;
+}
+.motion-speed {
+  box-shadow: var(--fu-shadow);
+  padding: 3px;
+  border-radius: var(--fu-r-control);
+  background: var(--fu-surface);
+  gap: 2px;
+}
+.motion-tools button,
+.motion-speed button {
+  font-size: 13px;
+  color: var(--fu-ink-2);
+  font-weight: 500;
+  min-height: 28px;
+  padding-inline: 10px;
+  border-radius: var(--fu-r-control);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.motion-speed button {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  min-width: 45px;
+  padding-inline: 8px;
+}
+.motion-tools button span {
+  font-size: 11px;
+  margin-left: 6px;
+  color: var(--fu-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.motion-tools button:hover,
+.motion-speed button:hover {
+  background: var(--fu-fill);
+  color: var(--fu-ink);
+}
+.motion-tools button[aria-pressed='true'],
+.motion-speed button[aria-pressed='true'] {
+  background: var(--fu-soft);
+  color: var(--fu-on-soft);
+}
+.motion-tools button[aria-pressed='true'] span {
+  color: inherit;
+}
+.motion-tools {
+  flex-wrap: wrap;
+  margin: 26px 0 18px;
+}
+.motion-tools > div {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.motion-tools > label {
+  padding-inline: 10px;
+  gap: 8px;
+  box-shadow: var(--fu-field);
+  background: var(--fu-surface);
+  border-radius: var(--fu-r-control);
+  color: var(--fu-ink-3);
+  height: var(--fu-h);
+}
+.motion-tools > label:focus-within {
+  box-shadow: var(--fu-focus-shadow);
+}
+.motion-tools input {
+  width: 136px;
+  min-width: 0;
+  outline: none;
+  color: var(--fu-ink);
+  font-size: 13px;
+}
+.motion-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+.motion-tile {
+  min-width: 0;
+  border-radius: calc(var(--fu-r-card) + 6px);
+  padding: 6px;
+  background: var(--fu-surface);
+  box-shadow: var(--fu-shadow-card);
+}
+.motion-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 258px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--fu-ink) 2.8%, var(--fu-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fu-ink) 4%, transparent);
+  border-radius: var(--fu-r-card);
+}
+.motion-tile[data-demo='thinking-orb'] .motion-stage {
+  background:
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--fu-primary) 7%, #8485ee17), transparent 69%),
+    var(--fu-bg);
+}
+.motion-tile[data-demo='task-board'] .motion-stage {
+  overflow: clip;
+}
+.motion-caption {
+  padding: 9px 5px 1px 10px;
+}
+.motion-caption a {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.motion-caption a svg {
+  color: var(--fu-ink-3);
+  flex: none;
+}
+.motion-caption a:hover {
+  color: var(--fu-on-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.motion-caption .fu-button {
+  width: 29px;
+  height: 29px;
+  min-width: 29px;
+}
+.motion-caption .fu-button svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.motion-tile p {
+  padding: 0 10px 8px;
+}
+.motion-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 64px 8px;
+}
+.motion-gallery[data-slow='true'] .motion-stage,
+body:has(.motion-gallery[data-slow='true']) .mx-menu {
+  --fu-fast: 240ms;
+  --fu-base: 400ms;
+  --fu-slow: 840ms;
+}
+@container motion-grid (max-width:680px) {
+  .motion-tools {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .motion-tools > label {
+    width: 100%;
+  }
+  .motion-tools input {
+    width: 100%;
+  }
+  .motion-tools button {
+    padding-inline: 7px;
+  }
+}
+@container motion-grid (max-width:460px) {
+  .motion-gallery > header {
+    flex-wrap: wrap;
+  }
+  .motion-gallery > header > div:first-child {
+    display: contents;
+  }
+  .motion-gallery > header p {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .motion-tools button span {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .motion-tools button,
+  .motion-tools > label,
+  .motion-speed button,
+  .motion-caption .fu-button {
+    min-height: 44px;
+  }
+  .motion-caption .fu-button {
+    min-width: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-tools button,
+  .motion-speed button,
+  .motion-caption a {
+    transition:
+      background-color var(--fu-fast),
+      color var(--fu-fast);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-speed {
+    display: none;
+  }
+}

@@ -5,7 +5,7 @@ import { kitGroups } from './kit-groups'
 
 export const library = [
   ...entries.flatMap((entry) => entry.doc ? [{
-    kind: entry.module.id === 'glass' ? 'glass' as const : entry.module.extended ? 'extensions' as const : 'agent' as const, item: entry, group: entry.module.title, summary: entry.doc.summary,
+    kind: entry.module.motion ? 'motion' as const : entry.module.id === 'glass' ? 'glass' as const : entry.module.extended ? 'extensions' as const : 'agent' as const, item: entry, group: entry.module.title, summary: entry.doc.summary,
     href: `/components/${entry.slug}`,
   }] : []),
   ...kitGroups.flatMap(({ title, items }) => items.map((item) => ({

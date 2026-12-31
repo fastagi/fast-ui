@@ -1615,5 +1615,355 @@
         ]
       }
     ]
+  },
+  {
+    "id": "interaction",
+    "title": "交互动效",
+    "english": "Interactive motion",
+    "items": [
+      {
+        "name": "TraceDisclosure",
+        "slug": "trace-disclosure",
+        "title": "任务展开",
+        "summary": "点击查看步骤耗时，再次点击收起。",
+        "english": "Reveal the duration of each step.",
+        "note": "把最终结果留在标题，明细按需展开。",
+        "props": [
+          {
+            "name": "steps",
+            "type": "{label: string, time: string}[]",
+            "description": "已完成的步骤和耗时"
+          }
+        ]
+      },
+      {
+        "name": "MetricScrubber",
+        "slug": "metric-scrubber",
+        "title": "滑动读数",
+        "summary": "拖动或按方向键查看每小时数据。",
+        "english": "Explore hourly values by pointer, touch or keyboard.",
+        "note": "适用于非负数值，提供有效单位与时间标签。",
+        "props": [
+          {
+            "name": "points",
+            "type": "{label: string, value: number}[]",
+            "description": "按时间排列的读数"
+          }
+        ]
+      },
+      {
+        "name": "SwipeArchive",
+        "slug": "swipe-archive",
+        "title": "滑动归档",
+        "summary": "向左滑或点箭头，再归档或撤销。",
+        "english": "Swipe left or use the arrow to reveal the action.",
+        "note": "滑动只露出操作，归档后保留撤销入口。",
+        "props": [
+          {
+            "name": "onChange",
+            "type": "(archived: boolean) => void",
+            "description": "归档或恢复时通知调用方"
+          }
+        ]
+      },
+      {
+        "name": "AsyncAction",
+        "slug": "async-action",
+        "title": "异步按钮",
+        "summary": "点击模拟发布，查看完成反馈。",
+        "english": "Simulate a publish request with inline feedback.",
+        "note": "示例只运行本地计时器。接入业务时返回真实请求，失败时让 Promise 进入 rejected 状态。",
+        "props": [
+          {
+            "name": "run",
+            "type": "() => Promise<void>",
+            "description": "异步操作，完成前阻止再次触发"
+          }
+        ]
+      },
+      {
+        "name": "SlidingChoice",
+        "slug": "sliding-choice",
+        "title": "滑动分段器",
+        "summary": "点选或用方向键切换时间范围。",
+        "english": "Select a period with the keyboard or pointer.",
+        "note": "用于少量互斥选项，每项提供稳定的唯一标识。",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "description": "当前选项的标识"
+          }
+        ]
+      },
+      {
+        "name": "BookmarkAction",
+        "slug": "bookmark-action",
+        "title": "收藏反馈",
+        "summary": "点击切换收藏状态。",
+        "english": "Toggle a bookmark with animated icon feedback.",
+        "note": "示例状态只保留在页面内，持久化由调用方完成。",
+        "props": [
+          {
+            "name": "onChange",
+            "type": "(saved: boolean) => void",
+            "description": "返回希望保存的新状态"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "motion-signals",
+    "title": "状态动效",
+    "english": "Signals",
+    "items": [
+      {
+        "name": "ThinkingOrb",
+        "slug": "thinking-orb",
+        "title": "思考光球",
+        "summary": "点击体验思考、完成与重置。",
+        "english": "Click to think, finish and reset.",
+        "note": "状态由应用传入，不推断真实进度。",
+        "props": [
+          {
+            "name": "mode",
+            "type": "idle / thinking / done",
+            "description": "当前状态"
+          },
+          {
+            "name": "onAction",
+            "type": "() => void",
+            "description": "请求切换"
+          }
+        ]
+      },
+      {
+        "name": "VoiceWave",
+        "slug": "voice-wave",
+        "title": "语音波形",
+        "summary": "模拟播放，拖动波形定位。",
+        "english": "Play a silent simulation or scrub the waveform.",
+        "note": "示例不访问麦克风和音频。传入归一化的振幅与进度。",
+        "props": [
+          {
+            "name": "samples",
+            "type": "number[]",
+            "description": "振幅序列"
+          },
+          {
+            "name": "progress",
+            "type": "number",
+            "description": "播放比例"
+          },
+          {
+            "name": "onSeek",
+            "type": "(fraction: number) => void",
+            "description": "定位到指定比例"
+          }
+        ]
+      },
+      {
+        "name": "RollingAmount",
+        "slug": "rolling-amount",
+        "title": "动态数字",
+        "summary": "点加减，观察变化的数位。",
+        "english": "Adjust the count to roll only changing digits.",
+        "note": "用于整数计数，快速操作时跳过中间帧。",
+        "props": [
+          {
+            "name": "initial",
+            "type": "number",
+            "description": "初始数值"
+          },
+          {
+            "name": "step",
+            "type": "number",
+            "description": "单次变化值"
+          },
+          {
+            "name": "onChange",
+            "type": "(amount: number) => void",
+            "description": "通知新数值"
+          }
+        ]
+      },
+      {
+        "name": "UploadProgress",
+        "slug": "upload-progress",
+        "title": "上传进度",
+        "summary": "开始模拟上传，可取消和重试。",
+        "english": "Start, cancel and retry a simulated upload.",
+        "note": "状态来自调用方。示例用本地计时器模拟，不读取文件。",
+        "props": [
+          {
+            "name": "progress",
+            "type": "number",
+            "description": "百分比"
+          },
+          {
+            "name": "state",
+            "type": "TransferState",
+            "description": "任务状态"
+          },
+          {
+            "name": "onCancel",
+            "type": "() => void",
+            "description": "请求取消传输"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "motion-gestures",
+    "title": "手势操作",
+    "english": "Gestures",
+    "items": [
+      {
+        "name": "TaskBoard",
+        "slug": "task-board",
+        "title": "拖拽看板",
+        "summary": "拖动任务，或点击箭头换列。",
+        "english": "Drag a task or move it with its arrow.",
+        "note": "释放到目标列才改变任务，放到外部则保留原位。",
+        "props": [
+          {
+            "name": "tasks",
+            "type": "Task[]",
+            "description": "任务标识、标题与完成状态"
+          },
+          {
+            "name": "onChange",
+            "type": "(tasks: Task[]) => void",
+            "description": "移动后的列表"
+          }
+        ]
+      },
+      {
+        "name": "ElasticSlider",
+        "slug": "elastic-slider",
+        "title": "弹性滑块",
+        "summary": "拖过端点再松开，感受回弹。",
+        "english": "Pull past an endpoint and release.",
+        "note": "视觉位移不超出 10 像素，真实值始终处于 0 到 100。",
+        "props": [
+          {
+            "name": "value",
+            "type": "number",
+            "description": "当前强度"
+          },
+          {
+            "name": "onChange",
+            "type": "(value: number) => void",
+            "description": "返回实际值"
+          }
+        ]
+      },
+      {
+        "name": "CardDeck",
+        "slug": "card-deck",
+        "title": "卡片堆叠",
+        "summary": "左右滑动或点击箭头翻卡。",
+        "english": "Swipe the deck or use the arrow buttons.",
+        "note": "仅前卡可操作，下层不进入焦点顺序。",
+        "props": [
+          {
+            "name": "cards",
+            "type": "{id: string, content: ReactNode}[]",
+            "description": "有唯一标识的卡片"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "卡片组名称"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "motion-navigation",
+    "title": "切换与导航",
+    "english": "Transitions",
+    "items": [
+      {
+        "name": "MotionMenu",
+        "slug": "motion-menu",
+        "title": "动态菜单",
+        "summary": "展开并选择通知方式。",
+        "english": "Choose a delivery option from the menu.",
+        "note": "菜单相对触发点展开，使用方向键选择或按 Esc 关闭。",
+        "props": [
+          {
+            "name": "items",
+            "type": "Option[]",
+            "description": "选项与图标"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "选中标识"
+          },
+          {
+            "name": "onChange",
+            "type": "(id: string) => void",
+            "description": "返回选择"
+          }
+        ]
+      },
+      {
+        "name": "PageTransition",
+        "slug": "page-transition",
+        "title": "页面转场",
+        "summary": "修改名称，切页再返回。",
+        "english": "Edit the name, move forward and return.",
+        "note": "适用于少量相邻步骤，页面保持挂载以保留输入。",
+        "props": [
+          {
+            "name": "pages",
+            "type": "{id: string, title: string, content: ReactNode}[]",
+            "description": "步骤内容"
+          },
+          {
+            "name": "onChange",
+            "type": "(index: number) => void",
+            "description": "当前下标"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "motion-icons",
+    "title": "动态图形",
+    "english": "Animated symbols",
+    "items": [
+      {
+        "name": "MotionIcon",
+        "slug": "motion-icon",
+        "title": "动态图标库",
+        "summary": "悬停或点击，试用 12 枚图标。",
+        "english": "Hover or press to try twelve animated icons.",
+        "note": "图形沿用文字颜色。装饰图标由外层按钮提供可访问名称。",
+        "props": [
+          {
+            "name": "name",
+            "type": "MotionIconName",
+            "description": "图标名称"
+          },
+          {
+            "name": "play",
+            "type": "boolean",
+            "description": "播放一次"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "独立使用时的名称"
+          }
+        ]
+      }
+    ]
   }
 ]

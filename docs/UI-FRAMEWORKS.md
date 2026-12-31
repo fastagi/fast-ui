@@ -1,6 +1,6 @@
 # FastUI 交互设计调研索引
 
-[回到设计结论与验证方案](INTERACTION-RESEARCH.md)
+[回到设计结论与验证方案](INTERACTION-RESEARCH.md) · [AI 设计书签](DESIGN-BOOKMARKS.md)
 
 本轮收录 83 个有一手资料的设计系统、组件库、跨端工具和专项实现条目。每行只回答一个可验证的问题。左侧是文档或源码观察，右侧是应用建议，不代表该框架的全部能力或被测用户偏好。
 

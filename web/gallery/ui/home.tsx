@@ -15,7 +15,7 @@ import { useManager } from './install'
 import { LibraryCard } from './library-card'
 
 const matches = (kind: string, entry: typeof library[number]) => kind === 'all' || entry.kind === kind
-const scopes = [['all', '全部'], ['agent', 'Agent'], ['extensions', '扩展'], ['kit', '通用'], ['glass', '玻璃']] as const
+const scopes = [['all', '全部'], ['agent', 'Agent'], ['extensions', '扩展'], ['motion', '动效'], ['kit', '通用'], ['glass', '玻璃']] as const
 
 /** Ready to paste: how to install it, then a working example. */
 const usage = ({ doc }: Entry, manager: Manager, locale: Locale) => {
@@ -28,7 +28,7 @@ export function Home() {
   const locale = en ? 'en' : 'zh-CN'
   const collection = useKitCollection()
   const pick = scopes.find(([id]) => id === collection)?.[0] ?? 'all'
-  const setPick = (id: string) => navigate(id === 'all' ? '/' : '/?collection=' + id)
+  const setPick = (id: string) => navigate(id === 'motion' ? '/motion' : id === 'all' ? '/' : '/?collection=' + id)
   const manager = useManager()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')

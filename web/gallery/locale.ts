@@ -25,7 +25,8 @@ export function useEnglish() {
 }
 
 const names: Record<string, string> = {
-  扩展: 'More UI', 数据展示: 'Data display', 选择与录入: 'Selection and input', 布局与导航: 'Layout and navigation', 反馈与浮层: 'Feedback and layers', 图像与媒体: 'Images and media', 对话工具: 'Chat tools',
+  状态动效: 'Signals', 手势操作: 'Gestures', 切换与导航: 'Transitions', 动态图形: 'Animated symbols',
+  交互动效: 'Interactive motion', 扩展: 'More UI', 数据展示: 'Data display', 选择与录入: 'Selection and input', 布局与导航: 'Layout and navigation', 反馈与浮层: 'Feedback and layers', 图像与媒体: 'Images and media', 对话工具: 'Chat tools',
   柔蓝: 'Blue', 靛蓝: 'Indigo', 紫藤: 'Wisteria', 兰紫: 'Violet', 玫红: 'Magenta', 蔷薇: 'Rose', 朱红: 'Vermilion', 陶土: 'Clay', 橙: 'Orange', 琥珀: 'Amber', 柠檬: 'Lemon', 青柠: 'Lime', 叶绿: 'Leaf', 翡翠: 'Emerald', 青碧: 'Teal', 湖蓝: 'Cyan', 松绿: 'Pine', 梅紫: 'Plum',
   移动端: 'Mobile', 设计基础: 'Foundations', 颜色系统: 'Colors', 精灵桌面: 'Sprite desktop', 精灵: 'Sprites', 精灵头像配置: 'Sprite avatars', 动效与插画: 'Motion & illustrations', 品牌标识: 'Brand', 表面材质: 'Surface materials', 动效试验台: 'Motion in context', 主题设计器: 'Theme designer',
   动效示例: 'Motion', 页面区块: 'Blocks', 场景插画: 'Illustrations',

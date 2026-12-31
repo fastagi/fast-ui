@@ -1102,3 +1102,372 @@
     min-height: var(--fu-touch);
   }
 }
+
+/* Direct manipulation follows the pointer. Only the settling phase is eased. */
+.fu-async,
+.fu-trace,
+.fu-swipe,
+.fu-metric,
+.fu-bookmark,
+.fu-sliding {
+  font: 400 var(--fu-text)/1.5 var(--fu-sans);
+  color: var(--fu-ink);
+  max-width: 100%;
+}
+.fu-stage-label {
+  display: grid;
+}
+.fu-stage-label > span {
+  grid-area: 1/1;
+}
+.fu-stage-label > span[aria-hidden='true'] {
+  visibility: hidden;
+}
+.fu-stage-icon {
+  display: inline-flex;
+}
+.fu-async .fu-button[data-stage='pending'] {
+  cursor: progress;
+}
+.fu-async .fu-button[data-stage='done'][aria-disabled='true']:not([aria-busy='true']) {
+  background: var(--fu-success-bg);
+  color: var(--fu-success-fg);
+  cursor: default;
+}
+.fu-trace,
+.fu-swipe,
+.fu-metric {
+  width: min(100%, 18rem);
+}
+.fu-trace {
+  padding: 0;
+}
+.fu-trace button,
+.fu-swipe-result,
+.fu-swipe-face,
+.fu-bookmark,
+.fu-sliding label,
+.fu-swipe-action {
+  display: flex;
+  align-items: center;
+  gap: var(--fu-px);
+  font-weight: 500;
+}
+.fu-trace button,
+.fu-swipe-action,
+.fu-bookmark,
+.fu-sliding label {
+  cursor: pointer;
+}
+.fu-trace button {
+  border-radius: inherit;
+  width: 100%;
+  text-align: start;
+  padding: var(--fu-px);
+}
+.fu-trace button:hover {
+  background: var(--fu-button-hover);
+}
+.fu-trace button > span:nth-child(2) {
+  flex: 1;
+}
+.fu-trace-check {
+  display: grid;
+  place-items: center;
+  background: var(--fu-success-bg);
+  color: var(--fu-success-fg);
+  border-radius: 50%;
+  width: var(--fu-h-sm);
+  aspect-ratio: 1;
+}
+.fu-trace button > svg {
+  color: var(--fu-ink-3);
+}
+.fu-trace button[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.fu-trace small,
+.fu-swipe small,
+.fu-metric small {
+  display: block;
+  color: var(--fu-ink-3);
+  font-size: var(--fu-text-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.fu-trace-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.fu-trace-body[aria-hidden='false'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.fu-trace-body > div {
+  overflow: hidden;
+}
+.fu-trace ol {
+  margin-inline: var(--fu-px);
+  padding-block: 6px;
+  border-top: 1px solid var(--fu-line);
+}
+.fu-trace li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: var(--fu-text-2);
+}
+.fu-swipe {
+  position: relative;
+  background: var(--fu-soft);
+  box-shadow: var(--fu-shadow-card);
+  border-radius: var(--fu-r-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+.fu-swipe-result,
+.fu-swipe-face {
+  min-height: calc(var(--fu-h) + 40px);
+  padding-inline: var(--fu-pad) 8px;
+  justify-content: space-between;
+  background: var(--fu-surface);
+  position: relative;
+  z-index: 1;
+}
+.fu-swipe-result {
+  color: var(--fu-ink-2);
+}
+.fu-swipe-handle {
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  min-width: 0;
+}
+.fu-swipe-handle > span,
+.fu-swipe-handle > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fu-swipe-handle:active {
+  cursor: grabbing;
+}
+.fu-swipe-face [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.fu-swipe-action {
+  position: absolute;
+  inset: 0 0 0 auto;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--fu-on-soft);
+  font-size: var(--fu-text-2);
+}
+.fu-swipe-action:hover {
+  background: var(--fu-soft-hover);
+}
+.fu-swipe-action:focus-visible {
+  outline: 2px solid var(--fu-focus);
+  outline-offset: -3px;
+}
+.fu-metric {
+  padding: var(--fu-pad);
+  font-size: var(--fu-text-2);
+}
+.fu-metric > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--fu-ink-2);
+}
+.fu-metric strong {
+  font-size: var(--fu-text-figure);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.fu-bars {
+  height: 60px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  position: relative;
+  margin-top: 12px;
+  direction: ltr;
+}
+.fu-bars > span {
+  flex: 1;
+  background: color-mix(in srgb, var(--fu-primary) 16%, var(--fu-surface));
+  border-radius: var(--fu-r-tag);
+}
+.fu-bars > span[data-near='true'] {
+  background: color-mix(in srgb, var(--fu-primary) 46%, var(--fu-surface));
+}
+.fu-bars > span[data-active='true'] {
+  background: var(--fu-control-active);
+}
+.fu-bars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.fu-bookmark {
+  border-radius: var(--fu-r-button);
+  padding: 8px var(--fu-pad);
+  box-shadow: var(--fu-shadow);
+  background: var(--fu-surface);
+  gap: var(--fu-button-gap);
+}
+.fu-bookmark svg {
+  fill: transparent;
+}
+.fu-bookmark:hover {
+  background: var(--fu-button-hover);
+}
+.fu-bookmark[aria-pressed='true'] {
+  color: var(--fu-on-soft);
+  background: var(--fu-soft);
+  box-shadow: var(--fu-shadow-on);
+}
+.fu-bookmark[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.fu-sliding {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  background: var(--fu-track);
+  border-radius: var(--fu-r-control);
+  width: min(100%, 18rem);
+  font-size: var(--fu-text-2);
+}
+.fu-sliding-thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+  display: block;
+}
+.fu-sliding-thumb:before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: max(0px, calc(var(--fu-r-control) - 2px));
+  box-shadow: var(--fu-shadow);
+  background: var(--fu-thumb);
+}
+.fu-sliding label {
+  position: relative;
+  flex: 1;
+  justify-content: center;
+  min-height: calc(var(--fu-h) + 4px);
+  color: var(--fu-ink-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  border-radius: inherit;
+  padding: 5px;
+}
+.fu-sliding label:has(:checked),
+.fu-sliding label:hover {
+  color: var(--fu-ink);
+}
+.fu-sliding input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.fu-sliding label:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fu-sliding label:has(:focus-visible),
+.fu-bookmark:focus-visible,
+.fu-bars:has(:focus-visible) {
+  outline: var(--fu-ring) solid var(--fu-focus);
+  outline-offset: var(--fu-ring-gap);
+}
+@keyframes fu-confirm-mark {
+  0% {
+    scale: 0.75;
+    opacity: 0.25;
+  }
+  65% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes fu-mark-stroke {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fu-sliding-thumb,
+  .fu-trace button > svg,
+
+  .fu-swipe-face button svg {
+    transition: transform var(--fu-base) var(--fu-ease);
+  }
+  .fu-swipe-face[data-dragging='false'] {
+    transition: margin-right var(--fu-base) var(--fu-ease);
+  }
+  .fu-trace-body {
+    transition:
+      grid-template-rows var(--fu-base) var(--fu-ease),
+      opacity var(--fu-fast);
+  }
+  .fu-bookmark,
+  .fu-bookmark svg,
+  .fu-trace button,
+  .fu-bars > span,
+  .fu-swipe-action {
+    transition:
+      background-color var(--fu-fast),
+      color var(--fu-fast),
+      fill var(--fu-fast),
+      box-shadow var(--fu-fast);
+  }
+  .fu-bookmark[aria-pressed='true'] svg,
+  .fu-stage-icon {
+    animation: fu-confirm-mark var(--fu-base) ease-out;
+  }
+  .fu-async [data-stage='done'] svg > path {
+    stroke-dasharray: 24;
+    animation: fu-mark-stroke var(--fu-base) var(--fu-ease);
+  }
+}
+@media (pointer: coarse) {
+  .fu-sliding label,
+  .fu-bookmark {
+    min-height: var(--fu-touch);
+  }
+}
+@media (forced-colors: active) {
+  .fu-sliding label:has(:checked),
+  .fu-bookmark[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+  .fu-bars > span {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
+  .fu-bars > span[data-active='true'] {
+    background: Highlight;
+  }
+}

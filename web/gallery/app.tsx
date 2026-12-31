@@ -4,7 +4,7 @@ import { useAvatars } from './product-avatars'
 import { entries } from './catalog'
 import { kit } from './kit-index'
 import { pageAt, titleOf } from './pages'
-import { Link, usePath } from './router'
+import { Link, usePath, useKitCollection } from './router'
 import { screens, screenComponent } from './screens'
 import { Boundary } from './ui/boundary'
 import { ComponentPage } from './ui/component-page'
@@ -16,6 +16,7 @@ import { Start } from './ui/start'
 import { useEnglish } from './locale'
 
 // Static page generation renders synchronously. Keep the reference pages off the browser's entry path.
+const Motion = import.meta.env.SSR ? (await import('./ui/motion')).Motion : lazy(() => import('./ui/motion').then(({ Motion }) => ({ default: Motion })))
 const Mobile = import.meta.env.SSR ? (await import('./ui/mobile')).Mobile : lazy(() => import('./ui/mobile').then(({ Mobile }) => ({ default: Mobile })))
 const Foundations = import.meta.env.SSR ? (await import('./ui/foundations')).Foundations : lazy(() => import('./ui/foundations').then(({ Foundations }) => ({ default: Foundations })))
 const Themes = import.meta.env.SSR ? (await import('./ui/themes')).Themes : lazy(() => import('./ui/themes').then(({ Themes }) => ({ default: Themes })))
@@ -32,6 +33,7 @@ function Gallery() {
   const en = useEnglish()
   const loading = <div role="status" className="p-4 text-sm text-[var(--fu-ink-2)]">{en ? 'Loading…' : '加载中…'}</div>
   const path = usePath().replace(/(.)\/$/, '$1')
+  const collection = useKitCollection()
   const [, kind, slug] = path.split('/')
   const entry = kind === 'components' ? entries.find((e) => e.slug === slug) : undefined
   const kitDoc = kind === 'kit' ? kit.find((o) => o.slug === slug) : undefined
@@ -48,7 +50,7 @@ function Gallery() {
   return (
     <Shell>
       <Suspense fallback={loading}>
-        {path === '/mobile' ? <Mobile /> : path === '/foundations' || path === '/foundations/colors' ? <Foundations colors={path.endsWith('/colors')} /> : path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/glass' ? <GlassCollection /> : path === '/sprites' ? <Sprites /> : path === '/icons' ? <Icons /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
+        {path === '/motion' || (path === '/' && collection === 'motion') ? <Motion /> : path === '/mobile' ? <Mobile /> : path === '/foundations' || path === '/foundations/colors' ? <Foundations colors={path.endsWith('/colors')} /> : path === '/' ? <Home /> : path === '/kit' ? <KitHome /> : path === '/glass' ? <GlassCollection /> : path === '/sprites' ? <Sprites /> : path === '/icons' ? <Icons /> : path === '/start' ? <Start /> : path === '/themes' ? <Themes /> : path === '/spec' ? <Spec /> : kitDoc ? <KitPage key={slug} doc={kitDoc} /> : entry?.doc ? <ComponentPage key={slug} entry={entry} doc={entry.doc} /> : (
           <><h1 className="text-[20px] font-medium">这里还没有内容</h1><p className="mt-2 text-[var(--fu-ink-2)]">组件可能还在开发，或者地址写错了。</p><Link href="/" className="mt-4 inline-block underline">看全部组件</Link></>
         )}
       </Suspense>

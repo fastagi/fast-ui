@@ -110,11 +110,16 @@ const glassMarkdown = () => join(
 )
 
 export const pages: Page[] = [
-  { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass' && !item.module.extended).length} 个 Agent 组件、${ready.filter(item => item.module.extended).length} 个扩展组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
+  { path: '/', title: 'FastUI 组件库 · 主题实时预览', description: `${ready.filter((item) => item.module.id !== 'glass' && !item.module.extended).length} 个 Agent 组件、${ready.filter(item => item.module.extended && !item.module.motion).length} 个扩展组件、${ready.filter(item => item.module.motion).length} 个动效组件、${kit.length} 个通用组件和 ${ready.filter((item) => item.module.id === 'glass').length} 个玻璃组件，支持按类别搜索、实时调节主题和复制 React 代码。` },
   { path: '/start', title: '开始使用', description: '安装 FastUI 组件、导入主题，再让 Claude Code、Cursor 这类 AI 工具照着文档写界面。', markdown: startMarkdown },
   { path: '/foundations', title: '设计基础', description: '在同一个工作区比较字体、间距、圆角、描边、阴影和交互状态。', markdown: () => foundationMarkdown(false) },
   { path: '/foundations/colors', title: '颜色系统', description: '比较明暗语义颜色、检查对比度并复制 CSS 变量和主题配置。', markdown: () => foundationMarkdown(true) },
   { path: '/themes', title: '主题设计器', description: '选择预设后调整主色、灰阶、圆角、尺寸、浮层材质与明暗模式，实时预览并复制 CSS。', markdown: themesMarkdown },
+  { path: '/motion', title: '交互动效', description: '直接试用 FastUI 的拖拽、图标、状态反馈与页面转场，调节主题并复制 React 示例。', markdown: () => join(
+    '# FastUI 交互动效',
+    '根据系统减少动效设置保留操作反馈。波形、上传和思考均为本地演示。',
+    ...ready.filter(item => item.module.motion).map(item => `- [${item.title} · ${item.name}](${origin()}/components/${item.slug}.md) — ${item.doc!.summary}`),
+  ) },
   { path: '/glass', title: '液态玻璃组件', description: '可单独引入的玻璃面板、按钮、开关、分段导航、搜索框、状态标签、工具栏和进度条。', markdown: glassMarkdown },
   { path: '/mobile', title: '移动端', description: '33 个移动 Web 界面和 10 条交互流程，涵盖智能体协作、授权、研究、创作和登录。', markdown: () => (import('./mobile')).then(m => m.mobileMarkdown()) },
   { path: '/sprites', title: '精灵', description: '100 个精灵，按分类浏览、收藏、下载 SVG 或在 Mac 上打开。', markdown: () => componentMarkdown(entries.find((entry) => entry.slug === 'agent-sprite')!) },
@@ -137,7 +142,7 @@ export function llms() {
     '# FastUI',
     `> ${pages[0].description}`,
     `先按任务选组件，再读它的 Markdown 页面，里面有规则、参数和能直接用的例子。安装命令是 \`pnpm dlx shadcn@latest add ${origin()}/r/<组件名>.json\`。全部组件放在一个文件里：${origin()}/llms-full.txt`,
-    `## 开始\n\n${under('/start')}\n${under('/foundations')}\n${under('/foundations/colors')}\n${under('/themes')}\n${under('/icons')}\n${under('/mobile')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
+    `## 开始\n\n${under('/start')}\n${under('/foundations')}\n${under('/foundations/colors')}\n${under('/themes')}\n${under('/icons')}\n${under('/motion')}\n${under('/mobile')}\n${under('/sprites')}\n${under('/glass')}\n${under('/spec')}`,
     ...modules.map((module) => `## ${module.title}：${module.question}\n\n${under('/components/', module.title)}`),
     `## Optional\n\n按钮、表单、弹层这类通用组件，来自开源项目，和 FastUI 的样式一致。\n\n${under('/kit/')}`,
   )

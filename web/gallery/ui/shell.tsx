@@ -2,11 +2,11 @@ import { mount } from '../mount'
 import { setLanguage, useEnglish, translate, displayName } from '../locale'
 import { controlSpecs } from '../control-spec'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Smartphone, Layers, SwatchBook, Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Activity, Smartphone, Layers, SwatchBook, Smile, BookOpen, Boxes, ChevronDown, Droplets, GalleryVerticalEnd, Shapes, Palette, Ruler, SlidersHorizontal, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/fastui/button'
 import { cn } from '@/lib/utils'
-import { modules, docs } from '../catalog'
+import { modules, docs, entries } from '../catalog'
 import { setLook, themes, useLook } from '../look'
 import { kitGroups } from '../kit-groups'
 import { pageAt } from '../pages'
@@ -123,6 +123,7 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
       <div>
         {row('/', '全部组件', Boxes)}
         {row('/kit', '通用组件', GalleryVerticalEnd)}
+        {row('/motion', '交互动效', Activity)}
         {row('/mobile', '移动端', Smartphone)}
         {row('/foundations', '设计基础', Layers)}
         {row('/foundations/colors', '颜色系统', SwatchBook)}
@@ -137,12 +138,17 @@ function Nav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
       {path === '/glass' && <NavGroup title={en ? 'Components' : '玻璃系列'}>
         {modules.find((group) => group.id === 'glass')?.items.map((item) => row(`/components/${item.slug}`, en ? displayName(item.name) : item.title))}
       </NavGroup>}
-      {!inKit && screens.length > 0 && (
+      {path === '/motion' && modules.filter(group => group.motion).map(group => (
+        <NavGroup key={group.id} title={group.id === 'interaction' ? (en ? 'Action feedback' : '操作反馈') : group.title}>
+          {group.items.map(item => row('/components/' + item.slug, en ? displayName(item.name) : item.title))}
+        </NavGroup>
+      ))}
+      {!inKit && path !== '/motion' && screens.length > 0 && (
         <NavGroup title="业务页面" active={path.startsWith('/screens/') ? path : undefined}>
           {screens.map((screen) => row(`/screens/${screen.slug}`, screen.title, screenIcons[screen.slug]))}
         </NavGroup>
       )}
-      {path === '/spec' || path === '/glass' ? null : inKit ? kitGroups.map((group) => (
+      {path === '/spec' || path === '/motion' || path === '/glass' ? null : inKit ? kitGroups.map((group) => (
         <NavGroup key={group.title} title={group.title} active={group.items.find((item) => path === `/kit/${item.slug}`)?.slug}>
           {group.items.map((item) => row(`/kit/${item.slug}`, en ? displayName(item.name) : item.title))}
         </NavGroup>
@@ -262,7 +268,8 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
   const breadcrumb = isComponent
     ? en ? displayName(pageTitle.split(' ').at(-1) ?? '') : pageTitle.split(' ')[0]
     : en ? translate(path === '/' ? '全部组件' : pageTitle.replace(/页面$/, '')) : path === '/' ? '全部组件' : pageTitle
-  const library = path === '/' || path === '/kit' || path.startsWith('/foundations')
+  const motionDetail = isComponent && entries.some(item => item.module.motion && path === '/components/' + item.slug)
+  const library = motionDetail || path === '/motion' || path === '/' || path === '/kit' || path.startsWith('/foundations')
   const dock = useThemeDock()
   const [search, setSearch] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -306,7 +313,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
             <Link href="/" className="hover:text-[var(--fu-primary)]">{en ? 'Library' : '组件库'}</Link>
             {isComponent && currentPage?.group && <>
               <span aria-hidden className="text-[var(--fu-meter)]">/</span>
-              <Link href={path.startsWith('/kit/') ? '/kit' : path.startsWith('/components/glass-') ? '/glass' : '/'} className="hover:text-[var(--fu-primary)]">{en ? translate(currentPage.group) : currentPage.group}</Link>
+              <Link href={motionDetail ? '/motion' : path.startsWith('/kit/') ? '/kit' : path.startsWith('/components/glass-') ? '/glass' : '/'} className="hover:text-[var(--fu-primary)]">{en ? translate(currentPage.group) : currentPage.group}</Link>
             </>}
             <span aria-hidden className="text-[var(--fu-meter)]">/</span>
             <span className="font-medium text-[var(--fu-ink)]">{breadcrumb}</span>

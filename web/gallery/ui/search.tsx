@@ -11,11 +11,12 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const guides = [
+    { href: '/motion', item: { title: '交互动效', name: 'Interactive motion' } },
     { href: '/mobile', item: { title: '移动端', name: 'Mobile' } },
     { href: '/foundations', item: { title: '设计基础', name: 'Foundations' } },
     { href: '/foundations/colors', item: { title: '颜色系统', name: 'Colors' } },
   ].filter(({ item }) => query.trim() && (item.title + item.name).toLowerCase().includes(query.trim().toLowerCase()))
-    .map(item => ({ ...item, group: item.href === '/mobile' ? '移动端' : '设计基础', kind: 'guide' }))
+    .map(item => ({ ...item, group: item.href === '/motion' ? '交互动效' : item.href === '/mobile' ? '移动端' : '设计基础', kind: 'guide' }))
   const hits = [...guides, ...findComponents(query)]
   const close = (next: boolean) => {
     onOpenChange(next)

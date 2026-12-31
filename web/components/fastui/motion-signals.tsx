@@ -1,0 +1,184 @@
+'use client'
+
+import { useState, type CSSProperties } from 'react'
+import { ArrowDown, ArrowUp, Check, FileText, Minus, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
+import { NumberTicker } from '@/components/fastui/number-ticker'
+
+type Mode = 'idle' | 'thinking' | 'done'
+
+/** The state belongs to the calling agent. No polling, canvas, or model connection. */
+export function ThinkingOrb({
+  mode,
+  label,
+  action,
+  onAction,
+}: {
+  mode: Mode
+  label: string
+  action: string
+  onAction: () => void
+}) {
+  return (
+    <div className="fu-mx mx-orb" data-phase={mode}>
+      <button type="button" aria-label={action} onClick={onAction}>
+        <span className="mx-orbit" aria-hidden>
+          <i />
+          <i />
+          <i />
+          {mode === 'done' && <Check size={25} />}
+        </span>
+        <span className="mx-orb-label">{label}</span>
+      </button>
+      <span role="status" className="sr-only">
+        {label}
+      </span>
+    </div>
+  )
+}
+
+/** Samples are normalized magnitudes, independent of any capture or playback API. */
+export function VoiceWave({
+  samples,
+  progress,
+  playing,
+  label,
+  toggleLabel,
+  time,
+  onToggle,
+  onSeek,
+}: {
+  samples: number[]
+  progress: number
+  playing: boolean
+  label: string
+  toggleLabel: string
+  time: string
+  onToggle: () => void
+  onSeek: (fraction: number) => void
+}) {
+  const at = Math.min(1, Math.max(0, progress))
+  return (
+    <div className="fu-mx mx-voice" data-playing={playing}>
+      <button className="mx-icon-button" type="button" onClick={onToggle} aria-label={toggleLabel}>
+        {playing ? <Pause /> : <Play />}
+      </button>
+      <div className="mx-wave">
+        {samples.map((sample, i) => (
+          <i
+            aria-hidden
+            key={i}
+            data-heard={(i + 0.5) / samples.length <= at}
+            style={
+              {
+                height: Math.min(100, Math.max(7, sample * 100)) + '%',
+                '--mx-delay': -((i * 137) % 800) + 'ms',
+              } as CSSProperties
+            }
+          />
+        ))}
+        <input
+          type="range"
+          min={0}
+          max={1000}
+          aria-label={label}
+          aria-valuetext={time}
+          value={Math.round(at * 1000)}
+          onChange={(e) => onSeek(+e.target.value / 1000)}
+        />
+      </div>
+      <time>{time}</time>
+    </div>
+  )
+}
+
+export function RollingAmount({
+  initial,
+  step = 1,
+  label,
+  locale = 'zh-CN',
+  increase,
+  decrease,
+  onChange,
+}: {
+  initial: number
+  step?: number
+  label: string
+  locale?: string
+  increase: string
+  decrease: string
+  onChange?: (amount: number) => void
+}) {
+  const [value, setValue] = useState(initial)
+  function move(delta: number) {
+    const next = value + delta
+    setValue(next)
+    onChange?.(next)
+  }
+  const Arrow = value < initial ? ArrowDown : ArrowUp
+  return (
+    <div className="fu-mx mx-amount">
+      <small>{label}</small>
+      <div>
+        <button className="mx-icon-button" type="button" aria-label={decrease} onClick={() => move(-step)}>
+          <Minus />
+        </button>
+        <output>
+          <NumberTicker value={value} locale={locale} />
+        </output>
+        <button className="mx-icon-button" type="button" aria-label={increase} onClick={() => move(step)}>
+          <Plus />
+        </button>
+      </div>
+      <span data-sign={Math.sign(value - initial)}>
+        {value !== initial && <Arrow size={13} />}
+        {Math.abs(value - initial)}
+      </span>
+    </div>
+  )
+}
+
+type TransferState = 'ready' | 'sending' | 'cancelled' | 'failed' | 'complete'
+export function UploadProgress({
+  name,
+  progress,
+  state,
+  labels,
+  onStart,
+  onCancel,
+}: {
+  name: string
+  progress: number
+  state: TransferState
+  labels: Record<TransferState, string> & { cancel: string; start: string; retry: string }
+  onStart: () => void
+  onCancel: () => void
+}) {
+  const value = state === 'complete' ? 100 : Math.max(0, Math.min(100, Math.round(progress)))
+  const sending = state === 'sending'
+  const Icon = sending ? X : state === 'ready' ? ArrowUp : RotateCcw
+  return (
+    <div className="fu-mx mx-transfer" data-phase={state}>
+      <div>
+        <span className="mx-file">{state === 'complete' ? <Check /> : <FileText />}</span>
+        <div>
+          <strong>{name}</strong>
+          <small role="status">{labels[state]}</small>
+        </div>
+        <button
+          className="mx-icon-button"
+          type="button"
+          aria-label={sending ? labels.cancel : state === 'ready' ? labels.start : labels.retry}
+          onClick={sending ? onCancel : onStart}
+        >
+          <Icon />
+        </button>
+      </div>
+      <div>
+        <div role="progressbar" aria-label={name} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+          <i style={{ transform: 'scaleX(' + value / 100 + ')' }} />
+        </div>
+        <small>{value}%</small>
+      </div>
+    </div>
+  )
+}

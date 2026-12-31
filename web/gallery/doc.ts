@@ -1,7 +1,7 @@
 import type { Locale } from './locale'
 import type { ReactNode } from 'react'
 
-export type ModuleId = 'brief' | 'run' | 'decision' | 'review' | 'ship' | 'chat' | 'fleet' | 'base' | 'glass' | 'records' | 'selection' | 'arrangement' | 'layers' | 'visuals' | 'conversation'
+export type ModuleId = 'brief' | 'run' | 'decision' | 'review' | 'ship' | 'chat' | 'fleet' | 'base' | 'glass' | 'records' | 'selection' | 'arrangement' | 'layers' | 'visuals' | 'conversation' | 'interaction' | 'motion-signals' | 'motion-gestures' | 'motion-navigation' | 'motion-icons'
 
 export type Control =
   | { type: 'text'; label: string; default: string }

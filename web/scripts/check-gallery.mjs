@@ -53,6 +53,13 @@ for (const [name, item] of graph) {
 }
 const glass = closure('glass').map((file) => file.target)
 check(glass.includes('styles/glass.css') && glass.includes('styles/licenses/liquid-glass.txt'), 'glass', 'style or notice missing')
+const motion = read('dist/motion/index.html')
+const examples = JSON.parse(read('gallery/extensions.json')).filter(group => group.id === 'interaction' || group.id.startsWith('motion-')).flatMap(group => group.items)
+const guide = read('dist/motion.md')
+check(!motion.includes('<!--$!-->'), 'motion', 'incomplete static render')
+for (const { slug } of examples) {
+  check(motion.includes(`data-demo="${slug}"`) && guide.includes('/components/' + slug + '.md'), slug, 'missing interactive preview or guide')
+}
 const rows = []
 for (const [section, dir] of [['components', 'docs'], ['components', 'extensions'], ['kit', 'kit'], ['screens', 'screens']]) {
   const slugs = readdirSync(resolve(root, 'gallery', dir)).filter((file) => file.endsWith('.tsx')).map((file) => file.slice(0,-4))
